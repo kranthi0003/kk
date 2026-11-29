@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T13:11:22.097Z",
+  "generated": "2026-11-29T13:23:49.861Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,6 +74,83 @@
   ],
   "medium": [
     {
+      "title": "The Most Valuable AI Skill Isn’t Prompting. It’s Knowing When to Trust the Machine.",
+      "url": "https://medium.com/@shynkhn18/the-most-valuable-ai-skill-isnt-prompting-it-s-knowing-when-to-trust-the-machine-5fe5be290244",
+      "by": "SHAYAN",
+      "time": 1795958102000,
+      "tags": [
+        "ai",
+        "artificial-intelligence",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "I Let AI Agents Run My Personal Projects. Here’s What Kept Them Honest.",
+      "url": "https://medium.com/@praveen.u/i-let-ai-agents-run-my-personal-projects-heres-what-kept-them-honest-a1ac597b5a35",
+      "by": "Praveen J U",
+      "time": 1795958072000,
+      "tags": [
+        "artificial-intelligence",
+        "ai-agent",
+        "claude-code"
+      ]
+    },
+    {
+      "title": "Computational Complexity for Dummies — Episode 1",
+      "url": "https://medium.com/@chris.ahrweiler/computational-complexity-for-dummies-episode-1-bd34fd005bd4",
+      "by": "Chris Ahrweiler",
+      "time": 1795957917000,
+      "tags": [
+        "education",
+        "algorithms",
+        "computer-science"
+      ]
+    },
+    {
+      "title": "Entry Level Developer Jobs Dropped 20 Percent and AI Is Only Half the Reason.",
+      "url": "https://medium.com/codetodeploy/entry-level-developer-jobs-dropped-20-percent-and-ai-is-only-half-the-reason-d4a2bc8f64c3",
+      "by": "Sohail Saifi",
+      "time": 1795957850000,
+      "tags": [
+        "software-engineering",
+        "programming",
+        "future-of-work"
+      ]
+    },
+    {
+      "title": "I Ran a 145B Model on My Laptop and It Kept Pace With the Cloud.",
+      "url": "https://medium.com/codetodeploy/i-ran-a-145b-model-on-my-laptop-and-it-kept-pace-with-the-cloud-e0bd2c67dba6",
+      "by": "Coders Stop",
+      "time": 1795957653000,
+      "tags": [
+        "large-language-models",
+        "deep-learning",
+        "programming"
+      ]
+    },
+    {
+      "title": "MCP or a Plain API Call: Do You Need It?",
+      "url": "https://medium.com/@sanookai55/mcp-or-a-plain-api-call-do-you-need-it-040cfcfea1fb",
+      "by": "Sanook Ai",
+      "time": 1795957262000,
+      "tags": [
+        "artificial-intelligence",
+        "programming",
+        "large-language-models"
+      ]
+    },
+    {
+      "title": "Google Will Make AI Agents Use MCP by Feb 1: 10 Stories Engineers Need This Week",
+      "url": "https://medium.com/@jashambaliya1/google-will-make-ai-agents-use-mcp-by-feb-1-10-stories-engineers-need-this-week-cf3166ba2f3c",
+      "by": "Jash Ambaliya",
+      "time": 1795957261000,
+      "tags": [
+        "programming",
+        "artificial-intelligence",
+        "cybersecurity"
+      ]
+    },
+    {
       "title": "Inference Spending Passed Training This Year Part 4",
       "url": "https://medium.com/@han.heloir/inference-spending-passed-training-this-year-part-4-a9ca55f57af1",
       "by": "Han HELOIR YAN, Ph.D. ☕️",
@@ -85,7 +162,7 @@
       ]
     },
     {
-      "title": "As a techie , Where is the moat going forward.",
+      "title": "As a techie , Where is your moat going forward.",
       "url": "https://medium.com/@austinegwa64/as-a-techie-where-is-the-moat-going-forward-e1d8d16e699f",
       "by": "Austinegwa",
       "time": 1795957165000,
@@ -104,83 +181,6 @@
         "python",
         "artificial-intelligence",
         "llm"
-      ]
-    },
-    {
-      "title": "Rebuilding in Public: Week 1 Finished. Security, Terraform, and a Failover Test",
-      "url": "https://medium.com/@dowusubekoe/rebuilding-in-public-week-1-finished-security-terraform-and-a-failover-test-ad24522392b0",
-      "by": "Derek Owusu Bekoe",
-      "time": 1795956961000,
-      "tags": [
-        "devops",
-        "terraform",
-        "aws"
-      ]
-    },
-    {
-      "title": "Building a Resume Analyzer Using Python, Streamlit and Natural Language Processing",
-      "url": "https://medium.com/@sangamdilipreddy22/building-a-resume-analyzer-using-python-streamlit-and-natural-language-processing-faf9f2e8a260",
-      "by": "Sangamdilipreddy",
-      "time": 1795956904000,
-      "tags": [
-        "programming",
-        "streamlit",
-        "resume-analyzer"
-      ]
-    },
-    {
-      "title": "Same Cron Line, Different Schedule: 5 Ways It Changes Meaning on GitHub Actions, Kubernetes and…",
-      "url": "https://medium.com/@findutils/same-cron-line-different-schedule-5-ways-it-changes-meaning-on-github-actions-kubernetes-and-3f87da7e9848",
-      "by": "FindUtils",
-      "time": 1795956891000,
-      "tags": [
-        "github-actions",
-        "devops",
-        "programming"
-      ]
-    },
-    {
-      "title": "TableSpot: Sistem Monitoring Ketersediaan Kursi dan Meja Kafe Berbasis IoT Menggunakan ESP32-S3 dan…",
-      "url": "https://medium.com/@arsy1429/tablespot-sistem-monitoring-ketersediaan-kursi-dan-meja-kafe-berbasis-iot-menggunakan-esp32-s3-dan-009ad8a5a4ff",
-      "by": "Arsy",
-      "time": 1795956869000,
-      "tags": [
-        "internet-of-things",
-        "esp32",
-        "tech"
-      ]
-    },
-    {
-      "title": "You Do Not Need Category Theory to Stop an AI Agent From Deploying to Production.",
-      "url": "https://medium.com/@elias.codeforge/ai-agent-production-deployment-permissions-34d152a34138",
-      "by": "Elias Codeforge",
-      "time": 1795956781000,
-      "tags": [
-        "technology",
-        "business",
-        "programming"
-      ]
-    },
-    {
-      "title": "Measuring AI Latency and Cost — and Estimating When Work Will Finish",
-      "url": "https://medium.com/@pavel.vladimir.travnicek/ai-latency-cost-estimates-5e0c31900d87",
-      "by": "Pavel Vladimír Trávníček",
-      "time": 1795956769000,
-      "tags": [
-        "large-language-models",
-        "observability",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Raycast Stopped Waiting. How I Recover Results Without Generating Twice",
-      "url": "https://medium.com/@pavel.vladimir.travnicek/recover-ai-jobs-after-timeouts-d8a3323fb824",
-      "by": "Pavel Vladimír Trávníček",
-      "time": 1795956729000,
-      "tags": [
-        "software-engineering",
-        "model-context-protocol",
-        "backend-development"
       ]
     }
   ]
