@@ -138,7 +138,7 @@ function MobileBanner() {
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash || (window.location.pathname === '/battle' ? '#/battle' : ''))
   // The study guide, planner, Bitcoin plan, meal plan, workout plan, skin and hair journal, badge page, confession and AI twin open straight away, without the intro.
-  const [intro, setIntro] = useState(() => !/^#\/(tam(\/[\w-]+)?|meta|bitcoin|stack|meals|transformation(\/[\w-]+)?|health(\/[\w-]+)?|orangebadge|confession|me(\?[\w=&-]*)?)\/*$/i.test(window.location.hash) && wantsAgentIntro())
+  const [intro, setIntro] = useState(() => !/^#\/(tam(\/[\w-]+)?|meta|bitcoin|stack|meals|routine|transformation(\/[\w-]+)?|health(\/[\w-]+)?|orangebadge|confession|me(\?[\w=&-]*)?)\/*$/i.test(window.location.hash) && wantsAgentIntro())
   const [revealing, setRevealing] = useState(false)
   const revealPage = useCallback(() => setRevealing(true), [])
   const finishIntro = useCallback(() => setIntro(false), [])
@@ -244,9 +244,9 @@ function AppPages({ route, intro }) {
     )
   }
 
-  // The Lock-In page, from the navbar's Lock-In button: this month's home
-  // workout and diet. Old #/transformation/<tab> links land here too.
-  if (route.startsWith('#/transformation')) {
+  // The routine page (home workout, diet and weekly shopping), from the
+  // navbar's Lock-In button. Old #/transformation links land here too.
+  if (/^#\/(routine|transformation)\b/i.test(route)) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
         <TransformationPlan onBack={() => { window.location.hash = '' }} />

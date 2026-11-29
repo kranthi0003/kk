@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from 'react'
 
-// The Lock-In page (#/transformation, the navbar's Lock-In button): this
-// month's home workout and diet, as one week that repeats, and the weekly
-// shopping list for it. Today's rows are highlighted. To change the plan, edit
-// the lists below; they're written the way the plans were drafted
-// ("exercise – sets; …", "item; item" and "item – amount; …").
+// The routine page (#/routine; the navbar's Lock-In button opens it, and old
+// #/transformation links land here): Lock-In 2027's home workout and diet, as
+// one week that repeats, and the weekly shopping list for it. Today's rows are
+// highlighted. To change the plan, edit the lists below; they're written the
+// way the plans were drafted ("exercise – sets; …", "item; item" and
+// "item – amount; …"). The page is always dark.
 
-const MONTH = { year: 2026, month: 11, label: 'December 2026' } // month counts from 0
+const LOCKIN = { name: 'Lock-In 2027', start: new Date(2026, 10, 30) } // Monday 30 Nov 2026; months count from 0
 
 const ACCENT = '#f97316'
 const KIND = { upper: '#f43f5e', lower: '#38bdf8', recovery: '#22c55e', rest: '#94a3b8' }
 const tint = (c, p = 55) => `color-mix(in oklab, ${c} ${p}%, var(--color-foreground))`
 const wash = (c, p = 14) => `color-mix(in oklab, ${c} ${p}%, transparent)`
-const CARD = { border: '1px solid var(--color-border)', background: 'color-mix(in oklab, var(--color-card) 55%, transparent)' }
-const RULE = '1px solid color-mix(in oklab, var(--color-border) 70%, transparent)'
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 
 const WORKOUT = [
@@ -72,8 +71,30 @@ const SHOP_NOTES = {
   'Chicken breast': 'If your 150 g portions are cooked weight, buy 2.7–3 kg raw instead.',
 }
 
+// Healthy swaps and extras that are easy to find in India. Ticks here don't
+// count towards the weekly list.
+const OPTIONAL = [
+  ['Lean fish: seer fish, pomfret or rohu', '150 g a meal', 'In place of chicken.'],
+  ['Oily fish: sardines or mackerel', '150 g a meal', 'In place of chicken. Adds omega-3, with a few more calories.'],
+  ['Prawns', '150 g a meal', 'In place of chicken.'],
+  ['Soya chunks', '50 g dry', 'In place of chicken.'],
+  ['Tofu', '150 g', 'In place of chicken.'],
+  ['Low-fat paneer', '100 g', 'In place of chicken now and then. Less protein.'],
+  ['Hung curd or Greek yogurt', '200 g', 'In place of curd, for more protein.'],
+  ['Egg whites', '2–3', 'Extra protein for very few calories.'],
+  ['Moong sprouts', '100 g', 'Add to a salad.'],
+  ['Ragi or jowar atta', '420 g', 'In place of wheat atta for rotis.'],
+  ['Oats', '40 g a day', 'In place of bread at breakfast.'],
+  ['Amla', '1 a day', 'Vitamin C.'],
+  ['Seasonal vegetables: lauki, cabbage, cauliflower, methi', '300 g', 'In place of any vegetable, for variety.'],
+  ['Buttermilk (chaas)', '1 glass a day', 'A light drink with lunch.'],
+].map(([label, qty, note]) => ({ key: `extra:${label.toLowerCase()}`, label, qty, note }))
+
 // Monday is 0, like the plan.
 const weekday = (d) => (d.getDay() + 6) % 7
+const FULL_DAY = DIET.map((d) => d.day)
+const MEAL_ICON = { Breakfast: '🍳', Lunch: '🍛', Dinner: '🌙' }
+const cardioText = (c) => (c === 'None' ? 'No cardio' : c)
 
 // The current date, refreshed after midnight and when the tab comes back.
 function useNow() {
@@ -95,53 +116,87 @@ function useNow() {
   return now
 }
 
-function monthNote(now) {
-  const start = new Date(MONTH.year, MONTH.month, 1)
-  const days = new Date(MONTH.year, MONTH.month + 1, 0).getDate()
-  if (now < start) return `Starts ${start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}`
-  if (now.getFullYear() === MONTH.year && now.getMonth() === MONTH.month) return `Day ${now.getDate()} of ${days}`
-  return null
+function statusNote(now) {
+  const start = LOCKIN.start
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const day = Math.round((today - start) / 86400000)
+  const when = start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+  if (day < 0) return day === -1 ? `Starts tomorrow, ${when}` : `Starts ${when}`
+  return `Day ${day + 1} · Week ${Math.floor(day / 7) + 1}`
 }
 
-// Today's row and card can be scrolled to and focused from the buttons up top.
+// Today's row and card can be scrolled to and focused from the tiles up top.
 const todayAttrs = (is, kind) => (is ? { 'data-today': kind, tabIndex: -1, 'aria-current': 'date' } : {})
 
-// Muted text a touch brighter than the site default (which sits just under
-// 4.5:1 on the dark background), and focus rings only for keyboard use.
-const CSS = `.tp-root{--tp-muted:color-mix(in oklab,var(--color-muted-foreground) 75%,var(--color-foreground))}
-.tp-root .text-muted-foreground{color:var(--tp-muted)}
-.tp-root [data-today]{scroll-margin-top:16px}
-.tp-root [data-today]:focus,.tp-root .tp-pill:focus{outline:none}
-.tp-root [data-today]:focus-visible{outline:2px solid ${ACCENT};outline-offset:-2px}
-.tp-root .tp-pill:focus-visible{outline:2px solid ${ACCENT};outline-offset:2px}
-.tp-root #plan-shopping{scroll-margin-top:16px}
-.tp-root #plan-shopping-title:focus{outline:none}`
+const CARD = { border: '1px solid var(--color-border)', background: 'var(--color-card)' }
+const RULE = '1px solid var(--tp-line)'
+const HEAD_BG = 'color-mix(in oklab, var(--color-foreground) 3.5%, transparent)'
+const TODAY_BG = wash(ACCENT, 9)
+const INK = '#1c1007' // dark text on the orange accent
 
-function TodayTag({ block = false }) {
+// Always dark: the site's dark palette with brighter text, set on the page and
+// on <html> while it's open, so the page and native controls match. One font
+// (Sora) for everything, including headings.
+const CSS = `
+.tp-root,html:has(.tp-root){color-scheme:dark;
+--color-background:oklch(14% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-foreground:oklch(94% calc(0.006 * var(--site-chroma)) var(--site-hue));
+--color-card:oklch(18.5% calc(0.013 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-card-foreground:oklch(94% calc(0.006 * var(--site-chroma)) var(--site-hue));
+--color-muted:oklch(23% calc(0.013 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-muted-foreground:oklch(73% calc(0.012 * var(--site-chroma)) var(--site-hue));
+--color-border:oklch(28% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-accent:oklch(72% calc(0.055 * var(--site-chroma)) var(--site-hue));
+--color-accent-foreground:oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-primary:oklch(94% calc(0.006 * var(--site-chroma)) var(--site-hue));
+--color-primary-foreground:oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10))}
+.tp-root{--tp-line:color-mix(in oklab,var(--color-border) 85%,transparent);font-family:'Sora',system-ui,sans-serif;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.tp-root h1,.tp-root h2,.tp-root h3{font-family:'Sora',system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em}
+.tp-root h1{font-weight:800;letter-spacing:-0.035em}
+.tp-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted-foreground)}
+.tp-root [data-today],.tp-root #plan-shopping{scroll-margin-top:16px}
+.tp-root :focus{outline:none}
+.tp-root :focus-visible{outline:2px solid ${ACCENT};outline-offset:2px}
+.tp-root [data-today]:focus-visible{outline-offset:-2px}
+.tp-box{width:22px;height:22px;border-radius:7px;flex-shrink:0;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--color-foreground) 45%,transparent);transition:background-color .15s,box-shadow .15s}
+.tp-box svg{opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.tp-opt input:checked+.tp-box{background:${ACCENT};box-shadow:none}
+.tp-opt input:checked+.tp-box svg{opacity:1;transform:none}
+.tp-opt input:focus-visible+.tp-box{outline:2px solid ${ACCENT};outline-offset:2px}
+.tp-root details>summary{list-style:none}
+.tp-root details>summary::-webkit-details-marker{display:none}
+.tp-chev{transition:transform .2s}
+.tp-root details[open] .tp-chev{transform:rotate(180deg)}
+.tp-tile{transition:border-color .15s,background-color .15s}
+.tp-tile:hover{border-color:color-mix(in oklab,${ACCENT} 55%,transparent)!important}
+@media (prefers-reduced-motion:reduce){.tp-box,.tp-box svg,.tp-chev,.tp-tile{transition:none}}`
+
+function TodayChip() {
   return (
-    <span className={`${block ? 'block mt-0.5' : 'ml-2'} text-[10px] font-mono font-semibold uppercase tracking-wider`} style={{ color: tint(ACCENT) }}>
-      today
+    <span className="inline-flex items-center h-[22px] px-2 rounded-full text-[11px] font-bold uppercase tracking-[0.06em]" style={{ background: ACCENT, color: INK }}>
+      Today
     </span>
   )
 }
 
-function Kind({ w }) {
+function KindChip({ w }) {
+  const c = KIND[w.kind]
   return (
-    <span className="inline-flex items-center gap-2">
-      <span aria-hidden="true" className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: KIND[w.kind] }} />
+    <span className="inline-flex items-center h-7 px-2.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap tracking-normal"
+      style={{ background: wash(c, 16), color: tint(c, 35), boxShadow: `inset 0 0 0 1px ${wash(c, 32)}` }}>
       {w.name}
     </span>
   )
 }
 
-function Moves({ w, className = '' }) {
-  if (!w.moves) return <p className="text-muted-foreground">{w.note}</p>
+function Moves({ w }) {
+  if (!w.moves) return <p className="text-[15px] leading-relaxed text-muted-foreground">{w.note}</p>
   return (
-    <ul className={`space-y-1 ${className}`}>
+    <ul className="space-y-1.5">
       {w.moves.map(([name, sets]) => (
-        <li key={name} className="flex items-baseline justify-between gap-4">
+        <li key={name} className="flex items-baseline justify-between gap-4 text-[15px] leading-snug">
           <span>{name}</span>
-          <span className="tabular-nums text-muted-foreground whitespace-nowrap">{sets}</span>
+          <span className="text-[14px] font-semibold tabular-nums whitespace-nowrap" style={{ color: tint(ACCENT, 42) }}>{sets}</span>
         </li>
       ))}
     </ul>
@@ -149,52 +204,54 @@ function Moves({ w, className = '' }) {
 }
 
 function WorkoutWeek({ today }) {
-  const lit = (i) => (i === today ? { background: wash(ACCENT, 9) } : null)
   return (
     <>
-      <div className="hidden md:block rounded-2xl overflow-x-auto" style={CARD}>
-        <table className="w-full text-[13.5px] leading-snug">
+      <div className="hidden md:block rounded-3xl overflow-hidden" style={CARD}>
+        <table className="w-full">
           <thead>
-            <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-              <th scope="col" className="px-4 py-2.5 font-semibold w-[5.5rem]">Day</th>
-              <th scope="col" className="px-4 py-2.5 font-semibold w-[8rem]">Workout</th>
-              <th scope="col" className="px-4 py-2.5 font-semibold">Exercises</th>
-              <th scope="col" className="px-4 py-2.5 font-semibold w-[13rem]">Cardio</th>
+            <tr style={{ background: HEAD_BG }}>
+              <th scope="col" className="tp-label text-left px-5 py-3 w-[8.5rem]">Day</th>
+              <th scope="col" className="tp-label text-left px-5 py-3 w-[9.5rem]">Workout</th>
+              <th scope="col" className="tp-label text-left px-5 py-3">Exercises</th>
+              <th scope="col" className="tp-label text-left px-5 py-3 w-[14rem]">Cardio</th>
             </tr>
           </thead>
           <tbody>
-            {WORKOUT.map((w, i) => (
-              <tr key={w.day} {...todayAttrs(i === today, 'workout')} style={{ borderTop: RULE, ...lit(i) }}>
-                <th scope="row" className="px-4 py-3 text-left align-top font-semibold whitespace-nowrap">
-                  {w.day}
-                  {i === today && <TodayTag block />}
-                </th>
-                <td className="px-4 py-3 align-top font-medium whitespace-nowrap"><Kind w={w} /></td>
-                <td className="px-4 py-3 align-top"><Moves w={w} className="max-w-[19rem]" /></td>
-                <td className="px-4 py-3 align-top text-muted-foreground">{w.cardio}</td>
-              </tr>
-            ))}
+            {WORKOUT.map((w, i) => {
+              const on = i === today
+              return (
+                <tr key={w.day} {...todayAttrs(on, 'workout')} style={{ borderTop: RULE, ...(on ? { background: TODAY_BG } : null) }}>
+                  <th scope="row" className="px-5 py-4 text-left align-top font-normal" style={on ? { boxShadow: `inset 3px 0 0 ${ACCENT}` } : undefined}>
+                    <span className="block text-[15px] font-semibold">{FULL_DAY[i]}</span>
+                    {on && <span className="inline-block mt-1.5"><TodayChip /></span>}
+                  </th>
+                  <td className="px-5 py-4 align-top"><KindChip w={w} /></td>
+                  <td className="px-5 py-4 align-top"><div className="max-w-[24rem]"><Moves w={w} /></div></td>
+                  <td className="px-5 py-4 align-top text-[14px] leading-relaxed text-muted-foreground">{cardioText(w.cardio)}</td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>
 
-      <ul className="md:hidden space-y-2">
-        {WORKOUT.map((w, i) => (
-          <li key={w.day} {...todayAttrs(i === today, 'workout')} className="rounded-2xl p-4"
-            style={{ ...CARD, ...(i === today ? { background: wash(ACCENT, 9), borderColor: wash(ACCENT, 45) } : null) }}>
-            <div className="flex items-baseline justify-between gap-3 mb-2.5">
-              <h3 className="text-[15px] font-semibold">
-                <span className="text-muted-foreground font-medium mr-2.5">{w.day}</span>
-                <Kind w={w} />
-              </h3>
-              {i === today && <TodayTag />}
-            </div>
-            <div className="text-[13.5px] leading-snug"><Moves w={w} /></div>
-            <p className="mt-2.5 pt-2.5 text-[12.5px] text-muted-foreground" style={{ borderTop: RULE }}>
-              <span className="font-mono uppercase tracking-wider text-[10.5px] mr-2">Cardio</span>{w.cardio}
-            </p>
-          </li>
-        ))}
+      <ul className="md:hidden space-y-3">
+        {WORKOUT.map((w, i) => {
+          const on = i === today
+          return (
+            <li key={w.day} {...todayAttrs(on, 'workout')} className="rounded-2xl p-4"
+              style={{ ...CARD, ...(on ? { background: TODAY_BG, borderColor: wash(ACCENT, 60) } : null) }}>
+              <div className="flex items-center justify-between gap-3 mb-3.5">
+                <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[17px]">{FULL_DAY[i]} <KindChip w={w} /></h3>
+                {on && <TodayChip />}
+              </div>
+              <Moves w={w} />
+              <p className="mt-3.5 pt-3 flex items-start gap-2 text-[14px] leading-snug text-muted-foreground" style={{ borderTop: RULE }}>
+                <span aria-hidden="true">🚶</span>{cardioText(w.cardio)}
+              </p>
+            </li>
+          )
+        })}
       </ul>
     </>
   )
@@ -203,57 +260,64 @@ function WorkoutWeek({ today }) {
 function DietWeek({ today }) {
   return (
     <>
-      <div className="hidden md:block rounded-2xl overflow-x-auto" style={CARD}>
-        <table className="w-full table-fixed text-[13px] leading-snug">
+      <div className="hidden md:block rounded-3xl overflow-hidden" style={CARD}>
+        <table className="w-full table-fixed">
           <colgroup>
-            <col className="w-[7rem]" />
+            <col className="w-[8.5rem]" />
             {MEALS.map((m) => <col key={m} />)}
           </colgroup>
           <thead>
-            <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-              <th scope="col" className="px-3.5 py-2.5 font-semibold">Day</th>
-              {MEALS.map((m) => <th key={m} scope="col" className="px-3.5 py-2.5 font-semibold">{m}</th>)}
+            <tr style={{ background: HEAD_BG }}>
+              <th scope="col" className="tp-label text-left px-5 py-3">Day</th>
+              {MEALS.map((m) => (
+                <th key={m} scope="col" className="tp-label text-left px-5 py-3"><span aria-hidden="true" className="mr-1.5">{MEAL_ICON[m]}</span>{m}</th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            {DIET.map((d, i) => (
-              <tr key={d.day} {...todayAttrs(i === today, 'diet')}
-                style={{ borderTop: RULE, ...(i === today ? { background: wash(ACCENT, 9) } : null) }}>
-                <th scope="row" className="px-3.5 py-3 text-left align-top font-semibold">
-                  {d.day}
-                  {i === today && <TodayTag block />}
-                </th>
-                {d.meals.map((items, m) => (
-                  <td key={MEALS[m]} className="px-3.5 py-3 align-top">
-                    <ul className="space-y-0.5">
-                      {items.map((it, k) => <li key={k}>{it}</li>)}
-                    </ul>
-                  </td>
-                ))}
-              </tr>
-            ))}
+            {DIET.map((d, i) => {
+              const on = i === today
+              return (
+                <tr key={d.day} {...todayAttrs(on, 'diet')} style={{ borderTop: RULE, ...(on ? { background: TODAY_BG } : null) }}>
+                  <th scope="row" className="px-5 py-4 text-left align-top font-normal" style={on ? { boxShadow: `inset 3px 0 0 ${ACCENT}` } : undefined}>
+                    <span className="block text-[15px] font-semibold">{d.day}</span>
+                    {on && <span className="inline-block mt-1.5"><TodayChip /></span>}
+                  </th>
+                  {d.meals.map((items, m) => (
+                    <td key={MEALS[m]} className="px-5 py-4 align-top">
+                      <ul className="space-y-1 text-[14.5px] leading-snug">
+                        {items.map((it, k) => <li key={k}>{it}</li>)}
+                      </ul>
+                    </td>
+                  ))}
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </div>
 
-      <ul className="md:hidden space-y-2">
-        {DIET.map((d, i) => (
-          <li key={d.day} {...todayAttrs(i === today, 'diet')} className="rounded-2xl p-4"
-            style={{ ...CARD, ...(i === today ? { background: wash(ACCENT, 9), borderColor: wash(ACCENT, 45) } : null) }}>
-            <div className="flex items-baseline justify-between gap-3 mb-2.5">
-              <h3 className="text-[15px] font-semibold">{d.day}</h3>
-              {i === today && <TodayTag />}
-            </div>
-            <dl className="grid grid-cols-[5.25rem_1fr] gap-x-3 gap-y-2 text-[13.5px] leading-snug">
-              {MEALS.map((label, m) => (
-                <React.Fragment key={label}>
-                  <dt className="pt-[3px] text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">{label}</dt>
-                  <dd>{d.meals[m].join(' · ')}</dd>
-                </React.Fragment>
-              ))}
-            </dl>
-          </li>
-        ))}
+      <ul className="md:hidden space-y-3">
+        {DIET.map((d, i) => {
+          const on = i === today
+          return (
+            <li key={d.day} {...todayAttrs(on, 'diet')} className="rounded-2xl p-4"
+              style={{ ...CARD, ...(on ? { background: TODAY_BG, borderColor: wash(ACCENT, 60) } : null) }}>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <h3 className="text-[17px]">{d.day}</h3>
+                {on && <TodayChip />}
+              </div>
+              <dl className="space-y-3">
+                {MEALS.map((label, m) => (
+                  <div key={label}>
+                    <dt className="tp-label mb-1"><span aria-hidden="true" className="mr-1.5">{MEAL_ICON[label]}</span>{label}</dt>
+                    <dd className="text-[15px] leading-relaxed">{d.meals[m].join(' · ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          )
+        })}
       </ul>
     </>
   )
@@ -262,18 +326,18 @@ function DietWeek({ today }) {
 function Portions() {
   return (
     <div className="rounded-2xl overflow-hidden sm:max-w-md" style={CARD}>
-      <table className="w-full text-[14px] leading-snug">
+      <table className="w-full">
         <thead>
-          <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-            <th scope="col" className="px-4 py-2.5 font-semibold">Food</th>
-            <th scope="col" className="px-4 py-2.5 font-semibold text-right">Each day</th>
+          <tr style={{ background: HEAD_BG }}>
+            <th scope="col" className="tp-label text-left px-4 py-3">Food</th>
+            <th scope="col" className="tp-label text-right px-4 py-3">Each day</th>
           </tr>
         </thead>
         <tbody>
           {PORTIONS.map(([food, amount]) => (
             <tr key={food} style={{ borderTop: RULE }}>
-              <th scope="row" className="px-4 py-2.5 text-left font-medium">{food}</th>
-              <td className="px-4 py-2.5 text-right tabular-nums">{amount}</td>
+              <th scope="row" className="px-4 py-3 text-left text-[15px] font-medium">{food}</th>
+              <td className="px-4 py-3 text-right text-[15px] font-semibold tabular-nums">{amount}</td>
             </tr>
           ))}
         </tbody>
@@ -282,69 +346,120 @@ function Portions() {
   )
 }
 
+function CheckRow({ item, on, onToggle, note }) {
+  return (
+    <label className="tp-opt flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-foreground/5">
+      <input type="checkbox" className="sr-only" checked={on} onChange={onToggle} />
+      <span className="tp-box mt-[1px]" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      </span>
+      <span className="flex-1 min-w-0">
+        <span className={`block text-[15px] leading-snug ${on ? 'line-through text-muted-foreground' : ''}`}>{item.label}</span>
+        {note && <span className="block mt-1 text-[13px] leading-snug text-muted-foreground">{note}</span>}
+      </span>
+      {item.qty && <span className={`max-w-[45%] text-right text-[14px] leading-snug tabular-nums text-muted-foreground ${on ? 'line-through' : ''}`}>{item.qty}</span>}
+    </label>
+  )
+}
+
+function CountChip({ n, of }) {
+  const full = n === of
+  return (
+    <span className="text-[12.5px] font-semibold tabular-nums px-2 py-0.5 rounded-full"
+      style={full ? { background: ACCENT, color: INK } : { background: 'color-mix(in oklab, var(--color-foreground) 8%, transparent)', color: 'var(--color-muted-foreground)' }}>
+      {n}/{of}
+    </span>
+  )
+}
+
+function Chevron() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="tp-chev text-muted-foreground flex-shrink-0" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+}
+
 function Shopping({ got, toggle, reset }) {
   const done = SHOPPING.reduce((n, g) => n + g.items.filter((it) => got.has(it.key)).length, 0)
+  const picked = OPTIONAL.filter((it) => got.has(it.key)).length
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[14px]" aria-live="polite"><b className="font-semibold tabular-nums">{done} of {SHOP_TOTAL}</b> bought this week</p>
-        <button type="button" onClick={reset} disabled={!done}
-          className="tp-pill text-[12.5px] font-semibold h-8 px-3.5 rounded-full transition-colors hover:bg-foreground/5 disabled:opacity-40 disabled:hover:bg-transparent"
+        <p className="text-[15px]" aria-live="polite"><b className="font-bold tabular-nums">{done} of {SHOP_TOTAL}</b> <span className="text-muted-foreground">bought this week</span></p>
+        <button type="button" onClick={reset} disabled={!done && !picked}
+          className="text-[13px] font-semibold h-9 px-4 rounded-full transition-colors hover:bg-foreground/5 disabled:opacity-40 disabled:hover:bg-transparent"
           style={{ boxShadow: 'inset 0 0 0 1px var(--color-border)' }}>
           Reset checklist
         </button>
       </div>
-      <div aria-hidden="true" className="mt-2.5 mb-4 h-1.5 rounded-full overflow-hidden" style={{ background: wash(ACCENT, 16) }}>
-        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${(done / SHOP_TOTAL) * 100}%`, background: ACCENT }} />
+      <div aria-hidden="true" className="mt-3 mb-5 h-2 rounded-full overflow-hidden" style={{ background: 'color-mix(in oklab, var(--color-foreground) 8%, transparent)' }}>
+        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${(done / SHOP_TOTAL) * 100}%`, background: `linear-gradient(90deg, #fdba74, ${ACCENT})` }} />
       </div>
       <div className="grid md:grid-cols-3 gap-3 items-start">
-        {SHOPPING.map((g) => {
-          const n = g.items.filter((it) => got.has(it.key)).length
-          return (
-            <section key={g.id} aria-labelledby={`shop-${g.id}`} className="rounded-2xl overflow-hidden" style={CARD}>
-              <div className="flex items-baseline justify-between gap-3 px-4 py-3" style={{ borderBottom: RULE }}>
-                <h3 id={`shop-${g.id}`} className="text-[15px] font-semibold"><span aria-hidden="true" className="mr-2">{g.icon}</span>{g.name}</h3>
-                <span className="text-[12px] font-mono tabular-nums text-muted-foreground">{n}/{g.items.length}</span>
-              </div>
-              <ul>
-                {g.items.map((it, i) => {
-                  const on = got.has(it.key)
-                  return (
-                    <li key={it.key} style={i ? { borderTop: RULE } : undefined}>
-                      <label className="flex items-start gap-3 px-4 py-2.5 cursor-pointer transition-colors hover:bg-foreground/5">
-                        <input type="checkbox" checked={on} onChange={() => toggle(it.key)} className="mt-[2px] w-[18px] h-[18px] flex-shrink-0" style={{ accentColor: ACCENT }} />
-                        <span className="flex-1 min-w-0 text-[14px] leading-snug">
-                          <span className={on ? 'line-through text-muted-foreground' : ''}>{it.label}</span>
-                          {SHOP_NOTES[it.label] && <span className="block mt-0.5 text-[12px] text-muted-foreground">{SHOP_NOTES[it.label]}</span>}
-                        </span>
-                        {it.qty && <span className={`max-w-[48%] text-right text-[12.5px] leading-snug tabular-nums text-muted-foreground ${on ? 'line-through' : ''}`}>{it.qty}</span>}
-                      </label>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          )
-        })}
+        {SHOPPING.map((g) => (
+          <section key={g.id} aria-labelledby={`shop-${g.id}`} className="rounded-2xl overflow-hidden" style={CARD}>
+            <div className="flex items-center justify-between gap-3 px-4 py-3.5" style={{ borderBottom: RULE, background: HEAD_BG }}>
+              <h3 id={`shop-${g.id}`} className="flex items-center gap-2.5 text-[16px]"><span aria-hidden="true">{g.icon}</span>{g.name}</h3>
+              <CountChip n={g.items.filter((it) => got.has(it.key)).length} of={g.items.length} />
+            </div>
+            <ul>
+              {g.items.map((it, i) => (
+                <li key={it.key} style={i ? { borderTop: RULE } : undefined}>
+                  <CheckRow item={it} on={got.has(it.key)} onToggle={() => toggle(it.key)} note={SHOP_NOTES[it.label]} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
+      <details className="mt-3 rounded-2xl overflow-hidden" style={CARD}>
+        <summary className="cursor-pointer flex items-center justify-between gap-3 px-4 py-3.5" style={{ background: HEAD_BG }}>
+          <span className="min-w-0">
+            <span className="flex items-center gap-2.5 text-[16px] font-bold tracking-[-0.02em]"><span aria-hidden="true">✨</span>Optional swaps and extras</span>
+            <span className="block mt-0.5 text-[13px] text-muted-foreground">Fish, prawns, paneer, millets and more, all easy to find in India</span>
+          </span>
+          <span className="flex items-center gap-2 flex-shrink-0">
+            {picked > 0 && <span className="text-[12.5px] font-semibold tabular-nums px-2 py-0.5 rounded-full" style={{ background: ACCENT, color: INK }}>{picked} picked</span>}
+            <Chevron />
+          </span>
+        </summary>
+        <p className="px-4 pt-3 pb-2 text-[13px] text-muted-foreground" style={{ borderTop: RULE }}>Swaps keep you near 1,700–1,800 kcal; extras add to it. These don’t count towards the weekly list.</p>
+        <ul className="md:grid md:grid-cols-2">
+          {OPTIONAL.map((it) => (
+            <li key={it.key} style={{ borderTop: RULE }}>
+              <CheckRow item={it} on={got.has(it.key)} onToggle={() => toggle(it.key)} note={it.note} />
+            </li>
+          ))}
+        </ul>
+      </details>
     </>
   )
 }
 
-function Section({ id, title, lead, children }) {
+function Section({ id, icon, title, lead, children }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-12">
-      <h2 id={`${id}-title`} tabIndex={-1} className="text-[23px] sm:text-[26px] font-bold tracking-tight leading-tight">{title}</h2>
-      {lead && <p className="mt-1.5 text-[14px] text-muted-foreground">{lead}</p>}
-      <div className="mt-4">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-14 sm:mt-16">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="w-10 h-10 rounded-xl grid place-items-center text-[19px] flex-shrink-0" style={{ background: wash(ACCENT, 14), boxShadow: `inset 0 0 0 1px ${wash(ACCENT, 30)}` }}>{icon}</span>
+        <h2 id={`${id}-title`} tabIndex={-1} className="text-[24px] sm:text-[28px] leading-tight">{title}</h2>
+      </div>
+      {lead && <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground">{lead}</p>}
+      <div className="mt-5">{children}</div>
     </section>
+  )
+}
+
+function Tile({ icon, label, value, onClick }) {
+  return (
+    <button type="button" onClick={onClick} className="tp-tile text-left rounded-2xl p-3 sm:p-4 min-w-0" style={CARD}>
+      <span aria-hidden="true" className="block text-[18px] sm:text-[20px] leading-none">{icon}</span>
+      <span className="block mt-2 text-[11.5px] sm:text-[12.5px] leading-tight text-muted-foreground">{label}</span>
+      <span className="block mt-0.5 text-[15px] sm:text-[17px] font-bold leading-tight tracking-[-0.02em]">{value}</span>
+    </button>
   )
 }
 
 export default function TransformationPlan({ onBack }) {
   const now = useNow()
   const today = weekday(now)
-  const note = monthNote(now)
+  const status = statusNote(now)
   const [got, setGot] = useState(() => {
     try { return new Set(JSON.parse(localStorage.getItem(SHOP_KEY) || '[]')) } catch { return new Set() }
   })
@@ -361,76 +476,69 @@ export default function TransformationPlan({ onBack }) {
   const bought = SHOPPING.reduce((n, g) => n + g.items.filter((it) => got.has(it.key)).length, 0)
 
   useEffect(() => {
+    // The page used to live at #/transformation; keep old links working.
+    if (/^#\/transformation/i.test(window.location.hash)) {
+      try { window.history.replaceState(window.history.state, '', '#/routine') } catch { /* not allowed here */ }
+    }
     const prev = document.title
-    document.title = 'Workout and diet · Kranthi Kiran'
+    document.title = `${LOCKIN.name} routine · Kranthi Kiran`
     return () => { document.title = prev }
   }, [])
 
   // Each day is drawn twice (a table row on wide screens, a card on phones),
   // so jump to whichever one is showing.
+  const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const jump = (kind) => {
     const el = [...document.querySelectorAll(`[data-today="${kind}"]`)].find((n) => n.getClientRects().length > 0)
     if (!el) return
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' })
+    el.scrollIntoView({ behavior: still() ? 'instant' : 'smooth', block: 'start' })
     el.focus({ preventScroll: true })
   }
-
   const toShopping = () => {
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    document.getElementById('plan-shopping')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' })
+    document.getElementById('plan-shopping')?.scrollIntoView({ behavior: still() ? 'instant' : 'smooth', block: 'start' })
     document.getElementById('plan-shopping-title')?.focus({ preventScroll: true })
   }
-
-  const pill = 'tp-pill inline-flex items-center gap-2 h-9 px-3.5 rounded-full text-[13px] font-medium transition-colors'
-  const pillStyle = { background: wash(ACCENT, 12), boxShadow: `inset 0 0 0 1px ${wash(ACCENT, 40)}` }
 
   return (
     <main className="tp-root min-h-screen text-foreground" style={{ background: 'var(--color-background)' }}>
       <style>{CSS}</style>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20">
-        <div className="flex items-center justify-between gap-3 mb-6">
-          <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-[13px] text-muted-foreground hover:text-foreground transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-            Back
-          </button>
-          {note && <span className="text-[11px] font-mono text-muted-foreground tabular-nums">{note}</span>}
-        </div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-20">
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 h-9 -ml-1 px-1 rounded-lg text-[14px] text-muted-foreground hover:text-foreground transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          Back
+        </button>
 
-        <header>
-          <p className="text-[11px] font-mono font-semibold uppercase tracking-wider mb-2" style={{ color: tint(ACCENT) }}>Lock-In · {MONTH.label}</p>
-          <h1 className="text-[32px] sm:text-[40px] font-bold tracking-tight leading-[1.1]">Home workout and diet</h1>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <button type="button" onClick={() => jump('workout')} className={pill} style={pillStyle}>
-              <span aria-hidden="true">🏋️</span>Today: {WORKOUT[today].name}
-            </button>
-            <button type="button" onClick={() => jump('diet')} className={pill} style={pillStyle}>
-              <span aria-hidden="true">🍽️</span>Today’s meals
-            </button>
-            <button type="button" onClick={toShopping} className={pill} style={pillStyle}>
-              <span aria-hidden="true">🛒</span>Shopping list <span className="tabular-nums text-muted-foreground">{bought}/{SHOP_TOTAL}</span>
-            </button>
+        <header className="mt-6">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <span className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: tint(ACCENT, 40) }}>{LOCKIN.name}</span>
+            <span className="text-[13px] font-medium text-muted-foreground">{status}</span>
+          </p>
+          <h1 className="mt-2.5 text-[34px] sm:text-[46px] leading-[1.05]">Home workout and diet</h1>
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3 sm:max-w-2xl">
+            <Tile icon="🏋️" label="Today’s workout" value={WORKOUT[today].name} onClick={() => jump('workout')} />
+            <Tile icon="🍽️" label="Today’s meals" value={`${MEALS.length} meals`} onClick={() => jump('diet')} />
+            <Tile icon="🛒" label="Shopping" value={`${bought} of ${SHOP_TOTAL}`} onClick={toShopping} />
           </div>
         </header>
 
-        <Section id="plan-workout" title="Home workout plan" lead="4 training days · 2 recovery days · 1 full rest day">
+        <Section id="plan-workout" icon="🏋️" title="Workout" lead="4 training days · 2 recovery days · 1 full rest day">
           <WorkoutWeek today={today} />
         </Section>
 
-        <Section id="plan-diet" title="Diet" lead="1,700–1,800 kcal a day · three meals · chicken at lunch and dinner">
+        <Section id="plan-diet" icon="🍽️" title="Diet" lead="1,700–1,800 kcal a day · three meals · chicken at lunch and dinner">
           <DietWeek today={today} />
-          <h3 className="mt-8 mb-3 text-[17px] font-semibold">Daily portion targets</h3>
+          <h3 className="mt-10 mb-3 text-[18px]">Daily portion targets</h3>
           <Portions />
-          <p className="mt-3 text-[13px] text-muted-foreground leading-relaxed">
+          <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground max-w-2xl">
             Weigh chicken raw and use about 10 g of cooking oil across the day. The dal is optional: cut back on it if you measure over 1,800 kcal.
           </p>
         </Section>
 
-        <Section id="plan-shopping" title="Weekly shopping" lead="For the 1,700–1,800 kcal plan: chicken weighed raw, rice weighed cooked, about 30 g atta per roti.">
+        <Section id="plan-shopping" icon="🛒" title="Weekly shopping" lead="For the 1,700–1,800 kcal plan: chicken weighed raw, rice weighed cooked, about 30 g atta per roti.">
           <Shopping got={got} toggle={toggle} reset={resetShop} />
         </Section>
 
-        <p className="mt-12 text-[11.5px] text-muted-foreground text-center">My own plan, shared as is · not medical or nutrition advice</p>
+        <p className="mt-16 text-[12.5px] text-muted-foreground text-center">My own plan, shared as is · not medical or nutrition advice</p>
       </div>
     </main>
   )

@@ -1,8 +1,8 @@
 ## The Lock-In
 tags: fitness, gym, workout, diet, transformation, discipline, health, body, dumbbells, meals, food, eat
 ask: What's the Lock-In?
-link: https://kranthikiran.com/#/transformation
-I'm doing a six-month Lock-In: home gym, a calorie deficit, skincare and daily discipline. The goal is to get into the leanest, sharpest shape of my life. December 2026 is four dumbbell days at home (two upper, two lower) with 10 to 15 minute walks, two recovery days and one full rest day. Meals are three a day at 1,700 to 1,800 kcal: three eggs, two slices of whole-wheat bread and a fruit for breakfast, chicken breast with rice, dal and vegetables for lunch, and chicken breast with two rotis and curd for dinner.
+link: https://kranthikiran.com/#/routine
+I'm on Lock-In 2027, which runs from 30 November 2026: home workouts, a calorie deficit and daily discipline. The goal is to get into the leanest, sharpest shape of my life. Each week is four dumbbell days at home (two upper, two lower) with 10 to 15 minute walks, two recovery days and one full rest day. Meals are three a day at 1,700 to 1,800 kcal: three eggs, two slices of whole-wheat bread and a fruit for breakfast, chicken breast with rice, dal and vegetables for lunch, and chicken breast with two rotis and curd for dinner.
 
 ## What I do outside work
 tags: hobbies, fun, weekend, free time, trek, hike, games, valorant, gaming

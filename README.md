@@ -144,7 +144,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 | `#/battle` | Battle minigame |
 | `#/collab` | Multiplayer Monaco editor |
 | `#/stranger` | Stranger chat |
-| `#/transformation` | 🏋️ This month's home workout and diet, with a weekly shopping checklist; the navbar's Lock-In button opens it |
+| `#/routine` | 🏋️ Lock-In 2027 home workout and diet, with a weekly shopping checklist; the navbar's Lock-In button opens it (old `#/transformation` links redirect) |
 | `#/tod` | Truth or Dare |
 | `#/blog`, `#/blog/:slug` | Blog index & posts (`#/dopamine` → `cheap-dopamine`) |
 | `#/now` | What I'm doing now |

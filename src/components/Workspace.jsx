@@ -90,7 +90,7 @@ export default function Workspace({ onBack, embedded = false }) {
     if (id === 'tech')       { window.location.hash = '#/tech'; return }
     if (id === 'travel')     { window.location.hash = '#/travel'; return }
     if (id === 'photos')     { window.location.hash = '#/about'; return }
-    if (id === 'fitness')    { window.location.hash = '#/transformation'; return }
+    if (id === 'fitness')    { window.location.hash = '#/routine'; return }
     if (id === 'stranger')   { window.location.hash = '#/stranger'; return }
     // In-scene interactions
     if (id === 'about')      { setChatOpen(true); return }
