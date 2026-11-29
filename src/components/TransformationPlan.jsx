@@ -14,7 +14,7 @@ const KIND = { upper: '#f43f5e', lower: '#38bdf8', recovery: '#22c55e', rest: '#
 const tint = (c, p = 55) => `color-mix(in oklab, ${c} ${p}%, var(--color-foreground))`
 const wash = (c, p = 14) => `color-mix(in oklab, ${c} ${p}%, transparent)`
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
-const nb = (s) => s.replace(/(\d) /g, '$1\u00a0') // keeps "150 g" on one line
+const nb = (s) => s.replace(/([\d½]) /g, '$1\u00a0') // keeps "150 g" on one line
 
 const WORKOUT = [
   ['Mon', 'Upper A', 'upper', 'DB floor press – 2×10; One-arm DB row – 2×10 each; DB shoulder press – 2×10; Lateral raises – 2×12; DB curls – 2×12', '10–15 min incline walk'],
@@ -32,14 +32,16 @@ const WORKOUT = [
 
 // Chicken and fish are weighed raw; rice, dal and rajma cooked; atta dry.
 const MEALS = ['Breakfast', 'Lunch', 'Evening snack', 'Dinner']
+// One glass with every breakfast.
+const JUICE = 'carrot 100 g, beetroot 50 g, cucumber 100 g, 1 amla, ginger 5 g and ½ lemon'
 const DIET = [
-  ['Monday', '3 eggs; oats 40 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; spinach 75 g; carrot 75 g; cucumber 100 g', 'Protein shake 1 scoop; roasted chana 25 g; orange 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
-  ['Tuesday', '3-egg omelette; onion 30 g; tomato 50 g; spinach 50 g; bread 2 slices', 'Chicken 150 g; rice 100 g; moong dal 100 g; broccoli 100 g; carrot 50 g', 'Protein shake 1 scoop; 3 boiled egg whites; guava 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; tomato 75 g; capsicum 75 g'],
-  ['Wednesday', '3 eggs; oats 40 g; flaxseed 5 g; banana 100 g', 'Chicken 150 g; rice 100 g; masoor dal 100 g; spinach 75 g; beans 75 g', 'Protein shake 1 scoop; roasted chana 25 g; amla 50 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
-  ['Thursday', '3 eggs; oats 30 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; beetroot 75 g; carrot 75 g', 'Protein shake 1 scoop; 3 boiled egg whites; orange 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; spinach 75 g; tomato 75 g'],
-  ['Friday', '3 eggs; oats 40 g; walnuts 5 g; papaya 150 g', 'Chicken 150 g; rice 100 g; dal 100 g; capsicum 75 g; beans 75 g', 'Protein shake 1 scoop; roasted chana 25 g; guava 100 g; pumpkin seeds 5 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; broccoli 100 g; carrot 50 g'],
-  ['Saturday', '3 eggs; bread 2 slices; banana 100 g; flaxseed 5 g', 'Sardines or mackerel 180 g; rice 100 g; dal 100 g; spinach 75 g; cucumber 100 g', 'Protein shake 1 scoop; roasted chana 25 g; orange 100 g; walnuts 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
-  ['Sunday', '3 eggs; oats 40 g; chia 5 g; almonds 10 g', 'Chicken 150 g; rice 100 g; rajma 100 g; spinach 75 g; carrot 75 g', 'Protein shake 1 scoop; 3 boiled egg whites; guava 100 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
+  ['Monday', 'Morning juice 1 glass; 3 eggs; oats 40 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; spinach 75 g; carrot 75 g; cucumber 100 g', 'Protein shake 1 scoop; roasted chana 25 g; orange 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
+  ['Tuesday', 'Morning juice 1 glass; 3-egg omelette; onion 30 g; tomato 50 g; spinach 50 g; bread 2 slices', 'Chicken 150 g; rice 100 g; moong dal 100 g; broccoli 100 g; carrot 50 g', 'Protein shake 1 scoop; 3 boiled egg whites; guava 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; tomato 75 g; capsicum 75 g'],
+  ['Wednesday', 'Morning juice 1 glass; 3 eggs; oats 40 g; flaxseed 5 g; banana 100 g', 'Chicken 150 g; rice 100 g; masoor dal 100 g; spinach 75 g; beans 75 g', 'Protein shake 1 scoop; roasted chana 25 g; amla 50 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
+  ['Thursday', 'Morning juice 1 glass; 3 eggs; oats 30 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; beetroot 75 g; carrot 75 g', 'Protein shake 1 scoop; 3 boiled egg whites; orange 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; spinach 75 g; tomato 75 g'],
+  ['Friday', 'Morning juice 1 glass; 3 eggs; oats 40 g; walnuts 5 g; papaya 150 g', 'Chicken 150 g; rice 100 g; dal 100 g; capsicum 75 g; beans 75 g', 'Protein shake 1 scoop; roasted chana 25 g; guava 100 g; pumpkin seeds 5 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; broccoli 100 g; carrot 50 g'],
+  ['Saturday', 'Morning juice 1 glass; 3 eggs; bread 2 slices; banana 100 g; flaxseed 5 g', 'Sardines or mackerel 180 g; rice 100 g; dal 100 g; spinach 75 g; cucumber 100 g', 'Protein shake 1 scoop; roasted chana 25 g; orange 100 g; walnuts 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
+  ['Sunday', 'Morning juice 1 glass; 3 eggs; oats 40 g; chia 5 g; almonds 10 g', 'Chicken 150 g; rice 100 g; rajma 100 g; spinach 75 g; carrot 75 g', 'Protein shake 1 scoop; 3 boiled egg whites; guava 100 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
 ].map(([day, ...meals]) => ({ day, meals: meals.map((m) => m.split(/;\s*/).map((s) => nb(cap(s)))) }))
 
 const TARGETS = [
@@ -52,7 +54,7 @@ const TARGETS = [
 // The week's shopping for the plan above, by where it's bought.
 // Ticks stay in this browser until "Reset checklist".
 const SHOPPING = [
-  ['market', 'Vegetable market', '🥬', 'Spinach – 500 g; Carrots – 300 g; Cucumber – 250 g; Green beans – 400 g; Capsicum – 300 g; Tomatoes – 250 g; Onions – 2 small; Broccoli – 200 g; Beetroot – 1 small; Mixed vegetables – 300 g; Lemons – 2; Guava – 400–500 g; Oranges – 3; Bananas – 2; Papaya – 200 g; Amla – 50 g'],
+  ['market', 'Vegetable market', '🥬', 'Spinach – 500 g; Carrots – 1 kg; Cucumber – 1 kg; Green beans – 400 g; Capsicum – 300 g; Tomatoes – 250 g; Onions – 2 small; Broccoli – 200 g; Beetroot – 500 g; Mixed vegetables – 300 g; Lemons – 6; Ginger – 50 g; Guava – 400–500 g; Oranges – 3; Bananas – 2; Papaya – 200 g; Amla – 300 g'],
   ['dmart', 'DMart', '🛒', 'Oats – 200 g; Whole-wheat bread – 4 slices; Rice – 250 g raw; Atta – 420 g; Regular dal – 160 g dry; Moong dal – 40 g dry; Masoor dal – 40 g dry; Rajma – 40 g dry; Roasted chana – 100 g; Soya chunks – 80 g dry; Tofu – 600 g; Curd – 700 g; Chia seeds – 15 g; Flaxseeds – 10 g; Almonds – 10 g; Walnuts – 10 g; Pumpkin seeds – 15 g; Protein powder – 7 scoops; Cooking oil – 70–105 ml; Cinnamon – a little'],
   ['meat', 'Chicken, egg and fish shop', '🍗', 'Chicken breast – 1.25 kg; Eggs – 30; Sardines or mackerel – 180 g'],
 ].map(([id, name, icon, list]) => ({
@@ -529,6 +531,10 @@ export default function TransformationPlan({ onBack }) {
         </Section>
 
         <Section id="plan-diet" icon="🍽️" title="Diet" lead="1,700–1,800 kcal a day · four meals · high protein">
+          <p className="mb-4 flex items-start gap-3 rounded-2xl px-4 py-3 text-[14.5px] leading-relaxed" style={CARD}>
+            <span aria-hidden="true" className="text-[18px] leading-6">🥤</span>
+            <span><b className="font-semibold">Morning juice</b>, 1 glass with breakfast every day: {nb(JUICE)}.</span>
+          </p>
           <DietWeek today={today} />
           <h3 className="mt-10 mb-3 text-[18px]">Daily targets</h3>
           <Targets />
