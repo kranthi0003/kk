@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T12:09:49.959Z",
+  "generated": "2026-11-29T12:22:41.692Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,6 +74,83 @@
   ],
   "medium": [
     {
+      "title": "In-Memory Cache vs Redis: 0.02 µs per Get, but Stale Across Instances",
+      "url": "https://martin128.medium.com/in-memory-cache-vs-redis-0-02-%C2%B5s-per-get-but-stale-across-instances-1d21bab65088",
+      "by": "Martin",
+      "time": 1795954261000,
+      "tags": [
+        "nodejs",
+        "programming",
+        "caching"
+      ]
+    },
+    {
+      "title": "I Wouldn’t Want to Discover These Gaps in My Engineering Knowledge During a $200 Million System…",
+      "url": "https://medium.com/engineering-playbook/i-wouldnt-want-to-discover-these-gaps-in-my-engineering-knowledge-during-a-200-million-system-a94550bc95e1",
+      "by": "System design & Java",
+      "time": 1795954175000,
+      "tags": [
+        "software-engineering",
+        "programming",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "The @Transactional Trap: Why Spring Boot Rollbacks Fail",
+      "url": "https://medium.com/codetodeploy/the-transactional-trap-why-spring-boot-rollbacks-fail-49c9414ee29d",
+      "by": "Sumanth",
+      "time": 1795954145000,
+      "tags": [
+        "java",
+        "database",
+        "spring-boot"
+      ]
+    },
+    {
+      "title": "The Longer I Work With Senior Engineers, the More I Question What “Senior” Actually Means",
+      "url": "https://medium.com/engineering-playbook/the-longer-i-work-with-senior-engineers-the-more-i-question-what-senior-actually-means-55d8f5d31864",
+      "by": "Engineering Unfiltered",
+      "time": 1795954010000,
+      "tags": [
+        "software-development",
+        "data-science",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "8 Python Libraries for Extracting Tables From Documents",
+      "url": "https://blog.stackademic.com/8-python-libraries-for-extracting-tables-from-documents-cb4011375ae3",
+      "by": "Abdur Rahman",
+      "time": 1795953828000,
+      "tags": [
+        "technology",
+        "python",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "If I Had 60 Days to Get Hired as a Senior Software Engineer, This Is Exactly What I’d Do",
+      "url": "https://medium.com/lets-code-future/if-i-had-60-days-to-get-hired-as-a-senior-software-engineer-this-is-exactly-what-id-do-3c7f92a349ec",
+      "by": "Engineering Unfiltered",
+      "time": 1795953719000,
+      "tags": [
+        "software-development",
+        "java",
+        "coding"
+      ]
+    },
+    {
+      "title": "MCP Is Becoming an Agent Runtime, Not a Tool Call",
+      "url": "https://elpic.medium.com/mcp-is-becoming-an-agent-runtime-not-a-tool-call-e654d66dcf94",
+      "by": "Pablo Ifran",
+      "time": 1795953661000,
+      "tags": [
+        "programming",
+        "developer-tools",
+        "ai"
+      ]
+    },
+    {
       "title": "Java4Shell Explained: How a Base64 Bug Broke Memory Safety in OpenJDK",
       "url": "https://medium.com/@shafe786/java4shell-explained-how-a-base64-bug-broke-memory-safety-in-openjdk-8431fcb017c8",
       "by": "Shafeequ Ahmed",
@@ -85,6 +162,17 @@
       ]
     },
     {
+      "title": "From 120 duplicate operations a month to 8: making Kafka consumers idempotent",
+      "url": "https://medium.com/@luangrezende/from-120-duplicate-operations-a-month-to-8-making-kafka-consumers-idempotent-4cb0629db2b5",
+      "by": "Luan Gomes",
+      "time": 1795953661000,
+      "tags": [
+        "event-driven-architecture",
+        "dotnet",
+        "kafka"
+      ]
+    },
+    {
       "title": "The Engineering Knowledge I Would Never Want My Competitors to Have During a Senior Software…",
       "url": "https://medium.com/engineering-playbook/the-engineering-knowledge-i-would-never-want-my-competitors-to-have-during-a-senior-software-bc20340413e7",
       "by": "Beyond Senior",
@@ -92,94 +180,6 @@
       "tags": [
         "python",
         "java",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "If I Were Hiring a Staff Engineer Tomorrow, These Are the 25 Things I’d Care About More Than Their…",
-      "url": "https://medium.com/javarevisited/if-i-were-hiring-a-staff-engineer-tomorrow-these-are-the-25-things-id-care-about-more-than-their-6608430b92d4",
-      "by": "Beyond Senior",
-      "time": 1795953401000,
-      "tags": [
-        "programming",
-        "data-science",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "The Dockerfile Said OpenTofu 1.10.8. The Image Ran 1.10.0.",
-      "url": "https://medium.com/that-infrastructure-guy/the-dockerfile-said-opentofu-1-10-8-the-image-ran-1-10-0-6835f982e660",
-      "by": "Heinan Cabouly",
-      "time": 1795953329000,
-      "tags": [
-        "docker",
-        "devops",
-        "open-source"
-      ]
-    },
-    {
-      "title": "The 30 Engineering Questions I’d Ask Myself Before Spending Another Year as a Senior Software…",
-      "url": "https://medium.com/javarevisited/the-30-engineering-questions-id-ask-myself-before-spending-another-year-as-a-senior-software-1d93ec2ed9d6",
-      "by": "Beyond Senior",
-      "time": 1795953225000,
-      "tags": [
-        "leadership",
-        "software-development",
-        "technology"
-      ]
-    },
-    {
-      "title": "Common Next.js config Mistakes To Avoid",
-      "url": "https://medium.com/modern-web/common-next-js-config-mistakes-to-avoid-7091ed45e150",
-      "by": "bytebantz",
-      "time": 1795953061000,
-      "tags": [
-        "programming",
-        "react",
-        "nextjs"
-      ]
-    },
-    {
-      "title": "I Would Never Walk Into a Serious Software Engineering Interview With Only LeetCode Knowledge",
-      "url": "https://medium.com/javarevisited/i-would-never-walk-into-a-serious-software-engineering-interview-with-only-leetcode-knowledge-73d2817946fa",
-      "by": "Staff Engineer Mindset",
-      "time": 1795953003000,
-      "tags": [
-        "software-engineering",
-        "programming",
-        "technology"
-      ]
-    },
-    {
-      "title": "25 Real-World Spring Boot & Microservices Interview Scenarios Every Experienced Backend Developer…",
-      "url": "https://medium.com/@preetjit82/25-real-world-spring-boot-microservices-interview-scenarios-every-experienced-backend-developer-62432683bf76",
-      "by": "Interview Simplified",
-      "time": 1795952871000,
-      "tags": [
-        "jobs",
-        "interview-questions",
-        "programming"
-      ]
-    },
-    {
-      "title": "Understanding EXPLAIN in PostgreSQL",
-      "url": "https://medium.com/@MehrazHossainRumman/understanding-explain-in-postgresql-f8c37db50c8d",
-      "by": "Mehraz Hossain Rumman",
-      "time": 1795952864000,
-      "tags": [
-        "performance-optimization",
-        "programming",
-        "database"
-      ]
-    },
-    {
-      "title": "The Last .NET 1.1 Bug",
-      "url": "https://medium.com/beyond-localhost/the-last-net-1-1-bug-ad6741c9b696",
-      "by": "Enzo Lombardi",
-      "time": 1795952722000,
-      "tags": [
-        "programming",
-        "career-advice",
         "software-engineering"
       ]
     }
