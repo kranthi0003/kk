@@ -60,6 +60,7 @@ const PlanTracker = lazy(() => import('./components/PlanTracker'))
 const BitcoinPlan = lazy(() => import('./components/BitcoinPlan'))
 const TwinFace = lazy(() => import('./components/TwinFace'))
 const TransformationPlan = lazy(() => import('./components/TransformationPlan'))
+const HealthJournal = lazy(() => import('./components/HealthJournal'))
 const WallE = lazy(() => import('./components/WallE'))
 const ElevenEleven = lazy(() => import('./components/ElevenEleven'))
 const OrangeBadge = lazy(() => import('./components/OrangeBadge'))
@@ -136,8 +137,8 @@ function MobileBanner() {
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash || (window.location.pathname === '/battle' ? '#/battle' : ''))
-  // The study guide, planner, Bitcoin plan, meal plan, workout plan, badge page, confession and AI twin open straight away, without the intro.
-  const [intro, setIntro] = useState(() => !/^#\/(tam(\/[\w-]+)?|meta|bitcoin|stack|meals|transformation(\/[\w-]+)?|orangebadge|confession|me(\?[\w=&-]*)?)\/*$/i.test(window.location.hash) && wantsAgentIntro())
+  // The study guide, planner, Bitcoin plan, meal plan, workout plan, skin and hair journal, badge page, confession and AI twin open straight away, without the intro.
+  const [intro, setIntro] = useState(() => !/^#\/(tam(\/[\w-]+)?|meta|bitcoin|stack|meals|transformation(\/[\w-]+)?|health(\/[\w-]+)?|orangebadge|confession|me(\?[\w=&-]*)?)\/*$/i.test(window.location.hash) && wantsAgentIntro())
   const [revealing, setRevealing] = useState(false)
   const revealPage = useCallback(() => setRevealing(true), [])
   const finishIntro = useCallback(() => setIntro(false), [])
@@ -376,6 +377,16 @@ function AppPages({ route, intro }) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">tossing…</div></div>}>
         <SaladsPage onBack={() => { window.location.hash = '' }} />
+      </Suspense>
+    )
+  }
+
+  // Skin and hair journal: check-ins, treatments, doctor visits, results and
+  // photos, kept only in the visitor's browser. #/health/<tab> opens a tab.
+  if (/^#\/health(\/[\w-]*)?\/?$/i.test(route)) {
+    return (
+      <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+        <HealthJournal onBack={() => { window.location.hash = '' }} />
       </Suspense>
     )
   }
