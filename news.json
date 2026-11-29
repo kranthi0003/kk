@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T04:22:44.268Z",
+  "generated": "2026-11-29T12:05:46.745Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Don’t test on production: build a feedback board with Claude Code and a separate dev backend over…",
-      "url": "https://medium.com/@cloudhike/dont-test-on-production-build-a-feedback-board-with-claude-code-and-a-separate-dev-backend-over-275b2e95e806",
-      "by": "CloudHike Team",
-      "time": 1795925144000,
+      "title": "Java4Shell Explained: How a Base64 Bug Broke Memory Safety in OpenJDK",
+      "url": "https://medium.com/@shafe786/java4shell-explained-how-a-base64-bug-broke-memory-safety-in-openjdk-8431fcb017c8",
+      "by": "Shafeequ Ahmed",
+      "time": 1795953661000,
       "tags": [
-        "postgresql",
-        "mcps",
-        "claude"
+        "cybersecurity",
+        "devops",
+        "programming"
       ]
     },
     {
-      "title": "10 GitHub Repos for Better AI Coding Workflows",
-      "url": "https://halilozel1903.medium.com/10-github-repos-for-better-ai-coding-workflows-09d00db3ad10",
-      "by": "Halil Özel",
-      "time": 1795924861000,
+      "title": "The Engineering Knowledge I Would Never Want My Competitors to Have During a Senior Software…",
+      "url": "https://medium.com/engineering-playbook/the-engineering-knowledge-i-would-never-want-my-competitors-to-have-during-a-senior-software-bc20340413e7",
+      "by": "Beyond Senior",
+      "time": 1795953547000,
       "tags": [
-        "github",
-        "artificial-intelligence",
-        "coding"
-      ]
-    },
-    {
-      "title": "Your Playwright Pipeline Is Green Because It Tests the Wrong Thing",
-      "url": "https://medium.com/@socailmedia131091/your-playwright-pipeline-is-green-because-it-tests-the-wrong-thing-2a8b800ba521",
-      "by": "Anubhava Srivastava",
-      "time": 1795924861000,
-      "tags": [
-        "continuous-integration",
-        "software-engineering",
-        "playwrights"
-      ]
-    },
-    {
-      "title": "Hexagon and Temporal: which state does each own?",
-      "url": "https://medium.com/@markovwong/hexagon-and-temporal-which-state-does-each-own-945a0af71253",
-      "by": "Misha",
-      "time": 1795924386000,
-      "tags": [
+        "python",
+        "java",
         "software-engineering"
       ]
     },
     {
-      "title": "The Power of Query Translation Techniques",
-      "url": "https://medium.com/@sm2275470/the-power-of-query-translation-techniques-95797e2ab31c",
-      "by": "Shivam Mishra",
-      "time": 1795923961000,
-      "tags": [
-        "technology",
-        "programming",
-        "llm"
-      ]
-    },
-    {
-      "title": "I Built a Chrome Screen Recorder & 2,000+ Screenshot Workspace Because Existing Extensions Kept…",
-      "url": "https://capvizo.medium.com/i-built-a-chrome-screen-recorder-2-000-screenshot-workspace-because-existing-extensions-kept-1456c15ebb77",
-      "by": "Capvizo",
-      "time": 1795923367000,
-      "tags": [
-        "productivity",
-        "quality-assurance",
-        "chrome-extension"
-      ]
-    },
-    {
-      "title": "Building Shared Network Storage with Amazon EFS and EC2",
-      "url": "https://medium.com/@christianaodunayo32/building-shared-network-storage-with-amazon-efs-and-ec2-e3be24712a9c",
-      "by": "Odunayo Christiana Shobayo",
-      "time": 1795923218000,
-      "tags": [
-        "aws",
-        "cloud-computing",
-        "devops"
-      ]
-    },
-    {
-      "title": "Python Dates and Times: datetime, Time Zones and the Traps to Avoid",
-      "url": "https://medium.com/@ajaynarayan60/python-dates-and-times-datetime-time-zones-and-the-traps-to-avoid-9dbf3fefaeeb",
-      "by": "Ajay Narayan",
-      "time": 1795923061000,
+      "title": "If I Were Hiring a Staff Engineer Tomorrow, These Are the 25 Things I’d Care About More Than Their…",
+      "url": "https://medium.com/javarevisited/if-i-were-hiring-a-staff-engineer-tomorrow-these-are-the-25-things-id-care-about-more-than-their-6608430b92d4",
+      "by": "Beyond Senior",
+      "time": 1795953401000,
       "tags": [
         "programming",
-        "beginners-guide",
-        "coding"
+        "data-science",
+        "software-engineering"
       ]
     },
     {
-      "title": "SSO & Identity Provider (IdP) Integration: Managing Access Across AWS & Azure",
-      "url": "https://iampankajaswal.medium.com/sso-identity-provider-idp-integration-managing-access-across-aws-azure-666943c82866",
-      "by": "Pankaj Aswal",
-      "time": 1795923061000,
+      "title": "The Dockerfile Said OpenTofu 1.10.8. The Image Ran 1.10.0.",
+      "url": "https://medium.com/that-infrastructure-guy/the-dockerfile-said-opentofu-1-10-8-the-image-ran-1-10-0-6835f982e660",
+      "by": "Heinan Cabouly",
+      "time": 1795953329000,
       "tags": [
-        "technology",
-        "aws",
-        "aws-sso"
-      ]
-    },
-    {
-      "title": "Five GGUF Models on Hugging Face Hid a Windows RAT. Your Model Folder Scan Might Say CLEAN Anyway.",
-      "url": "https://sarathkrishnaprasad.medium.com/five-gguf-models-on-hugging-face-hid-a-windows-rat-your-model-folder-scan-might-say-clean-anyway-ae29117d4f85",
-      "by": "Sarath Krishna Prasad",
-      "time": 1795923031000,
-      "tags": [
+        "docker",
         "devops",
-        "cybersecurity",
-        "machine-learning"
+        "open-source"
+      ]
+    },
+    {
+      "title": "The 30 Engineering Questions I’d Ask Myself Before Spending Another Year as a Senior Software…",
+      "url": "https://medium.com/javarevisited/the-30-engineering-questions-id-ask-myself-before-spending-another-year-as-a-senior-software-1d93ec2ed9d6",
+      "by": "Beyond Senior",
+      "time": 1795953225000,
+      "tags": [
+        "leadership",
+        "software-development",
+        "technology"
+      ]
+    },
+    {
+      "title": "Common Next.js config Mistakes To Avoid",
+      "url": "https://medium.com/modern-web/common-next-js-config-mistakes-to-avoid-7091ed45e150",
+      "by": "bytebantz",
+      "time": 1795953061000,
+      "tags": [
+        "programming",
+        "react",
+        "nextjs"
+      ]
+    },
+    {
+      "title": "I Would Never Walk Into a Serious Software Engineering Interview With Only LeetCode Knowledge",
+      "url": "https://medium.com/javarevisited/i-would-never-walk-into-a-serious-software-engineering-interview-with-only-leetcode-knowledge-73d2817946fa",
+      "by": "Staff Engineer Mindset",
+      "time": 1795953003000,
+      "tags": [
+        "software-engineering",
+        "programming",
+        "technology"
+      ]
+    },
+    {
+      "title": "25 Real-World Spring Boot & Microservices Interview Scenarios Every Experienced Backend Developer…",
+      "url": "https://medium.com/@preetjit82/25-real-world-spring-boot-microservices-interview-scenarios-every-experienced-backend-developer-62432683bf76",
+      "by": "Interview Simplified",
+      "time": 1795952871000,
+      "tags": [
+        "jobs",
+        "interview-questions",
+        "programming"
+      ]
+    },
+    {
+      "title": "Understanding EXPLAIN in PostgreSQL",
+      "url": "https://medium.com/@MehrazHossainRumman/understanding-explain-in-postgresql-f8c37db50c8d",
+      "by": "Mehraz Hossain Rumman",
+      "time": 1795952864000,
+      "tags": [
+        "performance-optimization",
+        "programming",
+        "database"
+      ]
+    },
+    {
+      "title": "The Last .NET 1.1 Bug",
+      "url": "https://medium.com/beyond-localhost/the-last-net-1-1-bug-ad6741c9b696",
+      "by": "Enzo Lombardi",
+      "time": 1795952722000,
+      "tags": [
+        "programming",
+        "career-advice",
+        "software-engineering"
       ]
     }
   ]
