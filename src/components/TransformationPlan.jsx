@@ -33,13 +33,13 @@ const WORKOUT = [
 // Chicken and fish are weighed raw; rice, dal and rajma cooked; atta dry.
 const MEALS = ['Breakfast', 'Lunch', 'Evening snack', 'Dinner']
 const DIET = [
-  ['Monday', '3 eggs; oats 40 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; spinach 75 g; carrot 75 g; cucumber 100 g', 'Roasted chana 25 g; orange 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
-  ['Tuesday', '3-egg omelette; onion 30 g; tomato 50 g; spinach 50 g; bread 2 slices', 'Chicken 150 g; rice 100 g; moong dal 100 g; broccoli 100 g; carrot 50 g', '2 boiled eggs; guava 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; tomato 75 g; capsicum 75 g'],
-  ['Wednesday', '3 eggs; oats 40 g; flaxseed 5 g; banana 100 g', 'Chicken 150 g; rice 100 g; masoor dal 100 g; spinach 75 g; beans 75 g', 'Roasted chana 25 g; amla 50 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
-  ['Thursday', '3 eggs; oats 30 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; beetroot 75 g; carrot 75 g', '2 boiled eggs; orange 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; spinach 75 g; tomato 75 g'],
-  ['Friday', '3 eggs; oats 40 g; walnuts 5 g; papaya 150 g', 'Chicken 150 g; rice 100 g; dal 100 g; capsicum 75 g; beans 75 g', 'Roasted chana 25 g; guava 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; broccoli 100 g; carrot 50 g'],
-  ['Saturday', '3 eggs; bread 2 slices; banana 100 g; flaxseed 5 g', 'Sardines or mackerel 180 g; rice 100 g; dal 100 g; spinach 75 g; cucumber 100 g', 'Roasted chana 25 g; orange 100 g; walnuts 5 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
-  ['Sunday', '3 eggs; oats 40 g; chia 5 g; almonds 10 g', 'Chicken 150 g; rice 100 g; rajma 100 g; spinach 75 g; carrot 75 g', '2 boiled eggs; guava 100 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
+  ['Monday', '3 eggs; oats 40 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; spinach 75 g; carrot 75 g; cucumber 100 g', 'Protein shake 1 scoop; roasted chana 25 g; orange 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
+  ['Tuesday', '3-egg omelette; onion 30 g; tomato 50 g; spinach 50 g; bread 2 slices', 'Chicken 150 g; rice 100 g; moong dal 100 g; broccoli 100 g; carrot 50 g', 'Protein shake 1 scoop; 3 boiled egg whites; guava 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; tomato 75 g; capsicum 75 g'],
+  ['Wednesday', '3 eggs; oats 40 g; flaxseed 5 g; banana 100 g', 'Chicken 150 g; rice 100 g; masoor dal 100 g; spinach 75 g; beans 75 g', 'Protein shake 1 scoop; roasted chana 25 g; amla 50 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
+  ['Thursday', '3 eggs; oats 30 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; beetroot 75 g; carrot 75 g', 'Protein shake 1 scoop; 3 boiled egg whites; orange 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; spinach 75 g; tomato 75 g'],
+  ['Friday', '3 eggs; oats 40 g; walnuts 5 g; papaya 150 g', 'Chicken 150 g; rice 100 g; dal 100 g; capsicum 75 g; beans 75 g', 'Protein shake 1 scoop; roasted chana 25 g; guava 100 g; pumpkin seeds 5 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; broccoli 100 g; carrot 50 g'],
+  ['Saturday', '3 eggs; bread 2 slices; banana 100 g; flaxseed 5 g', 'Sardines or mackerel 180 g; rice 100 g; dal 100 g; spinach 75 g; cucumber 100 g', 'Protein shake 1 scoop; roasted chana 25 g; orange 100 g; walnuts 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
+  ['Sunday', '3 eggs; oats 40 g; chia 5 g; almonds 10 g', 'Chicken 150 g; rice 100 g; rajma 100 g; spinach 75 g; carrot 75 g', 'Protein shake 1 scoop; 3 boiled egg whites; guava 100 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
 ].map(([day, ...meals]) => ({ day, meals: meals.map((m) => m.split(/;\s*/).map((s) => nb(cap(s)))) }))
 
 const TARGETS = [
@@ -53,8 +53,8 @@ const TARGETS = [
 // Ticks stay in this browser until "Reset checklist".
 const SHOPPING = [
   ['market', 'Vegetable market', '🥬', 'Spinach – 500 g; Carrots – 300 g; Cucumber – 250 g; Green beans – 400 g; Capsicum – 300 g; Tomatoes – 250 g; Onions – 2 small; Broccoli – 200 g; Beetroot – 1 small; Mixed vegetables – 300 g; Lemons – 2; Guava – 400–500 g; Oranges – 3; Bananas – 2; Papaya – 200 g; Amla – 50 g'],
-  ['dmart', 'DMart', '🛒', 'Oats – 200 g; Whole-wheat bread – 4 slices; Rice – 250 g raw; Atta – 420 g; Regular dal – 160 g dry; Moong dal – 40 g dry; Masoor dal – 40 g dry; Rajma – 40 g dry; Roasted chana – 100 g; Soya chunks – 80 g dry; Tofu – 800 g; Curd – 700 g; Chia seeds – 15 g; Flaxseeds – 10 g; Almonds – 10 g; Walnuts – 10 g; Pumpkin seeds – 15 g; Cooking oil – 70–105 ml; Cinnamon – a little'],
-  ['meat', 'Chicken, egg and fish shop', '🍗', 'Chicken breast – 1.1 kg; Eggs – 30; Sardines or mackerel – 180 g'],
+  ['dmart', 'DMart', '🛒', 'Oats – 200 g; Whole-wheat bread – 4 slices; Rice – 250 g raw; Atta – 420 g; Regular dal – 160 g dry; Moong dal – 40 g dry; Masoor dal – 40 g dry; Rajma – 40 g dry; Roasted chana – 100 g; Soya chunks – 80 g dry; Tofu – 600 g; Curd – 700 g; Chia seeds – 15 g; Flaxseeds – 10 g; Almonds – 10 g; Walnuts – 10 g; Pumpkin seeds – 15 g; Protein powder – 7 scoops; Cooking oil – 70–105 ml; Cinnamon – a little'],
+  ['meat', 'Chicken, egg and fish shop', '🍗', 'Chicken breast – 1.25 kg; Eggs – 30; Sardines or mackerel – 180 g'],
 ].map(([id, name, icon, list]) => ({
   id, name, icon,
   items: list.split(/;\s*/).map((item) => {
@@ -66,12 +66,13 @@ const SHOP_TOTAL = SHOPPING.reduce((n, g) => n + g.items.length, 0)
 const SHOP_KEY = 'lockin_shop_v1'
 const SHOP_NOTES = {
   Rice: 'Makes about 700 g cooked.',
-  'Chicken breast': 'The week needs 1.05 kg.',
-  Eggs: 'The week needs 27.',
+  'Chicken breast': 'The week needs 1.2 kg.',
+  Eggs: 'The week needs 30: 21 whole, 9 for the whites.',
+  'Protein powder': 'A 1 kg tub lasts about a month.',
 }
 
 const MEAL_PREP = [
-  'Portion the chicken into 7 packs of 150 g and freeze them.',
+  'Portion the chicken into 8 packs of 150 g and freeze them.',
   'Cook rice in batches, but refrigerate it promptly and reheat it thoroughly.',
   'Make the dal in 2–3 batches.',
   'Portion seeds and nuts into small containers.',
@@ -86,7 +87,6 @@ const OPTIONAL = [
   ['Prawns', '150 g a meal', 'In place of chicken.'],
   ['Low-fat paneer', '100 g', 'In place of chicken now and then. Less protein.'],
   ['Hung curd or Greek yogurt', '100 g', 'In place of curd, for more protein.'],
-  ['Egg whites', '2–3', 'Extra protein for very few calories.'],
   ['Moong sprouts', '100 g', 'Add to a salad.'],
   ['Ragi or jowar atta', '420 g', 'In place of wheat atta for rotis.'],
   ['Seasonal vegetables: lauki, cabbage, cauliflower, methi', '300 g', 'In place of any vegetable, for variety.'],
