@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
 
 // The Lock-In page (#/transformation, the navbar's Lock-In button): this
-// month's home workout and diet, as one week that repeats. Today's rows are
-// highlighted. To change the plan, edit the lists below; they're written the
-// way the plans were drafted ("exercise – sets; …" and "item; item").
+// month's home workout and diet, as one week that repeats, and the weekly
+// shopping list for it. Today's rows are highlighted. To change the plan, edit
+// the lists below; they're written the way the plans were drafted
+// ("exercise – sets; …", "item; item" and "item – amount; …").
 
 const MONTH = { year: 2026, month: 11, label: 'December 2026' } // month counts from 0
 
@@ -29,26 +30,47 @@ const WORKOUT = [
   return { day, name, kind, cardio, moves, note: moves ? null : work }
 })
 
-const MEALS = ['Breakfast', 'Lunch', 'Evening snack', 'Dinner']
+const MEALS = ['Breakfast', 'Lunch', 'Dinner']
 const DIET = [
-  ['Monday', '3 whole eggs; oats 50g; chia 10g; almonds 10g; cinnamon', 'Chicken breast 150g; cooked rice 100g; dal 150g; spinach 75g; carrot 75g; cucumber 100g; lemon', 'Roasted chana 40g; guava 150g; pumpkin seeds 10g', 'Calcium-set tofu 200g; 2 rotis (60g atta); beans 100g; capsicum 50g'],
-  ['Tuesday', '3-egg omelette with onion 30g, tomato 50g, spinach 50g; 2 whole-wheat bread slices', 'Chicken breast 150g; rice 100g; moong dal 150g; broccoli 100g; carrot 50g', '2 boiled eggs; orange 150g; walnuts 10g', 'Soya chunks 50g dry; 2 rotis (60g atta); tomato 75g; capsicum 75g; onion 30g'],
-  ['Wednesday', 'Oats 50g; 3 eggs; flaxseed 10g; banana 100g', 'Chicken breast 150g; rice 100g; masoor dal 150g; spinach 75g; beans 75g', 'Roasted chana 40g; amla 50g; pumpkin seeds 15g', 'Tofu 200g; 2 rotis (60g atta); mixed vegetables 150g'],
-  ['Thursday', '3 eggs; 2 rotis (60g atta); guava 150g; chia 10g', 'Chicken breast 150g; rice 100g; dal 150g; beetroot 75g; carrot 75g', '2 boiled eggs; almonds 15g; orange 100g', 'Soya chunks 50g dry; 2 rotis (60g atta); spinach 75g; tomato 75g'],
-  ['Friday', 'Oats 50g; 3 eggs; chia 10g; walnuts 10g', 'Chicken breast 150g; rice 100g; dal 150g; capsicum 75g; beans 75g', 'Roasted chana 40g; guava 150g; pumpkin seeds 10g', 'Tofu 200g; 2 rotis (60g atta); broccoli 100g; carrot 50g'],
-  ['Saturday', '3 eggs; 2 whole-wheat bread slices; banana 100g; flaxseed 10g', 'Sardines or mackerel 180g; rice 100g; dal 150g; spinach 75g; cucumber 100g', 'Roasted chana 40g; orange 150g; walnuts 10g', 'Chicken breast 150g; 2 rotis (60g atta); mixed vegetables 150g'],
-  ['Sunday', 'Oats 50g; 3 eggs; chia 10g; almonds 10g', 'Chicken breast 150g; rice 100g; rajma 150g; spinach 75g; carrot 75g', '2 boiled eggs; guava 150g; pumpkin seeds 10g', 'Tofu 200g; 2 rotis (60g atta); beans 100g; capsicum 50g'],
+  ['Monday', '3 whole eggs; 2 whole-wheat bread slices; banana', '150 g chicken breast; 150 g cooked rice; dal; spinach and cucumber-carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
+  ['Tuesday', '3 whole eggs; 2 whole-wheat bread slices; orange', '150 g chicken breast; 150 g cooked rice; moong dal; broccoli and carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd; tomato and capsicum'],
+  ['Wednesday', '3 whole eggs; 2 whole-wheat bread slices; guava', '150 g chicken breast; 150 g cooked rice; masoor dal; spinach and beans', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
+  ['Thursday', '3 whole eggs; 2 whole-wheat bread slices; apple', '150 g chicken breast; 150 g cooked rice; dal; beetroot and carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd; spinach and tomato'],
+  ['Friday', '3 whole eggs; 2 whole-wheat bread slices; papaya', '150 g chicken breast; 150 g cooked rice; dal; capsicum and beans', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd; broccoli and carrots'],
+  ['Saturday', '3 whole eggs; 2 whole-wheat bread slices; banana', '150 g chicken breast; 150 g cooked rice; dal; cucumber and spinach salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
+  ['Sunday', '3 whole eggs; 2 whole-wheat bread slices; guava', '150 g chicken breast; 150 g cooked rice; rajma; spinach-carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
 ].map(([day, ...meals]) => ({ day, meals: meals.map((m) => m.split(/;\s*/).map(cap)) }))
 
-const MICRO = [
-  ['Amla or guava', '1 serving', 'Vitamin C'],
-  ['Spinach / leafy greens', '100g', 'Folate, vitamin K, iron'],
-  ['Pumpkin seeds', '15–20g', 'Magnesium, zinc'],
-  ['Chia / flaxseed', '10g', 'Fibre, omega-3'],
-  ['Calcium-set tofu', '150–200g', 'Calcium, protein'],
-  ['Iodised salt', 'Moderate amount', 'Iodine'],
-  ['Fatty fish', 'Once weekly or more', 'Omega-3, vitamin D, B12'],
+const PORTIONS = [
+  ['Whole eggs', '3'],
+  ['Whole-wheat bread', '2 slices'],
+  ['Fruit', '1 serving'],
+  ['Chicken breast', '300 g total'],
+  ['Cooked rice', '150 g'],
+  ['Whole-wheat rotis', '2'],
+  ['Curd', '200 g'],
+  ['Cooked dal or legumes', 'Around 100 g'],
+  ['Vegetables and salad', '300–400 g'],
 ]
+
+// The week's shopping for the 1,700–1,800 kcal plan, by where it's bought.
+// Ticks stay in this browser until "Reset checklist".
+const SHOPPING = [
+  ['meat', 'Chicken, eggs and dairy', '🍗', 'Chicken breast – 2.2 kg; Eggs – 30; Curd – 1.5 kg'],
+  ['market', 'Vegetable market', '🥬', 'Spinach – 400 g; Carrots – 300 g; Green beans – 300 g; Broccoli – 200 g; Capsicum – 200 g; Cucumber – 300 g; Tomatoes – 250 g; Beetroot – 100 g; Mixed vegetables – 300 g; Lemons – 2; Bananas – 2; Oranges – 1–2; Guava – 2; Apple – 1; Papaya – 200 g'],
+  ['dmart', 'DMart', '🛒', 'Whole-wheat bread – 14 slices; Rice – 350 g raw; Atta – 420 g; Regular dal – 150 g dry; Moong dal – 50 g dry; Masoor dal – 50 g dry; Rajma – 50 g dry; Cooking oil – up to 70 ml a week'],
+].map(([id, name, icon, list]) => ({
+  id, name, icon,
+  items: list.split(/;\s*/).map((item) => {
+    const [label, qty = ''] = item.split(/\s+–\s+/)
+    return { key: `${id}:${label.toLowerCase()}`, label, qty }
+  }),
+}))
+const SHOP_TOTAL = SHOPPING.reduce((n, g) => n + g.items.length, 0)
+const SHOP_KEY = 'lockin_shop_v1'
+const SHOP_NOTES = {
+  'Chicken breast': 'If your 150 g portions are cooked weight, buy 2.7–3 kg raw instead.',
+}
 
 // Monday is 0, like the plan.
 const weekday = (d) => (d.getDay() + 6) % 7
@@ -91,7 +113,9 @@ const CSS = `.tp-root{--tp-muted:color-mix(in oklab,var(--color-muted-foreground
 .tp-root [data-today]{scroll-margin-top:16px}
 .tp-root [data-today]:focus,.tp-root .tp-pill:focus{outline:none}
 .tp-root [data-today]:focus-visible{outline:2px solid ${ACCENT};outline-offset:-2px}
-.tp-root .tp-pill:focus-visible{outline:2px solid ${ACCENT};outline-offset:2px}`
+.tp-root .tp-pill:focus-visible{outline:2px solid ${ACCENT};outline-offset:2px}
+.tp-root #plan-shopping{scroll-margin-top:16px}
+.tp-root #plan-shopping-title:focus{outline:none}`
 
 function TodayTag({ block = false }) {
   return (
@@ -235,41 +259,74 @@ function DietWeek({ today }) {
   )
 }
 
-function Micronutrients() {
+function Portions() {
+  return (
+    <div className="rounded-2xl overflow-hidden sm:max-w-md" style={CARD}>
+      <table className="w-full text-[14px] leading-snug">
+        <thead>
+          <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <th scope="col" className="px-4 py-2.5 font-semibold">Food</th>
+            <th scope="col" className="px-4 py-2.5 font-semibold text-right">Each day</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PORTIONS.map(([food, amount]) => (
+            <tr key={food} style={{ borderTop: RULE }}>
+              <th scope="row" className="px-4 py-2.5 text-left font-medium">{food}</th>
+              <td className="px-4 py-2.5 text-right tabular-nums">{amount}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function Shopping({ got, toggle, reset }) {
+  const done = SHOPPING.reduce((n, g) => n + g.items.filter((it) => got.has(it.key)).length, 0)
   return (
     <>
-      <div className="hidden sm:block rounded-2xl overflow-x-auto" style={CARD}>
-        <table className="w-full text-[13.5px] leading-snug">
-          <thead>
-            <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-              <th scope="col" className="px-4 py-2.5 font-semibold">Food</th>
-              <th scope="col" className="px-4 py-2.5 font-semibold text-right">Portion</th>
-              <th scope="col" className="px-4 py-2.5 font-semibold">Main nutritional benefit</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MICRO.map(([food, portion, benefit]) => (
-              <tr key={food} style={{ borderTop: RULE }}>
-                <th scope="row" className="px-4 py-2.5 text-left font-medium">{food}</th>
-                <td className="px-4 py-2.5 text-right tabular-nums whitespace-nowrap">{portion}</td>
-                <td className="px-4 py-2.5 text-muted-foreground">{benefit}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[14px]" aria-live="polite"><b className="font-semibold tabular-nums">{done} of {SHOP_TOTAL}</b> bought this week</p>
+        <button type="button" onClick={reset} disabled={!done}
+          className="tp-pill text-[12.5px] font-semibold h-8 px-3.5 rounded-full transition-colors hover:bg-foreground/5 disabled:opacity-40 disabled:hover:bg-transparent"
+          style={{ boxShadow: 'inset 0 0 0 1px var(--color-border)' }}>
+          Reset checklist
+        </button>
       </div>
-
-      <ul className="sm:hidden rounded-2xl overflow-hidden" style={CARD}>
-        {MICRO.map(([food, portion, benefit], i) => (
-          <li key={food} className="px-4 py-2.5" style={i ? { borderTop: RULE } : undefined}>
-            <div className="flex items-baseline justify-between gap-3 text-[13.5px]">
-              <span className="font-medium">{food}</span>
-              <span className="tabular-nums text-right">{portion}</span>
-            </div>
-            <p className="mt-0.5 text-[12.5px] text-muted-foreground">{benefit}</p>
-          </li>
-        ))}
-      </ul>
+      <div aria-hidden="true" className="mt-2.5 mb-4 h-1.5 rounded-full overflow-hidden" style={{ background: wash(ACCENT, 16) }}>
+        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${(done / SHOP_TOTAL) * 100}%`, background: ACCENT }} />
+      </div>
+      <div className="grid md:grid-cols-3 gap-3 items-start">
+        {SHOPPING.map((g) => {
+          const n = g.items.filter((it) => got.has(it.key)).length
+          return (
+            <section key={g.id} aria-labelledby={`shop-${g.id}`} className="rounded-2xl overflow-hidden" style={CARD}>
+              <div className="flex items-baseline justify-between gap-3 px-4 py-3" style={{ borderBottom: RULE }}>
+                <h3 id={`shop-${g.id}`} className="text-[15px] font-semibold"><span aria-hidden="true" className="mr-2">{g.icon}</span>{g.name}</h3>
+                <span className="text-[12px] font-mono tabular-nums text-muted-foreground">{n}/{g.items.length}</span>
+              </div>
+              <ul>
+                {g.items.map((it, i) => {
+                  const on = got.has(it.key)
+                  return (
+                    <li key={it.key} style={i ? { borderTop: RULE } : undefined}>
+                      <label className="flex items-start gap-3 px-4 py-2.5 cursor-pointer transition-colors hover:bg-foreground/5">
+                        <input type="checkbox" checked={on} onChange={() => toggle(it.key)} className="mt-[2px] w-[18px] h-[18px] flex-shrink-0" style={{ accentColor: ACCENT }} />
+                        <span className="flex-1 min-w-0 text-[14px] leading-snug">
+                          <span className={on ? 'line-through text-muted-foreground' : ''}>{it.label}</span>
+                          {SHOP_NOTES[it.label] && <span className="block mt-0.5 text-[12px] text-muted-foreground">{SHOP_NOTES[it.label]}</span>}
+                        </span>
+                        {it.qty && <span className={`max-w-[48%] text-right text-[12.5px] leading-snug tabular-nums text-muted-foreground ${on ? 'line-through' : ''}`}>{it.qty}</span>}
+                      </label>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )
+        })}
+      </div>
     </>
   )
 }
@@ -277,7 +334,7 @@ function Micronutrients() {
 function Section({ id, title, lead, children }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mt-12">
-      <h2 id={`${id}-title`} className="text-[23px] sm:text-[26px] font-bold tracking-tight leading-tight">{title}</h2>
+      <h2 id={`${id}-title`} tabIndex={-1} className="text-[23px] sm:text-[26px] font-bold tracking-tight leading-tight">{title}</h2>
       {lead && <p className="mt-1.5 text-[14px] text-muted-foreground">{lead}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -288,6 +345,20 @@ export default function TransformationPlan({ onBack }) {
   const now = useNow()
   const today = weekday(now)
   const note = monthNote(now)
+  const [got, setGot] = useState(() => {
+    try { return new Set(JSON.parse(localStorage.getItem(SHOP_KEY) || '[]')) } catch { return new Set() }
+  })
+  useEffect(() => {
+    try { localStorage.setItem(SHOP_KEY, JSON.stringify([...got])) } catch { /* private mode */ }
+  }, [got])
+  const toggle = (key) => setGot((s) => {
+    const n = new Set(s)
+    if (n.has(key)) n.delete(key)
+    else n.add(key)
+    return n
+  })
+  const resetShop = () => { if (window.confirm('Clear every tick for a new week?')) setGot(new Set()) }
+  const bought = SHOPPING.reduce((n, g) => n + g.items.filter((it) => got.has(it.key)).length, 0)
 
   useEffect(() => {
     const prev = document.title
@@ -303,6 +374,12 @@ export default function TransformationPlan({ onBack }) {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     el.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' })
     el.focus({ preventScroll: true })
+  }
+
+  const toShopping = () => {
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('plan-shopping')?.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' })
+    document.getElementById('plan-shopping-title')?.focus({ preventScroll: true })
   }
 
   const pill = 'tp-pill inline-flex items-center gap-2 h-9 px-3.5 rounded-full text-[13px] font-medium transition-colors'
@@ -330,6 +407,9 @@ export default function TransformationPlan({ onBack }) {
             <button type="button" onClick={() => jump('diet')} className={pill} style={pillStyle}>
               <span aria-hidden="true">🍽️</span>Today’s meals
             </button>
+            <button type="button" onClick={toShopping} className={pill} style={pillStyle}>
+              <span aria-hidden="true">🛒</span>Shopping list <span className="tabular-nums text-muted-foreground">{bought}/{SHOP_TOTAL}</span>
+            </button>
           </div>
         </header>
 
@@ -337,10 +417,17 @@ export default function TransformationPlan({ onBack }) {
           <WorkoutWeek today={today} />
         </Section>
 
-        <Section id="plan-diet" title="Diet">
+        <Section id="plan-diet" title="Diet" lead="1,700–1,800 kcal a day · three meals · chicken at lunch and dinner">
           <DietWeek today={today} />
-          <h3 className="mt-8 mb-3 text-[17px] font-semibold">Daily micronutrient additions</h3>
-          <Micronutrients />
+          <h3 className="mt-8 mb-3 text-[17px] font-semibold">Daily portion targets</h3>
+          <Portions />
+          <p className="mt-3 text-[13px] text-muted-foreground leading-relaxed">
+            Weigh chicken raw and use about 10 g of cooking oil across the day. The dal is optional: cut back on it if you measure over 1,800 kcal.
+          </p>
+        </Section>
+
+        <Section id="plan-shopping" title="Weekly shopping" lead="For the 1,700–1,800 kcal plan: chicken weighed raw, rice weighed cooked, about 30 g atta per roti.">
+          <Shopping got={got} toggle={toggle} reset={resetShop} />
         </Section>
 
         <p className="mt-12 text-[11.5px] text-muted-foreground text-center">My own plan, shared as is · not medical or nutrition advice</p>
