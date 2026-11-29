@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T12:22:41.692Z",
+  "generated": "2026-11-29T12:42:18.909Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -73,6 +73,39 @@
     }
   ],
   "medium": [
+    {
+      "title": "PostgreSQL Troubleshooting: 12 Linux Commands to Diagnose and Fix Database Problems",
+      "url": "https://medium.com/@harristarstech/postgresql-troubleshooting-12-linux-commands-to-diagnose-and-fix-database-problems-73c15bfc1317",
+      "by": "Harristar Tech",
+      "time": 1795955692000,
+      "tags": [
+        "system-administration",
+        "linux",
+        "database-administration"
+      ]
+    },
+    {
+      "title": "How I’d Learn Agentic AI in 2027 If I Were Starting From Scratch",
+      "url": "https://generativeai.pub/how-id-learn-agentic-ai-in-2027-if-i-were-starting-from-scratch-672ef3a3d5d3",
+      "by": "Shivani Writes",
+      "time": 1795955280000,
+      "tags": [
+        "artificial-intelligence",
+        "ai-agent",
+        "programming"
+      ]
+    },
+    {
+      "title": "From Laptop to Production Understanding Kubernetes, Kind, Minikube, EKS, and Karpenter",
+      "url": "https://medium.com/@shivasingh.1dev/from-laptop-to-production-understanding-kubernetes-kind-minikube-eks-and-karpenter-eceeb78c0880",
+      "by": "shivatech",
+      "time": 1795955271000,
+      "tags": [
+        "kubernetes",
+        "aws",
+        "cloud-computing"
+      ]
+    },
     {
       "title": "In-Memory Cache vs Redis: 0.02 µs per Get, but Stale Across Instances",
       "url": "https://martin128.medium.com/in-memory-cache-vs-redis-0-02-%C2%B5s-per-get-but-stale-across-instances-1d21bab65088",
@@ -148,39 +181,6 @@
         "programming",
         "developer-tools",
         "ai"
-      ]
-    },
-    {
-      "title": "Java4Shell Explained: How a Base64 Bug Broke Memory Safety in OpenJDK",
-      "url": "https://medium.com/@shafe786/java4shell-explained-how-a-base64-bug-broke-memory-safety-in-openjdk-8431fcb017c8",
-      "by": "Shafeequ Ahmed",
-      "time": 1795953661000,
-      "tags": [
-        "cybersecurity",
-        "devops",
-        "programming"
-      ]
-    },
-    {
-      "title": "From 120 duplicate operations a month to 8: making Kafka consumers idempotent",
-      "url": "https://medium.com/@luangrezende/from-120-duplicate-operations-a-month-to-8-making-kafka-consumers-idempotent-4cb0629db2b5",
-      "by": "Luan Gomes",
-      "time": 1795953661000,
-      "tags": [
-        "event-driven-architecture",
-        "dotnet",
-        "kafka"
-      ]
-    },
-    {
-      "title": "The Engineering Knowledge I Would Never Want My Competitors to Have During a Senior Software…",
-      "url": "https://medium.com/engineering-playbook/the-engineering-knowledge-i-would-never-want-my-competitors-to-have-during-a-senior-software-bc20340413e7",
-      "by": "Beyond Senior",
-      "time": 1795953547000,
-      "tags": [
-        "python",
-        "java",
-        "software-engineering"
       ]
     }
   ]

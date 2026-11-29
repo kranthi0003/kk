@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T12:22:46.603Z",
+  "generated": "2026-11-29T12:42:23.277Z",
   "season": "2026",
   "sources": [
     {
@@ -201,9 +201,9 @@
         "pos": 1,
         "code": "ENG",
         "team": "England",
-        "matches": 44,
-        "points": 11852,
-        "rating": 269
+        "matches": 45,
+        "points": 12161,
+        "rating": 270
       },
       {
         "pos": 2,
@@ -217,9 +217,9 @@
         "pos": 3,
         "code": "AUS",
         "team": "Australia",
-        "matches": 41,
-        "points": 10622,
-        "rating": 259
+        "matches": 42,
+        "points": 10841,
+        "rating": 258
       },
       {
         "pos": 4,
