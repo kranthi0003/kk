@@ -14,6 +14,7 @@ const KIND = { upper: '#f43f5e', lower: '#38bdf8', recovery: '#22c55e', rest: '#
 const tint = (c, p = 55) => `color-mix(in oklab, ${c} ${p}%, var(--color-foreground))`
 const wash = (c, p = 14) => `color-mix(in oklab, ${c} ${p}%, transparent)`
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+const nb = (s) => s.replace(/(\d) /g, '$1\u00a0') // keeps "150 g" on one line
 
 const WORKOUT = [
   ['Mon', 'Upper A', 'upper', 'DB floor press – 2×10; One-arm DB row – 2×10 each; DB shoulder press – 2×10; Lateral raises – 2×12; DB curls – 2×12', '10–15 min incline walk'],
@@ -29,71 +30,73 @@ const WORKOUT = [
   return { day, name, kind, cardio, moves, note: moves ? null : work }
 })
 
-const MEALS = ['Breakfast', 'Lunch', 'Dinner']
+// Chicken and fish are weighed raw; rice, dal and rajma cooked; atta dry.
+const MEALS = ['Breakfast', 'Lunch', 'Evening snack', 'Dinner']
 const DIET = [
-  ['Monday', '3 whole eggs; 2 whole-wheat bread slices; banana', '150 g chicken breast; 150 g cooked rice; dal; spinach and cucumber-carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
-  ['Tuesday', '3 whole eggs; 2 whole-wheat bread slices; orange', '150 g chicken breast; 150 g cooked rice; moong dal; broccoli and carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd; tomato and capsicum'],
-  ['Wednesday', '3 whole eggs; 2 whole-wheat bread slices; guava', '150 g chicken breast; 150 g cooked rice; masoor dal; spinach and beans', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
-  ['Thursday', '3 whole eggs; 2 whole-wheat bread slices; apple', '150 g chicken breast; 150 g cooked rice; dal; beetroot and carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd; spinach and tomato'],
-  ['Friday', '3 whole eggs; 2 whole-wheat bread slices; papaya', '150 g chicken breast; 150 g cooked rice; dal; capsicum and beans', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd; broccoli and carrots'],
-  ['Saturday', '3 whole eggs; 2 whole-wheat bread slices; banana', '150 g chicken breast; 150 g cooked rice; dal; cucumber and spinach salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
-  ['Sunday', '3 whole eggs; 2 whole-wheat bread slices; guava', '150 g chicken breast; 150 g cooked rice; rajma; spinach-carrot salad', '150 g chicken breast; 2 whole-wheat rotis; 200 g curd'],
-].map(([day, ...meals]) => ({ day, meals: meals.map((m) => m.split(/;\s*/).map(cap)) }))
+  ['Monday', '3 eggs; oats 40 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; spinach 75 g; carrot 75 g; cucumber 100 g', 'Roasted chana 25 g; orange 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
+  ['Tuesday', '3-egg omelette; onion 30 g; tomato 50 g; spinach 50 g; bread 2 slices', 'Chicken 150 g; rice 100 g; moong dal 100 g; broccoli 100 g; carrot 50 g', '2 boiled eggs; guava 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; tomato 75 g; capsicum 75 g'],
+  ['Wednesday', '3 eggs; oats 40 g; flaxseed 5 g; banana 100 g', 'Chicken 150 g; rice 100 g; masoor dal 100 g; spinach 75 g; beans 75 g', 'Roasted chana 25 g; amla 50 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
+  ['Thursday', '3 eggs; oats 30 g; chia 5 g; guava 100 g', 'Chicken 150 g; rice 100 g; dal 100 g; beetroot 75 g; carrot 75 g', '2 boiled eggs; orange 100 g', 'Soya chunks 40 g dry; 2 rotis (60 g atta); curd 100 g; spinach 75 g; tomato 75 g'],
+  ['Friday', '3 eggs; oats 40 g; walnuts 5 g; papaya 150 g', 'Chicken 150 g; rice 100 g; dal 100 g; capsicum 75 g; beans 75 g', 'Roasted chana 25 g; guava 100 g; pumpkin seeds 5 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; broccoli 100 g; carrot 50 g'],
+  ['Saturday', '3 eggs; bread 2 slices; banana 100 g; flaxseed 5 g', 'Sardines or mackerel 180 g; rice 100 g; dal 100 g; spinach 75 g; cucumber 100 g', 'Roasted chana 25 g; orange 100 g; walnuts 5 g', 'Chicken 150 g; 2 rotis (60 g atta); curd 100 g; mixed vegetables 150 g'],
+  ['Sunday', '3 eggs; oats 40 g; chia 5 g; almonds 10 g', 'Chicken 150 g; rice 100 g; rajma 100 g; spinach 75 g; carrot 75 g', '2 boiled eggs; guava 100 g', 'Tofu 200 g; 2 rotis (60 g atta); curd 100 g; beans 100 g; capsicum 50 g'],
+].map(([day, ...meals]) => ({ day, meals: meals.map((m) => m.split(/;\s*/).map((s) => nb(cap(s)))) }))
 
-const PORTIONS = [
-  ['Whole eggs', '3'],
-  ['Whole-wheat bread', '2 slices'],
-  ['Fruit', '1 serving'],
-  ['Chicken breast', '300 g total'],
-  ['Cooked rice', '150 g'],
-  ['Whole-wheat rotis', '2'],
-  ['Curd', '200 g'],
-  ['Cooked dal or legumes', 'Around 100 g'],
-  ['Vegetables and salad', '300–400 g'],
-]
+const TARGETS = [
+  ['Calories', '1,700–1,800 kcal'],
+  ['Protein', '112–140 g'],
+  ['Fibre', '25–35 g'],
+  ['Cooking oil', '10–15 g'],
+].map(([what, amount]) => [what, nb(amount)])
 
-// The week's shopping for the 1,700–1,800 kcal plan, by where it's bought.
+// The week's shopping for the plan above, by where it's bought.
 // Ticks stay in this browser until "Reset checklist".
 const SHOPPING = [
-  ['meat', 'Chicken, eggs and dairy', '🍗', 'Chicken breast – 2.2 kg; Eggs – 30; Curd – 1.5 kg'],
-  ['market', 'Vegetable market', '🥬', 'Spinach – 400 g; Carrots – 300 g; Green beans – 300 g; Broccoli – 200 g; Capsicum – 200 g; Cucumber – 300 g; Tomatoes – 250 g; Beetroot – 100 g; Mixed vegetables – 300 g; Lemons – 2; Bananas – 2; Oranges – 1–2; Guava – 2; Apple – 1; Papaya – 200 g'],
-  ['dmart', 'DMart', '🛒', 'Whole-wheat bread – 14 slices; Rice – 350 g raw; Atta – 420 g; Regular dal – 150 g dry; Moong dal – 50 g dry; Masoor dal – 50 g dry; Rajma – 50 g dry; Cooking oil – up to 70 ml a week'],
+  ['market', 'Vegetable market', '🥬', 'Spinach – 500 g; Carrots – 300 g; Cucumber – 250 g; Green beans – 400 g; Capsicum – 300 g; Tomatoes – 250 g; Onions – 2 small; Broccoli – 200 g; Beetroot – 1 small; Mixed vegetables – 300 g; Lemons – 2; Guava – 400–500 g; Oranges – 3; Bananas – 2; Papaya – 200 g; Amla – 50 g'],
+  ['dmart', 'DMart', '🛒', 'Oats – 200 g; Whole-wheat bread – 4 slices; Rice – 250 g raw; Atta – 420 g; Regular dal – 160 g dry; Moong dal – 40 g dry; Masoor dal – 40 g dry; Rajma – 40 g dry; Roasted chana – 100 g; Soya chunks – 80 g dry; Tofu – 800 g; Curd – 700 g; Chia seeds – 15 g; Flaxseeds – 10 g; Almonds – 10 g; Walnuts – 10 g; Pumpkin seeds – 15 g; Cooking oil – 70–105 ml; Cinnamon – a little'],
+  ['meat', 'Chicken, egg and fish shop', '🍗', 'Chicken breast – 1.1 kg; Eggs – 30; Sardines or mackerel – 180 g'],
 ].map(([id, name, icon, list]) => ({
   id, name, icon,
   items: list.split(/;\s*/).map((item) => {
     const [label, qty = ''] = item.split(/\s+–\s+/)
-    return { key: `${id}:${label.toLowerCase()}`, label, qty }
+    return { key: `${id}:${label.toLowerCase()}`, label, qty: nb(qty) }
   }),
 }))
 const SHOP_TOTAL = SHOPPING.reduce((n, g) => n + g.items.length, 0)
 const SHOP_KEY = 'lockin_shop_v1'
 const SHOP_NOTES = {
-  'Chicken breast': 'If your 150 g portions are cooked weight, buy 2.7–3 kg raw instead.',
+  Rice: 'Makes about 700 g cooked.',
+  'Chicken breast': 'The week needs 1.05 kg.',
+  Eggs: 'The week needs 27.',
 }
+
+const MEAL_PREP = [
+  'Portion the chicken into 7 packs of 150 g and freeze them.',
+  'Cook rice in batches, but refrigerate it promptly and reheat it thoroughly.',
+  'Make the dal in 2–3 batches.',
+  'Portion seeds and nuts into small containers.',
+  'Keep tofu refrigerated, as its pack says.',
+  'Buy leafy vegetables twice a week, so they stay fresh.',
+]
 
 // Healthy swaps and extras that are easy to find in India. Ticks here don't
 // count towards the weekly list.
 const OPTIONAL = [
   ['Lean fish: seer fish, pomfret or rohu', '150 g a meal', 'In place of chicken.'],
-  ['Oily fish: sardines or mackerel', '150 g a meal', 'In place of chicken. Adds omega-3, with a few more calories.'],
   ['Prawns', '150 g a meal', 'In place of chicken.'],
-  ['Soya chunks', '50 g dry', 'In place of chicken.'],
-  ['Tofu', '150 g', 'In place of chicken.'],
   ['Low-fat paneer', '100 g', 'In place of chicken now and then. Less protein.'],
-  ['Hung curd or Greek yogurt', '200 g', 'In place of curd, for more protein.'],
+  ['Hung curd or Greek yogurt', '100 g', 'In place of curd, for more protein.'],
   ['Egg whites', '2–3', 'Extra protein for very few calories.'],
   ['Moong sprouts', '100 g', 'Add to a salad.'],
   ['Ragi or jowar atta', '420 g', 'In place of wheat atta for rotis.'],
-  ['Oats', '40 g a day', 'In place of bread at breakfast.'],
-  ['Amla', '1 a day', 'Vitamin C.'],
   ['Seasonal vegetables: lauki, cabbage, cauliflower, methi', '300 g', 'In place of any vegetable, for variety.'],
   ['Buttermilk (chaas)', '1 glass a day', 'A light drink with lunch.'],
-].map(([label, qty, note]) => ({ key: `extra:${label.toLowerCase()}`, label, qty, note }))
+].map(([label, qty, note]) => ({ key: `extra:${label.toLowerCase()}`, label, qty: nb(qty), note }))
 
 // Monday is 0, like the plan.
 const weekday = (d) => (d.getDay() + 6) % 7
 const FULL_DAY = DIET.map((d) => d.day)
-const MEAL_ICON = { Breakfast: '🍳', Lunch: '🍛', Dinner: '🌙' }
+const MEAL_ICON = { Breakfast: '🍳', Lunch: '🍛', 'Evening snack': '🍎', Dinner: '🌙' }
 const cardioText = (c) => (c === 'None' ? 'No cardio' : c)
 
 // The current date, refreshed after midnight and when the tab comes back.
@@ -260,7 +263,7 @@ function WorkoutWeek({ today }) {
 function DietWeek({ today }) {
   return (
     <>
-      <div className="hidden md:block rounded-3xl overflow-hidden" style={CARD}>
+      <div className="hidden lg:block rounded-3xl overflow-hidden" style={CARD}>
         <table className="w-full table-fixed">
           <colgroup>
             <col className="w-[8.5rem]" />
@@ -297,7 +300,7 @@ function DietWeek({ today }) {
         </table>
       </div>
 
-      <ul className="md:hidden space-y-3">
+      <ul className="lg:hidden grid md:grid-cols-2 gap-3">
         {DIET.map((d, i) => {
           const on = i === today
           return (
@@ -323,18 +326,18 @@ function DietWeek({ today }) {
   )
 }
 
-function Portions() {
+function Targets() {
   return (
     <div className="rounded-2xl overflow-hidden sm:max-w-md" style={CARD}>
       <table className="w-full">
         <thead>
           <tr style={{ background: HEAD_BG }}>
-            <th scope="col" className="tp-label text-left px-4 py-3">Food</th>
+            <th scope="col" className="tp-label text-left px-4 py-3">Target</th>
             <th scope="col" className="tp-label text-right px-4 py-3">Each day</th>
           </tr>
         </thead>
         <tbody>
-          {PORTIONS.map(([food, amount]) => (
+          {TARGETS.map(([food, amount]) => (
             <tr key={food} style={{ borderTop: RULE }}>
               <th scope="row" className="px-4 py-3 text-left text-[15px] font-medium">{food}</th>
               <td className="px-4 py-3 text-right text-[15px] font-semibold tabular-nums">{amount}</td>
@@ -525,17 +528,26 @@ export default function TransformationPlan({ onBack }) {
           <WorkoutWeek today={today} />
         </Section>
 
-        <Section id="plan-diet" icon="🍽️" title="Diet" lead="1,700–1,800 kcal a day · three meals · chicken at lunch and dinner">
+        <Section id="plan-diet" icon="🍽️" title="Diet" lead="1,700–1,800 kcal a day · four meals · high protein">
           <DietWeek today={today} />
-          <h3 className="mt-10 mb-3 text-[18px]">Daily portion targets</h3>
-          <Portions />
+          <h3 className="mt-10 mb-3 text-[18px]">Daily targets</h3>
+          <Targets />
           <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground max-w-2xl">
-            Weigh chicken raw and use about 10 g of cooking oil across the day. The dal is optional: cut back on it if you measure over 1,800 kcal.
+            Weigh chicken and fish raw; rice, dal and rajma cooked; atta dry. Measure the oil, omelettes included. The targets are estimates, so check labels, follow the plan for 2–3 weeks, then adjust portions by your average morning weight.
           </p>
         </Section>
 
-        <Section id="plan-shopping" icon="🛒" title="Weekly shopping" lead="For the 1,700–1,800 kcal plan: chicken weighed raw, rice weighed cooked, about 30 g atta per roti.">
+        <Section id="plan-shopping" icon="🛒" title="Weekly shopping" lead="Everything for the week above. Dal and rajma are dry estimates, as cooking yield varies.">
           <Shopping got={got} toggle={toggle} reset={resetShop} />
+          <h3 className="mt-10 mb-3 text-[18px]">Meal prep</h3>
+          <ul className="space-y-2 max-w-2xl">
+            {MEAL_PREP.map((step) => (
+              <li key={step} className="flex gap-3 text-[15px] leading-relaxed">
+                <span aria-hidden="true" className="mt-[10px] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: ACCENT }} />
+                {step}
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <p className="mt-16 text-[12.5px] text-muted-foreground text-center">My own plan, shared as is · not medical or nutrition advice</p>
