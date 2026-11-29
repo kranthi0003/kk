@@ -19,14 +19,30 @@ import Report from './health/Report'
 
 const TABS = [['today', 'Today'], ['treatments', 'Treatments'], ['doctor', 'Doctor'], ['progress', 'Progress']]
 
+// The journal is always dark, whatever the site's theme toggle says: the
+// site's own dark palette (index.css .dark) is set on the page, and on <html>
+// while the page is open so the background and native pickers match. Leaving
+// the page drops it again; the saved theme is never touched.
 const CSS = `
+.hj,html:has(.hj){color-scheme:dark;
+--color-background:oklch(15% calc(0.011 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-foreground:oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
+--color-card:oklch(19% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-card-foreground:oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
+--color-muted:oklch(23% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-muted-foreground:oklch(58% calc(0.011 * var(--site-chroma)) var(--site-hue));
+--color-accent:oklch(72% calc(0.055 * var(--site-chroma)) var(--site-hue));
+--color-brand:oklch(70% calc(0.15 * var(--site-chroma)) var(--site-hue));
+--color-accent-foreground:oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-border:oklch(27% calc(0.010 * var(--site-chroma)) calc(var(--site-hue) + 10));
+--color-primary:oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
+--color-primary-foreground:oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10))}
 .hj{--hj-muted:color-mix(in oklab,var(--color-muted-foreground) 75%,var(--color-foreground));--hj-line:color-mix(in oklab,var(--color-border) 80%,transparent)}
 .hj .text-muted-foreground{color:var(--hj-muted)}
 .hj-in{display:block;width:100%;min-height:44px;padding:9px 12px;border-radius:12px;font-size:16px;line-height:1.35;color:var(--color-foreground);background:color-mix(in oklab,var(--color-card) 80%,var(--color-background));border:1px solid var(--color-border)}
 .hj-in::placeholder{color:var(--hj-muted);opacity:.8}
 .hj-in-sm{min-height:38px;padding:6px 10px;font-size:15px;border-radius:10px}
 textarea.hj-in{resize:vertical;min-height:64px}
-.dark .hj-in{color-scheme:dark}
 .hj :focus{outline:none}
 .hj :focus-visible,.hj .hj-in:focus{outline:2px solid ${ACCENT};outline-offset:2px}
 .hj .hj-sheet-panel:focus-visible{outline:none}
@@ -52,7 +68,7 @@ textarea.hj-in{resize:vertical;min-height:64px}
 html:has(.hj-tabs){scroll-padding-top:76px}
 @media (prefers-reduced-motion:reduce){.hj-btn,.hj-chev{transition:none}}
 @media print{
-  html,body{overflow:visible!important;height:auto!important;background:#fff!important}
+  html,body{overflow:visible!important;height:auto!important;background:#fff!important;color-scheme:light!important}
   body *{visibility:hidden!important}
   body *:not(:has(.hj-print)):not(.hj-print):not(.hj-print *){display:none!important}
   .hj{min-height:0!important}
