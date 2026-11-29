@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T12:42:18.909Z",
+  "generated": "2026-11-29T13:11:22.097Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "PostgreSQL Troubleshooting: 12 Linux Commands to Diagnose and Fix Database Problems",
-      "url": "https://medium.com/@harristarstech/postgresql-troubleshooting-12-linux-commands-to-diagnose-and-fix-database-problems-73c15bfc1317",
-      "by": "Harristar Tech",
-      "time": 1795955692000,
+      "title": "Inference Spending Passed Training This Year Part 4",
+      "url": "https://medium.com/@han.heloir/inference-spending-passed-training-this-year-part-4-a9ca55f57af1",
+      "by": "Han HELOIR YAN, Ph.D. ☕️",
+      "time": 1795957206000,
       "tags": [
-        "system-administration",
-        "linux",
-        "database-administration"
+        "artificial-intelligence",
+        "technology",
+        "money"
       ]
     },
     {
-      "title": "How I’d Learn Agentic AI in 2027 If I Were Starting From Scratch",
-      "url": "https://generativeai.pub/how-id-learn-agentic-ai-in-2027-if-i-were-starting-from-scratch-672ef3a3d5d3",
-      "by": "Shivani Writes",
-      "time": 1795955280000,
+      "title": "As a techie , Where is the moat going forward.",
+      "url": "https://medium.com/@austinegwa64/as-a-techie-where-is-the-moat-going-forward-e1d8d16e699f",
+      "by": "Austinegwa",
+      "time": 1795957165000,
       "tags": [
+        "agentic-ai",
+        "ai",
+        "business-software"
+      ]
+    },
+    {
+      "title": "How to Ground AI Coding Agents in Versioned Documentation with Context7",
+      "url": "https://medium.com/@abhishekninja2018/how-to-ground-ai-coding-agents-in-versioned-documentation-with-context7-e99178a95ceb",
+      "by": "Abhishekninja",
+      "time": 1795957076000,
+      "tags": [
+        "python",
         "artificial-intelligence",
-        "ai-agent",
+        "llm"
+      ]
+    },
+    {
+      "title": "Rebuilding in Public: Week 1 Finished. Security, Terraform, and a Failover Test",
+      "url": "https://medium.com/@dowusubekoe/rebuilding-in-public-week-1-finished-security-terraform-and-a-failover-test-ad24522392b0",
+      "by": "Derek Owusu Bekoe",
+      "time": 1795956961000,
+      "tags": [
+        "devops",
+        "terraform",
+        "aws"
+      ]
+    },
+    {
+      "title": "Building a Resume Analyzer Using Python, Streamlit and Natural Language Processing",
+      "url": "https://medium.com/@sangamdilipreddy22/building-a-resume-analyzer-using-python-streamlit-and-natural-language-processing-faf9f2e8a260",
+      "by": "Sangamdilipreddy",
+      "time": 1795956904000,
+      "tags": [
+        "programming",
+        "streamlit",
+        "resume-analyzer"
+      ]
+    },
+    {
+      "title": "Same Cron Line, Different Schedule: 5 Ways It Changes Meaning on GitHub Actions, Kubernetes and…",
+      "url": "https://medium.com/@findutils/same-cron-line-different-schedule-5-ways-it-changes-meaning-on-github-actions-kubernetes-and-3f87da7e9848",
+      "by": "FindUtils",
+      "time": 1795956891000,
+      "tags": [
+        "github-actions",
+        "devops",
         "programming"
       ]
     },
     {
-      "title": "From Laptop to Production Understanding Kubernetes, Kind, Minikube, EKS, and Karpenter",
-      "url": "https://medium.com/@shivasingh.1dev/from-laptop-to-production-understanding-kubernetes-kind-minikube-eks-and-karpenter-eceeb78c0880",
-      "by": "shivatech",
-      "time": 1795955271000,
+      "title": "TableSpot: Sistem Monitoring Ketersediaan Kursi dan Meja Kafe Berbasis IoT Menggunakan ESP32-S3 dan…",
+      "url": "https://medium.com/@arsy1429/tablespot-sistem-monitoring-ketersediaan-kursi-dan-meja-kafe-berbasis-iot-menggunakan-esp32-s3-dan-009ad8a5a4ff",
+      "by": "Arsy",
+      "time": 1795956869000,
       "tags": [
-        "kubernetes",
-        "aws",
-        "cloud-computing"
+        "internet-of-things",
+        "esp32",
+        "tech"
       ]
     },
     {
-      "title": "In-Memory Cache vs Redis: 0.02 µs per Get, but Stale Across Instances",
-      "url": "https://martin128.medium.com/in-memory-cache-vs-redis-0-02-%C2%B5s-per-get-but-stale-across-instances-1d21bab65088",
-      "by": "Martin",
-      "time": 1795954261000,
-      "tags": [
-        "nodejs",
-        "programming",
-        "caching"
-      ]
-    },
-    {
-      "title": "I Wouldn’t Want to Discover These Gaps in My Engineering Knowledge During a $200 Million System…",
-      "url": "https://medium.com/engineering-playbook/i-wouldnt-want-to-discover-these-gaps-in-my-engineering-knowledge-during-a-200-million-system-a94550bc95e1",
-      "by": "System design & Java",
-      "time": 1795954175000,
-      "tags": [
-        "software-engineering",
-        "programming",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "The @Transactional Trap: Why Spring Boot Rollbacks Fail",
-      "url": "https://medium.com/codetodeploy/the-transactional-trap-why-spring-boot-rollbacks-fail-49c9414ee29d",
-      "by": "Sumanth",
-      "time": 1795954145000,
-      "tags": [
-        "java",
-        "database",
-        "spring-boot"
-      ]
-    },
-    {
-      "title": "The Longer I Work With Senior Engineers, the More I Question What “Senior” Actually Means",
-      "url": "https://medium.com/engineering-playbook/the-longer-i-work-with-senior-engineers-the-more-i-question-what-senior-actually-means-55d8f5d31864",
-      "by": "Engineering Unfiltered",
-      "time": 1795954010000,
-      "tags": [
-        "software-development",
-        "data-science",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "8 Python Libraries for Extracting Tables From Documents",
-      "url": "https://blog.stackademic.com/8-python-libraries-for-extracting-tables-from-documents-cb4011375ae3",
-      "by": "Abdur Rahman",
-      "time": 1795953828000,
+      "title": "You Do Not Need Category Theory to Stop an AI Agent From Deploying to Production.",
+      "url": "https://medium.com/@elias.codeforge/ai-agent-production-deployment-permissions-34d152a34138",
+      "by": "Elias Codeforge",
+      "time": 1795956781000,
       "tags": [
         "technology",
-        "python",
-        "artificial-intelligence"
+        "business",
+        "programming"
       ]
     },
     {
-      "title": "If I Had 60 Days to Get Hired as a Senior Software Engineer, This Is Exactly What I’d Do",
-      "url": "https://medium.com/lets-code-future/if-i-had-60-days-to-get-hired-as-a-senior-software-engineer-this-is-exactly-what-id-do-3c7f92a349ec",
-      "by": "Engineering Unfiltered",
-      "time": 1795953719000,
+      "title": "Measuring AI Latency and Cost — and Estimating When Work Will Finish",
+      "url": "https://medium.com/@pavel.vladimir.travnicek/ai-latency-cost-estimates-5e0c31900d87",
+      "by": "Pavel Vladimír Trávníček",
+      "time": 1795956769000,
       "tags": [
-        "software-development",
-        "java",
-        "coding"
+        "large-language-models",
+        "observability",
+        "software-engineering"
       ]
     },
     {
-      "title": "MCP Is Becoming an Agent Runtime, Not a Tool Call",
-      "url": "https://elpic.medium.com/mcp-is-becoming-an-agent-runtime-not-a-tool-call-e654d66dcf94",
-      "by": "Pablo Ifran",
-      "time": 1795953661000,
+      "title": "Raycast Stopped Waiting. How I Recover Results Without Generating Twice",
+      "url": "https://medium.com/@pavel.vladimir.travnicek/recover-ai-jobs-after-timeouts-d8a3323fb824",
+      "by": "Pavel Vladimír Trávníček",
+      "time": 1795956729000,
       "tags": [
-        "programming",
-        "developer-tools",
-        "ai"
+        "software-engineering",
+        "model-context-protocol",
+        "backend-development"
       ]
     }
   ]
