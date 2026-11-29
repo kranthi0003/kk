@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-28T13:16:24.481Z",
+  "generated": "2026-11-29T04:22:47.094Z",
   "source": "Jolpica-F1 (Ergast-compatible)",
   "sourceUrl": "https://api.jolpi.ca/ergast/f1/",
   "season": "2026",
-  "round": 21,
+  "round": 22,
   "drivers": [
     {
       "pos": 1,
