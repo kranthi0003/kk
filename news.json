@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T13:23:49.861Z",
+  "generated": "2026-11-29T14:04:19.650Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "The Most Valuable AI Skill Isn’t Prompting. It’s Knowing When to Trust the Machine.",
-      "url": "https://medium.com/@shynkhn18/the-most-valuable-ai-skill-isnt-prompting-it-s-knowing-when-to-trust-the-machine-5fe5be290244",
-      "by": "SHAYAN",
-      "time": 1795958102000,
+      "title": "Should You Build an MCP Server, Use One, or Just Use the CLI?",
+      "url": "https://firaskhalife.medium.com/should-you-build-an-mcp-server-use-one-or-just-use-the-cli-cc87983a9b8d",
+      "by": "Firas Khalife",
+      "time": 1795960724000,
       "tags": [
-        "ai",
-        "artificial-intelligence",
-        "software-engineering"
+        "claude-code",
+        "software-engineering",
+        "aws"
       ]
     },
     {
-      "title": "I Let AI Agents Run My Personal Projects. Here’s What Kept Them Honest.",
-      "url": "https://medium.com/@praveen.u/i-let-ai-agents-run-my-personal-projects-heres-what-kept-them-honest-a1ac597b5a35",
-      "by": "Praveen J U",
-      "time": 1795958072000,
+      "title": "How to review a coding agent’s plan with a second agent",
+      "url": "https://medium.com/@ahmadfiazjan/how-to-review-a-coding-agents-plan-with-a-second-agent-d9b964df38de",
+      "by": "Ahmad Fiaz",
+      "time": 1795960649000,
       "tags": [
-        "artificial-intelligence",
-        "ai-agent",
-        "claude-code"
+        "ai-coding",
+        "software-engineering",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Computational Complexity for Dummies — Episode 1",
-      "url": "https://medium.com/@chris.ahrweiler/computational-complexity-for-dummies-episode-1-bd34fd005bd4",
-      "by": "Chris Ahrweiler",
-      "time": 1795957917000,
-      "tags": [
-        "education",
-        "algorithms",
-        "computer-science"
-      ]
-    },
-    {
-      "title": "Entry Level Developer Jobs Dropped 20 Percent and AI Is Only Half the Reason.",
-      "url": "https://medium.com/codetodeploy/entry-level-developer-jobs-dropped-20-percent-and-ai-is-only-half-the-reason-d4a2bc8f64c3",
-      "by": "Sohail Saifi",
-      "time": 1795957850000,
+      "title": "The Real ROI of AI in Software Testing: Beyond Time Saved",
+      "url": "https://medium.com/@rajeshkumar1980/the-real-roi-of-ai-in-software-testing-beyond-time-saved-6e4326e62622",
+      "by": "Rajeshkumar Rajaseakaran Nair",
+      "time": 1795960176000,
       "tags": [
         "software-engineering",
-        "programming",
-        "future-of-work"
+        "software-testing",
+        "quality-assurance"
       ]
     },
     {
-      "title": "I Ran a 145B Model on My Laptop and It Kept Pace With the Cloud.",
-      "url": "https://medium.com/codetodeploy/i-ran-a-145b-model-on-my-laptop-and-it-kept-pace-with-the-cloud-e0bd2c67dba6",
-      "by": "Coders Stop",
-      "time": 1795957653000,
+      "title": "Sunucudan Git’e: Asimetrik Şifreleme Geliştirme Süreçlerini Nasıl Güvenceye Alıyor?",
+      "url": "https://medium.com/@kdairutt/sunucudan-gite-asimetrik-%C5%9Fifreleme-geli%C5%9Ftirme-s%C3%BCre%C3%A7lerini-nas%C4%B1l-g%C3%BCvenceye-al%C4%B1yor-09a7151f9717",
+      "by": "kdairutt",
+      "time": 1795960133000,
       "tags": [
-        "large-language-models",
-        "deep-learning",
-        "programming"
+        "software-development",
+        "github",
+        "ssh"
       ]
     },
     {
-      "title": "MCP or a Plain API Call: Do You Need It?",
-      "url": "https://medium.com/@sanookai55/mcp-or-a-plain-api-call-do-you-need-it-040cfcfea1fb",
-      "by": "Sanook Ai",
-      "time": 1795957262000,
-      "tags": [
-        "artificial-intelligence",
-        "programming",
-        "large-language-models"
-      ]
-    },
-    {
-      "title": "Google Will Make AI Agents Use MCP by Feb 1: 10 Stories Engineers Need This Week",
-      "url": "https://medium.com/@jashambaliya1/google-will-make-ai-agents-use-mcp-by-feb-1-10-stories-engineers-need-this-week-cf3166ba2f3c",
-      "by": "Jash Ambaliya",
-      "time": 1795957261000,
+      "title": "Why your ffmpeg -c copy cut is longer (or shorter) than you asked for",
+      "url": "https://medium.com/@Jason-Fritz/why-your-ffmpeg-c-copy-cut-is-longer-or-shorter-than-you-asked-for-044492916a98",
+      "by": "Jason F",
+      "time": 1795960070000,
       "tags": [
         "programming",
-        "artificial-intelligence",
-        "cybersecurity"
+        "video-editing",
+        "ffmpeg"
       ]
     },
     {
-      "title": "Inference Spending Passed Training This Year Part 4",
-      "url": "https://medium.com/@han.heloir/inference-spending-passed-training-this-year-part-4-a9ca55f57af1",
-      "by": "Han HELOIR YAN, Ph.D. ☕️",
-      "time": 1795957206000,
+      "title": "The Never-Ending Conflict Between Creators and Preservers",
+      "url": "https://mirihana.medium.com/the-never-ending-conflict-between-creators-and-preservers-b9768d401715",
+      "by": "Ravindu Mirihana",
+      "time": 1795959844000,
+      "tags": [
+        "google",
+        "sre",
+        "devops"
+      ]
+    },
+    {
+      "title": "Docker Containers vs. Docker Sandboxes: Why AI Needs a New Layer of Isolation",
+      "url": "https://devcookies.medium.com/docker-containers-vs-docker-sandboxes-why-ai-needs-a-new-layer-of-isolation-29403a525c65",
+      "by": "Dev Cookies",
+      "time": 1795959786000,
+      "tags": [
+        "kubernetes",
+        "ai",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "No Chunking, No Vectors, No Retrieval — Just MeMo To Get Higher Accuracy",
+      "url": "https://medium.com/@GaoDalie_AI/no-chunking-no-vectors-no-retrieval-just-memo-to-get-higher-accuracy-fc696ee23ce1",
+      "by": "Gao Dalie (高達烈)",
+      "time": 1795959661000,
       "tags": [
         "artificial-intelligence",
         "technology",
-        "money"
+        "machine-learning"
       ]
     },
     {
-      "title": "As a techie , Where is your moat going forward.",
-      "url": "https://medium.com/@austinegwa64/as-a-techie-where-is-the-moat-going-forward-e1d8d16e699f",
-      "by": "Austinegwa",
-      "time": 1795957165000,
+      "title": "GitHub Tells You When You’re Being Attacked. Almost Nobody Is Listening.",
+      "url": "https://medium.com/@saidulbadhon/github-tells-you-when-youre-being-attacked-almost-nobody-is-listening-a92f846d60c6",
+      "by": "Saidul Badhon",
+      "time": 1795959658000,
       "tags": [
-        "agentic-ai",
-        "ai",
-        "business-software"
+        "cybersecurity",
+        "software-development",
+        "security"
       ]
     },
     {
-      "title": "How to Ground AI Coding Agents in Versioned Documentation with Context7",
-      "url": "https://medium.com/@abhishekninja2018/how-to-ground-ai-coding-agents-in-versioned-documentation-with-context7-e99178a95ceb",
-      "by": "Abhishekninja",
-      "time": 1795957076000,
+      "title": "My Web Development Internship Experience at Oasis Infobyte | AICTE OIB-SIP November 2026",
+      "url": "https://medium.com/@tanujtambe267/my-web-development-internship-experience-at-oasis-infobyte-aicte-oib-sip-november-2026-f6d9f3678ccb",
+      "by": "Tanuj Tambe",
+      "time": 1795959489000,
       "tags": [
-        "python",
-        "artificial-intelligence",
-        "llm"
+        "software-development",
+        "programming",
+        "coding"
       ]
     }
   ]
