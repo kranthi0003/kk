@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T14:04:21.935Z",
+  "generated": "2026-11-30T04:24:50.825Z",
   "source": "Jolpica-F1 (Ergast-compatible)",
   "sourceUrl": "https://api.jolpi.ca/ergast/f1/",
   "season": "2026",
@@ -7,8 +7,8 @@
   "drivers": [
     {
       "pos": 1,
-      "points": 402,
-      "wins": 9,
+      "points": 427,
+      "wins": 10,
       "code": "ANT",
       "number": 12,
       "first": "Andrea Kimi",
@@ -19,7 +19,7 @@
     },
     {
       "pos": 2,
-      "points": 304,
+      "points": 316,
       "wins": 4,
       "code": "VER",
       "number": 3,
@@ -31,19 +31,7 @@
     },
     {
       "pos": 3,
-      "points": 267,
-      "wins": 1,
-      "code": "HAM",
-      "number": 44,
-      "first": "Lewis",
-      "last": "Hamilton",
-      "nationality": "British",
-      "team": "Ferrari",
-      "teamId": "ferrari"
-    },
-    {
-      "pos": 4,
-      "points": 264,
+      "points": 282,
       "wins": 3,
       "code": "RUS",
       "number": 63,
@@ -54,8 +42,20 @@
       "teamId": "mercedes"
     },
     {
+      "pos": 4,
+      "points": 275,
+      "wins": 1,
+      "code": "HAM",
+      "number": 44,
+      "first": "Lewis",
+      "last": "Hamilton",
+      "nationality": "British",
+      "team": "Ferrari",
+      "teamId": "ferrari"
+    },
+    {
       "pos": 5,
-      "points": 264,
+      "points": 274,
       "wins": 3,
       "code": "NOR",
       "number": 1,
@@ -67,7 +67,7 @@
     },
     {
       "pos": 6,
-      "points": 250,
+      "points": 256,
       "wins": 1,
       "code": "LEC",
       "number": 16,
@@ -79,7 +79,7 @@
     },
     {
       "pos": 7,
-      "points": 167,
+      "points": 182,
       "wins": 0,
       "code": "PIA",
       "number": 81,
@@ -91,7 +91,7 @@
     },
     {
       "pos": 8,
-      "points": 122,
+      "points": 126,
       "wins": 0,
       "code": "HAD",
       "number": 6,
@@ -103,7 +103,7 @@
     },
     {
       "pos": 9,
-      "points": 89,
+      "points": 91,
       "wins": 0,
       "code": "LAW",
       "number": 30,
@@ -163,7 +163,7 @@
     },
     {
       "pos": 14,
-      "points": 14,
+      "points": 15,
       "wins": 0,
       "code": "BOR",
       "number": 5,
@@ -309,15 +309,15 @@
   "constructors": [
     {
       "pos": 1,
-      "points": 666,
-      "wins": 12,
+      "points": 709,
+      "wins": 13,
       "name": "Mercedes",
       "teamId": "mercedes",
       "nationality": "German"
     },
     {
       "pos": 2,
-      "points": 517,
+      "points": 531,
       "wins": 2,
       "name": "Ferrari",
       "teamId": "ferrari",
@@ -325,7 +325,7 @@
     },
     {
       "pos": 3,
-      "points": 440,
+      "points": 456,
       "wins": 4,
       "name": "Red Bull",
       "teamId": "red_bull",
@@ -333,7 +333,7 @@
     },
     {
       "pos": 4,
-      "points": 431,
+      "points": 456,
       "wins": 3,
       "name": "McLaren",
       "teamId": "mclaren",
@@ -341,7 +341,7 @@
     },
     {
       "pos": 5,
-      "points": 114,
+      "points": 116,
       "wins": 0,
       "name": "RB F1 Team",
       "teamId": "rb",
@@ -365,7 +365,7 @@
     },
     {
       "pos": 8,
-      "points": 28,
+      "points": 29,
       "wins": 0,
       "name": "Audi",
       "teamId": "audi",
@@ -860,7 +860,12 @@
       "lng": 51.4542,
       "start": "2026-11-29T16:00:00Z",
       "date": "2026-11-29",
-      "winner": null,
+      "winner": {
+        "last": "Antonelli",
+        "code": "ANT",
+        "team": "Mercedes",
+        "teamId": "mercedes"
+      },
       "pole": null
     },
     {
@@ -878,30 +883,30 @@
     }
   ],
   "lastRace": {
-    "round": 21,
-    "name": "Las Vegas Grand Prix",
-    "circuit": "Las Vegas Strip Street Circuit",
-    "country": "USA",
-    "date": "2026-11-22",
+    "round": 22,
+    "name": "Qatar Grand Prix",
+    "circuit": "Lusail International Circuit",
+    "country": "Qatar",
+    "date": "2026-11-29",
     "podium": [
       {
         "pos": 1,
-        "first": "Max",
-        "last": "Verstappen",
-        "code": "VER",
-        "team": "Red Bull",
-        "teamId": "red_bull",
-        "time": "1:27:39.624",
+        "first": "Andrea Kimi",
+        "last": "Antonelli",
+        "code": "ANT",
+        "team": "Mercedes",
+        "teamId": "mercedes",
+        "time": "1:23:58.209",
         "points": 25
       },
       {
         "pos": 2,
-        "first": "Lando",
-        "last": "Norris",
-        "code": "NOR",
-        "team": "McLaren",
-        "teamId": "mclaren",
-        "time": "+0.639",
+        "first": "George",
+        "last": "Russell",
+        "code": "RUS",
+        "team": "Mercedes",
+        "teamId": "mercedes",
+        "time": "+31.476",
         "points": 18
       },
       {
@@ -911,13 +916,13 @@
         "code": "PIA",
         "team": "McLaren",
         "teamId": "mclaren",
-        "time": "+1.529",
+        "time": "+33.017",
         "points": 15
       }
     ],
     "fastestLap": {
-      "time": "1:35.591",
-      "driver": "Lawson"
+      "time": "1:25.407",
+      "driver": "Antonelli"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T14:04:19.650Z",
+  "generated": "2026-11-30T04:24:48.213Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,111 @@
   ],
   "medium": [
     {
-      "title": "Should You Build an MCP Server, Use One, or Just Use the CLI?",
-      "url": "https://firaskhalife.medium.com/should-you-build-an-mcp-server-use-one-or-just-use-the-cli-cc87983a9b8d",
-      "by": "Firas Khalife",
-      "time": 1795960724000,
+      "title": "On Synthetic LSM Ingest, Leveled Wrote 8.29x the User Bytes. Size-Tiered Wrote 3.74x.",
+      "url": "https://chen0625tung.medium.com/on-synthetic-lsm-ingest-leveled-wrote-8-29x-the-user-bytes-size-tiered-wrote-3-74x-71f167456b94",
+      "by": "Kevin Tung",
+      "time": 1796012340000,
       "tags": [
-        "claude-code",
-        "software-engineering",
-        "aws"
+        "lsm",
+        "database",
+        "software-engineering"
       ]
     },
     {
-      "title": "How to review a coding agent’s plan with a second agent",
-      "url": "https://medium.com/@ahmadfiazjan/how-to-review-a-coding-agents-plan-with-a-second-agent-d9b964df38de",
-      "by": "Ahmad Fiaz",
-      "time": 1795960649000,
+      "title": "Java HashMap Internals: What Really Happens When Two Keys Have the Same Hash?",
+      "url": "https://medium.com/@kaurharjeet122/java-hashmap-internals-what-really-happens-when-two-keys-have-the-same-hash-c38ae20638d6",
+      "by": "Java Interview",
+      "time": 1796012336000,
       "tags": [
-        "ai-coding",
-        "software-engineering",
-        "artificial-intelligence"
+        "java",
+        "technology",
+        "java-interview"
       ]
     },
     {
-      "title": "The Real ROI of AI in Software Testing: Beyond Time Saved",
-      "url": "https://medium.com/@rajeshkumar1980/the-real-roi-of-ai-in-software-testing-beyond-time-saved-6e4326e62622",
-      "by": "Rajeshkumar Rajaseakaran Nair",
-      "time": 1795960176000,
+      "title": "Elon Musk and Sam Altman Are Heading Towards Another Courtroom Battle",
+      "url": "https://ankitmohanta.medium.com/elon-musk-and-sam-altman-are-heading-towards-another-courtroom-battle-d032aba17ecf",
+      "by": "ANKIT MOHANTA",
+      "time": 1796012233000,
       "tags": [
-        "software-engineering",
-        "software-testing",
-        "quality-assurance"
+        "artificial-intelligence",
+        "ai",
+        "elon-musk"
       ]
     },
     {
-      "title": "Sunucudan Git’e: Asimetrik Şifreleme Geliştirme Süreçlerini Nasıl Güvenceye Alıyor?",
-      "url": "https://medium.com/@kdairutt/sunucudan-gite-asimetrik-%C5%9Fifreleme-geli%C5%9Ftirme-s%C3%BCre%C3%A7lerini-nas%C4%B1l-g%C3%BCvenceye-al%C4%B1yor-09a7151f9717",
-      "by": "kdairutt",
-      "time": 1795960133000,
+      "title": "I Deleted Every .onAppear That Fetched Data. Here’s What Changed.",
+      "url": "https://medium.com/cross-commit/i-deleted-every-onappear-that-fetched-data-heres-what-changed-c5c44c349236",
+      "by": "Agus Adi Pranata",
+      "time": 1796011925000,
       "tags": [
+        "software-engineering",
         "software-development",
-        "github",
-        "ssh"
+        "ios-development"
       ]
     },
     {
-      "title": "Why your ffmpeg -c copy cut is longer (or shorter) than you asked for",
-      "url": "https://medium.com/@Jason-Fritz/why-your-ffmpeg-c-copy-cut-is-longer-or-shorter-than-you-asked-for-044492916a98",
-      "by": "Jason F",
-      "time": 1795960070000,
+      "title": "DevOps Course in Kerala: Build a Successful Career in Cloud and Automation",
+      "url": "https://medium.com/@devika.a1624/devops-course-in-kerala-build-a-successful-career-in-cloud-and-automation-d6ed90d21a8e",
+      "by": "Devika A",
+      "time": 1796011865000,
       "tags": [
-        "programming",
-        "video-editing",
-        "ffmpeg"
-      ]
-    },
-    {
-      "title": "The Never-Ending Conflict Between Creators and Preservers",
-      "url": "https://mirihana.medium.com/the-never-ending-conflict-between-creators-and-preservers-b9768d401715",
-      "by": "Ravindu Mirihana",
-      "time": 1795959844000,
-      "tags": [
-        "google",
-        "sre",
         "devops"
       ]
     },
     {
-      "title": "Docker Containers vs. Docker Sandboxes: Why AI Needs a New Layer of Isolation",
-      "url": "https://devcookies.medium.com/docker-containers-vs-docker-sandboxes-why-ai-needs-a-new-layer-of-isolation-29403a525c65",
-      "by": "Dev Cookies",
-      "time": 1795959786000,
+      "title": "12 GitHub Actions Workflow Mistakes Behind Supply-Chain Attacks, Each Fixed and Checked With zizmor",
+      "url": "https://medium.com/@devadiga.navya/12-github-actions-workflow-mistakes-behind-supply-chain-attacks-each-fixed-and-checked-with-zizmor-5fc9bab80226",
+      "by": "Navya Devadiga",
+      "time": 1796011694000,
       "tags": [
-        "kubernetes",
-        "ai",
-        "artificial-intelligence"
+        "devops",
+        "software-engineering",
+        "cybersecurity"
       ]
     },
     {
-      "title": "No Chunking, No Vectors, No Retrieval — Just MeMo To Get Higher Accuracy",
-      "url": "https://medium.com/@GaoDalie_AI/no-chunking-no-vectors-no-retrieval-just-memo-to-get-higher-accuracy-fc696ee23ce1",
-      "by": "Gao Dalie (高達烈)",
-      "time": 1795959661000,
+      "title": "Ai Is Just As Illogical and Pathological As It’s Programmers",
+      "url": "https://medium.com/@11theyefire/ai-is-just-as-illogical-and-pathological-as-its-programmers-d65dfdb6a3cf",
+      "by": "Danielle Diew",
+      "time": 1796011385000,
       "tags": [
-        "artificial-intelligence",
-        "technology",
-        "machine-learning"
-      ]
-    },
-    {
-      "title": "GitHub Tells You When You’re Being Attacked. Almost Nobody Is Listening.",
-      "url": "https://medium.com/@saidulbadhon/github-tells-you-when-youre-being-attacked-almost-nobody-is-listening-a92f846d60c6",
-      "by": "Saidul Badhon",
-      "time": 1795959658000,
-      "tags": [
-        "cybersecurity",
-        "software-development",
-        "security"
-      ]
-    },
-    {
-      "title": "My Web Development Internship Experience at Oasis Infobyte | AICTE OIB-SIP November 2026",
-      "url": "https://medium.com/@tanujtambe267/my-web-development-internship-experience-at-oasis-infobyte-aicte-oib-sip-november-2026-f6d9f3678ccb",
-      "by": "Tanuj Tambe",
-      "time": 1795959489000,
-      "tags": [
-        "software-development",
         "programming",
-        "coding"
+        "artificial-intelligence",
+        "technology"
+      ]
+    },
+    {
+      "title": "React Props vs State: Understanding How Components Manage Data",
+      "url": "https://medium.com/@samarthbhosale/react-props-vs-state-understanding-how-components-manage-data-be6989cba834",
+      "by": "Samarth Bhosale",
+      "time": 1796011316000,
+      "tags": [
+        "programming",
+        "frontend-development",
+        "web-development"
+      ]
+    },
+    {
+      "title": "Claude Code MCP: Run /context Before Removing Tools",
+      "url": "https://halilozel1903.medium.com/claude-code-mcp-run-context-before-removing-tools-8ece3320c3b8",
+      "by": "Halil Özel",
+      "time": 1796011261000,
+      "tags": [
+        "ai-agent",
+        "artificial-intelligence",
+        "programming"
+      ]
+    },
+    {
+      "title": "Jis Din Main Haar Gaya, Usi Din Jeet Gaya",
+      "url": "https://medium.com/@ghulamfaridjamali38/jis-din-main-haar-gaya-usi-din-jeet-gaya-3749d4486c89",
+      "by": "Rafique Ahmed",
+      "time": 1796010967000,
+      "tags": [
+        "programming",
+        "writing",
+        "technology"
       ]
     }
   ]
