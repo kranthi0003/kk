@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T04:29:14.785Z",
+  "generated": "2026-12-02T04:29:18.402Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "I Get Paid to Read “Kindly Please Check” in Three Paragraphs",
-      "url": "https://medium.com/@a24805395/i-get-paid-to-read-kindly-please-check-in-three-paragraphs-9457087981bb",
-      "by": "Cecin",
-      "time": 1796098777000,
+      "title": "Stateful vs. Stateless: What’s the Difference?",
+      "url": "https://medium.com/@technie_learner/stateful-vs-stateless-whats-the-difference-7633fb3985bd",
+      "by": "MA",
+      "time": 1796185524000,
       "tags": [
-        "cloud-engineering",
+        "devops",
+        "tech",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Quantum Error Correction is Now a Classical Systems Problem: What can you do about it",
+      "url": "https://medium.com/@glanzz/quantum-error-correction-is-now-a-classical-systems-problem-what-can-you-do-about-it-02a96b844ba0",
+      "by": "Glanzz",
+      "time": 1796185475000,
+      "tags": [
+        "quantum-computing",
         "software-engineering",
-        "careers"
+        "vibe-coding"
       ]
     },
     {
-      "title": "The Profession That Automated Itself",
-      "url": "https://medium.com/@romit.chatterjee/the-profession-that-automated-itself-b73accd66bfb",
-      "by": "Romit Chatterjee",
-      "time": 1796098561000,
+      "title": "How Quants Cut Factor Dimensions With Karl Pearson’s 1901 PCA, and the Naming Error",
+      "url": "https://medium.com/@navnoorbawa/how-quants-cut-factor-dimensions-with-karl-pearsons-1901-pca-and-the-naming-error-7e8f94300bb1",
+      "by": "Navnoor Bawa",
+      "time": 1796185316000,
       "tags": [
-        "software-engineering",
-        "artificial-intelligence",
-        "future-of-work"
-      ]
-    },
-    {
-      "title": "9 Important Java Full Stack Interview Questions",
-      "url": "https://medium.com/@pardeepgill82/9-important-java-full-stack-interview-questions-6ccb38f04fc8",
-      "by": "Interview Playbook",
-      "time": 1796098482000,
-      "tags": [
-        "interview",
-        "java",
-        "interview-questions"
-      ]
-    },
-    {
-      "title": "USB 1.1 Sniffing on a $1 Chip: Two Wires, 125 MHz",
-      "url": "https://medium.com/@ictdlilgent77/usb-1-1-sniffing-on-a-1-chip-two-wires-125-mhz-651c397273cf",
-      "by": "DiligentTECH ⚔️",
-      "time": 1796098004000,
-      "tags": [
-        "machine-learning",
-        "startup",
+        "mathematics",
+        "programming",
         "data-science"
       ]
     },
     {
-      "title": "What Is Agentic AI? How AI Agents Work, With Examples | Infyni",
-      "url": "https://marketing-37230.medium.com/what-is-agentic-ai-how-ai-agents-work-with-examples-infyni-d74d6bc8364d",
-      "by": "Infyni",
-      "time": 1796097976000,
+      "title": "Text to Binary, Explained with Examples",
+      "url": "https://medium.com/@contact_24656/text-to-binary-explained-with-examples-d0353ccae4e6",
+      "by": "VexubAI",
+      "time": 1796184950000,
       "tags": [
-        "technology",
-        "machine-learning",
-        "ai-agent"
+        "beginner",
+        "binary",
+        "utf-8"
       ]
     },
     {
-      "title": "I Built an AI Agent That Diagnoses CI/CD Pipeline Failures Automatically",
-      "url": "https://medium.com/@urvish408/i-built-an-ai-agent-that-diagnoses-ci-cd-pipeline-failures-automatically-f6b5fb96d277",
-      "by": "Urvish Jaiswal",
-      "time": 1796097956000,
+      "title": "10 Java Interview Coding Questions Every Developer With 3–5 Years of Experience Should Be Able to…",
+      "url": "https://medium.com/@pardeepgill82/10-java-interview-coding-questions-every-developer-with-3-5-years-of-experience-should-be-able-to-0b88cfeb092f",
+      "by": "Interview Playbook",
+      "time": 1796184835000,
       "tags": [
-        "gitlab",
-        "automation",
-        "ci-cd-pipeline"
+        "java",
+        "programming",
+        "coding"
       ]
     },
     {
-      "title": "ภาษาไทย\nเมื่อของเสียไม่ใช่จุดจบ: การดึง \"คาร์บอน\" และ \"ความร้อน\"…",
-      "url": "https://umarinzy1512531.medium.com/%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%83%E0%B8%8A%E0%B9%88%E0%B8%88%E0%B8%B8%E0%B8%94%E0%B8%88%E0%B8%9A-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B8%B6%E0%B8%87-%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%AD%E0%B8%99-%E0%B9%81%E0%B8%A5%E0%B8%B0-%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%99-c2fa2d633731",
-      "by": "Umarin Kingkaew",
-      "time": 1796097914000,
+      "title": "Why AI Agents Use Stale Data: RAG and Data Freshness",
+      "url": "https://medium.com/@marketing.angelbotai/ai-agent-stale-data-data-freshness-f04eedbfd705",
+      "by": "AngelBot AI",
+      "time": 1796184702000,
       "tags": [
-        "money",
-        "self-improvement",
-        "health"
+        "software-engineering",
+        "ai-agents-in-action",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "What a coding agent should have to prove",
-      "url": "https://medium.com/@scottzeitner/what-a-coding-agent-should-have-to-prove-c539657930cd",
-      "by": "Scott Zeitner",
-      "time": 1796097741000,
+      "title": "I will be your best youtube video SEO expert and channel manager",
+      "url": "https://globalgrowthagency.medium.com/i-will-be-your-best-youtube-video-seo-expert-and-channel-manager-e36bc4118e30",
+      "by": "Global Growth Agency",
+      "time": 1796184697000,
       "tags": [
-        "programming-languages",
-        "formal-verification",
-        "software-testing"
+        "seo",
+        "programming",
+        "youtube"
       ]
     },
     {
-      "title": "Price per Token Is the Wrong Number: Measure Your Coding Agent by Cost per Finished Task",
-      "url": "https://medium.com/@airllm_ai/price-per-token-is-the-wrong-number-measure-your-coding-agent-by-cost-per-finished-task-8fdf26baabdb",
-      "by": "AirLLM",
-      "time": 1796097504000,
+      "title": "I Fed ty 1.0 a Tiny Bookshelf App Full of Bugs. Here’s What It Caught.",
+      "url": "https://sahilkhaire.medium.com/i-fed-ty-1-0-a-tiny-bookshelf-app-full-of-bugs-heres-what-it-caught-e47f787dc4a9",
+      "by": "Sahil Khaire",
+      "time": 1796184389000,
       "tags": [
         "developer-tools",
-        "ai-coding",
-        "cost-optimization"
+        "static-analysis",
+        "programming"
       ]
     },
     {
-      "title": "LeanREA vs. REA: How Much Does One Metadata Read Cost?",
-      "url": "https://medium.com/@batuhanayrba/leanrea-vs-rea-how-much-does-one-metadata-read-cost-4617364c7d64",
-      "by": "Batuhan Ayrıbaş",
-      "time": 1796097406000,
+      "title": "How Busy IT Professionals Can Stay Fit Without Changing Their Entire Lifestyle",
+      "url": "https://medium.com/@it.vanakkamcoach/how-busy-it-professionals-can-stay-fit-without-changing-their-entire-lifestyle-ce5ca2642eb7",
+      "by": "Sathya seelan - Vanakkam Coach",
+      "time": 1796184194000,
       "tags": [
-        "command-line",
-        "benchmarking",
-        "reverse-engineering"
+        "fitness",
+        "information-technology",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "25 JavaScript Questions That Separate Junior and Senior Developers",
+      "url": "https://uiround.medium.com/25-javascript-questions-that-separate-junior-and-senior-developers-a410f3b36a66",
+      "by": "UIRound",
+      "time": 1796184138000,
+      "tags": [
+        "web-development",
+        "interview",
+        "frontend-development"
       ]
     }
   ]
