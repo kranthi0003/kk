@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T04:29:20.717Z",
+  "generated": "2026-12-02T08:50:48.205Z",
   "source": "Jolpica-F1 (Ergast-compatible)",
   "sourceUrl": "https://api.jolpi.ca/ergast/f1/",
   "season": "2026",
@@ -882,5 +882,47 @@
       "pole": null
     }
   ],
-  "lastRace": null
+  "lastRace": {
+    "round": 22,
+    "name": "Qatar Grand Prix",
+    "circuit": "Lusail International Circuit",
+    "country": "Qatar",
+    "date": "2026-11-29",
+    "podium": [
+      {
+        "pos": 1,
+        "first": "Andrea Kimi",
+        "last": "Antonelli",
+        "code": "ANT",
+        "team": "Mercedes",
+        "teamId": "mercedes",
+        "time": "1:23:58.209",
+        "points": 25
+      },
+      {
+        "pos": 2,
+        "first": "George",
+        "last": "Russell",
+        "code": "RUS",
+        "team": "Mercedes",
+        "teamId": "mercedes",
+        "time": "+31.476",
+        "points": 18
+      },
+      {
+        "pos": 3,
+        "first": "Oscar",
+        "last": "Piastri",
+        "code": "PIA",
+        "team": "McLaren",
+        "teamId": "mclaren",
+        "time": "+33.017",
+        "points": 15
+      }
+    ],
+    "fastestLap": {
+      "time": "1:25.407",
+      "driver": "Antonelli"
+    }
+  }
 }
