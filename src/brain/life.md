@@ -1,8 +1,8 @@
 ## The Lock-In
-tags: fitness, gym, workout, diet, transformation, discipline, health, body, dumbbells, meals, food, eat
+tags: fitness, gym, workout, diet, transformation, discipline, health, body, dumbbells, meals, food, eat, tennis, cardio
 ask: What's the Lock-In?
 link: https://kranthikiran.com/#/routine
-I'm on Lock-In 2027, which runs from 30 November 2026: home workouts, a calorie deficit and daily discipline. The goal is to get into the leanest, sharpest shape of my life. Each week is four dumbbell days at home (two upper, two lower) with 10 to 15 minute walks, two recovery days and one full rest day. Meals are four a day at 1,700 to 1,800 kcal, high in protein: a carrot, beetroot, cucumber and amla juice with ginger and lemon, then eggs with oats or bread for breakfast, chicken (sardines or mackerel on Saturday) with rice, dal and vegetables for lunch, a protein shake with roasted chana or egg whites and fruit as an evening snack, and tofu, soya chunks or chicken with two rotis, curd and vegetables for dinner.
+I'm on Lock-In 2027, which runs from 30 November 2026: F1-inspired athletic training, a calorie deficit and daily discipline. The goal is a lean, athletic physique with strength, endurance and healthy skin, not just a lower number on the scale. Each week has three dumbbell strength days (Monday, Wednesday and Friday), Zone 2 cardio and mobility on Tuesday, easy recovery on Thursday, cycling, reaction drills and tennis on Saturday, and rest on Sunday. I eat the same four meals every day, about 1,800 kcal with 135 to 145 g of protein: oats with Greek yogurt, chia and half a banana at 8, chicken breast with rice, vegetables and curd at 1, a whey shake with guava at 4:30, and eggs, fish, a roti, leafy greens and almonds at 7:30.
 
 ## What I do outside work
 tags: hobbies, fun, weekend, free time, trek, hike, games, valorant, gaming

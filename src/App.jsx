@@ -244,7 +244,7 @@ function AppPages({ route, intro }) {
     )
   }
 
-  // The routine page (home workout, diet and weekly shopping), from the
+  // The routine page (workout, diet and weekly shopping), from the
   // navbar's Lock-In button. Old #/transformation links land here too.
   if (/^#\/(routine|transformation)\b/i.test(route)) {
     return (
