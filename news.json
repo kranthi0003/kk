@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T08:50:45.748Z",
+  "generated": "2026-12-02T10:27:13.454Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,111 @@
   ],
   "medium": [
     {
-      "title": "Passing the Canonical Academy SysAdmin track",
-      "url": "https://medium.com/@oyeniyi.iseoluwa/passing-the-canonical-academy-sysadmin-track-9a5ab14bd051",
-      "by": "Oyeniyi Iseoluwa",
-      "time": 1796201085000,
+      "title": "What Building on Xcode Taught Me About the iOS Ecosystem as a 14-Year-Old",
+      "url": "https://medium.com/@darshjain40762/what-building-on-xcode-taught-me-about-the-ios-ecosystem-as-a-14-year-old-475efe704abf",
+      "by": "Darsh Jain",
+      "time": 1796206720000,
       "tags": [
-        "sysadmin",
-        "ubuntu",
-        "devops"
+        "ipad",
+        "game-development",
+        "ios"
       ]
     },
     {
-      "title": "Packages and Imports: Where the Compiler Stops Looking",
-      "url": "https://medium.com/@pakoujuste2019/packages-and-imports-where-the-compiler-stops-looking-78dd90875364",
-      "by": "PAKOU Juste",
-      "time": 1796200644000,
+      "title": "Best C++ Institute in Laxmi Nagar — Learn C++ Programming with Practical Training",
+      "url": "https://medium.com/@seokhushi30/best-c-institute-in-laxmi-nagar-learn-c-programming-with-practical-training-e0dc93b5edaa",
+      "by": "khushi seo",
+      "time": 1796206718000,
       "tags": [
-        "java",
+        "programming"
+      ]
+    },
+    {
+      "title": "Git Is Facing a New Challenger. Should Developers Worry?",
+      "url": "https://medium.com/skillstuff/git-is-facing-a-new-challenger-should-developers-worry-20508345e486",
+      "by": "TechByRahmat",
+      "time": 1796206508000,
+      "tags": [
         "programming",
-        "oracle"
+        "technology",
+        "github"
       ]
     },
     {
-      "title": "I Read 100 Code Reviews. The Same 5 Mistakes Kept Showing Up",
-      "url": "https://medium.com/@zaydislam25/i-read-100-code-reviews-the-same-5-mistakes-kept-showing-up-fc8a65990af5",
-      "by": "Zayd Islam",
-      "time": 1796200631000,
+      "title": "How to Test a Software Idea by Doing the Job by Hand First",
+      "url": "https://medium.com/@tlotlisotsilane545/how-to-test-a-software-idea-by-doing-the-job-by-hand-first-07a04ddf6661",
+      "by": "Launchpad",
+      "time": 1796206424000,
+      "tags": [
+        "startup",
+        "programming",
+        "software-development"
+      ]
+    },
+    {
+      "title": "Hash Maps, Explained With a Coat Check That Never Searches the Rack",
+      "url": "https://javascript.plainenglish.io/hash-maps-explained-with-a-coat-check-that-never-searches-the-rack-22678f5d4daa",
+      "by": "Ferid Brković",
+      "time": 1796206320000,
+      "tags": [
+        "web-development",
+        "programming",
+        "data-structures"
+      ]
+    },
+    {
+      "title": "Poco X8 Pro (Klee) Bootloader Unlocked using Mi Community permitted Mi Account to wait 72h & Rooted…",
+      "url": "https://medium.com/@xiaomi.shakib/poco-x8-pro-klee-bootloader-unlocked-using-mi-community-permitted-mi-account-to-wait-72h-rooted-315d676b425b",
+      "by": "Shakibul Islam Shakib",
+      "time": 1796206202000,
+      "tags": [
+        "tech",
+        "android",
+        "xiaomi"
+      ]
+    },
+    {
+      "title": "A Better Interview Question for Platform Engineers",
+      "url": "https://valentevidal.medium.com/a-better-interview-question-for-platform-engineers-9bb9ef808e74",
+      "by": "Valente Vidal",
+      "time": 1796206156000,
+      "tags": [
+        "artificial-intelligence",
+        "hiring",
+        "interview"
+      ]
+    },
+    {
+      "title": "Google L5 vs L6 Interview: You Are Graded by People Who Never Met You",
+      "url": "https://medium.com/engineering-playbook/google-l5-vs-l6-interview-you-are-graded-by-people-who-never-met-you-280ac7823272",
+      "by": "Staff Engineer Mindset",
+      "time": 1796206149000,
       "tags": [
         "software-development",
-        "software-engineering",
-        "python"
+        "programming",
+        "coding"
       ]
     },
     {
-      "title": "The future of software engineering: India side of the story",
-      "url": "https://medium.com/@ameyagholap/the-future-of-software-engineering-india-side-of-the-story-b89379ec1024",
-      "by": "Ameya Gholap",
-      "time": 1796200526000,
+      "title": "Apple Software Engineer Interview: Why Generic FAANG Prep Misses the Point",
+      "url": "https://medium.com/engineering-playbook/apple-software-engineer-interview-why-generic-faang-prep-misses-the-point-36ab16280dec",
+      "by": "System design & Java",
+      "time": 1796205989000,
       "tags": [
-        "software-engineering",
-        "ai",
-        "ai-agent"
-      ]
-    },
-    {
-      "title": "GraphRAG-rs : 34 of 34 Answers Right With a Local 9B",
-      "url": "https://autognosi.medium.com/graphrag-rs-34-of-34-answers-right-with-a-local-9b-80976bde027b",
-      "by": "Carlo C.",
-      "time": 1796200402000,
-      "tags": [
-        "graphrag",
-        "rust-programming",
+        "python",
+        "software-architecture",
         "software-engineering"
       ]
     },
     {
-      "title": "A cheap AI model nearly matched the expensive one at under a quarter of the cost.",
-      "url": "https://medium.com/@aditimishra_541/a-cheap-ai-model-nearly-matched-the-expensive-one-at-under-a-quarter-of-the-cost-f1c8f128a215",
-      "by": "Aditi Mishra",
-      "time": 1796200381000,
+      "title": "NuGet Just Changed How Packages Can Be Published. Here’s Why Your CI/CD Pipeline Should Care.",
+      "url": "https://medium.com/@mohsho10/nuget-just-changed-how-packages-can-be-published-heres-why-your-ci-cd-pipeline-should-care-e3ad4e944f71",
+      "by": "Mohammad Shoeb",
+      "time": 1796205961000,
       "tags": [
-        "design-systems",
-        "llm",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "5 Claude Code Repos for Better Coding Workflows",
-      "url": "https://alt.ctrlmag.com/5-claude-code-repos-for-better-coding-workflows-b2136b017163",
-      "by": "Halil Özel",
-      "time": 1796200300000,
-      "tags": [
-        "claude-code",
         "programming",
-        "ai"
-      ]
-    },
-    {
-      "title": "25 Things You Can Build and Sell Using Claude Connectors",
-      "url": "https://medium.com/@JustSnehal/25-things-you-can-build-and-sell-using-claude-connectors-f0b1525ed6ef",
-      "by": "Snehal Singh",
-      "time": 1796200295000,
-      "tags": [
-        "software-development",
-        "programming",
-        "claude-code"
-      ]
-    },
-    {
-      "title": "Laravel Rust Yayınlandı",
-      "url": "https://medium.com/@yukonit/laravel-rust-yay%C4%B1nland%C4%B1-57d5e4742a74",
-      "by": "Yusuf KEF",
-      "time": 1796200190000,
-      "tags": [
-        "php",
-        "laravel",
-        "rust"
-      ]
-    },
-    {
-      "title": "BastionXP CA Is Now Open Source: A Single-Binary Private CA, ACME Server & SSH Cert Manager For…",
-      "url": "https://ganeshvelrajan.medium.com/bastionxp-ca-is-now-open-source-a-single-binary-private-ca-acme-server-ssh-cert-manager-for-7a6f814e764b",
-      "by": "Ganesh Velrajan",
-      "time": 1796200015000,
-      "tags": [
-        "acme-server",
-        "open-source",
-        "devops"
+        "c-sharp-programming",
+        "cloud-computing"
       ]
     }
   ]
