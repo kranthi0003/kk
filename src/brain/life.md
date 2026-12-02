@@ -1,8 +1,8 @@
 ## The Lock-In
-tags: fitness, gym, workout, diet, transformation, discipline, health, body, dumbbells, meals, food, eat, tennis, cardio
+tags: fitness, gym, workout, diet, transformation, discipline, health, body, dumbbells, meals, food, eat, tennis, cardio, nutrition
 ask: What's the Lock-In?
 link: https://kranthikiran.com/#/routine
-I'm on Lock-In 2027, which runs from 30 November 2026: F1-inspired athletic training, a calorie deficit and daily discipline. The goal is a lean, athletic physique with strength, endurance and healthy skin, not just a lower number on the scale. Each week has three dumbbell strength days (Monday, Wednesday and Friday), Zone 2 cardio and mobility on Tuesday, easy recovery on Thursday, cycling, reaction drills and tennis on Saturday, and rest on Sunday. I eat the same four meals every day, about 1,800 kcal with 135 to 145 g of protein: oats with Greek yogurt, chia and half a banana at 8, chicken breast with rice, vegetables and curd at 1, a whey shake with guava at 4:30, and eggs, fish, a roti, leafy greens and almonds at 7:30.
+I'm on Lock-In 2027, which runs from 30 November 2026: F1-inspired athletic training, a calorie deficit and daily discipline. The goal is a lean, athletic physique with strength, endurance and healthy skin, not just a lower number on the scale. Each week has three dumbbell strength days (Monday, Wednesday and Friday), Zone 2 cardio and mobility on Tuesday, easy recovery on Thursday, cycling, reaction drills and tennis on Saturday, and rest on Sunday. I eat the same four Indian meals every day, about 1,790 kcal with around 144 g of protein, worked out from the Indian Food Composition Tables: oats with Greek yogurt, banana, pumpkin seeds, flax, almonds and halim at 8; chicken, rice, ulavacharu, sabzi, salad and curd at 1; a whey shake with guava and amla at 4:30; and eggs, mackerel, a roti and a palak and thotakura curry with til podi at 7:30.
 
 ## What I do outside work
 tags: hobbies, fun, weekend, free time, trek, hike, games, valorant, gaming

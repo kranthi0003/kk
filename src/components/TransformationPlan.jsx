@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react'
+import {
+  FOODS, MEALS, LABELS, UNITS, MACRO_TARGETS, MICRO_TARGETS, FISH_SWAPS, WHY,
+  sum, nutrientsOf, dayTotals, dayFoods, topSources, richIn, nextMeal, weeklyShopping,
+} from '../lib/routineNutrition.mjs'
 
 // The routine page (#/routine; the navbar's Lock-In button opens it, and old
 // #/transformation links land here): Lock-In 2027's weekly workout, the daily
-// diet and the weekly shopping list for it, with today's workout and the next
-// meal highlighted. To change the plan, edit the lists below; they're written
-// the way the plans were drafted ("activity; activity" and
-// "item – amount; …"). The page is always dark.
+// diet with its nutrition charts, and the weekly shopping list, with today's
+// workout and the next meal highlighted. The workout lists below are written
+// the way the plan was drafted ("activity; activity"). The diet, its food data,
+// targets and shopping maths live in src/lib/routineNutrition.mjs, whose tests
+// check the day stays inside the targets. The page is always dark.
 
 const LOCKIN = { name: 'Lock-In 2027', start: new Date(2026, 10, 30) } // Monday 30 Nov 2026; months count from 0
 
@@ -17,12 +22,6 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const nb = (s) => s.replace(/([\d½]) /g, '$1\u00a0') // keeps "150 g" on one line
 // "a b · c d" wraps only after a "·", so each part stays on one line.
 const keepParts = (s) => (s.includes(' · ') ? s.split(' · ').map((p) => p.replace(/ /g, '\u00a0')).join('\u00a0· ') : s)
-// "name – amount; name – amount" as [name, amount] pairs.
-const pairs = (list) => list.split(/;\s*/).map((item) => {
-  const [name, amount = ''] = item.split(/\s+–\s+/)
-  return [name, nb(amount)]
-})
-
 // F1-inspired athletic training: what to do, then for how long ("—" is no set time).
 const WORKOUT = [
   ['Mon', 'Strength A', 'strength', 'Goblet squats; dumbbell floor press; single-arm rows; glute bridges; dead bugs', '45 min'],
@@ -44,67 +43,42 @@ const PRESCRIPTION = [
   ['Farmer carries', '3', '20 sec'],
 ].map((row) => row.map(nb))
 
-// The same four meals every day, about 1,800 kcal.
-const DIET = [
-  ['Breakfast', '8 AM', 'Rolled oats – 40 g; Greek yogurt – 150 g; Chia seeds – 5 g; Banana – ½ medium'],
-  ['Lunch', '1 PM', 'Grilled chicken breast (raw weight) – 180 g; Cooked rice – 130 g; Mixed vegetables – 200 g; Curd – 100 g; Cooking oil – 1 tsp'],
-  ['Evening', '4:30 PM', 'Whey isolate – 1 scoop; Guava – 150 g'],
-  ['Dinner', '7:30 PM', 'Whole eggs – 2; Fish (raw weight) – 100 g; Whole-wheat roti – 1 medium; Leafy vegetables – 150 g; Almonds – 10 g'],
-].map(([name, time, foods]) => {
-  const [, h, m = '0', half] = time.match(/^(\d+)(?::(\d+))? ([AP])M$/)
-  const at = ((Number(h) % 12) + (half === 'P' ? 12 : 0)) * 60 + Number(m) // minutes after midnight
-  return { name, time: nb(time), at, foods: pairs(foods) }
-})
 const MEAL_ICON = { Breakfast: '🥣', Lunch: '🍛', Evening: '🥤', Dinner: '🌙' }
+const DAY = dayTotals()
 
-const TARGETS = [
-  ['Calories', '~1,800 kcal'],
-  ['Protein', '135–145 g'],
-  ['Carbohydrates', '170–185 g'],
-  ['Fat', '50–55 g'],
-  ['Fibre', '30–35 g'],
-  ['Water, adjusted for activity', '2.5–3 L'],
-].map(([what, amount]) => [what, nb(amount)])
-
-// A week of the diet above, by where it's bought.
-// Ticks stay in this browser until "Reset checklist".
-const SHOPPING = [
-  ['market', 'Vegetable market', '🥬', 'Leafy vegetables – 1.05 kg; Mixed vegetables – 1.4 kg; Guava – 1.05 kg; Bananas – 4'],
-  ['dmart', 'DMart', '🛒', 'Rolled oats – 280 g; Greek yogurt – 1.05 kg; Curd – 700 g; Chia seeds – 35 g; Almonds – 70 g; Rice – 325 g raw; Atta – 210 g; Whey isolate – 7 scoops; Cooking oil – 35 ml'],
-  ['meat', 'Chicken, egg and fish shop', '🍗', 'Chicken breast – 1.3 kg; Eggs – 14; Fish – 700 g'],
-].map(([id, name, icon, list]) => ({
-  id, name, icon,
-  items: pairs(list).map(([label, qty]) => ({ key: `${id}:${label.toLowerCase()}`, label, qty })),
-}))
+// A week of the meals above, by where it's bought (worked out in
+// src/lib/routineNutrition.mjs). Ticks stay in this browser until "Reset checklist".
+const SHOPPING = weeklyShopping()
 const SHOP_TOTAL = SHOPPING.reduce((n, g) => n + g.items.length, 0)
 const SHOP_KEY = 'lockin_shop_v1'
 const SHOP_NOTES = {
-  Rice: 'Makes about 910 g cooked.',
-  Atta: 'About 30 g for each roti.',
-  'Whey isolate': 'A 1 kg tub lasts about a month.',
-  'Chicken breast': 'The week needs 1.26 kg.',
-  Fish: 'Seer fish, pomfret, rohu, mackerel or sardines.',
+  rice: 'About 260 g cooked a day.',
+  whey: 'A 1 kg tub lasts about a month.',
+  mackerel: 'Or one of the fish swaps above.',
+  flax: 'Grind it: whole seeds pass straight through.',
+  halim: 'Soak a spoonful each night.',
 }
 
 const MEAL_PREP = [
-  'Portion the chicken into 7 packs of 180 g and freeze them.',
-  'Portion the fish into 7 packs of 100 g and freeze them.',
+  'Portion the chicken into 7 packs of 130 g and the fish into 7 packs of 100 g, and freeze them.',
   'Cook rice in batches, but refrigerate it promptly and reheat it thoroughly.',
-  'Portion the chia seeds and almonds into small daily containers.',
+  'Grind the week’s flaxseed and make a jar of nuvvula podi (roasted sesame).',
+  'Soak the next day’s halim seeds each night.',
   'Buy leafy vegetables twice a week, so they stay fresh.',
 ]
 
-// Healthy swaps and extras that are easy to find in India. Ticks here don't
-// count towards the weekly list.
+// Healthy Indian swaps and extras, per day. Ticks here don't count towards the
+// weekly list.
 const OPTIONAL = [
-  ['Prawns', '180 g a meal', 'In place of chicken.'],
-  ['Low-fat paneer', '100 g', 'In place of chicken now and then. Less protein.'],
-  ['Hung curd', '150 g', 'In place of Greek yogurt; easy to make at home.'],
-  ['Moong sprouts', '100 g', 'Add to a salad.'],
-  ['Ragi or jowar atta', '210 g', 'In place of wheat atta for the roti.'],
-  ['Seasonal vegetables: lauki, cabbage, cauliflower, methi', '300 g', 'In place of any vegetable, for variety.'],
-  ['Buttermilk (chaas)', '1 glass a day', 'A light drink with lunch.'],
-  ['Morning juice', '1 glass a day', 'Carrot 100 g, beetroot 50 g, cucumber 100 g, 1 amla, ginger 5 g and ½ lemon. An extra with breakfast.'],
+  ['Hung curd (chakka dahi)', '150 g', 'In place of Greek yogurt; easy to make at home.'],
+  ['Moong or masoor dal', '15 g', 'In place of horse gram.'],
+  ['Methi or drumstick leaves (moringa)', '65 g', 'In place of amaranth; both are rich in iron and calcium.'],
+  ['Ragi flour', '30 g', 'In place of atta for the roti, for more calcium.'],
+  ['Papaya', '100 g', 'In place of banana: more vitamin A, fewer calories.'],
+  ['Prawns', '130 g', 'In place of chicken now and then.'],
+  ['Chicken liver', '50 g', 'Once a week: very rich in iron, B12, zinc and vitamin A.'],
+  ['Buttermilk (chaas)', '1 glass', 'A light drink with lunch.'],
+  ['Morning juice', '1 glass', 'Carrot 100 g, beetroot 50 g, cucumber 100 g, 1 amla, ginger 5 g and ½ lemon. An extra with breakfast.'],
 ].map(([label, qty, note]) => ({ key: `extra:${label.toLowerCase()}`, label, qty: nb(qty), note: nb(note) }))
 
 const GOAL = 'The goal is a lean, athletic physique with strength, endurance and healthy skin, not simply a lower number on the scale.'
@@ -119,8 +93,6 @@ const RULES = [
 // Monday is 0, like the plan.
 const weekday = (d) => (d.getDay() + 6) % 7
 const FULL_DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-// The next meal still to come today, or else tomorrow's breakfast.
-const nextMeal = (d) => DIET.find((m) => m.at > d.getHours() * 60 + d.getMinutes()) || DIET[0]
 
 // The current time, refreshed at each meal time, after midnight and when the
 // tab comes back.
@@ -132,7 +104,7 @@ function useNow() {
       clearTimeout(timer)
       const d = new Date()
       const at = (minutes, seconds) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, minutes, seconds)
-      const wake = [...DIET.map((m) => at(m.at, 1)), at(24 * 60, 5)].find((t) => t > d)
+      const wake = [...MEALS.map((m) => at(m.at, 1)), at(24 * 60, 5)].find((t) => t > d)
       timer = setTimeout(sync, wake - d)
     }
     const sync = () => { setNow(new Date()); arm() }
@@ -283,33 +255,331 @@ function WorkoutWeek({ today }) {
   )
 }
 
-function DailyMeals({ next }) {
+// Chart colours: one per macro, plus met, short and sunlight for the
+// vitamin and mineral bars.
+const MACRO_COLOR = { kcal: ACCENT, protein: ACCENT, carbs: '#38bdf8', fat: '#fbbf24', fibre: '#22c55e' }
+const GOOD = '#22c55e'
+const LOW = '#fbbf24'
+const SUN = '#94a3b8'
+const TRACK = 'color-mix(in oklab, var(--color-foreground) 9%, transparent)'
+const GROUPS = [
+  ['veg', 'Greens and vegetables'], ['fruit', 'Fruit'], ['protein', 'Chicken, fish, eggs and whey'], ['dairy', 'Yogurt and curd'],
+  ['grains', 'Grains and pulses'], ['seeds', 'Seeds and nuts'], ['flavour', 'Flavour and oil'],
+]
+
+const num = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
+// kcal whole, macros to 0.1 g, everything else by size.
+const digits = (k, v) => (k === 'kcal' ? 0 : ['protein', 'fat', 'carbs', 'fibre'].includes(k) ? 1 : v >= 100 ? 0 : v >= 1 ? 1 : 2)
+const fmt = (k, v) => `${num(v, digits(k, v))}\u00a0${UNITS[k]}`
+const fmtTarget = (k, v) => (Number.isInteger(v) ? `${num(v)}\u00a0${UNITS[k]}` : fmt(k, v))
+const pair = (k, v) => `${LABELS[k]}\u00a0${fmt(k, v)}` // keeps "Fat 2.3 g" on one line
+const short = (food) => food.name.split(/,| or /)[0]
+
+function Figure({ title, sub, children }) {
   return (
-    <ul className="grid sm:grid-cols-2 gap-3">
-      {DIET.map((meal) => {
-        const on = meal === next
+    <figure className="m-0 rounded-2xl p-4 sm:p-5" style={CARD}>
+      <figcaption className="mb-4">
+        <span className="block text-[16px] font-bold tracking-[-0.02em]">{title}</span>
+        {sub && <span className="block mt-0.5 text-[13px] leading-snug text-muted-foreground">{sub}</span>}
+      </figcaption>
+      {children}
+    </figure>
+  )
+}
+
+function Bar({ value, max, color, height = 'h-2.5' }) {
+  return (
+    <span aria-hidden="true" className={`block ${height} rounded-full overflow-hidden`} style={{ background: TRACK }}>
+      <span className="block h-full rounded-full" style={{ width: `${Math.max(Math.min(value / max, 1), 0) * 100}%`, background: color }} />
+    </span>
+  )
+}
+
+// Each macro against its target band: the fill is today, the outlined band the target.
+function TargetBars() {
+  return (
+    <ul className="space-y-4">
+      {MACRO_TARGETS.map(([k, lo, hi, label]) => {
+        const v = DAY[k]
+        const ok = v >= lo && v <= hi
+        const at = (x) => `${Math.min(x / (hi * 1.2), 1) * 100}%`
         return (
-          <li key={meal.name} {...(on ? { 'data-today': 'meal', tabIndex: -1 } : null)} className="rounded-2xl p-4"
-            style={{ ...CARD, ...(on ? { background: TODAY_BG, borderColor: wash(ACCENT, 60) } : null) }}>
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <h3 className="flex items-center gap-2.5 text-[17px]">
-                <span aria-hidden="true">{MEAL_ICON[meal.name]}</span>
-                <span>{meal.name} <span className="ml-1 text-[14px] font-medium tracking-normal text-muted-foreground">{meal.time}</span></span>
-              </h3>
-              {on && <Chip>Next</Chip>}
-            </div>
-            <ul className="space-y-1.5">
-              {meal.foods.map(([food, amount]) => (
-                <li key={food} className="flex items-baseline justify-between gap-4 text-[15px] leading-snug">
-                  <span>{food}</span>
-                  <span className="text-[14px] font-semibold tabular-nums whitespace-nowrap" style={{ color: tint(ACCENT, 42) }}>{amount}</span>
-                </li>
-              ))}
-            </ul>
+          <li key={k}>
+            <p className="flex items-baseline justify-between gap-3 text-[14px]">
+              <span className="font-semibold">{LABELS[k]}</span>
+              <span className="tabular-nums text-right"><b className="font-bold">{fmt(k, v)}</b> <span className="text-muted-foreground">· {label}</span><span className="sr-only">{ok ? ', within target' : ', outside target'}</span></span>
+            </p>
+            <span aria-hidden="true" className="relative mt-2 block h-2.5 rounded-full overflow-hidden" style={{ background: TRACK }}>
+              <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: at(v), background: MACRO_COLOR[k] }} />
+              <span className="absolute inset-y-0" style={{ left: at(lo), width: `calc(${at(hi)} - ${at(lo)})`, background: wash(ok ? GOOD : LOW, 22), boxShadow: `inset 0 0 0 1.5px ${ok ? GOOD : LOW}` }} />
+            </span>
           </li>
         )
       })}
     </ul>
+  )
+}
+
+function MacroDonut() {
+  const parts = [['protein', 4], ['carbs', 4], ['fat', 9], ['fibre', 2]].map(([k, f]) => ({ k, kcal: DAY[k] * f }))
+  const total = parts.reduce((n, p) => n + p.kcal, 0)
+  const r = 46
+  const c = 2 * Math.PI * r
+  let off = 0
+  const label = parts.map((p) => `${LABELS[p.k]} ${Math.round((p.kcal / total) * 100)}%`).join(', ')
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <svg viewBox="0 0 120 120" className="w-[132px] h-[132px] flex-shrink-0" role="img" aria-label={`Calories by source: ${label}`}>
+        <circle cx="60" cy="60" r={r} fill="none" stroke={TRACK} strokeWidth="14" />
+        {parts.map((p) => {
+          const len = (p.kcal / total) * c
+          const seg = <circle key={p.k} cx="60" cy="60" r={r} fill="none" stroke={MACRO_COLOR[p.k]} strokeWidth="14" strokeDasharray={`${Math.max(len - 1.5, 0)} ${c}`} strokeDashoffset={-off} transform="rotate(-90 60 60)" />
+          off += len
+          return seg
+        })}
+        <text x="60" y="60" textAnchor="middle" fill="currentColor" style={{ fontSize: 18, fontWeight: 800 }}>{num(DAY.kcal)}</text>
+        <text x="60" y="76" textAnchor="middle" style={{ fontSize: 10.5, fill: 'var(--color-muted-foreground)' }}>kcal a day</text>
+      </svg>
+      <ul className="space-y-2 text-[14px] min-w-0">
+        {parts.map((p) => (
+          <li key={p.k} className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: MACRO_COLOR[p.k] }} />
+            <span className="font-semibold w-[3.75rem]">{LABELS[p.k]}</span>
+            <span className="tabular-nums text-muted-foreground">{fmt(p.k, DAY[p.k])} · {Math.round((p.kcal / total) * 100)}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function MealBars({ next }) {
+  const rows = MEALS.map((m) => ({ m, kcal: sum(m.items).kcal }))
+  const max = Math.max(...rows.map((r) => r.kcal))
+  return (
+    <ul className="space-y-3.5">
+      {rows.map(({ m, kcal }) => (
+        <li key={m.name}>
+          <p className="flex items-baseline justify-between gap-3 text-[14px]">
+            <span className="font-semibold"><span aria-hidden="true" className="mr-2">{MEAL_ICON[m.name]}</span>{m.name} <span className="ml-1 text-[13px] font-medium text-muted-foreground">{nb(m.time)}</span></span>
+            <span className="tabular-nums"><b className="font-bold">{fmt('kcal', kcal)}</b> <span className="text-muted-foreground">· {Math.round((kcal / DAY.kcal) * 100)}%</span></span>
+          </p>
+          <span className="mt-2 block"><Bar value={kcal} max={max} color={m === next ? ACCENT : tint(ACCENT, 55)} /></span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function SourceBars({ nutrient, n = 6 }) {
+  const rows = topSources(nutrient, n)
+  return (
+    <ul className="space-y-2.5">
+      {rows.map(({ key, food, amount }) => (
+        <li key={key} className="grid grid-cols-[7.25rem_1fr_3.6rem] items-center gap-3 text-[13.5px]">
+          <span className="leading-tight">{short(food)}</span>
+          <Bar value={amount} max={rows[0].amount} color={MACRO_COLOR[nutrient]} height="h-2" />
+          <span className="tabular-nums font-semibold text-right">{fmt(nutrient, amount)}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function DayGlance({ next }) {
+  return (
+    <div className="grid md:grid-cols-2 gap-3">
+      <Figure title="Daily targets" sub="The fill is today; the outlined band is the target">
+        <TargetBars />
+      </Figure>
+      <Figure title="Where the calories come from" sub="Share of the day’s calories">
+        <MacroDonut />
+      </Figure>
+      <Figure title="Calories by meal" sub="Lunch is the biggest meal">
+        <MealBars next={next} />
+      </Figure>
+      <Figure title="Where the protein comes from" sub="The six biggest sources">
+        <SourceBars nutrient="protein" />
+      </Figure>
+    </div>
+  )
+}
+
+const MACRO_COLS = ['protein', 'carbs', 'fat', 'fibre']
+
+function MealTables({ next }) {
+  return (
+    <div className="space-y-3">
+      {MEALS.map((meal) => {
+        const on = meal === next
+        const t = sum(meal.items)
+        return (
+          <section key={meal.name} aria-labelledby={`meal-${meal.at}`} {...(on ? { 'data-today': 'meal', tabIndex: -1 } : null)}
+            className="rounded-2xl overflow-hidden" style={{ ...CARD, ...(on ? { background: TODAY_BG, borderColor: wash(ACCENT, 60) } : null) }}>
+            <div className="flex items-start justify-between gap-3 px-4 sm:px-5 pt-4">
+              <div className="min-w-0">
+                <h3 id={`meal-${meal.at}`} className="flex items-center gap-2.5 text-[17px]">
+                  <span aria-hidden="true">{MEAL_ICON[meal.name]}</span>
+                  <span>{meal.name} <span className="ml-1 text-[14px] font-medium tracking-normal text-muted-foreground">{nb(meal.time)}</span></span>
+                </h3>
+                <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">{meal.dish}</p>
+              </div>
+              <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
+                {on && <Chip>Next</Chip>}
+                <span className="text-[15px] font-bold tabular-nums whitespace-nowrap">{fmt('kcal', t.kcal)}</span>
+              </div>
+            </div>
+            <table className="w-full mt-3 text-[14px]">
+              <thead>
+                <tr style={{ background: HEAD_BG }}>
+                  <th scope="col" className="tp-label text-left pl-4 sm:pl-5 pr-2 py-2.5">Food</th>
+                  <th scope="col" className="tp-label text-right px-2 py-2.5">Amount</th>
+                  <th scope="col" className="tp-label text-right px-2 py-2.5">kcal</th>
+                  {MACRO_COLS.map((k, i) => <th key={k} scope="col" className={`hidden md:table-cell tp-label text-right py-2.5 ${i === 3 ? 'pl-2 pr-5' : 'px-2'}`}>{LABELS[k]}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {meal.items.map(([key, grams, how], i) => {
+                  const n = nutrientsOf(key, grams)
+                  const food = FOODS[key]
+                  return (
+                    <tr key={`${key}-${i}`} style={{ borderTop: RULE }}>
+                      <th scope="row" className="pl-4 sm:pl-5 pr-2 py-2.5 text-left align-top font-normal">
+                        <span className="block font-medium leading-snug">{food.name}</span>
+                        <span className="block text-[12.5px] leading-snug text-muted-foreground">{[food.local, how].filter(Boolean).join(' · ')}</span>
+                        <span className="md:hidden block mt-1 text-[12.5px] tabular-nums text-muted-foreground">{MACRO_COLS.map((k) => pair(k, n[k])).join(' · ')}</span>
+                      </th>
+                      <td className="px-2 py-2.5 text-right align-top tabular-nums whitespace-nowrap">{grams}&nbsp;g</td>
+                      <td className="px-2 py-2.5 text-right align-top tabular-nums font-semibold">{num(n.kcal)}</td>
+                      {MACRO_COLS.map((k, j) => <td key={k} className={`hidden md:table-cell py-2.5 text-right align-top tabular-nums text-muted-foreground ${j === 3 ? 'pl-2 pr-5' : 'px-2'}`}>{num(n[k], 1)}</td>)}
+                    </tr>
+                  )
+                })}
+              </tbody>
+              <tfoot>
+                <tr style={{ borderTop: RULE, background: HEAD_BG }}>
+                  <th scope="row" className="pl-4 sm:pl-5 pr-2 py-2.5 text-left font-semibold">
+                    Total
+                    <span className="md:hidden block mt-0.5 text-[12.5px] font-normal tabular-nums text-muted-foreground">{MACRO_COLS.map((k) => pair(k, t[k])).join(' · ')}</span>
+                  </th>
+                  <td className="px-2 py-2.5" />
+                  <td className="px-2 py-2.5 text-right align-top tabular-nums font-bold">{num(t.kcal)}</td>
+                  {MACRO_COLS.map((k, j) => <td key={k} className={`hidden md:table-cell py-2.5 text-right align-top tabular-nums font-semibold ${j === 3 ? 'pl-2 pr-5' : 'px-2'}`}>{num(t[k], 1)}</td>)}
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+        )
+      })}
+    </div>
+  )
+}
+
+function NutrientList() {
+  return (
+    <ul className="grid md:grid-cols-2 gap-3">
+      {MICRO_TARGETS.map((m) => {
+        const v = DAY[m.key]
+        const pct = (v / m.target) * 100
+        const color = m.key === 'vitD' ? SUN : pct >= 100 ? GOOD : LOW
+        return (
+          <li key={m.key} className="rounded-2xl p-4" style={CARD}>
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="text-[16px]">{LABELS[m.key]}</h3>
+              <p className="text-[13.5px] tabular-nums text-right"><b className="font-bold">{fmt(m.key, v)}</b> <span className="text-muted-foreground">of {fmtTarget(m.key, m.target)}</span></p>
+            </div>
+            <span aria-hidden="true" className="relative mt-2.5 block h-2.5 rounded-full overflow-hidden" style={{ background: TRACK }}>
+              <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.min(pct, 200) / 2}%`, background: color }} />
+              <span className="absolute inset-y-0 left-1/2 w-0.5 -ml-px" style={{ background: 'var(--color-background)' }} />
+            </span>
+            <p className="mt-1.5 text-[12.5px] font-semibold tabular-nums" style={{ color: m.key === 'vitD' ? 'var(--color-muted-foreground)' : color }}>
+              {num(pct)}% of the {m.ref || 'ICMR'} target{m.key === 'vitD' ? ' from food' : ''}
+            </p>
+            <p className="mt-2.5 text-[14px] leading-snug">{m.why}</p>
+            <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground">Main sources here: {topSources(m.key).map((s) => short(s.food)).join(', ')}</p>
+            {m.note && <p className="mt-2.5 pt-2.5 text-[13px] leading-snug text-muted-foreground" style={{ borderTop: RULE }}>{m.note}</p>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function FoodGuide() {
+  const foods = dayFoods()
+  return (
+    <div className="space-y-3">
+      {GROUPS.map(([g, title]) => (
+        <section key={g} aria-labelledby={`food-${g}`} className="rounded-2xl overflow-hidden" style={CARD}>
+          <h4 id={`food-${g}`} className="px-4 sm:px-5 py-3 text-[15px] font-bold tracking-[-0.02em]" style={{ background: HEAD_BG }}>{title}</h4>
+          <ul>
+            {foods.filter(({ food }) => food.group === g).map(({ key, grams, food }) => (
+              <li key={key} className="grid md:grid-cols-[14rem_4.5rem_1fr] gap-x-4 gap-y-1.5 px-4 sm:px-5 py-3" style={{ borderTop: RULE }}>
+                <p className="leading-snug">
+                  <span className="font-semibold">{food.name}</span>
+                  {food.local && <span className="block text-[12.5px] text-muted-foreground">{food.local}</span>}
+                </p>
+                <p className="text-[14px] tabular-nums text-muted-foreground md:text-right"><span className="md:hidden">A day: </span>{grams}&nbsp;g</p>
+                <div className="min-w-0">
+                  {richIn(key, grams).length > 0 && (
+                    <p className="flex flex-wrap gap-1.5 mb-1.5">
+                      {richIn(key, grams).map((r) => (
+                        <span key={r.key} className="text-[12px] font-semibold px-2 py-0.5 rounded-full tabular-nums" style={{ background: wash(ACCENT, 14), color: tint(ACCENT, 40) }}>
+                          {LABELS[r.key]} {fmt(r.key, r.amount)}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  <p className="text-[14px] leading-snug">{WHY[key]}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function FishSwaps() {
+  const cols = [['kcal', 'kcal'], ['protein', 'Protein'], ['epaDha', 'Omega-3'], ['vitD', 'Vitamin D']]
+  return (
+    <div className="rounded-2xl overflow-hidden" style={CARD}>
+      <table className="w-full text-[14px]">
+        <thead>
+          <tr style={{ background: HEAD_BG }}>
+            <th scope="col" className="tp-label text-left pl-4 sm:pl-5 pr-2 py-2.5">Fish</th>
+            <th scope="col" className="tp-label text-right px-2 py-2.5">Portion</th>
+            {cols.map(([k, label], i) => <th key={k} scope="col" className={`tp-label text-right py-2.5 ${i > 1 ? 'hidden sm:table-cell' : ''} ${i === cols.length - 1 ? 'pl-2 pr-4 sm:pr-5' : 'px-2'}`}>{label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {FISH_SWAPS.map((s) => {
+            const n = nutrientsOf(s.key, s.grams)
+            const food = FOODS[s.key]
+            return (
+              <tr key={s.key} style={{ borderTop: RULE }}>
+                <th scope="row" className="pl-4 sm:pl-5 pr-2 py-2.5 text-left align-top font-normal">
+                  <span className="block font-semibold">{food.name}</span>
+                  <span className="block text-[12.5px] leading-snug text-muted-foreground">{[food.local, s.note].filter(Boolean).join(' · ')}</span>
+                  <span className="sm:hidden block mt-1 text-[12.5px] tabular-nums text-muted-foreground">{`Omega-3\u00a0${fmt('epaDha', n.epaDha)}`} · {pair('vitD', n.vitD)}</span>
+                </th>
+                <td className="px-2 py-2.5 text-right align-top tabular-nums whitespace-nowrap">{s.grams}&nbsp;g</td>
+                {cols.map(([k], i) => <td key={k} className={`py-2.5 text-right align-top tabular-nums whitespace-nowrap ${i > 1 ? 'hidden sm:table-cell' : ''} ${i === cols.length - 1 ? 'pl-2 pr-4 sm:pr-5' : 'px-2'}`}>{k === 'kcal' ? num(n.kcal) : fmt(k, n[k])}</td>)}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function Sources() {
+  return (
+    <p className="mt-8 text-[13px] leading-relaxed text-muted-foreground max-w-3xl">
+      How this is worked out: nutrients per 100 g come from <a className="underline underline-offset-2 hover:text-foreground" href="https://www.nin.res.in/ifct_book.html" target="_blank" rel="noreferrer">IFCT 2017</a> (NIN Hyderabad) for Indian foods, and <a className="underline underline-offset-2 hover:text-foreground" href="https://fdc.nal.usda.gov/" target="_blank" rel="noreferrer">USDA FoodData Central</a> for oats, Greek yogurt, curd, chicken breast, pumpkin seeds and vitamin B12; whey is a typical isolate label. Targets are the <a className="underline underline-offset-2 hover:text-foreground" href="https://www.nin.res.in/RDA_short_Report_2024.html" target="_blank" rel="noreferrer">ICMR-NIN 2020</a> daily allowances for an adult man. Calories are 4 per gram of protein and carbs, 9 per gram of fat and 2 per gram of fibre. Brands and cooking change the real numbers a little.
+    </p>
   )
 }
 
@@ -391,7 +661,7 @@ function Shopping({ got, toggle, reset }) {
             <ul>
               {g.items.map((it, i) => (
                 <li key={it.key} style={i ? { borderTop: RULE } : undefined}>
-                  <CheckRow item={it} on={got.has(it.key)} onToggle={() => toggle(it.key)} note={SHOP_NOTES[it.label]} />
+                  <CheckRow item={it} on={got.has(it.key)} onToggle={() => toggle(it.key)} note={SHOP_NOTES[it.food]} />
                 </li>
               ))}
             </ul>
@@ -402,14 +672,14 @@ function Shopping({ got, toggle, reset }) {
         <summary className="cursor-pointer flex items-center justify-between gap-3 px-4 py-3.5" style={{ background: HEAD_BG }}>
           <span className="min-w-0">
             <span className="flex items-center gap-2.5 text-[16px] font-bold tracking-[-0.02em]"><span aria-hidden="true">✨</span>Optional swaps and extras</span>
-            <span className="block mt-0.5 text-[13px] text-muted-foreground">Prawns, paneer, millets, the morning juice and more, all easy to find in India</span>
+            <span className="block mt-0.5 text-[13px] text-muted-foreground">Hung curd, ragi, moringa, liver and the morning juice, all easy to find in India</span>
           </span>
           <span className="flex items-center gap-2 flex-shrink-0">
             {picked > 0 && <span className="text-[12.5px] font-semibold tabular-nums px-2 py-0.5 rounded-full" style={{ background: ACCENT, color: INK }}>{picked} picked</span>}
             <Chevron />
           </span>
         </summary>
-        <p className="px-4 pt-3 pb-2 text-[13px] text-muted-foreground" style={{ borderTop: RULE }}>Swaps keep you near 1,800 kcal; extras add to it. These don’t count towards the weekly list.</p>
+        <p className="px-4 pt-3 pb-2 text-[13px] text-muted-foreground" style={{ borderTop: RULE }}>Swaps keep you close to the same numbers; extras add to them. Amounts are for a day, and none count towards the weekly list.</p>
         <ul className="md:grid md:grid-cols-2">
           {OPTIONAL.map((it) => (
             <li key={it.key} style={{ borderTop: RULE }}>
@@ -507,7 +777,7 @@ export default function TransformationPlan({ onBack }) {
           <h1 className="mt-2.5 text-[34px] sm:text-[46px] leading-[1.05]">Workout and diet</h1>
           <div className="mt-6 grid grid-cols-3 gap-1.5 min-[375px]:gap-2 sm:gap-3 sm:max-w-2xl">
             <Tile icon="🏋️" label="Today’s workout" value={WORKOUT[today].name} sub={WORKOUT[today].time} onClick={() => jump('workout')} />
-            <Tile icon="🍽️" label="Next meal" value={next.name} sub={next.time} onClick={() => jump('meal')} />
+            <Tile icon="🍽️" label="Next meal" value={next.name} sub={nb(next.time)} onClick={() => jump('meal')} />
             <Tile icon="🛒" label="Shopping" value={`${bought} of ${SHOP_TOTAL}`} onClick={toShopping} />
           </div>
         </header>
@@ -519,16 +789,24 @@ export default function TransformationPlan({ onBack }) {
           <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground max-w-2xl">Start light, prioritise technique and progressively increase resistance.</p>
         </Section>
 
-        <Section id="plan-diet" icon="🍽️" title="Diet" lead="Daily cutting diet · the same four meals every day · about 1,800 kcal">
-          <DailyMeals next={next} />
-          <h3 className="mt-10 mb-3 text-[18px]">Daily targets</h3>
-          <MiniTable head={['Target', 'Each day']} rows={TARGETS} />
-          <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground max-w-2xl">
-            These are estimates: calories depend on the brands, the fish and the cooking oil, so check your portions before treating this as an exact 1,800 kcal plan.
-          </p>
+        <Section id="plan-diet" icon="🍽️" title="Diet" lead={`The same four meals every day · ${num(DAY.kcal)} kcal · Indian foods`}>
+          <DayGlance next={next} />
+          <h3 className="mt-10 mb-3 text-[18px]">Meals</h3>
+          <MealTables next={next} />
         </Section>
 
-        <Section id="plan-shopping" icon="🛒" title="Weekly shopping" lead="Everything for a week of the diet above.">
+        <Section id="plan-nutrients" icon="🌿" title="Skin, hair and health" lead="Each vitamin and mineral against the ICMR-NIN 2020 daily target for an adult man, and what it does.">
+          <NutrientList />
+          <h3 className="mt-10 mb-1.5 text-[18px]">What each food brings</h3>
+          <p className="mb-3 text-[14px] text-muted-foreground">Chips show what a food gives the most of today.</p>
+          <FoodGuide />
+          <h3 className="mt-10 mb-1.5 text-[18px]">Fish swaps</h3>
+          <p className="mb-3 text-[14px] text-muted-foreground">Any of these can replace the mackerel at the portion shown and keep the day on target.</p>
+          <FishSwaps />
+          <Sources />
+        </Section>
+
+        <Section id="plan-shopping" icon="🛒" title="Weekly shopping" lead="Seven days of the meals above, worked out from the plan.">
           <Shopping got={got} toggle={toggle} reset={resetShop} />
           <h3 className="mt-10 mb-3 text-[18px]">Meal prep</h3>
           <ul className="space-y-2 max-w-2xl">
