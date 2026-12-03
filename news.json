@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T10:27:13.454Z",
+  "generated": "2026-12-03T04:28:45.521Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,111 @@
   ],
   "medium": [
     {
-      "title": "What Building on Xcode Taught Me About the iOS Ecosystem as a 14-Year-Old",
-      "url": "https://medium.com/@darshjain40762/what-building-on-xcode-taught-me-about-the-ios-ecosystem-as-a-14-year-old-475efe704abf",
-      "by": "Darsh Jain",
-      "time": 1796206720000,
+      "title": "Your AI Agent Used a Shared Key. Now It Reads Everyone’s Orders.",
+      "url": "https://beyondthestacknotes.medium.com/your-ai-agent-used-a-shared-key-now-it-reads-everyones-orders-65b433bd1b74",
+      "by": "Beyond the Stack",
+      "time": 1796271541000,
       "tags": [
-        "ipad",
-        "game-development",
-        "ios"
+        "software-engineering",
+        "access-control",
+        "data-governance"
       ]
     },
     {
-      "title": "Best C++ Institute in Laxmi Nagar — Learn C++ Programming with Practical Training",
-      "url": "https://medium.com/@seokhushi30/best-c-institute-in-laxmi-nagar-learn-c-programming-with-practical-training-e0dc93b5edaa",
-      "by": "khushi seo",
-      "time": 1796206718000,
+      "title": "Las comillas que rompieron mis rutas UNC",
+      "url": "https://gildder.medium.com/las-comillas-que-rompieron-mis-rutas-unc-ec39421e446f",
+      "by": "Gildder",
+      "time": 1796271361000,
       "tags": [
+        "devops",
+        "debugging",
         "programming"
       ]
     },
     {
-      "title": "Git Is Facing a New Challenger. Should Developers Worry?",
-      "url": "https://medium.com/skillstuff/git-is-facing-a-new-challenger-should-developers-worry-20508345e486",
-      "by": "TechByRahmat",
-      "time": 1796206508000,
-      "tags": [
-        "programming",
-        "technology",
-        "github"
-      ]
-    },
-    {
-      "title": "How to Test a Software Idea by Doing the Job by Hand First",
-      "url": "https://medium.com/@tlotlisotsilane545/how-to-test-a-software-idea-by-doing-the-job-by-hand-first-07a04ddf6661",
-      "by": "Launchpad",
-      "time": 1796206424000,
-      "tags": [
-        "startup",
-        "programming",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Hash Maps, Explained With a Coat Check That Never Searches the Rack",
-      "url": "https://javascript.plainenglish.io/hash-maps-explained-with-a-coat-check-that-never-searches-the-rack-22678f5d4daa",
-      "by": "Ferid Brković",
-      "time": 1796206320000,
-      "tags": [
-        "web-development",
-        "programming",
-        "data-structures"
-      ]
-    },
-    {
-      "title": "Poco X8 Pro (Klee) Bootloader Unlocked using Mi Community permitted Mi Account to wait 72h & Rooted…",
-      "url": "https://medium.com/@xiaomi.shakib/poco-x8-pro-klee-bootloader-unlocked-using-mi-community-permitted-mi-account-to-wait-72h-rooted-315d676b425b",
+      "title": "Redmi Note 12 4G (Tapas) Bootloader Unlock using Mi Community permitted Mi Account to wait 72h &…",
+      "url": "https://medium.com/@xiaomi.shakib/redmi-note-12-4g-tapas-bootloader-unlock-using-mi-community-permitted-mi-account-to-wait-72h-8f8e6f45ff90",
       "by": "Shakibul Islam Shakib",
-      "time": 1796206202000,
+      "time": 1796271167000,
       "tags": [
-        "tech",
-        "android",
-        "xiaomi"
+        "software-engineering",
+        "xiaomi",
+        "tech"
       ]
     },
     {
-      "title": "A Better Interview Question for Platform Engineers",
-      "url": "https://valentevidal.medium.com/a-better-interview-question-for-platform-engineers-9bb9ef808e74",
-      "by": "Valente Vidal",
-      "time": 1796206156000,
+      "title": "After Rust, Laravel Now Has Go: How to Try It from Scratch",
+      "url": "https://medium.com/codex/after-rust-laravel-now-has-go-how-to-try-it-from-scratch-28d31631e608",
+      "by": "Developer Awam",
+      "time": 1796270990000,
       "tags": [
-        "artificial-intelligence",
-        "hiring",
-        "interview"
+        "laravel-framework",
+        "laravel",
+        "web-development"
       ]
     },
     {
-      "title": "Google L5 vs L6 Interview: You Are Graded by People Who Never Met You",
-      "url": "https://medium.com/engineering-playbook/google-l5-vs-l6-interview-you-are-graded-by-people-who-never-met-you-280ac7823272",
-      "by": "Staff Engineer Mindset",
-      "time": 1796206149000,
+      "title": "9 Backend Engineering Concepts That Finally Make System Design Click",
+      "url": "https://medium.com/skillstuff/9-backend-engineering-concepts-that-finally-make-system-design-click-16e0ac361204",
+      "by": "CodeByUmar",
+      "time": 1796270510000,
       "tags": [
         "software-development",
-        "programming",
-        "coding"
+        "web-development",
+        "programming"
       ]
     },
     {
-      "title": "Apple Software Engineer Interview: Why Generic FAANG Prep Misses the Point",
-      "url": "https://medium.com/engineering-playbook/apple-software-engineer-interview-why-generic-faang-prep-misses-the-point-36ab16280dec",
-      "by": "System design & Java",
-      "time": 1796205989000,
+      "title": "Kubernetes CPU Utilization Is Down to 8%. Here Is Where the Idle Capacity Hides.",
+      "url": "https://medium.com/@debasanchina1999/kubernetes-cpu-utilization-is-down-to-8-here-is-where-the-idle-capacity-hides-d6aba716d407",
+      "by": "Debasanchina",
+      "time": 1796270404000,
       "tags": [
-        "python",
-        "software-architecture",
+        "devops",
+        "finops",
+        "cloud-cost-optimization"
+      ]
+    },
+    {
+      "title": "The “Hand Speed” of a Veteran Linux Ops Engineer Comes from These High-Frequency Shortcuts",
+      "url": "https://hackernews.medium.com/the-hand-speed-of-a-veteran-linux-ops-engineer-comes-from-these-high-frequency-shortcuts-38b22f22652d",
+      "by": "Cissy",
+      "time": 1796270317000,
+      "tags": [
+        "linux",
+        "devops",
+        "terminal-commands"
+      ]
+    },
+    {
+      "title": "Making KV Cache Management Agent-Aware: An Experiment in Agentic Inference",
+      "url": "https://medium.com/@sanatbhalla77/making-kv-cache-management-agent-aware-an-experiment-in-agentic-inference-e3e4d29a680f",
+      "by": "Sanat Bhalla",
+      "time": 1796270268000,
+      "tags": [
+        "large-language-models",
+        "distributed-systems",
+        "machine-learning"
+      ]
+    },
+    {
+      "title": "Why the same coding patches get two scores",
+      "url": "https://medium.com/@bichengwang17/why-the-same-coding-patches-get-two-scores-2dc8727bbc2a",
+      "by": "Kenneth B.C. Wang",
+      "time": 1796270220000,
+      "tags": [
         "software-engineering"
       ]
     },
     {
-      "title": "NuGet Just Changed How Packages Can Be Published. Here’s Why Your CI/CD Pipeline Should Care.",
-      "url": "https://medium.com/@mohsho10/nuget-just-changed-how-packages-can-be-published-heres-why-your-ci-cd-pipeline-should-care-e3ad4e944f71",
-      "by": "Mohammad Shoeb",
-      "time": 1796205961000,
+      "title": "Stop Building for Google Scale When You Have 1,000 Users",
+      "url": "https://medium.com/codex/stop-building-for-google-scale-when-you-have-1-000-users-b571179b972e",
+      "by": "Saif Ur Rehman",
+      "time": 1796270212000,
       "tags": [
-        "programming",
-        "c-sharp-programming",
-        "cloud-computing"
+        "software-engineering",
+        "software-architecture",
+        "backend-development"
       ]
     }
   ]
