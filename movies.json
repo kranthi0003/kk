@@ -1,18 +1,7 @@
 {
-  "generated": "2026-12-03T04:27:53.854Z",
+  "generated": "2026-12-04T04:19:46.943Z",
   "source": "Wikipedia + Wikidata",
   "films": [
-    {
-      "title": "Maatrubhumi: May War Rest in Peace",
-      "lang": "Hindi",
-      "date": "2026-12-04",
-      "precision": "day",
-      "by": "Apoorva Lakhia",
-      "desc": "Upcoming Indian film by Apoorva Lakhia",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/Maatrubhumi_film_poster.jpg/120px-Maatrubhumi_film_poster.jpg",
-      "url": "https://en.wikipedia.org/wiki/Maatrubhumi%3A_May_War_Rest_in_Peace",
-      "imdb": "https://www.imdb.com/title/tt27610832/"
-    },
     {
       "title": "King",
       "lang": "Hindi",
@@ -155,6 +144,17 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Makkal_Kaavalan_poster.jpg/120px-Makkal_Kaavalan_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Makkal_Kaavalan",
       "imdb": "https://www.imdb.com/title/tt43748976/"
+    },
+    {
+      "title": "Mr. Bhaarath",
+      "lang": "Tamil",
+      "date": null,
+      "precision": null,
+      "by": "Niranjan",
+      "desc": "Upcoming Tamil film by Niranjan",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Mr._Bhaarath.jpg/120px-Mr._Bhaarath.jpg",
+      "url": "https://en.wikipedia.org/wiki/Mr._Bhaarath",
+      "imdb": "https://www.imdb.com/title/tt35063806/"
     }
   ]
 }

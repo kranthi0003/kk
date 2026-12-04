@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T04:28:45.521Z",
+  "generated": "2026-12-04T04:21:06.637Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Your AI Agent Used a Shared Key. Now It Reads Everyone’s Orders.",
-      "url": "https://beyondthestacknotes.medium.com/your-ai-agent-used-a-shared-key-now-it-reads-everyones-orders-65b433bd1b74",
-      "by": "Beyond the Stack",
-      "time": 1796271541000,
+      "title": "Amazon Ergo: AWS’s first open-weight frontier model is a 1.1T coding agent engine",
+      "url": "https://medium.com/@affanaftab786/amazon-ergo-awss-first-open-weight-frontier-model-is-a-1-1t-coding-agent-engine-03298e3e90bd",
+      "by": "Affan Ali Khan",
+      "time": 1796357504000,
       "tags": [
-        "software-engineering",
-        "access-control",
-        "data-governance"
+        "artificial-intelligence",
+        "amazon-web-services",
+        "open-source"
       ]
     },
     {
-      "title": "Las comillas que rompieron mis rutas UNC",
-      "url": "https://gildder.medium.com/las-comillas-que-rompieron-mis-rutas-unc-ec39421e446f",
-      "by": "Gildder",
-      "time": 1796271361000,
+      "title": "RSA Isn’t Your Problem. Your Pipeline Is.",
+      "url": "https://medium.com/@tbgorrie/rsa-isnt-your-problem-your-pipeline-is-412afa1910bf",
+      "by": "Tim Burns",
+      "time": 1796357344000,
       "tags": [
+        "data-engineering",
         "devops",
-        "debugging",
-        "programming"
+        "data-science"
       ]
     },
     {
-      "title": "Redmi Note 12 4G (Tapas) Bootloader Unlock using Mi Community permitted Mi Account to wait 72h &…",
-      "url": "https://medium.com/@xiaomi.shakib/redmi-note-12-4g-tapas-bootloader-unlock-using-mi-community-permitted-mi-account-to-wait-72h-8f8e6f45ff90",
-      "by": "Shakibul Islam Shakib",
-      "time": 1796271167000,
+      "title": "ffmpeg Is a Graph Description, Not a List of Options",
+      "url": "https://liu-111.medium.com/ffmpeg-is-a-graph-description-not-a-list-of-options-59da5358997a",
+      "by": "Jesse L",
+      "time": 1796357293000,
       "tags": [
-        "software-engineering",
-        "xiaomi",
-        "tech"
-      ]
-    },
-    {
-      "title": "After Rust, Laravel Now Has Go: How to Try It from Scratch",
-      "url": "https://medium.com/codex/after-rust-laravel-now-has-go-how-to-try-it-from-scratch-28d31631e608",
-      "by": "Developer Awam",
-      "time": 1796270990000,
-      "tags": [
-        "laravel-framework",
-        "laravel",
-        "web-development"
-      ]
-    },
-    {
-      "title": "9 Backend Engineering Concepts That Finally Make System Design Click",
-      "url": "https://medium.com/skillstuff/9-backend-engineering-concepts-that-finally-make-system-design-click-16e0ac361204",
-      "by": "CodeByUmar",
-      "time": 1796270510000,
-      "tags": [
-        "software-development",
-        "web-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "Kubernetes CPU Utilization Is Down to 8%. Here Is Where the Idle Capacity Hides.",
-      "url": "https://medium.com/@debasanchina1999/kubernetes-cpu-utilization-is-down-to-8-here-is-where-the-idle-capacity-hides-d6aba716d407",
-      "by": "Debasanchina",
-      "time": 1796270404000,
-      "tags": [
-        "devops",
-        "finops",
-        "cloud-cost-optimization"
-      ]
-    },
-    {
-      "title": "The “Hand Speed” of a Veteran Linux Ops Engineer Comes from These High-Frequency Shortcuts",
-      "url": "https://hackernews.medium.com/the-hand-speed-of-a-veteran-linux-ops-engineer-comes-from-these-high-frequency-shortcuts-38b22f22652d",
-      "by": "Cissy",
-      "time": 1796270317000,
-      "tags": [
-        "linux",
-        "devops",
-        "terminal-commands"
-      ]
-    },
-    {
-      "title": "Making KV Cache Management Agent-Aware: An Experiment in Agentic Inference",
-      "url": "https://medium.com/@sanatbhalla77/making-kv-cache-management-agent-aware-an-experiment-in-agentic-inference-e3e4d29a680f",
-      "by": "Sanat Bhalla",
-      "time": 1796270268000,
-      "tags": [
-        "large-language-models",
-        "distributed-systems",
-        "machine-learning"
-      ]
-    },
-    {
-      "title": "Why the same coding patches get two scores",
-      "url": "https://medium.com/@bichengwang17/why-the-same-coding-patches-get-two-scores-2dc8727bbc2a",
-      "by": "Kenneth B.C. Wang",
-      "time": 1796270220000,
-      "tags": [
+        "software",
+        "programming",
         "software-engineering"
       ]
     },
     {
-      "title": "Stop Building for Google Scale When You Have 1,000 Users",
-      "url": "https://medium.com/codex/stop-building-for-google-scale-when-you-have-1-000-users-b571179b972e",
+      "title": "6 Best TypeScript AI Agent Frameworks for Production Backends in 2027",
+      "url": "https://javascript.plainenglish.io/6-best-typescript-ai-agent-frameworks-for-production-backends-in-2027-b57916ecc956",
       "by": "Saif Ur Rehman",
-      "time": 1796270212000,
+      "time": 1796357077000,
+      "tags": [
+        "ai",
+        "software-development",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "SOLID with C# examples",
+      "url": "https://medium.com/@abhibhaiofficial/solid-with-c-examples-06dfb0397bac",
+      "by": "Abhishek Kumar",
+      "time": 1796356897000,
+      "tags": [
+        "design-patterns",
+        "devops",
+        "microservices"
+      ]
+    },
+    {
+      "title": "Building Chatinoid: What It Takes to Create an Independent Real-Time Chat Platform",
+      "url": "https://medium.com/@chatinoid/building-chatinoid-what-it-takes-to-create-an-independent-real-time-chat-platform-0ba5d45fe331",
+      "by": "Chatinoid",
+      "time": 1796356885000,
+      "tags": [
+        "software-development",
+        "websocket",
+        "web-development"
+      ]
+    },
+    {
+      "title": "Why Did My API Mock Return Success When I Was Testing a Timeout?",
+      "url": "https://hwardahni.medium.com/why-did-my-api-mock-return-success-when-i-was-testing-a-timeout-1ef2579132b5",
+      "by": "Hwardahni",
+      "time": 1796356861000,
+      "tags": [
+        "python",
+        "backend-development",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "WebSocket vs WebRTC: What Every Developer Should Know",
+      "url": "https://medium.com/@rummansiddiqui1990/websocket-vs-webrtc-what-every-developer-should-know-5319109c377e",
+      "by": "Rumman Hussain Siddiqui",
+      "time": 1796356772000,
+      "tags": [
+        "websocket",
+        "system-design-project",
+        "webrtc"
+      ]
+    },
+    {
+      "title": "Your Kafka Consumer is Probably Handling Messages Incorrectly",
+      "url": "https://medium.com/cross-commit/your-kafka-consumer-is-probably-handling-messages-incorrectly-0b89f31194ef",
+      "by": "Yaninyz witty",
+      "time": 1796356676000,
       "tags": [
         "software-engineering",
-        "software-architecture",
-        "backend-development"
+        "golang",
+        "writing"
+      ]
+    },
+    {
+      "title": "From Business Requirement to Production Terraform — Introducing the SAP IaC Spec Kit",
+      "url": "https://medium.com/@ravi.yadav03/from-business-requirement-to-production-terraform-introducing-the-sap-iac-spec-kit-ee0d8e498854",
+      "by": "Ravi Yadav",
+      "time": 1796356296000,
+      "tags": [
+        "terraform",
+        "infrastructure-as-code",
+        "sap"
       ]
     }
   ]
