@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T04:21:06.637Z",
+  "generated": "2026-12-05T04:21:43.486Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Amazon Ergo: AWS’s first open-weight frontier model is a 1.1T coding agent engine",
-      "url": "https://medium.com/@affanaftab786/amazon-ergo-awss-first-open-weight-frontier-model-is-a-1-1t-coding-agent-engine-03298e3e90bd",
-      "by": "Affan Ali Khan",
-      "time": 1796357504000,
+      "title": "Siemens Java Backend + GenAI Interview Preparation: 15 Questions for Senior Engineers (2026)",
+      "url": "https://medium.com/@preetjit82/siemens-java-backend-genai-interview-preparation-15-questions-for-senior-engineers-2026-2af29235d50a",
+      "by": "Interview Simplified",
+      "time": 1796443833000,
       "tags": [
-        "artificial-intelligence",
-        "amazon-web-services",
-        "open-source"
+        "programming",
+        "interview",
+        "jobs"
       ]
     },
     {
-      "title": "RSA Isn’t Your Problem. Your Pipeline Is.",
-      "url": "https://medium.com/@tbgorrie/rsa-isnt-your-problem-your-pipeline-is-412afa1910bf",
-      "by": "Tim Burns",
-      "time": 1796357344000,
+      "title": "YAML Coerced My Config Into Other Types",
+      "url": "https://medium.com/@mizcausevic/yaml-coerced-my-config-into-other-types-a4aa6aac91b7",
+      "by": "Miz Causevic",
+      "time": 1796443354000,
       "tags": [
-        "data-engineering",
-        "devops",
-        "data-science"
+        "programming",
+        "python",
+        "devops"
       ]
     },
     {
-      "title": "ffmpeg Is a Graph Description, Not a List of Options",
-      "url": "https://liu-111.medium.com/ffmpeg-is-a-graph-description-not-a-list-of-options-59da5358997a",
-      "by": "Jesse L",
-      "time": 1796357293000,
+      "title": "The ID That Python Kept and JSON.parse Did Not",
+      "url": "https://medium.com/@mizcausevic/the-id-that-python-kept-and-json-parse-did-not-fc8a25d479d0",
+      "by": "Miz Causevic",
+      "time": 1796443335000,
       "tags": [
-        "software",
+        "programming",
+        "javascript",
+        "api"
+      ]
+    },
+    {
+      "title": "Lowercasing a String Is Not Reversible",
+      "url": "https://medium.com/@mizcausevic/lowercasing-a-string-is-not-reversible-5cf7cf83b95e",
+      "by": "Miz Causevic",
+      "time": 1796443323000,
+      "tags": [
+        "database",
+        "python",
+        "unicode"
+      ]
+    },
+    {
+      "title": "Float Money Is Not Money, and the Sum Proves It",
+      "url": "https://medium.com/@mizcausevic/float-money-is-not-money-and-the-sum-proves-it-f0f7d3f41161",
+      "by": "Miz Causevic",
+      "time": 1796443321000,
+      "tags": [
+        "sql",
         "programming",
         "software-engineering"
       ]
     },
     {
-      "title": "6 Best TypeScript AI Agent Frameworks for Production Backends in 2027",
-      "url": "https://javascript.plainenglish.io/6-best-typescript-ai-agent-frameworks-for-production-backends-in-2027-b57916ecc956",
-      "by": "Saif Ur Rehman",
-      "time": 1796357077000,
+      "title": "Two Sessions Added 10 Each and Only One Stuck",
+      "url": "https://medium.com/@mizcausevic/two-sessions-added-10-each-and-only-one-stuck-6714633f2ab7",
+      "by": "Miz Causevic",
+      "time": 1796443303000,
       "tags": [
-        "ai",
-        "software-development",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "SOLID with C# examples",
-      "url": "https://medium.com/@abhibhaiofficial/solid-with-c-examples-06dfb0397bac",
-      "by": "Abhishek Kumar",
-      "time": 1796356897000,
-      "tags": [
-        "design-patterns",
-        "devops",
-        "microservices"
-      ]
-    },
-    {
-      "title": "Building Chatinoid: What It Takes to Create an Independent Real-Time Chat Platform",
-      "url": "https://medium.com/@chatinoid/building-chatinoid-what-it-takes-to-create-an-independent-real-time-chat-platform-0ba5d45fe331",
-      "by": "Chatinoid",
-      "time": 1796356885000,
-      "tags": [
-        "software-development",
-        "websocket",
-        "web-development"
-      ]
-    },
-    {
-      "title": "Why Did My API Mock Return Success When I Was Testing a Timeout?",
-      "url": "https://hwardahni.medium.com/why-did-my-api-mock-return-success-when-i-was-testing-a-timeout-1ef2579132b5",
-      "by": "Hwardahni",
-      "time": 1796356861000,
-      "tags": [
-        "python",
-        "backend-development",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "WebSocket vs WebRTC: What Every Developer Should Know",
-      "url": "https://medium.com/@rummansiddiqui1990/websocket-vs-webrtc-what-every-developer-should-know-5319109c377e",
-      "by": "Rumman Hussain Siddiqui",
-      "time": 1796356772000,
-      "tags": [
-        "websocket",
-        "system-design-project",
-        "webrtc"
-      ]
-    },
-    {
-      "title": "Your Kafka Consumer is Probably Handling Messages Incorrectly",
-      "url": "https://medium.com/cross-commit/your-kafka-consumer-is-probably-handling-messages-incorrectly-0b89f31194ef",
-      "by": "Yaninyz witty",
-      "time": 1796356676000,
-      "tags": [
+        "debugging",
         "software-engineering",
-        "golang",
-        "writing"
+        "sql"
       ]
     },
     {
-      "title": "From Business Requirement to Production Terraform — Introducing the SAP IaC Spec Kit",
-      "url": "https://medium.com/@ravi.yadav03/from-business-requirement-to-production-terraform-introducing-the-sap-iac-spec-kit-ee0d8e498854",
-      "by": "Ravi Yadav",
-      "time": 1796356296000,
+      "title": "A Carriage Return Rode Along With Every Row",
+      "url": "https://medium.com/@mizcausevic/a-carriage-return-rode-along-with-every-row-50dd90852775",
+      "by": "Miz Causevic",
+      "time": 1796443224000,
       "tags": [
-        "terraform",
-        "infrastructure-as-code",
-        "sap"
+        "programming",
+        "python",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "A UNIQUE Column Accepted Three NULLs",
+      "url": "https://medium.com/@mizcausevic/a-unique-column-accepted-three-nulls-500203d4b80a",
+      "by": "Miz Causevic",
+      "time": 1796443220000,
+      "tags": [
+        "postgresql",
+        "sql",
+        "database"
+      ]
+    },
+    {
+      "title": "A Count Went From 2 to 3 Inside One Transaction",
+      "url": "https://medium.com/@mizcausevic/a-count-went-from-2-to-3-inside-one-transaction-3a2bb3fc66f9",
+      "by": "Miz Causevic",
+      "time": 1796443197000,
+      "tags": [
+        "sql",
+        "data-engineering",
+        "database"
+      ]
+    },
+    {
+      "title": "NOT IN With a NULL in the List Returns No Rows",
+      "url": "https://medium.com/@mizcausevic/not-in-with-a-null-in-the-list-returns-no-rows-b2610a3e3b2b",
+      "by": "Miz Causevic",
+      "time": 1796443131000,
+      "tags": [
+        "programming",
+        "database",
+        "data-engineering"
       ]
     }
   ]

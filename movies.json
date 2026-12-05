@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T04:19:46.943Z",
+  "generated": "2026-12-05T04:20:34.267Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -75,7 +75,7 @@
       "precision": null,
       "by": null,
       "desc": "Upcoming Indian Tamil-language film",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c3/Chitukurinji-theatrical-release-poster.jpg/120px-Chitukurinji-theatrical-release-poster.jpg",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/Chitukurinji_poster.jpg/120px-Chitukurinji_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Chitukurinji",
       "imdb": "https://www.imdb.com/title/tt43580360/"
     },
@@ -135,17 +135,6 @@
       "imdb": "https://www.imdb.com/title/tt33673925/"
     },
     {
-      "title": "Makkal Kaavalan",
-      "lang": "Tamil",
-      "date": null,
-      "precision": null,
-      "by": null,
-      "desc": "Upcoming Indian Tamil language action drama film",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0b/Makkal_Kaavalan_poster.jpg/120px-Makkal_Kaavalan_poster.jpg",
-      "url": "https://en.wikipedia.org/wiki/Makkal_Kaavalan",
-      "imdb": "https://www.imdb.com/title/tt43748976/"
-    },
-    {
       "title": "Mr. Bhaarath",
       "lang": "Tamil",
       "date": null,
@@ -155,6 +144,17 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Mr._Bhaarath.jpg/120px-Mr._Bhaarath.jpg",
       "url": "https://en.wikipedia.org/wiki/Mr._Bhaarath",
       "imdb": "https://www.imdb.com/title/tt35063806/"
+    },
+    {
+      "title": "Pocket Novel",
+      "lang": "Tamil",
+      "date": null,
+      "precision": null,
+      "by": "Thiagarajan Kumararaja",
+      "desc": "Upcoming Indian film by Thiagarajan Kumararaja",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/Pocket_Novel.jpg/120px-Pocket_Novel.jpg",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Novel",
+      "imdb": null
     }
   ]
 }
