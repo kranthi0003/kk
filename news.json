@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T04:21:43.486Z",
+  "generated": "2026-12-06T04:21:50.360Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,112 @@
   ],
   "medium": [
     {
-      "title": "Siemens Java Backend + GenAI Interview Preparation: 15 Questions for Senior Engineers (2026)",
-      "url": "https://medium.com/@preetjit82/siemens-java-backend-genai-interview-preparation-15-questions-for-senior-engineers-2026-2af29235d50a",
-      "by": "Interview Simplified",
-      "time": 1796443833000,
+      "title": "The US Is Moving to Tighten AI Chip Exports to China. What Does This Mean for the Future of AI?",
+      "url": "https://medium.com/@phanthimynhu2308ctho/the-us-is-moving-to-tighten-ai-chip-exports-to-china-what-does-this-mean-for-the-future-of-ai-a234d0978d24",
+      "by": "elricalphones",
+      "time": 1796530478000,
       "tags": [
+        "artificial-intelligence",
         "programming",
-        "interview",
-        "jobs"
+        "business"
       ]
     },
     {
-      "title": "YAML Coerced My Config Into Other Types",
-      "url": "https://medium.com/@mizcausevic/yaml-coerced-my-config-into-other-types-a4aa6aac91b7",
-      "by": "Miz Causevic",
-      "time": 1796443354000,
+      "title": "This guy just got a ₹9 crore a year placement, the highest in the history of IIT",
+      "url": "https://medium.com/@sisarahitesh/9-crore-a-year-for-a-fresh-iit-graduate-and-it-wasnt-google-ea79aa19d4d7",
+      "by": "Hitesh Sisara",
+      "time": 1796530163000,
       "tags": [
-        "programming",
-        "python",
-        "devops"
+        "finance",
+        "careers",
+        "india"
       ]
     },
     {
-      "title": "The ID That Python Kept and JSON.parse Did Not",
-      "url": "https://medium.com/@mizcausevic/the-id-that-python-kept-and-json-parse-did-not-fc8a25d479d0",
-      "by": "Miz Causevic",
-      "time": 1796443335000,
+      "title": "I Built a Multi-Agent Clinic Assistant to Learn AI Engineering. Here’s What Broke.",
+      "url": "https://medium.com/@jatinofficial9120/i-built-a-multi-agent-clinic-assistant-to-learn-ai-engineering-heres-what-broke-8fab07ebc129",
+      "by": "Jatin Gupta",
+      "time": 1796530076000,
       "tags": [
-        "programming",
-        "javascript",
-        "api"
-      ]
-    },
-    {
-      "title": "Lowercasing a String Is Not Reversible",
-      "url": "https://medium.com/@mizcausevic/lowercasing-a-string-is-not-reversible-5cf7cf83b95e",
-      "by": "Miz Causevic",
-      "time": 1796443323000,
-      "tags": [
-        "database",
-        "python",
-        "unicode"
-      ]
-    },
-    {
-      "title": "Float Money Is Not Money, and the Sum Proves It",
-      "url": "https://medium.com/@mizcausevic/float-money-is-not-money-and-the-sum-proves-it-f0f7d3f41161",
-      "by": "Miz Causevic",
-      "time": 1796443321000,
-      "tags": [
-        "sql",
-        "programming",
+        "ai-engineering",
+        "langgraph",
         "software-engineering"
       ]
     },
     {
-      "title": "Two Sessions Added 10 Each and Only One Stuck",
-      "url": "https://medium.com/@mizcausevic/two-sessions-added-10-each-and-only-one-stuck-6714633f2ab7",
-      "by": "Miz Causevic",
-      "time": 1796443303000,
+      "title": "AI Just Passed a Cybersecurity Test That Used to Take Humans Months. Developers Should Be Worried.",
+      "url": "https://ankitmohanta.medium.com/ai-just-passed-a-cybersecurity-test-that-used-to-take-humans-months-developers-should-be-worried-df893ca7d75b",
+      "by": "ANKIT MOHANTA",
+      "time": 1796530044000,
       "tags": [
-        "debugging",
-        "software-engineering",
-        "sql"
+        "cybersecurity",
+        "software-development",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "A Carriage Return Rode Along With Every Row",
-      "url": "https://medium.com/@mizcausevic/a-carriage-return-rode-along-with-every-row-50dd90852775",
-      "by": "Miz Causevic",
-      "time": 1796443224000,
+      "title": "7 skills you need to still have a developer job in 2031, Ranked by How Fast Demand Is Growing Right…",
+      "url": "https://medium.com/data-science-collective/7-skills-you-need-to-still-have-a-developer-job-in-2031-ranked-by-how-fast-demand-is-growing-right-e5dd58aeccd6",
+      "by": "Sakshi",
+      "time": 1796530015000,
       "tags": [
-        "programming",
-        "python",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "A UNIQUE Column Accepted Three NULLs",
-      "url": "https://medium.com/@mizcausevic/a-unique-column-accepted-three-nulls-500203d4b80a",
-      "by": "Miz Causevic",
-      "time": 1796443220000,
-      "tags": [
-        "postgresql",
-        "sql",
-        "database"
-      ]
-    },
-    {
-      "title": "A Count Went From 2 to 3 Inside One Transaction",
-      "url": "https://medium.com/@mizcausevic/a-count-went-from-2-to-3-inside-one-transaction-3a2bb3fc66f9",
-      "by": "Miz Causevic",
-      "time": 1796443197000,
-      "tags": [
-        "sql",
+        "careers",
         "data-engineering",
-        "database"
+        "programming"
       ]
     },
     {
-      "title": "NOT IN With a NULL in the List Returns No Rows",
-      "url": "https://medium.com/@mizcausevic/not-in-with-a-null-in-the-list-returns-no-rows-b2610a3e3b2b",
-      "by": "Miz Causevic",
-      "time": 1796443131000,
+      "title": "RZ Oasis: One World, Endless Possibilities — A Vision for the Future 1/5 — Imagine a World Beyond…",
+      "url": "https://medium.com/@askmyethaddressbas/rz-oasis-one-world-endless-possibilities-a-vision-for-the-future-1-5-imagine-a-world-beyond-e83678d06169",
+      "by": "Saltysalmon24",
+      "time": 1796529945000,
       "tags": [
-        "programming",
-        "database",
-        "data-engineering"
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "title": "Designing a Useful Error-Handling Strategy for the Entire App",
+      "url": "https://medium.com/@akij.mia/designing-a-useful-error-handling-strategy-for-the-entire-app-b8a59c319d55",
+      "by": "AK IJ",
+      "time": 1796529796000,
+      "tags": [
+        "software-engineering",
+        "error-handling",
+        "flutter"
+      ]
+    },
+    {
+      "title": "Backend Python Almost Dead? The Django & FastAPI Trend Is Finally Fading",
+      "url": "https://dailypythonpro.medium.com/backend-python-almost-dead-the-django-fastapi-trend-is-finally-fading-ba495a0dd7d3",
+      "by": "Daily Python",
+      "time": 1796529485000,
+      "tags": [
+        "artificial-intelligence",
+        "software-development",
+        "python"
+      ]
+    },
+    {
+      "title": "An AI Gateway Returned OK. The Mock Ledger Recorded Two Refunds.",
+      "url": "https://iampraveen.medium.com/an-ai-gateway-returned-ok-the-mock-ledger-recorded-two-refunds-6a7a2056f3a5",
+      "by": "Praveen Kumar",
+      "time": 1796529137000,
+      "tags": [
+        "distributed-systems",
+        "software-engineering",
+        "model-context-protocol"
+      ]
+    },
+    {
+      "title": "What is Distributed AI Parallelism? (Part I)",
+      "url": "https://medium.com/data-science-collective/what-is-distributed-ai-parallelism-part-i-a9f9ad8f32f4",
+      "by": "seanchang",
+      "time": 1796528992000,
+      "tags": [
+        "distributed-systems",
+        "software-engineering",
+        "machine-learning"
       ]
     }
   ]
