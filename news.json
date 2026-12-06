@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T04:21:50.360Z",
+  "generated": "2026-12-06T13:24:18.374Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,113 @@
   ],
   "medium": [
     {
-      "title": "The US Is Moving to Tighten AI Chip Exports to China. What Does This Mean for the Future of AI?",
-      "url": "https://medium.com/@phanthimynhu2308ctho/the-us-is-moving-to-tighten-ai-chip-exports-to-china-what-does-this-mean-for-the-future-of-ai-a234d0978d24",
-      "by": "elricalphones",
-      "time": 1796530478000,
+      "title": "Forget RSA (Banned): Post-quantum cryptography 20x Better",
+      "url": "https://medium.com/@GaoDalie_AI/forget-rsa-banned-post-quantum-cryptography-20x-better-52a18f43dda2",
+      "by": "Gao Dalie (高達烈)",
+      "time": 1796563261000,
       "tags": [
-        "artificial-intelligence",
+        "machine-learning",
+        "data-science",
+        "artficial-intelligence"
+      ]
+    },
+    {
+      "title": "Workstation Phase 2: The Garden Becomes a Classroom",
+      "url": "https://medium.com/@rantnrave31/workstation-phase-2-the-garden-becomes-a-classroom-34b71a39f516",
+      "by": "Don Gunter",
+      "time": 1796563206000,
+      "tags": [
+        "simulation",
+        "computer-science",
+        "unreal-engine"
+      ]
+    },
+    {
+      "title": "Liberating Vectors: What Complex Numbers, Differential Equations, and Square Roots All Have in",
+      "url": "https://medium.com/@tomkob99_89317/liberating-vectors-what-complex-numbers-differential-equations-and-square-roots-all-have-in-01540ddb7989",
+      "by": "Tomio Kobayashi",
+      "time": 1796562943000,
+      "tags": [
+        "design",
+        "data-science",
+        "programming"
+      ]
+    },
+    {
+      "title": "How I Built and Deployed a Real Local Gym Website Using Free Hosting",
+      "url": "https://medium.com/@123456gamelive/how-i-built-and-deployed-a-real-local-gym-website-using-free-hosting-50d1eec35267",
+      "by": "Sugata Patra",
+      "time": 1796562927000,
+      "tags": [
         "programming",
+        "webdev",
+        "vercel"
+      ]
+    },
+    {
+      "title": "How to Plan Your Post-Quantum Encryption Migration Before “Harvest Now, Decrypt Later” Catches Up",
+      "url": "https://grain.saltindex.com/how-to-plan-your-post-quantum-encryption-migration-before-harvest-now-decrypt-later-catches-up-a67b9599e8c9",
+      "by": "Sharmin",
+      "time": 1796562458000,
+      "tags": [
+        "cybersecurity",
+        "software-engineering",
+        "infosec"
+      ]
+    },
+    {
+      "title": "Rewrite it in Rust Bukan Lagi Meme, Ini Buktinya",
+      "url": "https://medium.com/@zalfyan/rewrite-it-in-rust-bukan-lagi-meme-ini-buktinya-872fc3fd6313",
+      "by": "zalfyan",
+      "time": 1796562170000,
+      "tags": [
+        "software-engineering",
+        "rust-programming-language",
+        "system-programming"
+      ]
+    },
+    {
+      "title": "Google Antigravity 2.0 vs Claude Code: Gemini 4 Benchmarks, 3 Quota Pools, and Real India Receipts",
+      "url": "https://medium.com/@varun.pratap.bhardwaj/google-antigravity-2-0-vs-claude-code-gemini-4-benchmarks-3-quota-pools-and-real-india-receipts-093ba668746d",
+      "by": "Varun Pratap Bhardwaj",
+      "time": 1796562068000,
+      "tags": [
+        "productivity",
+        "ai",
         "business"
       ]
     },
     {
-      "title": "This guy just got a ₹9 crore a year placement, the highest in the history of IIT",
-      "url": "https://medium.com/@sisarahitesh/9-crore-a-year-for-a-fresh-iit-graduate-and-it-wasnt-google-ea79aa19d4d7",
-      "by": "Hitesh Sisara",
-      "time": 1796530163000,
+      "title": "Local LLM Context Windows Explained: Why Your Model Forgets Your Code",
+      "url": "https://medium.com/@rothyyorn999/local-llm-context-windows-explained-why-your-model-forgets-your-code-cfd3427c34fa",
+      "by": "Rothyyorn",
+      "time": 1796562063000,
       "tags": [
-        "finance",
-        "careers",
-        "india"
-      ]
-    },
-    {
-      "title": "I Built a Multi-Agent Clinic Assistant to Learn AI Engineering. Here’s What Broke.",
-      "url": "https://medium.com/@jatinofficial9120/i-built-a-multi-agent-clinic-assistant-to-learn-ai-engineering-heres-what-broke-8fab07ebc129",
-      "by": "Jatin Gupta",
-      "time": 1796530076000,
-      "tags": [
-        "ai-engineering",
-        "langgraph",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "AI Just Passed a Cybersecurity Test That Used to Take Humans Months. Developers Should Be Worried.",
-      "url": "https://ankitmohanta.medium.com/ai-just-passed-a-cybersecurity-test-that-used-to-take-humans-months-developers-should-be-worried-df893ca7d75b",
-      "by": "ANKIT MOHANTA",
-      "time": 1796530044000,
-      "tags": [
-        "cybersecurity",
-        "software-development",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "7 skills you need to still have a developer job in 2031, Ranked by How Fast Demand Is Growing Right…",
-      "url": "https://medium.com/data-science-collective/7-skills-you-need-to-still-have-a-developer-job-in-2031-ranked-by-how-fast-demand-is-growing-right-e5dd58aeccd6",
-      "by": "Sakshi",
-      "time": 1796530015000,
-      "tags": [
-        "careers",
-        "data-engineering",
-        "programming"
-      ]
-    },
-    {
-      "title": "RZ Oasis: One World, Endless Possibilities — A Vision for the Future 1/5 — Imagine a World Beyond…",
-      "url": "https://medium.com/@askmyethaddressbas/rz-oasis-one-world-endless-possibilities-a-vision-for-the-future-1-5-imagine-a-world-beyond-e83678d06169",
-      "by": "Saltysalmon24",
-      "time": 1796529945000,
-      "tags": [
-        "writing",
-        "programming"
-      ]
-    },
-    {
-      "title": "Designing a Useful Error-Handling Strategy for the Entire App",
-      "url": "https://medium.com/@akij.mia/designing-a-useful-error-handling-strategy-for-the-entire-app-b8a59c319d55",
-      "by": "AK IJ",
-      "time": 1796529796000,
-      "tags": [
-        "software-engineering",
-        "error-handling",
-        "flutter"
-      ]
-    },
-    {
-      "title": "Backend Python Almost Dead? The Django & FastAPI Trend Is Finally Fading",
-      "url": "https://dailypythonpro.medium.com/backend-python-almost-dead-the-django-fastapi-trend-is-finally-fading-ba495a0dd7d3",
-      "by": "Daily Python",
-      "time": 1796529485000,
-      "tags": [
+        "programming",
         "artificial-intelligence",
-        "software-development",
+        "llm"
+      ]
+    },
+    {
+      "title": "Your Python Output Looks Boring. This Library Can Fix That",
+      "url": "https://medium.com/@maryashoukataly/your-python-output-looks-boring-this-library-can-fix-that-01ade4311ba4",
+      "by": "Maria Ali",
+      "time": 1796562062000,
+      "tags": [
+        "programming",
+        "coding",
         "python"
       ]
     },
     {
-      "title": "An AI Gateway Returned OK. The Mock Ledger Recorded Two Refunds.",
-      "url": "https://iampraveen.medium.com/an-ai-gateway-returned-ok-the-mock-ledger-recorded-two-refunds-6a7a2056f3a5",
-      "by": "Praveen Kumar",
-      "time": 1796529137000,
+      "title": "Writing on Dev.to? Most posts get zero reactions. Which ones don’t?",
+      "url": "https://medium.com/@divyanshbhatiajm19/writing-on-dev-to-most-posts-get-zero-reactions-which-ones-dont-5f87773f4e20",
+      "by": "Divyansh Bhatia",
+      "time": 1796562062000,
       "tags": [
-        "distributed-systems",
-        "software-engineering",
-        "model-context-protocol"
-      ]
-    },
-    {
-      "title": "What is Distributed AI Parallelism? (Part I)",
-      "url": "https://medium.com/data-science-collective/what-is-distributed-ai-parallelism-part-i-a9f9ad8f32f4",
-      "by": "seanchang",
-      "time": 1796528992000,
-      "tags": [
-        "distributed-systems",
-        "software-engineering",
-        "machine-learning"
+        "writing-tips",
+        "blogging",
+        "software-development"
       ]
     }
   ]
