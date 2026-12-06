@@ -12,6 +12,7 @@ import ThemeToggle from './ThemeToggle'
 import MatrixToggle from './MatrixToggle'
 import StockTicker from './StockTicker'
 import LockInLink from './LockInLink'
+import TokenLink from './TokenLink'
 import AmbientPlayer from './AmbientPlayer'
 import { SystemStatusDot } from './SystemStatus'
 
@@ -496,6 +497,11 @@ export default function Navbar({ onSecretTrigger, onResumeClick }) {
 
         {/* Right side — responsive clusters, plus a discreet menu pinned far right */}
         <div className="flex items-center gap-2">
+          {/* $ALMOST sits in the bar except where the bar is full: on a phone
+              showing the full site (it's in the menu there), and from 1024 to
+              1279px, where the desktop icons take all the room. */}
+          <div className={`${IS_LITE ? 'flex' : 'hidden md:flex'} lg:hidden xl:flex`}><TokenLink /></div>
+
           {/* Desktop icons */}
           <div className="hidden lg:flex items-center gap-2">
             <StockTicker />
@@ -541,7 +547,7 @@ export default function Navbar({ onSecretTrigger, onResumeClick }) {
       {mobileOpen && (
         <div className="md:hidden thq-nav-surface-2 backdrop-blur-xl border-b border-border">
           <div className="px-6 py-3 flex flex-col gap-0.5">
-            {!IS_LITE && <div className="flex justify-center mb-1"><LockInLink /></div>}
+            {!IS_LITE && <div className="flex justify-center gap-2 mb-1"><LockInLink /><TokenLink /></div>}
             {navLinks.map(link => {
               const isActive = activeSection === link.href.slice(1)
               return (
