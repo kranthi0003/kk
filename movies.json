@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T13:23:26.712Z",
+  "generated": "2026-12-07T04:23:17.869Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -9,7 +9,7 @@
       "precision": "day",
       "by": "Siddharth Anand",
       "desc": "Upcoming Indian film by Siddharth Anand",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/King_%28Hindi_film%29.jpg/120px-King_%28Hindi_film%29.jpg",
+      "poster": null,
       "url": "https://en.wikipedia.org/wiki/King_(2026_film)",
       "imdb": "https://www.imdb.com/title/tt28228084/"
     },
