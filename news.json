@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T04:24:15.729Z",
+  "generated": "2026-12-08T04:22:41.489Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,112 @@
   ],
   "medium": [
     {
-      "title": "Python 3.15’s Lazy Imports: How I Cut CLI and Test Startup Times in Half",
-      "url": "https://python.plainenglish.io/python-3-15s-lazy-imports-how-i-cut-cli-and-test-startup-times-in-half-b41045f1e71c",
-      "by": "Saif Ur Rehman",
-      "time": 1796616761000,
+      "title": "Your AI Agents Are Secretly Playing a Game of Telephone",
+      "url": "https://medium.com/@ancilla.qubit/your-ai-agents-are-secretly-playing-a-game-of-telephone-c1a422a3a4e6",
+      "by": "@gopalm",
+      "time": 1796703433000,
       "tags": [
-        "software-development",
-        "python",
+        "technology",
+        "artificial-intelligence",
         "software-engineering"
       ]
     },
     {
-      "title": "How Does the Internet Actually Work? A Beginner’s Guide",
-      "url": "https://medium.com/@nalinrajput/how-does-the-internet-actually-work-a-beginners-guide-6fb9d330e8a0",
-      "by": "Nalin Rajput",
-      "time": 1796616661000,
+      "title": "MCP Tool Schemas: Cut 73% of Tokens With One Extra Tool",
+      "url": "https://medium.com/@coolercoder/mcp-tool-schemas-cut-73-of-tokens-with-one-extra-tool-9bd362ea136f",
+      "by": "Ray Hu",
+      "time": 1796703350000,
       "tags": [
-        "networking",
-        "beginners-guide",
-        "web-development"
-      ]
-    },
-    {
-      "title": "Every SQL CTE Looks Readable Until the Optimizer Materializes It Twice",
-      "url": "https://medium.com/@Rohan_Dutt/every-sql-cte-looks-readable-until-the-optimizer-materializes-it-twice-ff8767999f60",
-      "by": "Rohan Dutt",
-      "time": 1796616631000,
-      "tags": [
-        "data-engineering",
-        "programming",
-        "sql"
-      ]
-    },
-    {
-      "title": "ইনভেন্টরি ম্যানেজমেন্ট অ্যাপ: প্ল্যান থেকে এক্সিকিউশন (Laravel + AI Agent দিয়ে ধাপে ধাপে)",
-      "url": "https://medium.com/@farid.reactheme/%E0%A6%87%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%B0%E0%A6%BF-%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%9C%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F-%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA-%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8-%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87-%E0%A6%8F%E0%A6%95%E0%A7%8D%E0%A6%B8%E0%A6%BF%E0%A6%95%E0%A6%BF%E0%A6%89%E0%A6%B6%E0%A6%A8-laravel-ai-agent-%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87-%E0%A6%A7%E0%A6%BE%E0%A6%AA%E0%A7%87-%E0%A6%A7%E0%A6%BE%E0%A6%AA%E0%A7%87-a2655dba6582",
-      "by": "Farid Mia",
-      "time": 1796616345000,
-      "tags": [
-        "software-development",
         "artificial-intelligence",
-        "programming"
-      ]
-    },
-    {
-      "title": "Product Owner In Action: Risk Management Framework",
-      "url": "https://medium.com/@jaroenwut/product-owner-in-action-risk-management-framework-365163ebfd9c",
-      "by": "Blog Chip",
-      "time": 1796616310000,
-      "tags": [
         "software-engineering",
-        "productivity",
         "software-development"
       ]
     },
     {
-      "title": "The NSA Said Hurry. So I Built the Inventory First.",
-      "url": "https://medium.com/@seshikanthguduri/the-nsa-said-hurry-so-i-built-the-inventory-first-f3a0f771edaf",
-      "by": "Seshikanth Guduri",
-      "time": 1796616294000,
+      "title": "Your First 3D Website in 10 Minutes: A Beginner’s Guide to Three.js",
+      "url": "https://medium.com/uxify/your-first-3d-website-in-10-minutes-a-beginners-guide-to-three-js-6c122d1f9b17",
+      "by": "Zoritch Christopher",
+      "time": 1796702929000,
       "tags": [
-        "cryptography",
-        "kubernetes",
-        "devops"
-      ]
-    },
-    {
-      "title": "What Is FinTech? A Software Engineer’s Guide to Financial Technology",
-      "url": "https://dilshanbeligala.medium.com/what-is-fintech-a-software-engineers-guide-to-financial-technology-8a63b85c0abb",
-      "by": "Dilshan Beligala",
-      "time": 1796616071000,
-      "tags": [
-        "banking",
-        "software-engineering",
-        "financial-technology"
-      ]
-    },
-    {
-      "title": "Why Your Deep Pages Are Slow, and How Keyset Pagination Fixes It",
-      "url": "https://medium.com/@abhibhaiofficial/why-your-deep-pages-are-slow-and-how-keyset-pagination-fixes-it-f6a4df2373c3",
-      "by": "Abhishek Kumar",
-      "time": 1796615868000,
-      "tags": [
-        "backend-development",
         "programming",
+        "design",
+        "art"
+      ]
+    },
+    {
+      "title": "Stop Reading AI’s Code",
+      "url": "https://medium.com/@gokulkulkarni/stop-reading-ais-code-3f6053facd0a",
+      "by": "Gokul Kulkarni",
+      "time": 1796702761000,
+      "tags": [
+        "software-development",
+        "software-engineering",
+        "ai-coding"
+      ]
+    },
+    {
+      "title": "5 Silent Bugs AI Coding Assistants Introduce That Pass Unit Tests",
+      "url": "https://medium.com/skillstuff/5-silent-bugs-ai-coding-assistants-introduce-that-pass-unit-tests-3663685030ff",
+      "by": "Saif Ur Rehman",
+      "time": 1796702740000,
+      "tags": [
+        "ai-code-review",
+        "llm-hallucinations",
+        "software-development"
+      ]
+    },
+    {
+      "title": "How to Contain AI Agents Before They Escape Your Sandbox (A Practical 10-Point Audit)",
+      "url": "https://grain.saltindex.com/how-to-contain-ai-agents-before-they-escape-your-sandbox-a-practical-10-point-audit-f1666be03af4",
+      "by": "Sharmin",
+      "time": 1796702486000,
+      "tags": [
+        "ai-agent",
+        "ai-safety",
+        "cybersecurity"
+      ]
+    },
+    {
+      "title": "Learning to Implement JWT in .NET",
+      "url": "https://paoloragudo.medium.com/learning-to-implement-jwt-in-net-9b2005492a39",
+      "by": "Paolo Ragudo",
+      "time": 1796702461000,
+      "tags": [
+        "programming",
+        "csharp",
         "dotnet"
       ]
     },
     {
-      "title": "Push vs Pull Deployment: Who Knocks on Whose Door?",
-      "url": "https://medium.com/@chrismanjaya/push-vs-pull-deployment-who-knocks-on-whose-door-84fd92b67fb3",
-      "by": "Chris Manjaya",
-      "time": 1796615831000,
+      "title": "A sponsored card keeps its position, so top ten can be ten paid slots",
+      "url": "https://medium.com/@petixpleasure103/a-sponsored-card-keeps-its-position-so-top-ten-can-be-ten-paid-slots-59886f1f3f4e",
+      "by": "Petixpleasure",
+      "time": 1796702460000,
       "tags": [
-        "software-engineering",
-        "devops",
-        "ci-cd-pipeline"
+        "programming",
+        "api",
+        "web-development"
       ]
     },
     {
-      "title": "From Idea to First SaaS Version: What Actually Needs to Happen?",
-      "url": "https://blog.stackademic.com/from-idea-to-first-saas-version-what-actually-needs-to-happen-68aac4aea58f",
-      "by": "Muhammad Qasim",
-      "time": 1796615699000,
+      "title": "Four Database Bugs That Hid Behind Clean APIs in Arize Phoenix",
+      "url": "https://medium.com/@prince.sh/four-database-bugs-that-hid-behind-clean-apis-in-arize-phoenix-8223635f6669",
+      "by": "Prince Jain",
+      "time": 1796702396000,
       "tags": [
-        "product-development",
-        "technology",
+        "programming",
+        "artificial-intelligence",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "OpenAI and Anthropic Just Issued a Rare Joint Warning: AI Found Mathematical Cracks in Internet…",
+      "url": "https://medium.com/@ruler547/openai-and-anthropic-just-issued-a-rare-joint-warning-ai-found-mathematical-cracks-in-internet-d51cdc0e875d",
+      "by": "Siddhesh Surve",
+      "time": 1796701725000,
+      "tags": [
+        "cybersecurity",
+        "technews",
         "software-engineering"
       ]
     }

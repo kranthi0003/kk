@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T04:24:20.944Z",
+  "generated": "2026-12-08T04:22:46.743Z",
   "season": "2026",
   "sources": [
     {
@@ -818,6 +818,102 @@
   ],
   "recent": [
     {
+      "date": "2026-12-07",
+      "type": "ODI",
+      "gender": "male",
+      "event": "Bangladesh tour of South Africa",
+      "teams": [
+        "Bangladesh",
+        "South Africa"
+      ],
+      "winner": "South Africa",
+      "margin": "3 wickets",
+      "method": null,
+      "venue": "Newlands, Cape Town",
+      "city": "Cape Town",
+      "international": true
+    },
+    {
+      "date": "2026-12-07",
+      "type": "ODI",
+      "gender": "male",
+      "event": "ICC Cricket World Cup Qualifier Play-off",
+      "teams": [
+        "Kuwait",
+        "Jersey"
+      ],
+      "winner": "Jersey",
+      "margin": "4 wickets",
+      "method": null,
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "city": "Kirtipur",
+      "international": true
+    },
+    {
+      "date": "2026-12-07",
+      "type": "ODI",
+      "gender": "male",
+      "event": "ICC Cricket World Cup Qualifier Play-off",
+      "teams": [
+        "United Arab Emirates",
+        "Canada"
+      ],
+      "winner": "Canada",
+      "margin": "2 wickets",
+      "method": null,
+      "venue": "Mulpani Cricket Ground",
+      "city": "Kathmandu",
+      "international": true
+    },
+    {
+      "date": "2026-12-07",
+      "type": "T20",
+      "gender": "male",
+      "event": "Gelephu Men's T20I Series",
+      "teams": [
+        "Maldives",
+        "Bahrain"
+      ],
+      "winner": "Bahrain",
+      "margin": "10 wickets",
+      "method": null,
+      "venue": "Gelephu International Cricket Ground",
+      "city": "Gelephu",
+      "international": true
+    },
+    {
+      "date": "2026-12-07",
+      "type": "T20",
+      "gender": "male",
+      "event": "Gelephu Men's T20I Series",
+      "teams": [
+        "Bhutan",
+        "Thailand"
+      ],
+      "winner": "Thailand",
+      "margin": "4 wickets",
+      "method": null,
+      "venue": "Gelephu International Cricket Ground",
+      "city": "Gelephu",
+      "international": true
+    },
+    {
+      "date": "2026-12-07",
+      "type": "T20",
+      "gender": "male",
+      "event": "International League T20",
+      "teams": [
+        "MI Emirates",
+        "Gulf Giants"
+      ],
+      "winner": "Gulf Giants",
+      "margin": "8 wickets",
+      "method": null,
+      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
+      "city": "Abu Dhabi",
+      "international": false
+    },
+    {
       "date": "2026-12-06",
       "type": "ODI",
       "gender": "male",
@@ -1471,22 +1567,6 @@
       "method": null,
       "venue": "University Oval, Dunedin",
       "city": "Dunedin",
-      "international": false
-    },
-    {
-      "date": "2026-11-30",
-      "type": "T20",
-      "gender": "male",
-      "event": "International League T20",
-      "teams": [
-        "Abu Dhabi Knight Riders",
-        "MI Emirates"
-      ],
-      "winner": "MI Emirates",
-      "margin": "4 wickets",
-      "method": null,
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "city": "Abu Dhabi",
       "international": false
     },
     {
@@ -2175,86 +2255,6 @@
       "method": null,
       "venue": "Perth Stadium",
       "city": "Perth",
-      "international": true
-    },
-    {
-      "date": "2026-11-13",
-      "type": "ODI",
-      "gender": "male",
-      "event": "India tour of New Zealand",
-      "teams": [
-        "New Zealand",
-        "India"
-      ],
-      "winner": "New Zealand",
-      "margin": "244 runs",
-      "method": null,
-      "venue": "Bay Oval, Mount Maunganui",
-      "city": "Mount Maunganui",
-      "international": true
-    },
-    {
-      "date": "2026-11-13",
-      "type": "Test",
-      "gender": "male",
-      "event": "Sri Lanka tour of Pakistan",
-      "teams": [
-        "Pakistan",
-        "Sri Lanka"
-      ],
-      "winner": null,
-      "margin": "draw",
-      "method": null,
-      "venue": "Rawalpindi Cricket Stadium",
-      "city": "Rawalpindi",
-      "international": true
-    },
-    {
-      "date": "2026-11-13",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Scotland",
-        "Sri Lanka"
-      ],
-      "winner": "Sri Lanka",
-      "margin": "4 wickets",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-13",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Ireland",
-        "United Arab Emirates"
-      ],
-      "winner": "Ireland",
-      "margin": "61 runs",
-      "method": null,
-      "venue": "Seven Districts Sports Club, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-13",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Pakistan",
-        "Thailand"
-      ],
-      "winner": "Pakistan",
-      "margin": "24 runs",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
       "international": true
     }
   ]
