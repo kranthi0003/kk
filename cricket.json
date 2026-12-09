@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T04:22:46.743Z",
+  "generated": "2026-12-09T04:26:53.621Z",
   "season": "2026",
   "sources": [
     {
@@ -818,6 +818,38 @@
   ],
   "recent": [
     {
+      "date": "2026-12-08",
+      "type": "T20",
+      "gender": "male",
+      "event": "Gelephu Men's T20I Series",
+      "teams": [
+        "Bhutan",
+        "Maldives"
+      ],
+      "winner": "Bhutan",
+      "margin": "26 runs",
+      "method": "D/L",
+      "venue": "Gelephu International Cricket Ground",
+      "city": "Gelephu",
+      "international": true
+    },
+    {
+      "date": "2026-12-08",
+      "type": "T20",
+      "gender": "male",
+      "event": "International League T20",
+      "teams": [
+        "Dubai Capitals",
+        "Sharjah Warriorz"
+      ],
+      "winner": "Sharjah Warriorz",
+      "margin": "4 wickets",
+      "method": null,
+      "venue": "Dubai International Cricket Stadium",
+      "city": "Dubai",
+      "international": false
+    },
+    {
       "date": "2026-12-07",
       "type": "ODI",
       "gender": "male",
@@ -1554,22 +1586,6 @@
       "international": false
     },
     {
-      "date": "2026-11-30",
-      "type": "MDM",
-      "gender": "male",
-      "event": "Plunket Shield",
-      "teams": [
-        "Canterbury",
-        "Auckland Aces"
-      ],
-      "winner": "Canterbury",
-      "margin": "8 wickets",
-      "method": null,
-      "venue": "University Oval, Dunedin",
-      "city": "Dunedin",
-      "international": false
-    },
-    {
       "date": "2026-11-29",
       "type": "T20",
       "gender": "male",
@@ -2239,22 +2255,6 @@
       "method": null,
       "venue": "Entebbe Cricket Oval",
       "city": "Entebbe",
-      "international": true
-    },
-    {
-      "date": "2026-11-13",
-      "type": "ODI",
-      "gender": "male",
-      "event": "England tour of Australia",
-      "teams": [
-        "England",
-        "Australia"
-      ],
-      "winner": "Australia",
-      "margin": "7 wickets",
-      "method": null,
-      "venue": "Perth Stadium",
-      "city": "Perth",
       "international": true
     }
   ]

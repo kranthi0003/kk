@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T04:22:41.489Z",
+  "generated": "2026-12-09T04:26:49.001Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Your AI Agents Are Secretly Playing a Game of Telephone",
-      "url": "https://medium.com/@ancilla.qubit/your-ai-agents-are-secretly-playing-a-game-of-telephone-c1a422a3a4e6",
-      "by": "@gopalm",
-      "time": 1796703433000,
+      "title": "One Root, Two Generators, and Three Equations",
+      "url": "https://medium.com/@rantnrave31/one-root-two-generators-and-three-equations-4ab5387c9497",
+      "by": "Don Gunter",
+      "time": 1796789483000,
       "tags": [
-        "technology",
-        "artificial-intelligence",
+        "programming",
+        "math",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Your Claude Code Session Is Heavier Than You Think",
+      "url": "https://sahilkhaire.medium.com/your-claude-code-session-is-heavier-than-you-think-d5ac6577ff49",
+      "by": "Sahil Khaire",
+      "time": 1796789095000,
+      "tags": [
+        "developer-tools",
+        "software-development",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "The Missing Layer in Open Optimization Research: A Preview of gio-verify",
+      "url": "https://medium.com/global-institute-for-optimization/the-missing-layer-in-open-optimization-research-a-preview-of-gio-verify-ea5092480616",
+      "by": "ORB, Operations Research Bit",
+      "time": 1796789017000,
+      "tags": [
+        "operations-management",
+        "operations-research",
+        "github"
+      ]
+    },
+    {
+      "title": "The Slow Death of the Builder:",
+      "url": "https://medium.com/@immortalassuran/the-slow-death-of-the-builder-5c5894e11434",
+      "by": "CuriousLeader",
+      "time": 1796788491000,
+      "tags": [
+        "leadership-coaching",
+        "management-and-leadership",
         "software-engineering"
       ]
     },
     {
-      "title": "MCP Tool Schemas: Cut 73% of Tokens With One Extra Tool",
-      "url": "https://medium.com/@coolercoder/mcp-tool-schemas-cut-73-of-tokens-with-one-extra-tool-9bd362ea136f",
-      "by": "Ray Hu",
-      "time": 1796703350000,
+      "title": "Conditioned to Fragmentation: Why You Might Question Quillo’s Existence",
+      "url": "https://medium.com/@resti.guay/conditioned-to-fragmentation-why-you-might-question-quillos-existence-e40878174b7d",
+      "by": "Resti Guay",
+      "time": 1796788412000,
       "tags": [
-        "artificial-intelligence",
-        "software-engineering",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Your First 3D Website in 10 Minutes: A Beginner’s Guide to Three.js",
-      "url": "https://medium.com/uxify/your-first-3d-website-in-10-minutes-a-beginners-guide-to-three-js-6c122d1f9b17",
-      "by": "Zoritch Christopher",
-      "time": 1796702929000,
-      "tags": [
-        "programming",
-        "design",
-        "art"
-      ]
-    },
-    {
-      "title": "Stop Reading AI’s Code",
-      "url": "https://medium.com/@gokulkulkarni/stop-reading-ais-code-3f6053facd0a",
-      "by": "Gokul Kulkarni",
-      "time": 1796702761000,
-      "tags": [
-        "software-development",
-        "software-engineering",
-        "ai-coding"
-      ]
-    },
-    {
-      "title": "5 Silent Bugs AI Coding Assistants Introduce That Pass Unit Tests",
-      "url": "https://medium.com/skillstuff/5-silent-bugs-ai-coding-assistants-introduce-that-pass-unit-tests-3663685030ff",
-      "by": "Saif Ur Rehman",
-      "time": 1796702740000,
-      "tags": [
-        "ai-code-review",
-        "llm-hallucinations",
-        "software-development"
-      ]
-    },
-    {
-      "title": "How to Contain AI Agents Before They Escape Your Sandbox (A Practical 10-Point Audit)",
-      "url": "https://grain.saltindex.com/how-to-contain-ai-agents-before-they-escape-your-sandbox-a-practical-10-point-audit-f1666be03af4",
-      "by": "Sharmin",
-      "time": 1796702486000,
-      "tags": [
-        "ai-agent",
-        "ai-safety",
-        "cybersecurity"
-      ]
-    },
-    {
-      "title": "Learning to Implement JWT in .NET",
-      "url": "https://paoloragudo.medium.com/learning-to-implement-jwt-in-net-9b2005492a39",
-      "by": "Paolo Ragudo",
-      "time": 1796702461000,
-      "tags": [
-        "programming",
-        "csharp",
-        "dotnet"
-      ]
-    },
-    {
-      "title": "A sponsored card keeps its position, so top ten can be ten paid slots",
-      "url": "https://medium.com/@petixpleasure103/a-sponsored-card-keeps-its-position-so-top-ten-can-be-ten-paid-slots-59886f1f3f4e",
-      "by": "Petixpleasure",
-      "time": 1796702460000,
-      "tags": [
-        "programming",
-        "api",
+        "web-programming",
+        "quillo",
         "web-development"
       ]
     },
     {
-      "title": "Four Database Bugs That Hid Behind Clean APIs in Arize Phoenix",
-      "url": "https://medium.com/@prince.sh/four-database-bugs-that-hid-behind-clean-apis-in-arize-phoenix-8223635f6669",
-      "by": "Prince Jain",
-      "time": 1796702396000,
+      "title": "Stack vs Heap Memory: What Every Developer Should Understand",
+      "url": "https://medium.com/@nalinrajput/stack-vs-heap-memory-what-every-developer-should-understand-d4ba23f7f372",
+      "by": "Nalin Rajput",
+      "time": 1796788261000,
       "tags": [
+        "computer-science",
+        "software-development",
+        "javascript"
+      ]
+    },
+    {
+      "title": "Best Tech Stack for Startup in 2026: Choose Without Overengineering",
+      "url": "https://medium.com/@i_plus_t_solution/best-tech-stack-for-startup-in-2026-choose-without-overengineering-6eaae712d465",
+      "by": "I Plus T Solution",
+      "time": 1796788261000,
+      "tags": [
+        "technology",
         "programming",
-        "artificial-intelligence",
+        "software-development"
+      ]
+    },
+    {
+      "title": "Context vs Thread in Vert.x: Rethinking State Management in Asynchronous Systems",
+      "url": "https://medium.com/@ananyav829/context-vs-thread-in-vert-x-rethinking-state-management-in-asynchronous-systems-ce7ec83ce885",
+      "by": "Ananya Verma",
+      "time": 1796788051000,
+      "tags": [
+        "java",
+        "concurrency",
+        "asynchronous-programming"
+      ]
+    },
+    {
+      "title": "Stop Serving Photos From Your App Server: Object Storage and CDNs",
+      "url": "https://medium.com/@shubham.patel191295/stop-serving-photos-from-your-app-server-object-storage-and-cdns-89bf0b05a043",
+      "by": "Shubham Patel",
+      "time": 1796787968000,
+      "tags": [
+        "system-design-interview",
+        "distributed-systems",
         "software-engineering"
       ]
     },
     {
-      "title": "OpenAI and Anthropic Just Issued a Rare Joint Warning: AI Found Mathematical Cracks in Internet…",
-      "url": "https://medium.com/@ruler547/openai-and-anthropic-just-issued-a-rare-joint-warning-ai-found-mathematical-cracks-in-internet-d51cdc0e875d",
-      "by": "Siddhesh Surve",
-      "time": 1796701725000,
+      "title": "My first robot idea came from a 3D printer. It already existed.",
+      "url": "https://medium.com/@techfreakworm/my-first-robot-idea-came-from-a-3d-printer-it-already-existed-3ddae27ce096",
+      "by": "Mayank Gupta",
+      "time": 1796787961000,
       "tags": [
-        "cybersecurity",
-        "technews",
-        "software-engineering"
+        "artificial-intelligence",
+        "software-engineering",
+        "claude-code"
       ]
     }
   ]
