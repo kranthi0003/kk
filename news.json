@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T04:26:49.001Z",
+  "generated": "2026-12-10T04:26:48.458Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,111 @@
   ],
   "medium": [
     {
-      "title": "One Root, Two Generators, and Three Equations",
-      "url": "https://medium.com/@rantnrave31/one-root-two-generators-and-three-equations-4ab5387c9497",
-      "by": "Don Gunter",
-      "time": 1796789483000,
+      "title": "AI Agents in Production: What Actually Keeps Them Running?",
+      "url": "https://medium.com/@rohanmistry231/ai-agents-in-production-what-actually-keeps-them-running-7db55e6ad0de",
+      "by": "Rohan Mistry",
+      "time": 1796876535000,
       "tags": [
-        "programming",
-        "math",
-        "artificial-intelligence"
+        "ai-agent",
+        "artificial-intelligence",
+        "machine-learning"
       ]
     },
     {
-      "title": "Your Claude Code Session Is Heavier Than You Think",
-      "url": "https://sahilkhaire.medium.com/your-claude-code-session-is-heavier-than-you-think-d5ac6577ff49",
-      "by": "Sahil Khaire",
-      "time": 1796789095000,
+      "title": "Membangun PharmaPOS: Transformasi Digital Sistem Kasir Apotek dari Pencatatan Manual ke Web…",
+      "url": "https://medium.com/@felixpros182/membangun-pharmapos-transformasi-digital-sistem-kasir-apotek-dari-pencatatan-manual-ke-web-68b45b51dc3f",
+      "by": "Felixpros",
+      "time": 1796876167000,
       "tags": [
-        "developer-tools",
-        "software-development",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "The Missing Layer in Open Optimization Research: A Preview of gio-verify",
-      "url": "https://medium.com/global-institute-for-optimization/the-missing-layer-in-open-optimization-research-a-preview-of-gio-verify-ea5092480616",
-      "by": "ORB, Operations Research Bit",
-      "time": 1796789017000,
-      "tags": [
-        "operations-management",
-        "operations-research",
-        "github"
-      ]
-    },
-    {
-      "title": "The Slow Death of the Builder:",
-      "url": "https://medium.com/@immortalassuran/the-slow-death-of-the-builder-5c5894e11434",
-      "by": "CuriousLeader",
-      "time": 1796788491000,
-      "tags": [
-        "leadership-coaching",
-        "management-and-leadership",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Conditioned to Fragmentation: Why You Might Question Quillo’s Existence",
-      "url": "https://medium.com/@resti.guay/conditioned-to-fragmentation-why-you-might-question-quillos-existence-e40878174b7d",
-      "by": "Resti Guay",
-      "time": 1796788412000,
-      "tags": [
-        "web-programming",
-        "quillo",
+        "point-of-sale",
+        "laravel",
         "web-development"
       ]
     },
     {
-      "title": "Stack vs Heap Memory: What Every Developer Should Understand",
-      "url": "https://medium.com/@nalinrajput/stack-vs-heap-memory-what-every-developer-should-understand-d4ba23f7f372",
-      "by": "Nalin Rajput",
-      "time": 1796788261000,
+      "title": "MongoDB Indexing Explained: How I Think About Database Performance in Real Applications",
+      "url": "https://medium.com/@salmannizam/mongodb-indexing-explained-how-i-think-about-database-performance-in-real-applications-31c4cb73d61e",
+      "by": "Salman Nizam",
+      "time": 1796875983000,
       "tags": [
-        "computer-science",
-        "software-development",
-        "javascript"
+        "backend-development",
+        "software-engineering",
+        "mongodb"
       ]
     },
     {
-      "title": "Best Tech Stack for Startup in 2026: Choose Without Overengineering",
-      "url": "https://medium.com/@i_plus_t_solution/best-tech-stack-for-startup-in-2026-choose-without-overengineering-6eaae712d465",
-      "by": "I Plus T Solution",
-      "time": 1796788261000,
+      "title": "Bespoke Software vs.",
+      "url": "https://medium.com/@search_82039/bespoke-software-vs-cfab3356acc1",
+      "by": "Paul",
+      "time": 1796875954000,
       "tags": [
-        "technology",
-        "programming",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Context vs Thread in Vert.x: Rethinking State Management in Asynchronous Systems",
-      "url": "https://medium.com/@ananyav829/context-vs-thread-in-vert-x-rethinking-state-management-in-asynchronous-systems-ce7ec83ce885",
-      "by": "Ananya Verma",
-      "time": 1796788051000,
-      "tags": [
-        "java",
-        "concurrency",
-        "asynchronous-programming"
-      ]
-    },
-    {
-      "title": "Stop Serving Photos From Your App Server: Object Storage and CDNs",
-      "url": "https://medium.com/@shubham.patel191295/stop-serving-photos-from-your-app-server-object-storage-and-cdns-89bf0b05a043",
-      "by": "Shubham Patel",
-      "time": 1796787968000,
-      "tags": [
-        "system-design-interview",
-        "distributed-systems",
         "software-engineering"
       ]
     },
     {
-      "title": "My first robot idea came from a 3D printer. It already existed.",
-      "url": "https://medium.com/@techfreakworm/my-first-robot-idea-came-from-a-3d-printer-it-already-existed-3ddae27ce096",
-      "by": "Mayank Gupta",
-      "time": 1796787961000,
+      "title": "Python 3.16 Is Quietly Fixing the Stuff That Slows Your Backend Down",
+      "url": "https://python.plainenglish.io/python-3-16-is-quietly-fixing-the-stuff-that-slows-your-backend-down-568754f5dfe8",
+      "by": "Saif Ur Rehman",
+      "time": 1796875890000,
+      "tags": [
+        "software-engineering",
+        "software-development",
+        "programming"
+      ]
+    },
+    {
+      "title": "A Website Told Your AI Coding Agent to “Back Up” Your Repo. It Even Said “Never Force Push.”",
+      "url": "https://medium.com/@ravi.bhojani_11989/a-website-told-your-ai-coding-agent-to-back-up-your-repo-it-even-said-never-force-push-a4d2ff544e98",
+      "by": "Ravi Bhojani",
+      "time": 1796875733000,
       "tags": [
         "artificial-intelligence",
+        "ai",
+        "software-development"
+      ]
+    },
+    {
+      "title": "The right way to learn data engineering",
+      "url": "https://blog.dataengineerthings.org/the-right-way-to-learn-data-engineering-89faf8e72ea1",
+      "by": "Vu Trinh",
+      "time": 1796875621000,
+      "tags": [
+        "data-science",
         "software-engineering",
-        "claude-code"
+        "data-engineering"
+      ]
+    },
+    {
+      "title": "React Native & Expo — Part 2: Layout Systems, Yoga Flexbox Quirks & Responsive UI",
+      "url": "https://medium.com/@abhijeetgiram/react-native-expo-part-2-layout-systems-yoga-flexbox-quirks-responsive-ui-ecc06a44efba",
+      "by": "Abhijeet Giram",
+      "time": 1796875032000,
+      "tags": [
+        "ui-design",
+        "react-native",
+        "expo"
+      ]
+    },
+    {
+      "title": "Deloitte Real-Time Java and Spring Boot Interview Questions: 17 Production Scenarios Every Backend…",
+      "url": "https://medium.com/@pardeepgill82/deloitte-real-time-java-and-spring-boot-interview-questions-17-production-scenarios-every-backend-b697dc439986",
+      "by": "Interview Playbook",
+      "time": 1796874919000,
+      "tags": [
+        "java",
+        "jobs",
+        "spring-boot"
+      ]
+    },
+    {
+      "title": "Paste ChatGPT and Claude Mermaid Replies Directly Into Word and PowerPoint With Source Code",
+      "url": "https://medium.com/@sawcer7/paste-chatgpt-and-claude-mermaid-replies-directly-into-word-and-powerpoint-with-source-code-9130bc196e43",
+      "by": "PrismResume",
+      "time": 1796874838000,
+      "tags": [
+        "productivity",
+        "open-source",
+        "mermaid"
       ]
     }
   ]
