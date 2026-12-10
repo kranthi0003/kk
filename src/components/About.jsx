@@ -107,13 +107,6 @@ function BentoClockCard() {
           <span className="text-muted-foreground/40 text-lg ml-1">{secs}</span>
         </p>
       </div>
-      <div className="flex items-center gap-1.5">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-        </span>
-        <p className="text-[11px] text-green-500 font-medium">Available for work</p>
-      </div>
     </div>
   )
 }

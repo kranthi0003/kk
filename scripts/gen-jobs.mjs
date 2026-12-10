@@ -209,7 +209,6 @@ const isRemote = (loc, flag) => !!flag || /\bremote\b|\banywhere\b|distributed/i
 function fromGreenhouse(d, co) {
   return (d.jobs || []).map((j) => ({
     title: clean(j.title),
-    rawLoc: clean(j.location?.name),
     loc: tidyLocation(j.location?.name),
     // first_published is when the role went up; updated_at moves every
     // time anyone touches the requisition, so it is not a posting date.
@@ -224,7 +223,6 @@ function fromGreenhouse(d, co) {
 function fromAshby(d, co) {
   return (d.jobs || []).filter((j) => j.isListed !== false).map((j) => ({
     title: clean(j.title),
-    rawLoc: clean([j.location, ...(j.secondaryLocations || []).map(location => location.location)].filter(Boolean).join('; ')),
     loc: tidyLocation(j.location),
     at: j.publishedAt || null,
     url: j.jobUrl || j.applyUrl,
@@ -237,7 +235,6 @@ function fromAshby(d, co) {
 function fromLever(d, co) {
   return (Array.isArray(d) ? d : []).map((j) => ({
     title: clean(j.text),
-    rawLoc: clean(j.categories?.location),
     loc: tidyLocation(j.categories?.location),
     at: j.createdAt ? new Date(j.createdAt).toISOString() : null,
     url: j.hostedUrl || j.applyUrl,
@@ -262,7 +259,6 @@ async function board(c) {
       if (!Array.isArray(raw.jobs) || !Number.isFinite(raw.totalCount)) throw new Error('Invalid GitHub board response')
       jobs.push(...raw.jobs.map(({ data: j }) => ({
         title: clean(j.title),
-        rawLoc: clean(j.full_location || j.country),
         loc: tidyLocation(j.full_location || j.country),
         at: j.posted_date ? new Date(j.posted_date).toISOString() : null,
         url: `https://www.github.careers/careers-home/jobs/${encodeURIComponent(j.slug)}`,
@@ -344,19 +340,6 @@ async function main() {
   const tagOf = Object.fromEntries(COMPANIES.map((c) => [c.name, c.tag]))
   const now = Date.now()
 
-  // Build the personal shortlist before title grouping and caps. Each link
-  // retains the actual requisition whose location matches the target.
-  const trackedJobs = all
-    .map(j => ({ ...j, fam: familyOf(j.title), target: trackingRegion(j.co, j.rawLoc || j.loc) }))
-    .filter(j => j.target && (TECH.has(j.fam) || CUSTOMER_TECH.has(j.fam)) && isTechRole(j.title, j.fam) && !INTERN.test(j.title))
-    .map(j => ({
-      t: j.title, c: j.co, g: tagOf[j.co] || '', l: j.rawLoc || j.loc,
-      f: j.fam, u: j.url, d: j.at ? j.at.slice(0, 10) : '',
-      x: matchScore({ ...j, loc: j.rawLoc || j.loc }).score, p: j.target,
-      ...(j.team ? { m: j.team } : {}), ...(j.remote ? { r: 1 } : {}),
-    }))
-    .sort((a, b) => b.x - a.x || (b.d || '').localeCompare(a.d || ''))
-
   let jobs = collapse(all)
     .map((j) => ({ ...j, fam: familyOf(j.title) }))
     .filter((j) => (TECH.has(j.fam) || CUSTOMER_TECH.has(j.fam)) && isTechRole(j.title, j.fam))
@@ -398,7 +381,6 @@ async function main() {
     total: jobs.length,
     fresh,
     jobs,
-    trackedJobs,
     failed: [...new Set(failed)],
   }
 

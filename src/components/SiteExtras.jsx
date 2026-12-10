@@ -25,7 +25,6 @@ import {
   StocksRailButton,
   CryptoRailButton,
   SpaceRailButton,
-  JobsRailButton,
   EbcRailButton,
 } from './RailButtons'
 import RailGravity from './RailGravity'
@@ -133,7 +132,6 @@ export default function SiteExtras({ matrixActive, onMatrixComplete }) {
       <StocksRailButton />
       <CryptoRailButton />
       <SpaceRailButton />
-      <JobsRailButton />
       <EbcRailButton />
       <RailGravity />
       <BallGame />

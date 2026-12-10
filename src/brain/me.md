@@ -11,4 +11,4 @@ Before GitHub I was an SE-II at Couchbase (2025 to 2026), doing enterprise NoSQL
 B.Tech in Computer Science from GITAM University, Vizag (2017 to 2021).
 
 ## How to reach the real me
-Email kranthikiranakkumahanthi@gmail.com, LinkedIn linkedin.com/in/akkiran003, GitHub github.com/kranthi0003, X @kranthikiran03. I'm always open to chatting about cloud infra, distributed systems and developer tooling, and open to interesting opportunities.
+Email kranthikiranakkumahanthi@gmail.com, LinkedIn linkedin.com/in/akkiran003, GitHub github.com/kranthi0003, X @kranthikiran03. I'm always open to chatting about cloud infra, distributed systems and developer tooling.

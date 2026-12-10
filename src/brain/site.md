@@ -1,7 +1,7 @@
 ## What's on this site
 tags: site, features, pages, explore, things to do, website
 ask: What's on this site?
-The main page has my experience, projects, a travel map, a terminal with games, tech news and a guestbook. There's also a blog (#/blog), what I'm doing now (#/now), my gear (#/uses), my cert timeline (#/timeline), a Bitcoin plan and coin tracker (#/bitcoin), a 3D gamer workspace (#/workspace), a solar system explorer (#/space), a reliability dashboard (#/reliability), a voice agent for F1, cricket and jobs (#/ask), a meal plan (#/meals), a skin and hair journal anyone can use, which keeps everything on their own device (#/health), and games like Battle and Truth or Dare.
+The main page has my experience, projects, a travel map, a terminal with games, tech news and a guestbook. There's also a blog (#/blog), what I'm doing now (#/now), my gear (#/uses), my cert timeline (#/timeline), a Bitcoin plan and coin tracker (#/bitcoin), a 3D gamer workspace (#/workspace), a solar system explorer (#/space), a reliability dashboard (#/reliability), a voice agent for F1 and cricket (#/ask), a meal plan (#/meals), a skin and hair journal anyone can use, which keeps everything on their own device (#/health), and games like Battle and Truth or Dare.
 
 ## This AI twin
 tags: twin, ai, bot, chatbot, how do you work, trained, avatar, groq

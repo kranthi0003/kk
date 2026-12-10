@@ -54,7 +54,7 @@ const COMMANDS = {
       colorize('  ⚡ Other:', T.cyan),
       colorize('  open <section>  ', T.green), colorize('    e.g. open projects, open about', T.muted),
       colorize('  theme         ', T.green), colorize('    Toggle dark/light mode', T.muted),
-      colorize('  clear / sudo hire me', T.green),
+      colorize('  clear', T.green),
       colorize('', ''),
     ],
   }),
@@ -70,21 +70,6 @@ const COMMANDS = {
       ],
     }
   },
-  'sudo hire me': () => ({
-    lines: [
-      colorize('', ''),
-      colorize('  ██╗  ██╗██╗██████╗ ███████╗██████╗ ██╗', T.green),
-      colorize('  ██║  ██║██║██╔══██╗██╔════╝██╔══██╗██║', T.green),
-      colorize('  ███████║██║██████╔╝█████╗  ██║  ██║██║', T.green),
-      colorize('  ██╔══██║██║██╔══██╗██╔══╝  ██║  ██║╚═╝', T.green),
-      colorize('  ██║  ██║██║██║  ██║███████╗██████╔╝██╗', T.green),
-      colorize('  ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚══════╝╚═════╝ ╚═╝', T.green),
-      colorize('', ''),
-      colorize('  📧 kranthikiranakkumahanthi@gmail.com', T.accent),
-      colorize('  Let\'s build something awesome together! 🚀', T.fg),
-      colorize('', ''),
-    ],
-  }),
 }
 
 const SCROLL_COMMANDS = {

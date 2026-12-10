@@ -34,7 +34,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 🎮 **3D Gamer Workspace** | Walkable desk scene, soldier NPC (`WASD`), LED strips, live GitHub feed on monitors (`#/workspace`) |
 | 🎨 **AstroDither** | Dithered astro/generative visual experience (`#/astro`) |
 | 🤖 **AI twin** | Floating chat that answers as me, in the first person, from my own words; `#/me` talks out loud |
-| 🎙️ **Site agent** | Ask by voice; gpt-oss calls tools over the F1, cricket and jobs data and every step is shown live (`#/ask`) |
+| 🎙️ **Site agent** | Ask by voice; gpt-oss calls tools over the F1 and cricket data and every step is shown live (`#/ask`) |
 | ⚔️ **Battle & Collab** | Battle minigame (`#/battle`) + multiplayer Monaco editor (`#/collab`) |
 | 💬 **Stranger Chat** | Anonymous realtime chat (`#/stranger`) |
 | 🃏 **Truth or Dare** | Party game (`#/tod`) |
@@ -102,20 +102,6 @@ npm run preview      # preview the production build
 
 ---
 
-## Opportunity radar
-
-`#/opportunities` is the daily personal shortlist: Singapore roles across
-integrated company feeds and GitHub roles in explicitly European locations.
-The homepage jobs teaser links here; `#/jobs` remains the broader jobs board.
-`scripts/gen-jobs.mjs` imports GitHub's official public careers API with
-pagination and writes `trackedJobs` before title grouping or company caps, so
-matching requisition links and locations stay together. Generic remote and EMEA
-labels alone do not qualify for Europe. Scores remain title/team heuristics,
-not work-authorization or hiring predictions.
-
-The page shows its fetch timestamp and failed boards. Google, Meta and Microsoft
-are still manual career-site links, not automatically imported postings.
-
 ## Search visibility
 
 The homepage's `index.html` includes a public HTML profile before React mounts,
@@ -157,7 +143,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 | `#/notes` | Knowledge base / TILs |
 | `#/music` | Music library & playlists |
 | `#/reliability` | Reliability Lab (observability dashboard) |
-| `#/ask` | 🎙️ Voice agent over the F1, cricket and jobs data |
+| `#/ask` | 🎙️ Voice agent over the F1 and cricket data |
 | `#/bitcoin` | ₿ 13-year Bitcoin plan, cold-storage wallet and ledger (also `#/stack`); the navbar's Bitcoin icon opens it |
 | `#/me` | 🗣️ Talk to my AI twin out loud: a 3D me in a chair once `public/twin/me.glb` exists, a voice call until then (`#/me?preview` tries an avatar file) |
 | `#/vegas` | 🔒 Private, password-protected trip plan |

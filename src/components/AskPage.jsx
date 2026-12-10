@@ -6,7 +6,7 @@ import { ask, TOOL_LABELS } from '../lib/siteAgent'
  * #/ask — talk to the site.
  *
  * Ask out loud or type. gpt-oss picks a tool, the tool reads the site's
- * own F1, cricket and jobs data in the browser, and the answer is
+ * own F1 and cricket data in the browser, and the answer is
  * spoken back. Every model call and tool call is drawn as it happens,
  * with its timing and token count, so the page shows its working
  * rather than just its answer. The agent itself is src/lib/siteAgent.js.
@@ -31,8 +31,6 @@ const SUGGESTIONS = [
   'Who won the last race?',
   'Where does India rank in each format?',
   'How did India do in their last series?',
-  'Any SRE roles at Cloudflare?',
-  'Remote staff backend jobs?',
   'Take me to the cricket page',
 ]
 
@@ -196,24 +194,6 @@ function Orb({ mode, size, onClick, voice }) {
 
 /* ---------------- one step of the trace ---------------- */
 
-function JobsResult({ jobs }) {
-  return (
-    <ul className="ask-jobs">
-      {jobs.map((j) => (
-        <li key={j.url}>
-          <a href={j.url} target="_blank" rel="noopener noreferrer">
-            <span className="ask-job-t">{j.title}</span>
-            <span className="ask-job-m">
-              {j.company}
-              {j.location ? ` · ${j.location}` : ''} · {j.posted}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 function Step({ step, next }) {
   const status = step.status || 'done'
   let icon
@@ -254,7 +234,6 @@ function Step({ step, next }) {
           {step.name}({fmtArgs(step.args)})
         </code>
         {status !== 'run' && step.summary && <p className={`ask-sub${status === 'fail' ? ' ask-bad' : ''}`}>{step.summary}</p>}
-        {status === 'done' && r?.jobs?.length > 0 && <JobsResult jobs={r.jobs} />}
         {status === 'done' && r && (
           <details className="ask-details">
             <summary>Raw result</summary>
@@ -731,10 +710,10 @@ export default function AskPage({ onBack }) {
         </div>
 
         <header className="mt-8 sm:mt-12">
-          <p className="ask-eyebrow">Voice agent · F1 · cricket · jobs</p>
+          <p className="ask-eyebrow">Voice agent · F1 · cricket</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Ask the site</h1>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground max-w-prose">
-            Ask out loud or type. A language model picks a tool, the tool reads this site’s own F1, cricket and jobs
+            Ask out loud or type. A language model picks a tool, the tool reads this site’s own F1 and cricket
             data, and the answer is read back to you. Every step shows up here as it happens.
           </p>
         </header>
@@ -809,7 +788,7 @@ export default function AskPage({ onBack }) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onFocus={() => setNav(null)}
-              placeholder="Ask about F1, cricket or jobs…"
+              placeholder="Ask about F1 or cricket…"
               autoComplete="off"
               enterKeyHint="send"
               maxLength={300}
@@ -982,16 +961,6 @@ const ASK_STYLE = `
     background: color-mix(in oklab, var(--color-card) 75%, transparent);
     box-shadow: inset 0 0 0 1px var(--color-border);
   }
-  .ask-jobs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
-  .ask-jobs a {
-    display: block; padding: 8px 11px; border-radius: 10px; text-decoration: none;
-    background: color-mix(in oklab, var(--color-card) 60%, transparent);
-    box-shadow: inset 0 0 0 1px var(--color-border);
-    transition: box-shadow .2s;
-  }
-  .ask-jobs a:hover { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ask-c) 60%, transparent); }
-  .ask-job-t { display: block; font-size: 13px; font-weight: 500; color: var(--color-foreground); }
-  .ask-job-m { display: block; margin-top: 2px; font-size: 11.5px; color: var(--color-muted-foreground); }
 
   .ask-answer {
     margin-top: 4px; padding: 14px 16px; border-radius: 14px;

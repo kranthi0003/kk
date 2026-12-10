@@ -85,13 +85,6 @@ export default function Connect() {
         </div>
 
         <div className="reveal bg-card p-8 text-center pr-tint-violet">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="text-emerald-500 text-[11px] font-medium uppercase tracking-wider">Open to opportunities</span>
-          </div>
           <h3 className="font-heading text-xl md:text-2xl tracking-tight mb-2" style={{ fontWeight: 600 }}>
             <Words>Interested in cloud infrastructure &amp; distributed systems</Words>
           </h3>

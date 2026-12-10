@@ -1,7 +1,7 @@
 import React from 'react'
 
 // A calm "/now" page — what I'm focused on at the moment. Inspired by
-// nownownow.com. Keep it honest and current; [bracket] spots are editable.
+// nownownow.com. Keep it honest and current.
 // Update the `updated` date whenever you revise it.
 
 const UPDATED = 'July 2026'
@@ -13,14 +13,12 @@ const NOW = [
     title: 'Work',
     lines: [
       'On **GitHub Actions** at **GitHub** — helping enterprises run large-scale CI/CD reliably.',
-      '[Add a line about what you are focused on this quarter.]',
     ],
   },
   {
     icon: '📚',
     title: 'Learning',
     lines: [
-      '[Add what you are actively studying — e.g. a certification or a topic.]',
       'Writing up what I learn as I go, here on the site.',
     ],
   },
@@ -29,7 +27,6 @@ const NOW = [
     title: 'Building',
     lines: [
       '**kranthikiran.com** — this site, as a living personal documentation system.',
-      '[Add any side project you are building right now.]',
     ],
   },
   {
@@ -37,7 +34,6 @@ const NOW = [
     title: 'Writing',
     lines: [
       'Certification stories & learning paths in the blog.',
-      '[Add the next piece you want to write.]',
     ],
   },
   {
@@ -50,7 +46,7 @@ const NOW = [
   },
 ]
 
-// Render **bold** spans and leave [brackets] visible as editable markers.
+// Render **bold** spans.
 function renderLine(text) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**')
