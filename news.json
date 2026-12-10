@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T04:26:48.458Z",
+  "generated": "2026-12-10T15:51:15.784Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,113 @@
   ],
   "medium": [
     {
-      "title": "AI Agents in Production: What Actually Keeps Them Running?",
-      "url": "https://medium.com/@rohanmistry231/ai-agents-in-production-what-actually-keeps-them-running-7db55e6ad0de",
-      "by": "Rohan Mistry",
-      "time": 1796876535000,
+      "title": "Fenzo vs. Basis Lab: Which Is the Best AI Powered Learning Platform for 2027?",
+      "url": "https://medium.com/javarevisited/fenzo-vs-basis-lab-which-is-the-best-ai-powered-learning-platform-for-2027-abd29cc2396e",
+      "by": "Soma",
+      "time": 1796917125000,
       "tags": [
-        "ai-agent",
-        "artificial-intelligence",
-        "machine-learning"
+        "programming",
+        "fenzo",
+        "review"
       ]
     },
     {
-      "title": "Membangun PharmaPOS: Transformasi Digital Sistem Kasir Apotek dari Pencatatan Manual ke Web…",
-      "url": "https://medium.com/@felixpros182/membangun-pharmapos-transformasi-digital-sistem-kasir-apotek-dari-pencatatan-manual-ke-web-68b45b51dc3f",
-      "by": "Felixpros",
-      "time": 1796876167000,
+      "title": "Your MongoDB tests share one database. Give each test its own.",
+      "url": "https://medium.com/@nhrdev/your-mongodb-tests-share-one-database-give-each-test-its-own-36da0cb5a9e4",
+      "by": "Nowshad Hossain",
+      "time": 1796917100000,
       "tags": [
-        "point-of-sale",
-        "laravel",
-        "web-development"
-      ]
-    },
-    {
-      "title": "MongoDB Indexing Explained: How I Think About Database Performance in Real Applications",
-      "url": "https://medium.com/@salmannizam/mongodb-indexing-explained-how-i-think-about-database-performance-in-real-applications-31c4cb73d61e",
-      "by": "Salman Nizam",
-      "time": 1796875983000,
-      "tags": [
-        "backend-development",
-        "software-engineering",
+        "database",
+        "rust",
         "mongodb"
       ]
     },
     {
-      "title": "Bespoke Software vs.",
-      "url": "https://medium.com/@search_82039/bespoke-software-vs-cfab3356acc1",
-      "by": "Paul",
-      "time": 1796875954000,
+      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
+      "url": "https://medium.com/@worocuga520/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-9e2ac9afa9ef",
+      "by": "Betonred Casino",
+      "time": 1796917011000,
       "tags": [
+        "programming",
+        "technology",
+        "web-development"
+      ]
+    },
+    {
+      "title": "Understanding Python Properties: How to Access Information Stored in Objects",
+      "url": "https://medium.com/@pdfpythonlab/understanding-python-properties-how-to-access-information-stored-in-objects-80c82d340af5",
+      "by": "PDF & Python Lab",
+      "time": 1796916934000,
+      "tags": [
+        "programming",
+        "learn-to-code",
+        "python-programming"
+      ]
+    },
+    {
+      "title": "The Harness Beats the Model: What the December 2026 Evidence Actually Shows",
+      "url": "https://ai.plainenglish.io/the-harness-beats-the-model-what-the-december-2026-evidence-actually-shows-638a9c3cba7c",
+      "by": "Sai Bhargav Rallapalli",
+      "time": 1796916811000,
+      "tags": [
+        "machine-learning",
+        "benchmark",
         "software-engineering"
       ]
     },
     {
-      "title": "Python 3.16 Is Quietly Fixing the Stuff That Slows Your Backend Down",
-      "url": "https://python.plainenglish.io/python-3-16-is-quietly-fixing-the-stuff-that-slows-your-backend-down-568754f5dfe8",
-      "by": "Saif Ur Rehman",
-      "time": 1796875890000,
+      "title": "Belajar Apache Airflow untuk Pemula: Memahami Assets dan Data-Driven Scheduling (Part 6)",
+      "url": "https://medium.com/@rozan.rzn2/belajar-apache-airflow-untuk-pemula-memahami-assets-dan-data-driven-scheduling-part-6-0f46a2835d63",
+      "by": "Rozan",
+      "time": 1796916738000,
       "tags": [
-        "software-engineering",
-        "software-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "A Website Told Your AI Coding Agent to “Back Up” Your Repo. It Even Said “Never Force Push.”",
-      "url": "https://medium.com/@ravi.bhojani_11989/a-website-told-your-ai-coding-agent-to-back-up-your-repo-it-even-said-never-force-push-a4d2ff544e98",
-      "by": "Ravi Bhojani",
-      "time": 1796875733000,
-      "tags": [
-        "artificial-intelligence",
-        "ai",
-        "software-development"
-      ]
-    },
-    {
-      "title": "The right way to learn data engineering",
-      "url": "https://blog.dataengineerthings.org/the-right-way-to-learn-data-engineering-89faf8e72ea1",
-      "by": "Vu Trinh",
-      "time": 1796875621000,
-      "tags": [
-        "data-science",
-        "software-engineering",
+        "airflow",
+        "programming",
         "data-engineering"
       ]
     },
     {
-      "title": "React Native & Expo — Part 2: Layout Systems, Yoga Flexbox Quirks & Responsive UI",
-      "url": "https://medium.com/@abhijeetgiram/react-native-expo-part-2-layout-systems-yoga-flexbox-quirks-responsive-ui-ecc06a44efba",
-      "by": "Abhijeet Giram",
-      "time": 1796875032000,
+      "title": "A bug report template that gets bugs fixed",
+      "url": "https://medium.com/@ganeshdole/a-bug-report-template-that-gets-bugs-fixed-bd7cba6f3b85",
+      "by": "Ganesh Dole",
+      "time": 1796916661000,
       "tags": [
-        "ui-design",
-        "react-native",
-        "expo"
-      ]
-    },
-    {
-      "title": "Deloitte Real-Time Java and Spring Boot Interview Questions: 17 Production Scenarios Every Backend…",
-      "url": "https://medium.com/@pardeepgill82/deloitte-real-time-java-and-spring-boot-interview-questions-17-production-scenarios-every-backend-b697dc439986",
-      "by": "Interview Playbook",
-      "time": 1796874919000,
-      "tags": [
-        "java",
-        "jobs",
-        "spring-boot"
-      ]
-    },
-    {
-      "title": "Paste ChatGPT and Claude Mermaid Replies Directly Into Word and PowerPoint With Source Code",
-      "url": "https://medium.com/@sawcer7/paste-chatgpt-and-claude-mermaid-replies-directly-into-word-and-powerpoint-with-source-code-9130bc196e43",
-      "by": "PrismResume",
-      "time": 1796874838000,
-      "tags": [
+        "programming",
         "productivity",
-        "open-source",
-        "mermaid"
+        "software-development"
+      ]
+    },
+    {
+      "title": "Asymmetrical Silicon Spalling: The Fracture-Mechanics Wall Blocking Kerf-Less Wafering",
+      "url": "https://medium.com/@priyashahimdp2007/asymmetrical-silicon-spalling-the-fracture-mechanics-wall-blocking-kerf-less-wafering-d363ebe6d72a",
+      "by": "Kshatra_Sanctum",
+      "time": 1796916661000,
+      "tags": [
+        "physics",
+        "mathematics",
+        "semiconductors"
+      ]
+    },
+    {
+      "title": "From Databases to AI Agents: How Senior Devs Run Everything With Docker Compose",
+      "url": "https://blog.stackademic.com/from-databases-to-ai-agents-how-senior-devs-run-everything-with-docker-compose-303abf6dc48f",
+      "by": "HabibWahid",
+      "time": 1796916235000,
+      "tags": [
+        "software-engineering",
+        "programming",
+        "software-development"
+      ]
+    },
+    {
+      "title": "webvtt-py ile Bir VTT Dosyası Bir TXT Dosyasına Nasıl Dönüştürülür — 2026",
+      "url": "https://medium.com/@sevki6463/webvtt-py-ile-bir-vtt-dosyas%C4%B1-bir-txt-dosyas%C4%B1na-nas%C4%B1l-d%C3%B6n%C3%BC%C5%9Ft%C3%BCr%C3%BCl%C3%BCr-2026-361456d9b5d9",
+      "by": "Şevki Dumankaya",
+      "time": 1796916168000,
+      "tags": [
+        "data-processing",
+        "clean-code",
+        "python"
       ]
     }
   ]
