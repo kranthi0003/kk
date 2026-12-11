@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T15:50:23.990Z",
+  "generated": "2026-12-11T04:25:33.345Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -12,6 +12,17 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/King_%28Hindi_film%29.jpg/120px-King_%28Hindi_film%29.jpg",
       "url": "https://en.wikipedia.org/wiki/King_(2026_film)",
       "imdb": "https://www.imdb.com/title/tt28228084/"
+    },
+    {
+      "title": "Love & War",
+      "lang": "Hindi",
+      "date": "2027-01-21",
+      "precision": "day",
+      "by": null,
+      "desc": "Upcoming Indian Hindi-language romantic war film",
+      "poster": null,
+      "url": "https://en.wikipedia.org/wiki/Love_%26_War_(2027_film)",
+      "imdb": "https://www.imdb.com/title/tt31036416/"
     },
     {
       "title": "Varanasi",
@@ -144,17 +155,6 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Mr._Bhaarath.jpg/120px-Mr._Bhaarath.jpg",
       "url": "https://en.wikipedia.org/wiki/Mr._Bhaarath",
       "imdb": "https://www.imdb.com/title/tt35063806/"
-    },
-    {
-      "title": "Pocket Novel",
-      "lang": "Tamil",
-      "date": null,
-      "precision": null,
-      "by": "Thiagarajan Kumararaja",
-      "desc": "Upcoming Indian film by Thiagarajan Kumararaja",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/Pocket_Novel.jpg/120px-Pocket_Novel.jpg",
-      "url": "https://en.wikipedia.org/wiki/Pocket_Novel",
-      "imdb": "https://www.imdb.com/title/tt39927837/"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T15:51:20.686Z",
+  "generated": "2026-12-11T04:26:48.184Z",
   "season": "2026",
   "sources": [
     {
@@ -818,6 +818,230 @@
   ],
   "recent": [
     {
+      "date": "2026-12-10",
+      "type": "T20",
+      "gender": "male",
+      "event": "Bangladesh tour of South Africa",
+      "teams": [
+        "Bangladesh",
+        "South Africa"
+      ],
+      "winner": "South Africa",
+      "margin": "7 wickets",
+      "method": null,
+      "venue": "Diamond Oval, Kimberley",
+      "city": "Kimberley",
+      "international": true
+    },
+    {
+      "date": "2026-12-10",
+      "type": "T20",
+      "gender": "female",
+      "event": "Bangladesh Women tour of New Zealand",
+      "teams": [
+        "New Zealand",
+        "Bangladesh"
+      ],
+      "winner": "New Zealand",
+      "margin": "64 runs",
+      "method": "D/L",
+      "venue": "Saxton Oval, Nelson",
+      "city": "Nelson",
+      "international": true
+    },
+    {
+      "date": "2026-12-10",
+      "type": "ODI",
+      "gender": "male",
+      "event": "ICC Cricket World Cup Qualifier Play-off",
+      "teams": [
+        "Nepal",
+        "United Arab Emirates"
+      ],
+      "winner": "Nepal",
+      "margin": "64 runs",
+      "method": null,
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "city": "Kirtipur",
+      "international": true
+    },
+    {
+      "date": "2026-12-10",
+      "type": "ODI",
+      "gender": "male",
+      "event": "ICC Cricket World Cup Qualifier Play-off",
+      "teams": [
+        "Namibia",
+        "Kuwait"
+      ],
+      "winner": "Namibia",
+      "margin": "240 runs",
+      "method": null,
+      "venue": "Mulpani Cricket Ground",
+      "city": "Kathmandu",
+      "international": true
+    },
+    {
+      "date": "2026-12-10",
+      "type": "T20",
+      "gender": "male",
+      "event": "Cambodia tour of Indonesia",
+      "teams": [
+        "Cambodia",
+        "Indonesia"
+      ],
+      "winner": "Indonesia",
+      "margin": "10 wickets",
+      "method": null,
+      "venue": "Udayana Cricket Ground, Bali",
+      "city": "Bali",
+      "international": true
+    },
+    {
+      "date": "2026-12-10",
+      "type": "T20",
+      "gender": "male",
+      "event": "International League T20",
+      "teams": [
+        "Gulf Giants",
+        "Dubai Capitals"
+      ],
+      "winner": "Dubai Capitals",
+      "margin": "4 wickets",
+      "method": null,
+      "venue": "Dubai International Cricket Stadium",
+      "city": "Dubai",
+      "international": false
+    },
+    {
+      "date": "2026-12-09",
+      "type": "ODI",
+      "gender": "male",
+      "event": "ICC Cricket World Cup Qualifier Play-off",
+      "teams": [
+        "Canada",
+        "Italy"
+      ],
+      "winner": "Italy",
+      "margin": "6 wickets",
+      "method": null,
+      "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+      "city": "Kirtipur",
+      "international": true
+    },
+    {
+      "date": "2026-12-09",
+      "type": "ODI",
+      "gender": "male",
+      "event": "ICC Cricket World Cup Qualifier Play-off",
+      "teams": [
+        "Uganda",
+        "Jersey"
+      ],
+      "winner": "Uganda",
+      "margin": "32 runs",
+      "method": null,
+      "venue": "Mulpani Cricket Ground",
+      "city": "Kathmandu",
+      "international": true
+    },
+    {
+      "date": "2026-12-09",
+      "type": "T20",
+      "gender": "male",
+      "event": "Gelephu Men's T20I Series",
+      "teams": [
+        "Thailand",
+        "Bahrain"
+      ],
+      "winner": "Bahrain",
+      "margin": "6 wickets",
+      "method": null,
+      "venue": "Gelephu International Cricket Ground",
+      "city": "Gelephu",
+      "international": true
+    },
+    {
+      "date": "2026-12-09",
+      "type": "MDM",
+      "gender": "male",
+      "event": "Plunket Shield",
+      "teams": [
+        "Auckland Aces",
+        "Wellington Firebirds"
+      ],
+      "winner": "Auckland Aces",
+      "margin": "an innings and 2 runs",
+      "method": null,
+      "venue": "Bay Oval, Mount Maunganui",
+      "city": "Mount Maunganui",
+      "international": false
+    },
+    {
+      "date": "2026-12-09",
+      "type": "MDM",
+      "gender": "male",
+      "event": "Plunket Shield",
+      "teams": [
+        "Northern Districts",
+        "Canterbury"
+      ],
+      "winner": "Canterbury",
+      "margin": "7 wickets",
+      "method": null,
+      "venue": "University Oval, Dunedin",
+      "city": "Dunedin",
+      "international": false
+    },
+    {
+      "date": "2026-12-09",
+      "type": "MDM",
+      "gender": "male",
+      "event": "Plunket Shield",
+      "teams": [
+        "Central Stags",
+        "Otago Volts"
+      ],
+      "winner": "Central Stags",
+      "margin": "an innings and 253 runs",
+      "method": null,
+      "venue": "Eden Park Outer Oval, Auckland",
+      "city": "Auckland",
+      "international": false
+    },
+    {
+      "date": "2026-12-09",
+      "type": "T20",
+      "gender": "male",
+      "event": "International League T20",
+      "teams": [
+        "Sharjah Warriorz",
+        "Abu Dhabi Knight Riders"
+      ],
+      "winner": "Sharjah Warriorz",
+      "margin": "25 runs",
+      "method": null,
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "international": false
+    },
+    {
+      "date": "2026-12-09",
+      "type": "T20",
+      "gender": "male",
+      "event": "Uzbekistan tour of Singapore",
+      "teams": [
+        "Singapore",
+        "Uzbekistan"
+      ],
+      "winner": "Singapore",
+      "margin": "119 runs",
+      "method": null,
+      "venue": "Singapore National Cricket Ground",
+      "city": "Singapore",
+      "international": false
+    },
+    {
       "date": "2026-12-08",
       "type": "T20",
       "gender": "male",
@@ -831,6 +1055,22 @@
       "method": "D/L",
       "venue": "Gelephu International Cricket Ground",
       "city": "Gelephu",
+      "international": true
+    },
+    {
+      "date": "2026-12-08",
+      "type": "T20",
+      "gender": "female",
+      "event": "Pakistan Women tour of West Indies",
+      "teams": [
+        "Pakistan",
+        "West Indies"
+      ],
+      "winner": "West Indies",
+      "margin": "6 wickets",
+      "method": null,
+      "venue": "Windsor Park, Roseau",
+      "city": "Roseau",
       "international": true
     },
     {
@@ -1490,102 +1730,6 @@
       "international": false
     },
     {
-      "date": "2026-12-01",
-      "type": "T20",
-      "gender": "male",
-      "event": "International League T20",
-      "teams": [
-        "Gulf Giants",
-        "Sharjah Warriorz"
-      ],
-      "winner": "Gulf Giants",
-      "margin": "50 runs",
-      "method": null,
-      "venue": "Sharjah Cricket Stadium",
-      "city": "Sharjah",
-      "international": false
-    },
-    {
-      "date": "2026-11-30",
-      "type": "T20",
-      "gender": "male",
-      "event": "Syed Mushtaq Ali Trophy",
-      "teams": [
-        "Punjab",
-        "Rajasthan"
-      ],
-      "winner": "Rajasthan",
-      "margin": "8 wickets",
-      "method": null,
-      "venue": "Vidarbha Cricket Association Ground, Nagpur",
-      "city": "Nagpur",
-      "international": false
-    },
-    {
-      "date": "2026-11-30",
-      "type": "T20",
-      "gender": "male",
-      "event": "Syed Mushtaq Ali Trophy",
-      "teams": [
-        "Vidarbha",
-        "Keralam"
-      ],
-      "winner": "Vidarbha",
-      "margin": "45 runs",
-      "method": null,
-      "venue": "Vidarbha Cricket Association Stadium, Jamtha, Nagpur",
-      "city": "Nagpur",
-      "international": false
-    },
-    {
-      "date": "2026-11-30",
-      "type": "T20",
-      "gender": "male",
-      "event": "Syed Mushtaq Ali Trophy",
-      "teams": [
-        "Mumbai",
-        "Andhra"
-      ],
-      "winner": "Andhra",
-      "margin": "4 wickets",
-      "method": null,
-      "venue": "Vidarbha Cricket Association Ground, Nagpur",
-      "city": "Nagpur",
-      "international": false
-    },
-    {
-      "date": "2026-11-30",
-      "type": "T20",
-      "gender": "male",
-      "event": "Syed Mushtaq Ali Trophy",
-      "teams": [
-        "Delhi",
-        "Baroda"
-      ],
-      "winner": "Baroda",
-      "margin": "7 wickets",
-      "method": null,
-      "venue": "Vidarbha Cricket Association Stadium, Jamtha, Nagpur",
-      "city": "Nagpur",
-      "international": false
-    },
-    {
-      "date": "2026-11-30",
-      "type": "MDM",
-      "gender": "male",
-      "event": "Plunket Shield",
-      "teams": [
-        "Wellington Firebirds",
-        "Otago Volts"
-      ],
-      "winner": "Wellington Firebirds",
-      "margin": "3 runs",
-      "method": null,
-      "venue": "Hagley Oval, Christchurch",
-      "city": "Christchurch",
-      "international": false
-    },
-    {
       "date": "2026-11-29",
       "type": "T20",
       "gender": "male",
@@ -2111,150 +2255,6 @@
       "method": null,
       "venue": "Seven Districts Sports Club, Ajman",
       "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-16",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Ireland",
-        "Papua New Guinea"
-      ],
-      "winner": "Ireland",
-      "margin": "45 runs",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-16",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "United Arab Emirates",
-        "Sri Lanka"
-      ],
-      "winner": "Sri Lanka",
-      "margin": "5 wickets",
-      "method": null,
-      "venue": "Seven Districts Sports Club, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-15",
-      "type": "ODI",
-      "gender": "male",
-      "event": "England tour of Australia",
-      "teams": [
-        "England",
-        "Australia"
-      ],
-      "winner": "England",
-      "margin": "135 runs",
-      "method": null,
-      "venue": "Adelaide Oval",
-      "city": "Adelaide",
-      "international": true
-    },
-    {
-      "date": "2026-11-15",
-      "type": "ODI",
-      "gender": "male",
-      "event": "India tour of New Zealand",
-      "teams": [
-        "India",
-        "New Zealand"
-      ],
-      "winner": "India",
-      "margin": "22 runs",
-      "method": null,
-      "venue": "Bay Oval, Mount Maunganui",
-      "city": "Mount Maunganui",
-      "international": true
-    },
-    {
-      "date": "2026-11-15",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Zimbabwe",
-        "Thailand"
-      ],
-      "winner": "Zimbabwe",
-      "margin": "28 runs",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-15",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Pakistan",
-        "Netherlands"
-      ],
-      "winner": "Netherlands",
-      "margin": "8 wickets",
-      "method": null,
-      "venue": "Seven Districts Sports Club, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-15",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "United Arab Emirates",
-        "Scotland"
-      ],
-      "winner": "Scotland",
-      "margin": "7 wickets",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-15",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Sri Lanka",
-        "Papua New Guinea"
-      ],
-      "winner": "Sri Lanka",
-      "margin": "67 runs",
-      "method": null,
-      "venue": "Seven Districts Sports Club, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-14",
-      "type": "T20",
-      "gender": "female",
-      "event": "Women's Victoria T20 Series",
-      "teams": [
-        "Uganda",
-        "Rwanda"
-      ],
-      "winner": "Uganda",
-      "margin": "19 runs",
-      "method": null,
-      "venue": "Entebbe Cricket Oval",
-      "city": "Entebbe",
       "international": true
     }
   ]

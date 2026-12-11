@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T15:51:15.784Z",
+  "generated": "2026-12-11T04:26:43.045Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Fenzo vs. Basis Lab: Which Is the Best AI Powered Learning Platform for 2027?",
-      "url": "https://medium.com/javarevisited/fenzo-vs-basis-lab-which-is-the-best-ai-powered-learning-platform-for-2027-abd29cc2396e",
-      "by": "Soma",
-      "time": 1796917125000,
+      "title": "Your AI Can Read DWG Files Now — No AutoCAD Required",
+      "url": "https://medium.com/@mlightcad/your-ai-can-read-dwg-files-now-no-autocad-required-dbde2d8fcb23",
+      "by": "mlightcad",
+      "time": 1796962674000,
       "tags": [
-        "programming",
-        "fenzo",
-        "review"
-      ]
-    },
-    {
-      "title": "Your MongoDB tests share one database. Give each test its own.",
-      "url": "https://medium.com/@nhrdev/your-mongodb-tests-share-one-database-give-each-test-its-own-36da0cb5a9e4",
-      "by": "Nowshad Hossain",
-      "time": 1796917100000,
-      "tags": [
-        "database",
-        "rust",
-        "mongodb"
-      ]
-    },
-    {
-      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
-      "url": "https://medium.com/@worocuga520/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-9e2ac9afa9ef",
-      "by": "Betonred Casino",
-      "time": 1796917011000,
-      "tags": [
-        "programming",
-        "technology",
-        "web-development"
-      ]
-    },
-    {
-      "title": "Understanding Python Properties: How to Access Information Stored in Objects",
-      "url": "https://medium.com/@pdfpythonlab/understanding-python-properties-how-to-access-information-stored-in-objects-80c82d340af5",
-      "by": "PDF & Python Lab",
-      "time": 1796916934000,
-      "tags": [
-        "programming",
-        "learn-to-code",
-        "python-programming"
-      ]
-    },
-    {
-      "title": "The Harness Beats the Model: What the December 2026 Evidence Actually Shows",
-      "url": "https://ai.plainenglish.io/the-harness-beats-the-model-what-the-december-2026-evidence-actually-shows-638a9c3cba7c",
-      "by": "Sai Bhargav Rallapalli",
-      "time": 1796916811000,
-      "tags": [
-        "machine-learning",
-        "benchmark",
+        "open-source",
+        "ai",
         "software-engineering"
       ]
     },
     {
-      "title": "Belajar Apache Airflow untuk Pemula: Memahami Assets dan Data-Driven Scheduling (Part 6)",
-      "url": "https://medium.com/@rozan.rzn2/belajar-apache-airflow-untuk-pemula-memahami-assets-dan-data-driven-scheduling-part-6-0f46a2835d63",
-      "by": "Rozan",
-      "time": 1796916738000,
-      "tags": [
-        "airflow",
-        "programming",
-        "data-engineering"
-      ]
-    },
-    {
-      "title": "A bug report template that gets bugs fixed",
-      "url": "https://medium.com/@ganeshdole/a-bug-report-template-that-gets-bugs-fixed-bd7cba6f3b85",
-      "by": "Ganesh Dole",
-      "time": 1796916661000,
-      "tags": [
-        "programming",
-        "productivity",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Asymmetrical Silicon Spalling: The Fracture-Mechanics Wall Blocking Kerf-Less Wafering",
-      "url": "https://medium.com/@priyashahimdp2007/asymmetrical-silicon-spalling-the-fracture-mechanics-wall-blocking-kerf-less-wafering-d363ebe6d72a",
-      "by": "Kshatra_Sanctum",
-      "time": 1796916661000,
-      "tags": [
-        "physics",
-        "mathematics",
-        "semiconductors"
-      ]
-    },
-    {
-      "title": "From Databases to AI Agents: How Senior Devs Run Everything With Docker Compose",
-      "url": "https://blog.stackademic.com/from-databases-to-ai-agents-how-senior-devs-run-everything-with-docker-compose-303abf6dc48f",
-      "by": "HabibWahid",
-      "time": 1796916235000,
+      "title": "Snapping: Seeking With Intent",
+      "url": "https://medium.com/@sahilnaik7602/snapping-seeking-with-intent-2068a7bceec7",
+      "by": "Sahilnaik",
+      "time": 1796962300000,
       "tags": [
         "software-engineering",
-        "programming",
-        "software-development"
+        "engineering-videos",
+        "data-structure-algorithm"
       ]
     },
     {
-      "title": "webvtt-py ile Bir VTT Dosyası Bir TXT Dosyasına Nasıl Dönüştürülür — 2026",
-      "url": "https://medium.com/@sevki6463/webvtt-py-ile-bir-vtt-dosyas%C4%B1-bir-txt-dosyas%C4%B1na-nas%C4%B1l-d%C3%B6n%C3%BC%C5%9Ft%C3%BCr%C3%BCl%C3%BCr-2026-361456d9b5d9",
-      "by": "Şevki Dumankaya",
-      "time": 1796916168000,
+      "title": "Wiremedia: A Livewire Package for File Uploads with a Built-in Image Editor",
+      "url": "https://medium.com/codex/wiremedia-a-livewire-package-for-file-uploads-with-a-built-in-image-editor-300cf5b54f84",
+      "by": "Developer Awam",
+      "time": 1796962288000,
       "tags": [
-        "data-processing",
-        "clean-code",
-        "python"
+        "laravel-framework",
+        "php",
+        "web-development"
+      ]
+    },
+    {
+      "title": "Rust Is Slowly Taking Over the Programming World",
+      "url": "https://medium.com/stackcode/rust-is-slowly-taking-over-the-programming-world-1198cf5440ca",
+      "by": "Brevis",
+      "time": 1796961638000,
+      "tags": [
+        "programming",
+        "software-development",
+        "c-programming"
+      ]
+    },
+    {
+      "title": "Your AI Application Works. But Is It an Engineering System?",
+      "url": "https://medium.com/the-thinking-layer/your-ai-application-works-but-is-it-an-engineering-system-090094eb6d11",
+      "by": "EngineeringLab",
+      "time": 1796961525000,
+      "tags": [
+        "artificial-intelligence",
+        "ai-agent",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Vedansh Kumar | Founder, CEO & Inventor — Velocity Space",
+      "url": "https://medium.com/@vedanshkumarceo/vedansh-kumar-founder-ceo-inventor-velocity-space-de304725be2d",
+      "by": "Vedansh Kumar",
+      "time": 1796961379000,
+      "tags": [
+        "data-science",
+        "psychology",
+        "self-improvement"
+      ]
+    },
+    {
+      "title": "The Software Testing Pyramid for a FastAPI Service: Unit, API & E2E with pytest",
+      "url": "https://medium.com/google-cloud/the-software-testing-pyramid-for-a-fastapi-service-unit-api-e2e-with-pytest-8e6a9566a320",
+      "by": "Sancharini Panda",
+      "time": 1796961360000,
+      "tags": [
+        "software-testing",
+        "fastapi",
+        "devops"
+      ]
+    },
+    {
+      "title": "OpenAI’s API Drops GPT-5 and o3. Check Your Code",
+      "url": "https://medium.com/@kdjayakody/openais-api-drops-gpt-5-and-o3-check-your-code-a088a6fd6a67",
+      "by": "KD Jayakody",
+      "time": 1796961340000,
+      "tags": [
+        "openai",
+        "sri-lanka",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Why Traditional SEO Misses AI Search Citations: Implementing llms.txt & Search-Only Robots Policies",
+      "url": "https://medium.com/@tjnovaai/why-traditional-seo-misses-ai-search-citations-implementing-llms-txt-search-only-robots-policies-9cebfabd5f7c",
+      "by": "TJ NOVA LTD",
+      "time": 1796961280000,
+      "tags": [
+        "seo",
+        "ai",
+        "open-source"
+      ]
+    },
+    {
+      "title": "Git Workflows That Scale: Trunk-Based Development vs GitFlow vs GitHub Flow",
+      "url": "https://suyashadhikari.medium.com/git-workflows-that-scale-trunk-based-development-vs-gitflow-vs-github-flow-da5990143523",
+      "by": "Suyash Adhikari",
+      "time": 1796961158000,
+      "tags": [
+        "cicd",
+        "devops",
+        "git"
       ]
     }
   ]
