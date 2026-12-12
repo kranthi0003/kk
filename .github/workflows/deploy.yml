@@ -25,27 +25,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Use Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-        env:
-          # Weather Union (Zomato) hyperlocal weather — client-side key baked
-          # into the bundle at build. Kept in Actions secrets, not in git.
-          VITE_WEATHER_UNION_API_KEY: ${{ secrets.VITE_WEATHER_UNION_API_KEY }}
-          # Finnhub — live MSFT quote for the navbar ticker. Client-side key,
-          # injected at build from Actions secrets (never committed).
-          VITE_FINNHUB_API_KEY: ${{ secrets.VITE_FINNHUB_API_KEY }}
-
-      - name: Deploy to GitHub Pages
+      - name: Deploy maintenance 404 page to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./maintenance
           cname: kranthikiran.com
