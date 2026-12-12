@@ -4,73 +4,467 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0d0f13" />
+  <meta name="theme-color" content="#07090d" />
   <title>404 — Site is down for sometime</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d0f13'/><text x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23f1f5f9'>404</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2307090d'/><circle cx='16' cy='16' r='5' fill='%23f97316'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0d0f13;
-      --card: #151820;
-      --border: #262b36;
-      --fg: #f1f5f9;
-      --muted: #9aa4b2;
+      --bg: #07090d;
+      --surface: rgba(16, 20, 28, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(249, 115, 22, 0.35);
+      --fg: #f4f6fa;
+      --muted: #98a3b6;
       --accent: #f97316;
+      --accent-soft: #fdba74;
+      --cyan: #38bdf8;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
+
     body {
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(60rem 36rem at 50% -10%, rgba(249, 115, 22, 0.10), transparent 60%),
-        var(--bg);
+      padding: 20px;
+      background: var(--bg);
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      font-family: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
     }
-    main {
+
+    /* Ambient canvas & subtle aurora backdrop */
+    #sky {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      max-width: 420px;
-      padding: 36px 28px;
-      border-radius: 20px;
-      background: var(--card);
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(52rem 34rem at 50% -8%, rgba(249, 115, 22, 0.16), transparent 62%),
+        radial-gradient(40rem 28rem at 85% 95%, rgba(56, 189, 248, 0.10), transparent 60%),
+        radial-gradient(36rem 24rem at 12% 80%, rgba(168, 85, 247, 0.08), transparent 60%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 18%, transparent 78%);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: clamp(28px, 6vw, 48px) clamp(22px, 5vw, 40px);
+      border-radius: 26px;
+      background: var(--surface);
       border: 1px solid var(--border);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
+      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .code {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #fdba74;
-      background: rgba(249, 115, 22, 0.14);
-      border: 1px solid rgba(249, 115, 22, 0.30);
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(155deg, rgba(249, 115, 22, 0.42), rgba(255, 255, 255, 0.06) 40%, rgba(56, 189, 248, 0.22));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      padding: 5px 14px;
-      margin-bottom: 18px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      background: rgba(249, 115, 22, 0.11);
+      border: 1px solid rgba(249, 115, 22, 0.28);
     }
+
+    .dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      animation: pulse 2s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .numeral-wrap {
+      position: relative;
+      margin: 22px 0 8px;
+      line-height: 0.95;
+      user-select: none;
+    }
+
+    .numeral {
+      font-size: clamp(76px, 21vw, 132px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      background: linear-gradient(180deg, #ffffff 10%, #fed7aa 65%, #f97316 105%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 32px rgba(249, 115, 22, 0.22));
+    }
+
+    /* Animated flatline / beacon wave */
+    .wave {
+      display: block;
+      width: min(260px, 78%);
+      height: 28px;
+      margin: 10px auto 18px;
+      overflow: visible;
+    }
+
+    .wave path {
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wave .track {
+      stroke: rgba(255, 255, 255, 0.08);
+    }
+
+    .wave .signal {
+      stroke: url(#waveGrad);
+      stroke-dasharray: 90 220;
+      animation: sweep 2.8s linear infinite;
+    }
+
+    @keyframes sweep {
+      from { stroke-dashoffset: 310; }
+      to { stroke-dashoffset: 0; }
+    }
+
     h1 {
-      font-size: clamp(24px, 6vw, 30px);
+      font-size: clamp(22px, 5.2vw, 29px);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.2;
+      color: var(--fg);
     }
-    p {
-      margin-top: 12px;
-      font-size: 15px;
-      line-height: 1.6;
+
+    .sub {
+      margin: 12px auto 0;
+      max-width: 36ch;
+      font-size: 14.5px;
+      line-height: 1.65;
       color: var(--muted);
+    }
+
+    .actions {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hi);
+      background: rgba(249, 115, 22, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn.spin svg { transform: rotate(360deg); }
+
+    .meta {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta b {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .ping-msg {
+      min-height: 18px;
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--accent-soft);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .ping-msg.show { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      main, .dot::after, .wave .signal { animation: none; }
+      .btn, .btn svg { transition: none; }
     }
   </style>
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
   <main>
-    <span class="code">404</span>
+    <div class="badge">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Offline · Standby</span>
+    </div>
+
+    <div class="numeral-wrap" aria-hidden="true">
+      <div class="numeral">404</div>
+    </div>
+
+    <svg class="wave" viewBox="0 0 260 28" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0" />
+          <stop offset="50%" stop-color="#fdba74" stop-opacity="1" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path class="track" d="M0 14 H92 L104 14 L112 5 L122 23 L131 9 L138 14 H260" />
+      <path class="signal" d="M0 14 H92 L104 14 L112 5 L122 23 L131 9 L138 14 H260" />
+    </svg>
+
     <h1>Site is down for sometime.</h1>
-    <p>Please check back later.</p>
+    <p class="sub">
+      Taking a short pause while things are tuned behind the scenes. Check back soon.
+    </p>
+
+    <div class="actions">
+      <button type="button" class="btn" id="pingBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+        Check again
+      </button>
+    </div>
+    <p class="ping-msg" id="pingMsg" role="status" aria-live="polite"></p>
+
+    <div class="meta">
+      <span>HOST <b>kranthikiran.com</b></span>
+      <span>CODE <b>404</b></span>
+      <span>TIME <b id="clock">--:--</b></span>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      // Live local clock
+      const clock = document.getElementById('clock')
+      const tickClock = () => {
+        const now = new Date()
+        clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      }
+      tickClock()
+      setInterval(tickClock, 1000)
+
+      // Subtle interactive starfield + sonar ripple on click
+      const canvas = document.getElementById('sky')
+      const ctx = canvas.getContext('2d')
+      let w = 0, h = 0, dpr = 1
+      let stars = []
+      const ripples = []
+      const pointer = { x: -9999, y: -9999 }
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2)
+        w = window.innerWidth
+        h = window.innerHeight
+        canvas.width = Math.floor(w * dpr)
+        canvas.height = Math.floor(h * dpr)
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        const count = Math.min(95, Math.max(36, Math.floor((w * h) / 14000)))
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.35 + 0.35,
+          a: Math.random() * 0.55 + 0.2,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: (Math.random() - 0.5) * 0.14,
+          tw: Math.random() * Math.PI * 2,
+        }))
+      }
+      resize()
+      window.addEventListener('resize', resize, { passive: true })
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX
+        pointer.y = e.clientY
+      }, { passive: true })
+
+      const pulseAt = (x, y) => {
+        if (reduced) return
+        ripples.push({ x, y, r: 8, max: Math.max(w, h) * 0.42, a: 0.45 })
+      }
+
+      const draw = (t) => {
+        ctx.clearRect(0, 0, w, h)
+
+        for (const s of stars) {
+          if (!reduced) {
+            s.x = (s.x + s.vx + w) % w
+            s.y = (s.y + s.vy + h) % h
+          }
+          const twinkle = reduced ? 1 : 0.65 + 0.35 * Math.sin(t * 0.0016 + s.tw)
+          const dx = s.x - pointer.x
+          const dy = s.y - pointer.y
+          const dist = Math.hypot(dx, dy)
+          const boost = dist < 140 ? (1 - dist / 140) * 0.55 : 0
+          ctx.beginPath()
+          ctx.arc(s.x, s.y, s.r + boost * 0.9, 0, Math.PI * 2)
+          ctx.fillStyle = boost > 0.15
+            ? `rgba(253, 186, 116, ${Math.min(1, s.a * twinkle + boost)})`
+            : `rgba(226, 232, 240, ${s.a * twinkle})`
+          ctx.fill()
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i]
+          rp.r += 5.5
+          rp.a *= 0.965
+          if (rp.r >= rp.max || rp.a < 0.01) {
+            ripples.splice(i, 1)
+            continue
+          }
+          ctx.beginPath()
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2)
+          ctx.strokeStyle = `rgba(249, 115, 22, ${rp.a})`
+          ctx.lineWidth = 1.25
+          ctx.stroke()
+        }
+
+        if (!reduced) requestAnimationFrame(draw)
+      }
+      draw(0)
+
+      // Check-again button: pings "/" and reloads if back online, else shows status
+      const btn = document.getElementById('pingBtn')
+      const msg = document.getElementById('pingMsg')
+      let msgTimer = 0
+      btn.addEventListener('click', async () => {
+        const rect = btn.getBoundingClientRect()
+        pulseAt(rect.left + rect.width / 2, rect.top + rect.height / 2)
+        btn.classList.remove('spin')
+        void btn.offsetWidth
+        btn.classList.add('spin')
+        try {
+          const res = await fetch('/?check=' + Date.now(), { cache: 'no-store' })
+          if (res.ok) {
+            window.location.href = '/'
+            return
+          }
+        } catch {}
+        msg.textContent = 'Still offline — check back in a bit.'
+        msg.classList.add('show')
+        clearTimeout(msgTimer)
+        msgTimer = setTimeout(() => msg.classList.remove('show'), 3200)
+      })
+    })()
+  </script>
 </body>
 </html>
