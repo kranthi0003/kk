@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T04:25:33.345Z",
+  "generated": "2026-12-12T04:24:07.831Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -146,15 +146,15 @@
       "imdb": "https://www.imdb.com/title/tt33673925/"
     },
     {
-      "title": "Mr. Bhaarath",
+      "title": "Pocket Novel",
       "lang": "Tamil",
       "date": null,
       "precision": null,
-      "by": "Niranjan",
-      "desc": "Upcoming Tamil film by Niranjan",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/dc/Mr._Bhaarath.jpg/120px-Mr._Bhaarath.jpg",
-      "url": "https://en.wikipedia.org/wiki/Mr._Bhaarath",
-      "imdb": "https://www.imdb.com/title/tt35063806/"
+      "by": "Thiagarajan Kumararaja",
+      "desc": "Upcoming Indian film by Thiagarajan Kumararaja",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/91/Pocket_Novel.jpg/120px-Pocket_Novel.jpg",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Novel",
+      "imdb": "https://www.imdb.com/title/tt39927837/"
     }
   ]
 }

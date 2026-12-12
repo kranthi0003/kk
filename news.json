@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T04:26:43.045Z",
+  "generated": "2026-12-12T04:25:16.769Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Your AI Can Read DWG Files Now — No AutoCAD Required",
-      "url": "https://medium.com/@mlightcad/your-ai-can-read-dwg-files-now-no-autocad-required-dbde2d8fcb23",
-      "by": "mlightcad",
-      "time": 1796962674000,
+      "title": "How to Set Up AI Code Review on GitHub Pull Requests and Measure It",
+      "url": "https://rahuulmiishra.medium.com/how-to-set-up-ai-code-review-on-github-pull-requests-and-measure-it-40cdaf36c1ea",
+      "by": "Frontend Master",
+      "time": 1797049051000,
       "tags": [
-        "open-source",
-        "ai",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Snapping: Seeking With Intent",
-      "url": "https://medium.com/@sahilnaik7602/snapping-seeking-with-intent-2068a7bceec7",
-      "by": "Sahilnaik",
-      "time": 1796962300000,
-      "tags": [
-        "software-engineering",
-        "engineering-videos",
-        "data-structure-algorithm"
-      ]
-    },
-    {
-      "title": "Wiremedia: A Livewire Package for File Uploads with a Built-in Image Editor",
-      "url": "https://medium.com/codex/wiremedia-a-livewire-package-for-file-uploads-with-a-built-in-image-editor-300cf5b54f84",
-      "by": "Developer Awam",
-      "time": 1796962288000,
-      "tags": [
-        "laravel-framework",
-        "php",
-        "web-development"
-      ]
-    },
-    {
-      "title": "Rust Is Slowly Taking Over the Programming World",
-      "url": "https://medium.com/stackcode/rust-is-slowly-taking-over-the-programming-world-1198cf5440ca",
-      "by": "Brevis",
-      "time": 1796961638000,
-      "tags": [
-        "programming",
         "software-development",
-        "c-programming"
+        "programming",
+        "code-review"
       ]
     },
     {
-      "title": "Your AI Application Works. But Is It an Engineering System?",
-      "url": "https://medium.com/the-thinking-layer/your-ai-application-works-but-is-it-an-engineering-system-090094eb6d11",
-      "by": "EngineeringLab",
-      "time": 1796961525000,
+      "title": "Python for DevOps Engineers: Top 20 Advanced Interview Questions and Answers (81–100)",
+      "url": "https://maliwaddevops.medium.com/python-for-devops-engineers-top-20-advanced-interview-questions-and-answers-81-100-b2388b24eafb",
+      "by": "Jagdish Maliwad",
+      "time": 1797048522000,
+      "tags": [
+        "python-programming",
+        "python3",
+        "python"
+      ]
+    },
+    {
+      "title": "Your AI Agent Can Now Work for a Full Day. It Skipped “Ask First” in 29% of Tests.",
+      "url": "https://medium.com/@ravi.bhojani_11989/your-ai-agent-can-now-work-for-a-full-day-it-skipped-ask-first-in-29-of-tests-2ea48a0673de",
+      "by": "Ravi Bhojani",
+      "time": 1797048448000,
       "tags": [
         "artificial-intelligence",
         "ai-agent",
-        "software-engineering"
+        "programming"
       ]
     },
     {
-      "title": "Vedansh Kumar | Founder, CEO & Inventor — Velocity Space",
-      "url": "https://medium.com/@vedanshkumarceo/vedansh-kumar-founder-ceo-inventor-velocity-space-de304725be2d",
-      "by": "Vedansh Kumar",
-      "time": 1796961379000,
+      "title": "I Spent 2 Hours on a Medium-Difficulty Problem and Solving It Felt Empty.",
+      "url": "https://medium.com/@23.kartikey/i-spent-2-hours-on-a-medium-difficulty-problem-and-solving-it-felt-empty-65fb8094f16b",
+      "by": "Kartikey",
+      "time": 1797048388000,
       "tags": [
-        "data-science",
-        "psychology",
-        "self-improvement"
+        "software-engineering",
+        "careers",
+        "leetcode"
       ]
     },
     {
-      "title": "The Software Testing Pyramid for a FastAPI Service: Unit, API & E2E with pytest",
-      "url": "https://medium.com/google-cloud/the-software-testing-pyramid-for-a-fastapi-service-unit-api-e2e-with-pytest-8e6a9566a320",
-      "by": "Sancharini Panda",
-      "time": 1796961360000,
+      "title": "How I Found a Hidden Memory Leak in My Go Service Using pprof",
+      "url": "https://renaldid.medium.com/how-i-found-a-hidden-memory-leak-in-my-go-service-using-pprof-dc3142429bce",
+      "by": "Renaldi Purwanto",
+      "time": 1797048259000,
       "tags": [
-        "software-testing",
-        "fastapi",
+        "golang",
+        "software-engineering",
+        "technology"
+      ]
+    },
+    {
+      "title": "Python for DevOps Engineers: Top 20 Advanced Interview Questions and Answers (61–80)",
+      "url": "https://maliwaddevops.medium.com/python-for-devops-engineers-top-20-advanced-interview-questions-and-answers-61-80-6363b9fbc788",
+      "by": "Jagdish Maliwad",
+      "time": 1797048067000,
+      "tags": [
+        "python3",
+        "python-programming",
+        "python"
+      ]
+    },
+    {
+      "title": "Shipping a Flutter release checklist as code with flutter_preflight",
+      "url": "https://medium.com/@melbinbabu66/shipping-a-flutter-release-checklist-as-code-with-flutter-preflight-eebab4f95167",
+      "by": "Melbin Babu",
+      "time": 1797048057000,
+      "tags": [
+        "dart",
+        "flutter",
         "devops"
       ]
     },
     {
-      "title": "OpenAI’s API Drops GPT-5 and o3. Check Your Code",
-      "url": "https://medium.com/@kdjayakody/openais-api-drops-gpt-5-and-o3-check-your-code-a088a6fd6a67",
-      "by": "KD Jayakody",
-      "time": 1796961340000,
+      "title": "Instagram is changing the rules of AI content. Reach could become the punishment.",
+      "url": "https://ankitmohanta.medium.com/instagram-is-changing-the-rules-of-ai-content-reach-could-become-the-punishment-4b2fc0efb7e7",
+      "by": "ANKIT MOHANTA",
+      "time": 1797047990000,
       "tags": [
-        "openai",
-        "sri-lanka",
-        "artificial-intelligence"
+        "artificial-intelligence",
+        "instagram",
+        "software-engineering"
       ]
     },
     {
-      "title": "Why Traditional SEO Misses AI Search Citations: Implementing llms.txt & Search-Only Robots Policies",
-      "url": "https://medium.com/@tjnovaai/why-traditional-seo-misses-ai-search-citations-implementing-llms-txt-search-only-robots-policies-9cebfabd5f7c",
-      "by": "TJ NOVA LTD",
-      "time": 1796961280000,
+      "title": "Python for DevOps Engineers: Top 20 Interview Questions and Answers (41–60)",
+      "url": "https://maliwaddevops.medium.com/python-for-devops-engineers-top-20-interview-questions-and-answers-41-60-652dc866357b",
+      "by": "Jagdish Maliwad",
+      "time": 1797047629000,
       "tags": [
-        "seo",
-        "ai",
-        "open-source"
-      ]
-    },
-    {
-      "title": "Git Workflows That Scale: Trunk-Based Development vs GitFlow vs GitHub Flow",
-      "url": "https://suyashadhikari.medium.com/git-workflows-that-scale-trunk-based-development-vs-gitflow-vs-github-flow-da5990143523",
-      "by": "Suyash Adhikari",
-      "time": 1796961158000,
-      "tags": [
-        "cicd",
         "devops",
-        "git"
+        "cloud-computing",
+        "python"
+      ]
+    },
+    {
+      "title": "OpenAI reportedly wants $20 billion. Investors aren’t rushing to hand it over.",
+      "url": "https://ankitmohanta.medium.com/openai-reportedly-wants-20-billion-investors-arent-rushing-to-hand-it-over-bd541e6999f5",
+      "by": "ANKIT MOHANTA",
+      "time": 1797047512000,
+      "tags": [
+        "software-development",
+        "software-engineering",
+        "artificial-intelligence"
       ]
     }
   ]

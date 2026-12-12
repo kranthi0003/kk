@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T04:26:48.184Z",
+  "generated": "2026-12-12T04:25:20.657Z",
   "season": "2026",
   "sources": [
     {
@@ -818,6 +818,70 @@
   ],
   "recent": [
     {
+      "date": "2026-12-11",
+      "type": "T20",
+      "gender": "male",
+      "event": "Gelephu Men's T20I Series",
+      "teams": [
+        "Bhutan",
+        "Thailand"
+      ],
+      "winner": "Bhutan",
+      "margin": "29 runs",
+      "method": null,
+      "venue": "Gelephu International Cricket Ground",
+      "city": "Gelephu",
+      "international": true
+    },
+    {
+      "date": "2026-12-11",
+      "type": "T20",
+      "gender": "male",
+      "event": "Cambodia tour of Indonesia",
+      "teams": [
+        "Indonesia",
+        "Cambodia"
+      ],
+      "winner": "Indonesia",
+      "margin": "56 runs",
+      "method": null,
+      "venue": "Udayana Cricket Ground, Bali",
+      "city": "Bali",
+      "international": true
+    },
+    {
+      "date": "2026-12-11",
+      "type": "T20",
+      "gender": "male",
+      "event": "Cambodia tour of Indonesia",
+      "teams": [
+        "Cambodia",
+        "Indonesia"
+      ],
+      "winner": "Indonesia",
+      "margin": "7 wickets",
+      "method": null,
+      "venue": "Udayana Cricket Ground, Bali",
+      "city": "Bali",
+      "international": true
+    },
+    {
+      "date": "2026-12-11",
+      "type": "T20",
+      "gender": "male",
+      "event": "International League T20",
+      "teams": [
+        "MI Emirates",
+        "Sharjah Warriorz"
+      ],
+      "winner": "Sharjah Warriorz",
+      "margin": "6 wickets",
+      "method": null,
+      "venue": "Sharjah Cricket Stadium",
+      "city": "Sharjah",
+      "international": false
+    },
+    {
       "date": "2026-12-10",
       "type": "T20",
       "gender": "male",
@@ -895,6 +959,22 @@
       "method": null,
       "venue": "Udayana Cricket Ground, Bali",
       "city": "Bali",
+      "international": true
+    },
+    {
+      "date": "2026-12-10",
+      "type": "T20",
+      "gender": "female",
+      "event": "Pakistan Women tour of West Indies",
+      "teams": [
+        "Pakistan",
+        "West Indies"
+      ],
+      "winner": "Pakistan",
+      "margin": "3 runs",
+      "method": null,
+      "venue": "Windsor Park, Roseau",
+      "city": "Roseau",
       "international": true
     },
     {
@@ -1714,22 +1794,6 @@
       "international": true
     },
     {
-      "date": "2026-12-01",
-      "type": "T20",
-      "gender": "female",
-      "event": "Women's Big Bash League",
-      "teams": [
-        "Melbourne Renegades",
-        "Brisbane Heat"
-      ],
-      "winner": null,
-      "margin": "tie",
-      "method": null,
-      "venue": "Junction Oval, Melbourne",
-      "city": "Melbourne",
-      "international": false
-    },
-    {
       "date": "2026-11-29",
       "type": "T20",
       "gender": "male",
@@ -2188,70 +2252,6 @@
       ],
       "winner": "Scotland",
       "margin": "8 wickets",
-      "method": null,
-      "venue": "Seven Districts Sports Club, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-18",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Zimbabwe",
-        "Netherlands"
-      ],
-      "winner": "Zimbabwe",
-      "margin": "33 runs",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-18",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Bangladesh",
-        "Thailand"
-      ],
-      "winner": "Bangladesh",
-      "margin": "3 runs",
-      "method": null,
-      "venue": "Seven Districts Sports Club, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-16",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Bangladesh",
-        "Netherlands"
-      ],
-      "winner": "Netherlands",
-      "margin": "5 wickets",
-      "method": null,
-      "venue": "Karwan Sports Club Cricket Ground, Ajman",
-      "city": "Ajman",
-      "international": true
-    },
-    {
-      "date": "2026-11-16",
-      "type": "T20",
-      "gender": "female",
-      "event": "ICC Women's Emerging Nations Trophy",
-      "teams": [
-        "Pakistan",
-        "Zimbabwe"
-      ],
-      "winner": "Pakistan",
-      "margin": "51 runs",
       "method": null,
       "venue": "Seven Districts Sports Club, Ajman",
       "city": "Ajman",
