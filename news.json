@@ -1,0 +1,186 @@
+{
+  "generated": "2026-12-15T09:31:12.601Z",
+  "reddit": [
+    {
+      "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
+      "url": "https://www.reddit.com/r/devops/comments/1vi3tob/would_you_interview_me_for_a_devopscloud_engineer/",
+      "by": "adonis4000",
+      "time": 1786116648000,
+      "sub": "r/devops"
+    },
+    {
+      "title": "How much do you agree with this opinion",
+      "url": "https://www.reddit.com/r/programming/comments/1vi205l/how_much_do_you_agree_with_this_opinion/",
+      "by": "sidneysweeneysrack",
+      "time": 1786112509000,
+      "sub": "r/programming"
+    },
+    {
+      "title": "I am making a free single binary to optimize s3 read, writes and updates",
+      "url": "https://www.reddit.com/r/devops/comments/1vhzw6e/i_am_making_a_free_single_binary_to_optimize_s3/",
+      "by": "ankush2324235",
+      "time": 1786107372000,
+      "sub": "r/devops"
+    },
+    {
+      "title": "From constraint models to playable puzzle games",
+      "url": "https://www.reddit.com/r/programming/comments/1vhxjpv/from_constraint_models_to_playable_puzzle_games/",
+      "by": "mzl",
+      "time": 1786100710000,
+      "sub": "r/programming"
+    },
+    {
+      "title": "How are you guys using Claude code or any other ai tool for devops. My team have started using Claude code but we are struggling to make it work at team level.",
+      "url": "https://www.reddit.com/r/devops/comments/1vhxf93/how_are_you_guys_using_claude_code_or_any_other/",
+      "by": "jagdip",
+      "time": 1786100332000,
+      "sub": "r/devops"
+    },
+    {
+      "title": "Weekly: Share your victories thread",
+      "url": "https://www.reddit.com/r/kubernetes/comments/1vhwcv1/weekly_share_your_victories_thread/",
+      "by": "AutoModerator",
+      "time": 1786096817000,
+      "sub": "r/kubernetes"
+    },
+    {
+      "title": "How do you guys manage backups of servers?",
+      "url": "https://www.reddit.com/r/devops/comments/1vhvnf3/how_do_you_guys_manage_backups_of_servers/",
+      "by": "hronak",
+      "time": 1786094328000,
+      "sub": "r/devops"
+    },
+    {
+      "title": "How do you turn CNCF projects into a complete developer platform?",
+      "url": "https://www.reddit.com/r/kubernetes/comments/1vhtpb9/how_do_you_turn_cncf_projects_into_a_complete/",
+      "by": "Waste_Bat_4525",
+      "time": 1786087237000,
+      "sub": "r/kubernetes"
+    },
+    {
+      "title": "Java in 2026, totally worth it",
+      "url": "https://www.reddit.com/r/programming/comments/1vhpezn/java_in_2026_totally_worth_it/",
+      "by": "OSBY_Glabay",
+      "time": 1786073317000,
+      "sub": "r/programming"
+    },
+    {
+      "title": "I made a beginner explainer video on the reconcile loop (via a \"call-center floor manager\" analogy) - feedback on where the analogy oversimplifies?",
+      "url": "https://www.reddit.com/r/kubernetes/comments/1vh71fn/i_made_a_beginner_explainer_video_on_the/",
+      "by": "devensawant1",
+      "time": 1786029193000,
+      "sub": "r/kubernetes"
+    }
+  ],
+  "medium": [
+    {
+      "title": "How PDF Parsing Has Changed in Just One Year",
+      "url": "https://medium.com/ai-exploration-journey/how-pdf-parsing-has-changed-in-just-one-year-78591d26e9c1",
+      "by": "Florian June",
+      "time": 1797326579000,
+      "tags": [
+        "programming",
+        "large-language-models",
+        "ai"
+      ]
+    },
+    {
+      "title": "Still Using Apple Notes on Your Mac? These 7 Note Apps Are Better (2026)",
+      "url": "https://ahmedgagan.medium.com/still-using-apple-notes-on-your-mac-these-7-note-apps-are-better-2026-cd2e4ce9ca9a",
+      "by": "Ahmed Gagan",
+      "time": 1797326579000,
+      "tags": [
+        "apps",
+        "technology",
+        "programming"
+      ]
+    },
+    {
+      "title": "Kubernetes in Production: The Hard Truths Nobody Warns You About",
+      "url": "https://awstip.com/kubernetes-in-production-the-hard-truths-nobody-warns-you-about-576f13aaf76e",
+      "by": "Harshal Jethwa",
+      "time": 1797326535000,
+      "tags": [
+        "cloud-computing",
+        "cloud",
+        "kubernetes-cluster"
+      ]
+    },
+    {
+      "title": "Jenkins Interview Questions 161–180: Advanced Enterprise-Level Questions and Answers (Part 9)",
+      "url": "https://maliwaddevops.medium.com/jenkins-interview-questions-161-180-advanced-enterprise-level-questions-and-answers-part-9-5d921629317a",
+      "by": "Jagdish Maliwad",
+      "time": 1797326392000,
+      "tags": [
+        "jenkins-pipeline",
+        "interview-questions",
+        "devops"
+      ]
+    },
+    {
+      "title": "What Is Salesforce Metadata? Types, Examples and How to Manage It",
+      "url": "https://salesforcebofc.medium.com/what-is-salesforce-metadata-types-examples-and-how-to-manage-it-592dbedbf09e",
+      "by": "BOFC",
+      "time": 1797326337000,
+      "tags": [
+        "devops",
+        "salesforce-development",
+        "salesforce"
+      ]
+    },
+    {
+      "title": "Grow Your Direct Selling Business with Advanced MLM Software Company in Nellore",
+      "url": "https://medium.com/@sp5_32135/grow-your-direct-selling-business-with-advanced-mlm-software-company-in-nellore-da3bbd1cfe95",
+      "by": "sheetal",
+      "time": 1797326253000,
+      "tags": [
+        "software-development",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "What Every Senior Software Engineer Should Know in 2027: 65 Resources to Master Backend…",
+      "url": "https://medium.com/engineering-playbook/what-every-senior-software-engineer-should-know-in-2027-65-resources-to-master-backend-d58cc61c359c",
+      "by": "Staff Engineer Mindset",
+      "time": 1797326231000,
+      "tags": [
+        "software-development",
+        "programming",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
+      "url": "https://medium.com/@oguvugizawiy83/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-6fa65bda3a30",
+      "by": "Billionairespin",
+      "time": 1797326123000,
+      "tags": [
+        "cybersecurity",
+        "software-engineering",
+        "web-development"
+      ]
+    },
+    {
+      "title": "Predicting the Next Moment: Harmonics SI, the Chiral Bridge, and Small World Models on the Edge",
+      "url": "https://zachbobby8.medium.com/predicting-the-next-moment-harmonics-si-the-chiral-bridge-and-small-world-models-on-the-edge-e873cc16098c",
+      "by": "Möbius Braid",
+      "time": 1797326004000,
+      "tags": [
+        "startup",
+        "artificial-intelligence",
+        "science"
+      ]
+    },
+    {
+      "title": "Jenkins Interview Questions 141–160: Expert-Level Enterprise CI/CD Questions and Answers (Part 8)",
+      "url": "https://maliwaddevops.medium.com/jenkins-interview-questions-141-160-expert-level-enterprise-ci-cd-questions-and-answers-part-8-963c4dff283e",
+      "by": "Jagdish Maliwad",
+      "time": 1797325940000,
+      "tags": [
+        "jenkins",
+        "interview-questions",
+        "cloud-computing"
+      ]
+    }
+  ]
+}
