@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T09:31:12.601Z",
+  "generated": "2026-12-16T04:20:21.254Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,113 @@
   ],
   "medium": [
     {
-      "title": "How PDF Parsing Has Changed in Just One Year",
-      "url": "https://medium.com/ai-exploration-journey/how-pdf-parsing-has-changed-in-just-one-year-78591d26e9c1",
-      "by": "Florian June",
-      "time": 1797326579000,
+      "title": "The “Agile” Trap:",
+      "url": "https://medium.com/@immortalassuran/the-agile-trap-0615f7b294d7",
+      "by": "CuriousLeader",
+      "time": 1797394248000,
       "tags": [
+        "psychology",
+        "software-engineering",
+        "leadership"
+      ]
+    },
+    {
+      "title": "Python Program to Convert Decimal to Binary",
+      "url": "https://medium.com/@gururaja1998m/python-program-to-convert-decimal-to-binary-e65bf5fa0949",
+      "by": "subramanya",
+      "time": 1797394233000,
+      "tags": [
+        "technology",
         "programming",
-        "large-language-models",
         "ai"
       ]
     },
     {
-      "title": "Still Using Apple Notes on Your Mac? These 7 Note Apps Are Better (2026)",
-      "url": "https://ahmedgagan.medium.com/still-using-apple-notes-on-your-mac-these-7-note-apps-are-better-2026-cd2e4ce9ca9a",
-      "by": "Ahmed Gagan",
-      "time": 1797326579000,
+      "title": "How to Find the Average of Array Elements in JavaScript",
+      "url": "https://medium.com/@gururaja1998m/how-to-find-the-average-of-array-elements-in-javascript-676b11f3a6be",
+      "by": "subramanya",
+      "time": 1797394191000,
       "tags": [
-        "apps",
+        "programming",
         "technology",
+        "javascript"
+      ]
+    },
+    {
+      "title": "9 Must-Have VS Code Extensions for DevOps Engineers in 2026",
+      "url": "https://shiv-jani.medium.com/9-must-have-vs-code-extensions-for-devops-engineers-in-2026-3884cc72fafb",
+      "by": "Shiv Jani",
+      "time": 1797394121000,
+      "tags": [
+        "terraform",
+        "docker",
+        "vscode"
+      ]
+    },
+    {
+      "title": "How to Generate a Multiplication Table in JavaScript",
+      "url": "https://medium.com/@gururaja1998m/how-to-generate-a-multiplication-table-in-javascript-fa72685719ad",
+      "by": "subramanya",
+      "time": 1797394003000,
+      "tags": [
+        "technology",
+        "programming",
+        "javascript"
+      ]
+    },
+    {
+      "title": "I Don’t Think Developers Need to Code All Day",
+      "url": "https://medium.com/@nedunooria/i-dont-think-developers-need-to-code-all-day-a77c2747e3c5",
+      "by": "Aneesh Nedunoori",
+      "time": 1797393878000,
+      "tags": [
+        "developer-experience",
+        "programming",
+        "career-advice"
+      ]
+    },
+    {
+      "title": "What happens when your application's server gets overloaded?",
+      "url": "https://medium.com/@contact.shubhamvishwakarma/what-happens-when-your-applications-server-gets-overloaded-3ef9902e63e7",
+      "by": "Shubham vishwakarma",
+      "time": 1797393856000,
+      "tags": [
+        "system-design-interview",
+        "software-engineering",
+        "distributed-systems"
+      ]
+    },
+    {
+      "title": "12 AI Engineering Concepts Every Senior Software Engineer Should Know",
+      "url": "https://medium.com/@satish.nada98/12-ai-engineering-concepts-every-senior-software-engineer-should-know-8d71bb0a1c59",
+      "by": "Satish Nada",
+      "time": 1797393820000,
+      "tags": [
+        "software-development",
+        "artificial-intelligence",
+        "ai-agents-in-action"
+      ]
+    },
+    {
+      "title": "How to Find the Factorial of a Number in JavaScript",
+      "url": "https://medium.com/@kumar380m/how-to-find-the-factorial-of-a-number-in-javascript-0a74411b747b",
+      "by": "kumar",
+      "time": 1797393753000,
+      "tags": [
+        "technology",
+        "javascript",
         "programming"
       ]
     },
     {
-      "title": "Kubernetes in Production: The Hard Truths Nobody Warns You About",
-      "url": "https://awstip.com/kubernetes-in-production-the-hard-truths-nobody-warns-you-about-576f13aaf76e",
-      "by": "Harshal Jethwa",
-      "time": 1797326535000,
+      "title": "Swift Actors Explained Simply: What Problem Do They Actually Solve?",
+      "url": "https://medium.com/@banothravindarnayak422/swift-actors-explained-simply-what-problem-do-they-actually-solve-8b2ba38185dc",
+      "by": "Ravindar Nayak",
+      "time": 1797393661000,
       "tags": [
-        "cloud-computing",
-        "cloud",
-        "kubernetes-cluster"
-      ]
-    },
-    {
-      "title": "Jenkins Interview Questions 161–180: Advanced Enterprise-Level Questions and Answers (Part 9)",
-      "url": "https://maliwaddevops.medium.com/jenkins-interview-questions-161-180-advanced-enterprise-level-questions-and-answers-part-9-5d921629317a",
-      "by": "Jagdish Maliwad",
-      "time": 1797326392000,
-      "tags": [
-        "jenkins-pipeline",
-        "interview-questions",
-        "devops"
-      ]
-    },
-    {
-      "title": "What Is Salesforce Metadata? Types, Examples and How to Manage It",
-      "url": "https://salesforcebofc.medium.com/what-is-salesforce-metadata-types-examples-and-how-to-manage-it-592dbedbf09e",
-      "by": "BOFC",
-      "time": 1797326337000,
-      "tags": [
-        "devops",
-        "salesforce-development",
-        "salesforce"
-      ]
-    },
-    {
-      "title": "Grow Your Direct Selling Business with Advanced MLM Software Company in Nellore",
-      "url": "https://medium.com/@sp5_32135/grow-your-direct-selling-business-with-advanced-mlm-software-company-in-nellore-da3bbd1cfe95",
-      "by": "sheetal",
-      "time": 1797326253000,
-      "tags": [
-        "software-development",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "What Every Senior Software Engineer Should Know in 2027: 65 Resources to Master Backend…",
-      "url": "https://medium.com/engineering-playbook/what-every-senior-software-engineer-should-know-in-2027-65-resources-to-master-backend-d58cc61c359c",
-      "by": "Staff Engineer Mindset",
-      "time": 1797326231000,
-      "tags": [
-        "software-development",
-        "programming",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
-      "url": "https://medium.com/@oguvugizawiy83/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-6fa65bda3a30",
-      "by": "Billionairespin",
-      "time": 1797326123000,
-      "tags": [
-        "cybersecurity",
-        "software-engineering",
-        "web-development"
-      ]
-    },
-    {
-      "title": "Predicting the Next Moment: Harmonics SI, the Chiral Bridge, and Small World Models on the Edge",
-      "url": "https://zachbobby8.medium.com/predicting-the-next-moment-harmonics-si-the-chiral-bridge-and-small-world-models-on-the-edge-e873cc16098c",
-      "by": "Möbius Braid",
-      "time": 1797326004000,
-      "tags": [
-        "startup",
-        "artificial-intelligence",
-        "science"
-      ]
-    },
-    {
-      "title": "Jenkins Interview Questions 141–160: Expert-Level Enterprise CI/CD Questions and Answers (Part 8)",
-      "url": "https://maliwaddevops.medium.com/jenkins-interview-questions-141-160-expert-level-enterprise-ci-cd-questions-and-answers-part-8-963c4dff283e",
-      "by": "Jagdish Maliwad",
-      "time": 1797325940000,
-      "tags": [
-        "jenkins",
-        "interview-questions",
-        "cloud-computing"
+        "ios",
+        "swift-concurrency",
+        "swift"
       ]
     }
   ]
