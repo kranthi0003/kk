@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T04:20:21.254Z",
+  "generated": "2026-12-17T04:21:18.275Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "The “Agile” Trap:",
-      "url": "https://medium.com/@immortalassuran/the-agile-trap-0615f7b294d7",
-      "by": "CuriousLeader",
-      "time": 1797394248000,
-      "tags": [
-        "psychology",
-        "software-engineering",
-        "leadership"
-      ]
-    },
-    {
-      "title": "Python Program to Convert Decimal to Binary",
-      "url": "https://medium.com/@gururaja1998m/python-program-to-convert-decimal-to-binary-e65bf5fa0949",
-      "by": "subramanya",
-      "time": 1797394233000,
-      "tags": [
-        "technology",
-        "programming",
-        "ai"
-      ]
-    },
-    {
-      "title": "How to Find the Average of Array Elements in JavaScript",
-      "url": "https://medium.com/@gururaja1998m/how-to-find-the-average-of-array-elements-in-javascript-676b11f3a6be",
-      "by": "subramanya",
-      "time": 1797394191000,
+      "title": "How to Build a Python Developer Portfolio With Real Projects",
+      "url": "https://medium.com/@laibamufti24/how-to-build-a-python-developer-portfolio-with-real-projects-2e3b210c89bb",
+      "by": "ByteCraft",
+      "time": 1797480961000,
       "tags": [
         "programming",
-        "technology",
-        "javascript"
+        "python",
+        "software-development"
       ]
     },
     {
-      "title": "9 Must-Have VS Code Extensions for DevOps Engineers in 2026",
-      "url": "https://shiv-jani.medium.com/9-must-have-vs-code-extensions-for-devops-engineers-in-2026-3884cc72fafb",
-      "by": "Shiv Jani",
-      "time": 1797394121000,
+      "title": "Class vs Struct vs Record",
+      "url": "https://medium.com/@abhibhaiofficial/class-vs-struct-vs-record-9604dfc11224",
+      "by": "Abhishek Kumar",
+      "time": 1797480923000,
       "tags": [
-        "terraform",
-        "docker",
-        "vscode"
-      ]
-    },
-    {
-      "title": "How to Generate a Multiplication Table in JavaScript",
-      "url": "https://medium.com/@gururaja1998m/how-to-generate-a-multiplication-table-in-javascript-fa72685719ad",
-      "by": "subramanya",
-      "time": 1797394003000,
-      "tags": [
-        "technology",
+        "object-oriented",
         "programming",
-        "javascript"
+        "c-sharp-programming"
       ]
     },
     {
-      "title": "I Don’t Think Developers Need to Code All Day",
-      "url": "https://medium.com/@nedunooria/i-dont-think-developers-need-to-code-all-day-a77c2747e3c5",
-      "by": "Aneesh Nedunoori",
-      "time": 1797393878000,
+      "title": "I Compared 5 Best Web Scraping APIs for Python Developers",
+      "url": "https://medium.com/write-your-world/i-compared-5-best-web-scraping-apis-for-python-developers-a910bf19e883",
+      "by": "Harsh Raval",
+      "time": 1797480821000,
       "tags": [
-        "developer-experience",
-        "programming",
-        "career-advice"
+        "python",
+        "web-scraping",
+        "api"
       ]
     },
     {
-      "title": "What happens when your application's server gets overloaded?",
-      "url": "https://medium.com/@contact.shubhamvishwakarma/what-happens-when-your-applications-server-gets-overloaded-3ef9902e63e7",
-      "by": "Shubham vishwakarma",
-      "time": 1797393856000,
+      "title": "สรุปผลสำรวจ State of JS 2026",
+      "url": "https://medium.com/@patnp/%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%9C%E0%B8%A5%E0%B8%AA%E0%B8%B3%E0%B8%A3%E0%B8%A7%E0%B8%88-state-of-js-2026-773554cec5d2",
+      "by": "patnp",
+      "time": 1797480729000,
       "tags": [
-        "system-design-interview",
-        "software-engineering",
-        "distributed-systems"
-      ]
-    },
-    {
-      "title": "12 AI Engineering Concepts Every Senior Software Engineer Should Know",
-      "url": "https://medium.com/@satish.nada98/12-ai-engineering-concepts-every-senior-software-engineer-should-know-8d71bb0a1c59",
-      "by": "Satish Nada",
-      "time": 1797393820000,
-      "tags": [
-        "software-development",
-        "artificial-intelligence",
-        "ai-agents-in-action"
-      ]
-    },
-    {
-      "title": "How to Find the Factorial of a Number in JavaScript",
-      "url": "https://medium.com/@kumar380m/how-to-find-the-factorial-of-a-number-in-javascript-0a74411b747b",
-      "by": "kumar",
-      "time": 1797393753000,
-      "tags": [
-        "technology",
         "javascript",
+        "web-development",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Why We Built 4 Personal Finance Calculators in Plain HTML/JS on Cloudflare Workers",
+      "url": "https://medium.com/@canadareferralcodes/why-we-built-4-personal-finance-calculators-in-plain-html-js-on-cloudflare-workers-e0397055f445",
+      "by": "Canada Referral Codes",
+      "time": 1797480586000,
+      "tags": [
+        "html",
+        "software-engineering",
+        "web-development"
+      ]
+    },
+    {
+      "title": "Will AI Make Junior Developers Obsolete Before They Even Start?",
+      "url": "https://pub.towardsai.net/will-ai-make-junior-developers-obsolete-before-they-even-start-14d19331b541",
+      "by": "Ariful Islam",
+      "time": 1797480533000,
+      "tags": [
+        "careers",
+        "programming",
+        "technology"
+      ]
+    },
+    {
+      "title": "파일 업로드 없이 브라우저에서 이미지·영상·코드·PDF를 처리하는 방법",
+      "url": "https://medium.com/aigamermagz-kr/%ED%8C%8C%EC%9D%BC-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%97%86%EC%9D%B4-%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%98%81%EC%83%81-%EC%BD%94%EB%93%9C-pdf%EB%A5%BC-%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95-99586b4e8d1a",
+      "by": "Jackchen",
+      "time": 1797480492000,
+      "tags": [
+        "web-development",
+        "privacy",
         "programming"
       ]
     },
     {
-      "title": "Swift Actors Explained Simply: What Problem Do They Actually Solve?",
-      "url": "https://medium.com/@banothravindarnayak422/swift-actors-explained-simply-what-problem-do-they-actually-solve-8b2ba38185dc",
-      "by": "Ravindar Nayak",
-      "time": 1797393661000,
+      "title": "Why Are We Paying AI to Click a Button?",
+      "url": "https://medium.com/@PowerUpSkills/why-are-we-paying-ai-to-click-a-button-07c5445d5881",
+      "by": "Jannis",
+      "time": 1797480422000,
       "tags": [
-        "ios",
-        "swift-concurrency",
-        "swift"
+        "software-development",
+        "ai-agent",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Coding interviews are changing: from puzzles to real work",
+      "url": "https://medium.com/@yash60066/coding-interviews-are-changing-from-puzzles-to-real-work-9181cb0b490b",
+      "by": "Yash Vardhan Malik",
+      "time": 1797480392000,
+      "tags": [
+        "coding-interviews",
+        "programming",
+        "job-interview"
+      ]
+    },
+    {
+      "title": "Deploy Laravel to cPanel Automatically with GitHub Actions over SSH, and How It Differs from FTP",
+      "url": "https://medium.com/codex/deploy-laravel-to-cpanel-automatically-with-github-actions-over-ssh-and-how-it-differs-from-ftp-f6ceadfa6442",
+      "by": "Developer Awam",
+      "time": 1797480360000,
+      "tags": [
+        "laravel",
+        "laravel-framework",
+        "web-development"
       ]
     }
   ]
