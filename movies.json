@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T04:20:27.251Z",
+  "generated": "2026-12-18T04:19:54.686Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -102,6 +102,17 @@
       "imdb": "https://www.imdb.com/title/tt43580360/"
     },
     {
+      "title": "Dada",
+      "lang": "Telugu",
+      "date": null,
+      "precision": null,
+      "by": null,
+      "desc": "2026 Indian film",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0d/Dada_%282026_film%29_poster.jpg/120px-Dada_%282026_film%29_poster.jpg",
+      "url": "https://en.wikipedia.org/wiki/Dada_(2026_film)",
+      "imdb": null
+    },
+    {
       "title": "Demonte Colony 3",
       "lang": "Tamil",
       "date": null,
@@ -144,17 +155,6 @@
       "poster": null,
       "url": "https://en.wikipedia.org/wiki/Jai_Hind_Jai_Sindh%3A_A_Love_Story",
       "imdb": "https://www.imdb.com/title/tt40412562/"
-    },
-    {
-      "title": "Karathey Babu",
-      "lang": "Tamil",
-      "date": null,
-      "precision": null,
-      "by": null,
-      "desc": "Indian film",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/Karathey_Babu.jpg/120px-Karathey_Babu.jpg",
-      "url": "https://en.wikipedia.org/wiki/Karathey_Babu",
-      "imdb": "https://www.imdb.com/title/tt33673925/"
     }
   ]
 }

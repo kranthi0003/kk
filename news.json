@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T04:21:18.275Z",
+  "generated": "2026-12-18T04:20:45.982Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "How to Build a Python Developer Portfolio With Real Projects",
-      "url": "https://medium.com/@laibamufti24/how-to-build-a-python-developer-portfolio-with-real-projects-2e3b210c89bb",
-      "by": "ByteCraft",
-      "time": 1797480961000,
+      "title": "Turn OBS Studio Into a 24/7 TV Channel With PlayoutForge",
+      "url": "https://lakshitha1629.medium.com/turn-obs-studio-into-a-24-7-tv-channel-with-playoutforge-3f68f420bb8d",
+      "by": "Lakshitha Perera",
+      "time": 1797567103000,
       "tags": [
-        "programming",
-        "python",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Class vs Struct vs Record",
-      "url": "https://medium.com/@abhibhaiofficial/class-vs-struct-vs-record-9604dfc11224",
-      "by": "Abhishek Kumar",
-      "time": 1797480923000,
-      "tags": [
-        "object-oriented",
-        "programming",
-        "c-sharp-programming"
-      ]
-    },
-    {
-      "title": "I Compared 5 Best Web Scraping APIs for Python Developers",
-      "url": "https://medium.com/write-your-world/i-compared-5-best-web-scraping-apis-for-python-developers-a910bf19e883",
-      "by": "Harsh Raval",
-      "time": 1797480821000,
-      "tags": [
-        "python",
-        "web-scraping",
-        "api"
-      ]
-    },
-    {
-      "title": "สรุปผลสำรวจ State of JS 2026",
-      "url": "https://medium.com/@patnp/%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%9C%E0%B8%A5%E0%B8%AA%E0%B8%B3%E0%B8%A3%E0%B8%A7%E0%B8%88-state-of-js-2026-773554cec5d2",
-      "by": "patnp",
-      "time": 1797480729000,
-      "tags": [
-        "javascript",
-        "web-development",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "Why We Built 4 Personal Finance Calculators in Plain HTML/JS on Cloudflare Workers",
-      "url": "https://medium.com/@canadareferralcodes/why-we-built-4-personal-finance-calculators-in-plain-html-js-on-cloudflare-workers-e0397055f445",
-      "by": "Canada Referral Codes",
-      "time": 1797480586000,
-      "tags": [
-        "html",
-        "software-engineering",
-        "web-development"
-      ]
-    },
-    {
-      "title": "Will AI Make Junior Developers Obsolete Before They Even Start?",
-      "url": "https://pub.towardsai.net/will-ai-make-junior-developers-obsolete-before-they-even-start-14d19331b541",
-      "by": "Ariful Islam",
-      "time": 1797480533000,
-      "tags": [
-        "careers",
-        "programming",
-        "technology"
-      ]
-    },
-    {
-      "title": "파일 업로드 없이 브라우저에서 이미지·영상·코드·PDF를 처리하는 방법",
-      "url": "https://medium.com/aigamermagz-kr/%ED%8C%8C%EC%9D%BC-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%97%86%EC%9D%B4-%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%98%81%EC%83%81-%EC%BD%94%EB%93%9C-pdf%EB%A5%BC-%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95-99586b4e8d1a",
-      "by": "Jackchen",
-      "time": 1797480492000,
-      "tags": [
-        "web-development",
-        "privacy",
-        "programming"
-      ]
-    },
-    {
-      "title": "Why Are We Paying AI to Click a Button?",
-      "url": "https://medium.com/@PowerUpSkills/why-are-we-paying-ai-to-click-a-button-07c5445d5881",
-      "by": "Jannis",
-      "time": 1797480422000,
-      "tags": [
-        "software-development",
-        "ai-agent",
+        "broadcasting",
+        "live-streaming",
         "software-engineering"
       ]
     },
     {
-      "title": "Coding interviews are changing: from puzzles to real work",
-      "url": "https://medium.com/@yash60066/coding-interviews-are-changing-from-puzzles-to-real-work-9181cb0b490b",
-      "by": "Yash Vardhan Malik",
-      "time": 1797480392000,
+      "title": "Your Engineering Team Isn’t Resistant to AI.",
+      "url": "https://medium.com/@immortalassuran/your-engineering-team-isnt-resistant-to-ai-94e6738c7e36",
+      "by": "CuriousLeader",
+      "time": 1797567060000,
       "tags": [
-        "coding-interviews",
-        "programming",
-        "job-interview"
+        "ai",
+        "software-engineering",
+        "leadership"
       ]
     },
     {
-      "title": "Deploy Laravel to cPanel Automatically with GitHub Actions over SSH, and How It Differs from FTP",
-      "url": "https://medium.com/codex/deploy-laravel-to-cpanel-automatically-with-github-actions-over-ssh-and-how-it-differs-from-ftp-f6ceadfa6442",
-      "by": "Developer Awam",
-      "time": 1797480360000,
+      "title": "BEYOND THE SHADOWS",
+      "url": "https://medium.com/@ezehe121/beyond-the-shadows-a7719d722c6e",
+      "by": "Emeka Ezeh",
+      "time": 1797567052000,
       "tags": [
-        "laravel",
-        "laravel-framework",
+        "data-science",
+        "science",
+        "mental-health"
+      ]
+    },
+    {
+      "title": "DIFFERENT FACES OF DEATH",
+      "url": "https://medium.com/@ezehe121/different-faces-of-death-3ed3021bf203",
+      "by": "Emeka Ezeh",
+      "time": 1797566969000,
+      "tags": [
+        "mental-health",
+        "science",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "FEARLESS",
+      "url": "https://medium.com/@ezehe121/fearless-fea351eb4478",
+      "by": "Emeka Ezeh",
+      "time": 1797566934000,
+      "tags": [
+        "artificial-intelligence",
+        "science",
+        "data-science"
+      ]
+    },
+    {
+      "title": "Jetpack Compose Progressive Blur: Build It Without Blurry UI",
+      "url": "https://medium.com/@androidlab/jetpack-compose-progressive-blur-build-it-without-blurry-ui-ff8bf8fc14be",
+      "by": "AndroidLab by Andre",
+      "time": 1797566913000,
+      "tags": [
+        "jetpack-compose",
+        "programming",
+        "android"
+      ]
+    },
+    {
+      "title": "Refreshing Pivot Table Data with Python: A Refresh vs. ChangeDataSource Walkthrough",
+      "url": "https://medium.com/@sirio1234/refreshing-pivot-table-data-with-python-a-refresh-vs-changedatasource-walkthrough-66fbfc061fa0",
+      "by": "Alle Y",
+      "time": 1797566834000,
+      "tags": [
+        "python",
+        "excel",
+        "programming"
+      ]
+    },
+    {
+      "title": "Why Your Python Scraper Gets Slower When You Add More Workers",
+      "url": "https://medium.com/@monacenigub16/why-your-python-scraper-gets-slower-when-you-add-more-workers-88388be2fb74",
+      "by": "Monacenigub",
+      "time": 1797566734000,
+      "tags": [
+        "python",
+        "networking",
+        "programming"
+      ]
+    },
+    {
+      "title": "PHP’s December Security Release: Five Critical Flaws and What to Patch Today",
+      "url": "https://medium.com/@mirdadoeva.o/phps-december-security-release-five-critical-flaws-and-what-to-patch-today-4f44272bd4af",
+      "by": "Mirdadoeva Orasta",
+      "time": 1797566403000,
+      "tags": [
+        "programming",
+        "php",
         "web-development"
+      ]
+    },
+    {
+      "title": "From Explicit Ban to Vague Promise: Cloudflare’s 1.1.1.1 Rewrite",
+      "url": "https://medium.com/@LizardSquad/from-explicit-ban-to-vague-promise-cloudflares-1-1-1-1-rewrite-b91920de503b",
+      "by": "Lizard Squad",
+      "time": 1797566392000,
+      "tags": [
+        "business",
+        "devops",
+        "cybersecurity"
       ]
     }
   ]
