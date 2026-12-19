@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T04:20:45.982Z",
+  "generated": "2026-12-19T04:20:17.281Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,110 @@
   ],
   "medium": [
     {
-      "title": "Turn OBS Studio Into a 24/7 TV Channel With PlayoutForge",
-      "url": "https://lakshitha1629.medium.com/turn-obs-studio-into-a-24-7-tv-channel-with-playoutforge-3f68f420bb8d",
-      "by": "Lakshitha Perera",
-      "time": 1797567103000,
+      "title": "Ansible",
+      "url": "https://medium.com/codealpha/ansible-4c3dde0c9185",
+      "by": "Kang Min Kim",
+      "time": 1797653462000,
       "tags": [
-        "broadcasting",
-        "live-streaming",
-        "software-engineering"
+        "devops",
+        "ansible"
       ]
     },
     {
-      "title": "Your Engineering Team Isn’t Resistant to AI.",
-      "url": "https://medium.com/@immortalassuran/your-engineering-team-isnt-resistant-to-ai-94e6738c7e36",
-      "by": "CuriousLeader",
-      "time": 1797567060000,
+      "title": "การสวดข้ามคืนและคืนจันทร์เพ็ญให้เรียบร้อยแล้วค่ะ เอาไปลงให้ทันก่อนเที่ยงได้เลย:\n​เวอร์ชันภาษาไทย…",
+      "url": "https://umarinzy1512531.medium.com/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A7%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B7%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%B7%E0%B8%99%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%9E%E0%B9%87%E0%B8%8D%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%84%E0%B9%88%E0%B8%B0-%E0%B9%80%E0%B8%AD%E0%B8%B2%E0%B9%84%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%97%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%A5%E0%B8%A2-%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-6acc9ba04398",
+      "by": "Umarin Kingkaew",
+      "time": 1797653344000,
       "tags": [
-        "ai",
+        "money",
+        "self-improvement",
+        "programming"
+      ]
+    },
+    {
+      "title": "Rate Limiting Algorithms Explained: Fixed Window, Sliding Window and Token Bucket",
+      "url": "https://medium.com/@techsayan01/rate-limiting-algorithms-explained-fixed-window-sliding-window-and-token-bucket-d3a5427678f7",
+      "by": "Sayan Biswas",
+      "time": 1797652899000,
+      "tags": [
+        "interview-preparation",
+        "backend-development",
+        "design-systems"
+      ]
+    },
+    {
+      "title": "Why One Medium Story Earns 10x Another With the Same Number of Readers",
+      "url": "https://medium.com/@jashambaliya1/why-one-medium-story-earns-10x-another-with-the-same-number-of-readers-b56df0483b8f",
+      "by": "Jash Ambaliya",
+      "time": 1797652862000,
+      "tags": [
+        "passive-income",
+        "side-hustle",
+        "make-money-online"
+      ]
+    },
+    {
+      "title": "Beyond LangGraph: The Best Alternatives Worth Your Time in 2027",
+      "url": "https://medium.com/@rameshkannanyt0078/beyond-langgraph-the-best-alternatives-worth-your-time-in-2027-7e5395da312a",
+      "by": "Ramesh Kannan s",
+      "time": 1797652652000,
+      "tags": [
+        "machine-learning",
+        "artificial-intelligence",
+        "python"
+      ]
+    },
+    {
+      "title": "The Bug You Can Smell: What Embedded Systems Teach That No Tutorial Will",
+      "url": "https://medium.com/@xcadlab/the-bug-you-can-smell-what-embedded-systems-teach-that-no-tutorial-will-17fdd9bd23d5",
+      "by": "Xcadlab",
+      "time": 1797652402000,
+      "tags": [
         "software-engineering",
-        "leadership"
+        "embedded-systems",
+        "software-development"
       ]
     },
     {
-      "title": "BEYOND THE SHADOWS",
-      "url": "https://medium.com/@ezehe121/beyond-the-shadows-a7719d722c6e",
-      "by": "Emeka Ezeh",
-      "time": 1797567052000,
+      "title": "Python for AI Engineers: The Complete Beginner’s Guide (2027)",
+      "url": "https://medium.com/@nalinrajput/python-for-ai-engineers-the-complete-beginners-guide-2027-c522f9b9a5d5",
+      "by": "Nalin Rajput",
+      "time": 1797652261000,
+      "tags": [
+        "machine-learning",
+        "artificial-intelligence",
+        "ai-engineering"
+      ]
+    },
+    {
+      "title": "Your LLM Judge Is Biased. So Is Your LLM Jury.",
+      "url": "https://medium.com/food-for-ai/your-llm-judge-is-biased-so-is-your-llm-jury-d5c0477fff84",
+      "by": "Shelby Temple",
+      "time": 1797652261000,
       "tags": [
         "data-science",
-        "science",
-        "mental-health"
-      ]
-    },
-    {
-      "title": "DIFFERENT FACES OF DEATH",
-      "url": "https://medium.com/@ezehe121/different-faces-of-death-3ed3021bf203",
-      "by": "Emeka Ezeh",
-      "time": 1797566969000,
-      "tags": [
-        "mental-health",
-        "science",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "FEARLESS",
-      "url": "https://medium.com/@ezehe121/fearless-fea351eb4478",
-      "by": "Emeka Ezeh",
-      "time": 1797566934000,
-      "tags": [
         "artificial-intelligence",
-        "science",
-        "data-science"
+        "python"
       ]
     },
     {
-      "title": "Jetpack Compose Progressive Blur: Build It Without Blurry UI",
-      "url": "https://medium.com/@androidlab/jetpack-compose-progressive-blur-build-it-without-blurry-ui-ff8bf8fc14be",
-      "by": "AndroidLab by Andre",
-      "time": 1797566913000,
+      "title": "20 Advanced AI Engineering Concepts You Should Know Before 2027",
+      "url": "https://medium.com/@slc168/20-advanced-ai-engineering-concepts-you-should-know-before-2027-f183c733e6ed",
+      "by": "Jupiter Smith",
+      "time": 1797652261000,
       "tags": [
-        "jetpack-compose",
-        "programming",
-        "android"
+        "coding",
+        "software-engineering",
+        "technology"
       ]
     },
     {
-      "title": "Refreshing Pivot Table Data with Python: A Refresh vs. ChangeDataSource Walkthrough",
-      "url": "https://medium.com/@sirio1234/refreshing-pivot-table-data-with-python-a-refresh-vs-changedatasource-walkthrough-66fbfc061fa0",
-      "by": "Alle Y",
-      "time": 1797566834000,
+      "title": "Six Quiet Shifts That Will Change How Software Gets Built in 2027",
+      "url": "https://medium.com/@empacsotechnologies/six-quiet-shifts-that-will-change-how-software-gets-built-in-2027-d112c42b24c6",
+      "by": "Empacso Technologies",
+      "time": 1797652231000,
       "tags": [
-        "python",
-        "excel",
-        "programming"
-      ]
-    },
-    {
-      "title": "Why Your Python Scraper Gets Slower When You Add More Workers",
-      "url": "https://medium.com/@monacenigub16/why-your-python-scraper-gets-slower-when-you-add-more-workers-88388be2fb74",
-      "by": "Monacenigub",
-      "time": 1797566734000,
-      "tags": [
-        "python",
-        "networking",
-        "programming"
-      ]
-    },
-    {
-      "title": "PHP’s December Security Release: Five Critical Flaws and What to Patch Today",
-      "url": "https://medium.com/@mirdadoeva.o/phps-december-security-release-five-critical-flaws-and-what-to-patch-today-4f44272bd4af",
-      "by": "Mirdadoeva Orasta",
-      "time": 1797566403000,
-      "tags": [
-        "programming",
-        "php",
-        "web-development"
-      ]
-    },
-    {
-      "title": "From Explicit Ban to Vague Promise: Cloudflare’s 1.1.1.1 Rewrite",
-      "url": "https://medium.com/@LizardSquad/from-explicit-ban-to-vague-promise-cloudflares-1-1-1-1-rewrite-b91920de503b",
-      "by": "Lizard Squad",
-      "time": 1797566392000,
-      "tags": [
-        "business",
+        "technology",
         "devops",
         "cybersecurity"
       ]
