@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T04:20:17.281Z",
+  "generated": "2026-12-20T04:20:21.869Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Ansible",
-      "url": "https://medium.com/codealpha/ansible-4c3dde0c9185",
-      "by": "Kang Min Kim",
-      "time": 1797653462000,
+      "title": "Google Play Will Require R8-Level Optimization From February 2027.",
+      "url": "https://medium.com/@arunsingh15421/google-play-will-require-r8-level-optimization-from-february-2027-02c4ce3f2bb4",
+      "by": "arun singh",
+      "time": 1797739648000,
       "tags": [
-        "devops",
-        "ansible"
+        "programming",
+        "android",
+        "android-development"
       ]
     },
     {
-      "title": "การสวดข้ามคืนและคืนจันทร์เพ็ญให้เรียบร้อยแล้วค่ะ เอาไปลงให้ทันก่อนเที่ยงได้เลย:\n​เวอร์ชันภาษาไทย…",
-      "url": "https://umarinzy1512531.medium.com/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A7%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B7%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%B7%E0%B8%99%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%9E%E0%B9%87%E0%B8%8D%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%84%E0%B9%88%E0%B8%B0-%E0%B9%80%E0%B8%AD%E0%B8%B2%E0%B9%84%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%97%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%A5%E0%B8%A2-%E0%B9%80%E0%B8%A7%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-6acc9ba04398",
-      "by": "Umarin Kingkaew",
-      "time": 1797653344000,
-      "tags": [
-        "money",
-        "self-improvement",
-        "programming"
-      ]
-    },
-    {
-      "title": "Rate Limiting Algorithms Explained: Fixed Window, Sliding Window and Token Bucket",
-      "url": "https://medium.com/@techsayan01/rate-limiting-algorithms-explained-fixed-window-sliding-window-and-token-bucket-d3a5427678f7",
-      "by": "Sayan Biswas",
-      "time": 1797652899000,
-      "tags": [
-        "interview-preparation",
-        "backend-development",
-        "design-systems"
-      ]
-    },
-    {
-      "title": "Why One Medium Story Earns 10x Another With the Same Number of Readers",
-      "url": "https://medium.com/@jashambaliya1/why-one-medium-story-earns-10x-another-with-the-same-number-of-readers-b56df0483b8f",
+      "title": "One Index Took This Postgres Query From 198 ms to 0.08 ms",
+      "url": "https://medium.com/@jashambaliya1/one-index-took-this-postgres-query-from-198-ms-to-0-08-ms-376e40ec496a",
       "by": "Jash Ambaliya",
-      "time": 1797652862000,
+      "time": 1797739262000,
       "tags": [
-        "passive-income",
-        "side-hustle",
-        "make-money-online"
+        "programming",
+        "system-design-interview",
+        "backend"
       ]
     },
     {
-      "title": "Beyond LangGraph: The Best Alternatives Worth Your Time in 2027",
-      "url": "https://medium.com/@rameshkannanyt0078/beyond-langgraph-the-best-alternatives-worth-your-time-in-2027-7e5395da312a",
-      "by": "Ramesh Kannan s",
-      "time": 1797652652000,
-      "tags": [
-        "machine-learning",
-        "artificial-intelligence",
-        "python"
-      ]
-    },
-    {
-      "title": "The Bug You Can Smell: What Embedded Systems Teach That No Tutorial Will",
-      "url": "https://medium.com/@xcadlab/the-bug-you-can-smell-what-embedded-systems-teach-that-no-tutorial-will-17fdd9bd23d5",
-      "by": "Xcadlab",
-      "time": 1797652402000,
+      "title": "How I Reduced False-Positive Detections in an Online Exam Monitoring System",
+      "url": "https://medium.com/@nedunooria/how-i-reduced-false-positive-detections-in-an-online-exam-monitoring-system-a014cc6ae3ff",
+      "by": "Aneesh Nedunoori",
+      "time": 1797739261000,
       "tags": [
         "software-engineering",
-        "embedded-systems",
+        "tensorflow",
+        "react"
+      ]
+    },
+    {
+      "title": "GTA 6 Isn’t Out on PC. Claude Got It There Anyway.",
+      "url": "https://medium.com/@saikumaresh/gta-6-isnt-out-on-pc-claude-got-it-there-anyway-00937694636e",
+      "by": "Sai kumaresh",
+      "time": 1797739159000,
+      "tags": [
+        "cybersecurity",
+        "artificial-intelligence",
         "software-development"
       ]
     },
     {
-      "title": "Python for AI Engineers: The Complete Beginner’s Guide (2027)",
-      "url": "https://medium.com/@nalinrajput/python-for-ai-engineers-the-complete-beginners-guide-2027-c522f9b9a5d5",
-      "by": "Nalin Rajput",
-      "time": 1797652261000,
+      "title": "⛽ LeetCode 774: Minimize Max Distance to Gas Station — The Binary Search Trick That Solves an…",
+      "url": "https://medium.com/@zaydislam25/leetcode-774-minimize-max-distance-to-gas-station-the-binary-search-trick-that-solves-an-afa1c1b80c7d",
+      "by": "Zayd Islam",
+      "time": 1797738791000,
       "tags": [
-        "machine-learning",
-        "artificial-intelligence",
-        "ai-engineering"
+        "leetcode",
+        "interview",
+        "google"
       ]
     },
     {
-      "title": "Your LLM Judge Is Biased. So Is Your LLM Jury.",
-      "url": "https://medium.com/food-for-ai/your-llm-judge-is-biased-so-is-your-llm-jury-d5c0477fff84",
-      "by": "Shelby Temple",
-      "time": 1797652261000,
+      "title": "ติดกับดัก “รอ”: ทำไมการมีทรัพยากรและนโยบายถึงยังไม่พอ\nThe “Waiting” Trap: Why Having Resources and…",
+      "url": "https://umarinzy1512531.medium.com/%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%94%E0%B8%B1%E0%B8%81-%E0%B8%A3%E0%B8%AD-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A1%E0%B8%B5%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%99%E0%B9%82%E0%B8%A2%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B8%96%E0%B8%B6%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9E%E0%B8%AD-the-waiting-trap-why-having-resources-and-0a1c0df6be36",
+      "by": "Umarin Kingkaew",
+      "time": 1797738724000,
       "tags": [
-        "data-science",
-        "artificial-intelligence",
-        "python"
+        "health",
+        "relationships",
+        "money"
       ]
     },
     {
-      "title": "20 Advanced AI Engineering Concepts You Should Know Before 2027",
-      "url": "https://medium.com/@slc168/20-advanced-ai-engineering-concepts-you-should-know-before-2027-f183c733e6ed",
-      "by": "Jupiter Smith",
-      "time": 1797652261000,
+      "title": "Three State Updates, One Render: How React Works Internally",
+      "url": "https://medium.com/@thepscreator/three-state-updates-one-render-how-react-works-internally-8f6331547f6c",
+      "by": "Pratham Shah",
+      "time": 1797738367000,
       "tags": [
-        "coding",
-        "software-engineering",
-        "technology"
+        "frontend-development",
+        "programming",
+        "react"
       ]
     },
     {
-      "title": "Six Quiet Shifts That Will Change How Software Gets Built in 2027",
-      "url": "https://medium.com/@empacsotechnologies/six-quiet-shifts-that-will-change-how-software-gets-built-in-2027-d112c42b24c6",
-      "by": "Empacso Technologies",
-      "time": 1797652231000,
+      "title": "Four Callbacks Deep, One catch: Async Code in Node.js with Callbacks and Promises",
+      "url": "https://medium.com/@thepscreator/four-callbacks-deep-one-catch-async-code-in-node-js-with-callbacks-and-promises-4594c5dcf656",
+      "by": "Pratham Shah",
+      "time": 1797738344000,
       "tags": [
-        "technology",
-        "devops",
-        "cybersecurity"
+        "programming",
+        "software-development",
+        "nodejs"
+      ]
+    },
+    {
+      "title": "React State Not Updating? 6 Causes and How to Fix Each One",
+      "url": "https://medium.com/@s.saru7072/react-state-not-updating-6-causes-and-how-to-fix-each-one-a9967be0c1ac",
+      "by": "Sarukhan Muthuraman",
+      "time": 1797738332000,
+      "tags": [
+        "react",
+        "programming",
+        "reactjs"
+      ]
+    },
+    {
+      "title": "Calling APIs Like a Pro: Pagination, Retries and Rate Limits",
+      "url": "https://medium.com/@ajaynarayan60/calling-apis-like-a-pro-pagination-retries-and-rate-limits-08e50ad1b3fa",
+      "by": "Ajay Narayan",
+      "time": 1797737461000,
+      "tags": [
+        "data-engineering",
+        "python",
+        "web-scraping"
       ]
     }
   ]

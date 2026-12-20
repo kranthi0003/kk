@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T04:19:20.355Z",
+  "generated": "2026-12-20T04:19:30.000Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -34,6 +34,17 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/20/Varanasi_%282027_film%29_poster.jpg/120px-Varanasi_%282027_film%29_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Varanasi_(film)",
       "imdb": "https://www.imdb.com/title/tt21438726/"
+    },
+    {
+      "title": "Dada",
+      "lang": "Telugu",
+      "date": null,
+      "precision": null,
+      "by": null,
+      "desc": "2026 Indian film",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0d/Dada_%282026_film%29_poster.jpg/120px-Dada_%282026_film%29_poster.jpg",
+      "url": "https://en.wikipedia.org/wiki/Dada_(2026_film)",
+      "imdb": null
     },
     {
       "title": "Dharman",
@@ -111,17 +122,6 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/Chitukurinji_poster.jpg/120px-Chitukurinji_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Chitukurinji",
       "imdb": "https://www.imdb.com/title/tt43580360/"
-    },
-    {
-      "title": "Dada",
-      "lang": "Telugu",
-      "date": null,
-      "precision": null,
-      "by": null,
-      "desc": "2026 Indian film",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0d/Dada_%282026_film%29_poster.jpg/120px-Dada_%282026_film%29_poster.jpg",
-      "url": "https://en.wikipedia.org/wiki/Dada_(2026_film)",
-      "imdb": null
     },
     {
       "title": "Demonte Colony 3",
