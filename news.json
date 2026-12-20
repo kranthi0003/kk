@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T04:20:21.869Z",
+  "generated": "2026-12-20T13:11:45.393Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Google Play Will Require R8-Level Optimization From February 2027.",
-      "url": "https://medium.com/@arunsingh15421/google-play-will-require-r8-level-optimization-from-february-2027-02c4ce3f2bb4",
-      "by": "arun singh",
-      "time": 1797739648000,
+      "title": "Monologue #21 — The Future Is Always Coming",
+      "url": "https://medium.com/@nottavish/monologue-21-the-future-is-always-coming-e6ecb64abfdc",
+      "by": "NotTavishButUsingTheName",
+      "time": 1797771744000,
       "tags": [
-        "programming",
-        "android",
-        "android-development"
+        "corporate-culture",
+        "software-engineering",
+        "ai-hype"
       ]
     },
     {
-      "title": "One Index Took This Postgres Query From 198 ms to 0.08 ms",
-      "url": "https://medium.com/@jashambaliya1/one-index-took-this-postgres-query-from-198-ms-to-0-08-ms-376e40ec496a",
+      "title": "Two Companies, One Tool, One Breach: What Terraform Cloud’s 5-Day Shutdown Taught Us",
+      "url": "https://medium.com/@amuythida/two-companies-one-tool-one-breach-what-terraform-clouds-5-day-shutdown-taught-us-9cd724769914",
+      "by": "Amuy Thida",
+      "time": 1797771662000,
+      "tags": [
+        "devops",
+        "cybersecurity",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Claude Will Refuse LLM Pretraining Work: 12 Tech Stories Engineers Need This Week",
+      "url": "https://medium.com/@jashambaliya1/claude-will-refuse-llm-pretraining-work-12-tech-stories-engineers-need-this-week-8e6de1b8fad9",
       "by": "Jash Ambaliya",
-      "time": 1797739262000,
-      "tags": [
-        "programming",
-        "system-design-interview",
-        "backend"
-      ]
-    },
-    {
-      "title": "How I Reduced False-Positive Detections in an Online Exam Monitoring System",
-      "url": "https://medium.com/@nedunooria/how-i-reduced-false-positive-detections-in-an-online-exam-monitoring-system-a014cc6ae3ff",
-      "by": "Aneesh Nedunoori",
-      "time": 1797739261000,
+      "time": 1797771662000,
       "tags": [
         "software-engineering",
-        "tensorflow",
-        "react"
+        "programming",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "GTA 6 Isn’t Out on PC. Claude Got It There Anyway.",
-      "url": "https://medium.com/@saikumaresh/gta-6-isnt-out-on-pc-claude-got-it-there-anyway-00937694636e",
-      "by": "Sai kumaresh",
-      "time": 1797739159000,
+      "title": "Monolith vs Modular Monolith vs Microservices",
+      "url": "https://istephenm.medium.com/monolith-vs-modular-monolith-vs-microservices-f96c01193849",
+      "by": "Stephen M",
+      "time": 1797771662000,
       "tags": [
-        "cybersecurity",
+        "design-systems",
+        "typescript",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Your AI Coding Agent Might Be Quietly Wearing Out Your SSD",
+      "url": "https://medium.com/@khmerlux8878/your-ai-coding-agent-might-be-quietly-wearing-out-your-ssd-1a00dcf50198",
+      "by": "Vang Akara",
+      "time": 1797771662000,
+      "tags": [
+        "software-engineering",
         "artificial-intelligence",
-        "software-development"
+        "programming"
       ]
     },
     {
-      "title": "⛽ LeetCode 774: Minimize Max Distance to Gas Station — The Binary Search Trick That Solves an…",
-      "url": "https://medium.com/@zaydislam25/leetcode-774-minimize-max-distance-to-gas-station-the-binary-search-trick-that-solves-an-afa1c1b80c7d",
-      "by": "Zayd Islam",
-      "time": 1797738791000,
+      "title": "Your CLAUDE.md Rules May Be Making Claude Worse: What Anthropic’s New Post Teaches Us",
+      "url": "https://medium.com/@riddlegame2021/your-claude-md-rules-may-be-making-claude-worse-what-anthropics-new-post-teaches-us-3abd92a42f83",
+      "by": "James",
+      "time": 1797771662000,
       "tags": [
-        "leetcode",
-        "interview",
-        "google"
-      ]
-    },
-    {
-      "title": "ติดกับดัก “รอ”: ทำไมการมีทรัพยากรและนโยบายถึงยังไม่พอ\nThe “Waiting” Trap: Why Having Resources and…",
-      "url": "https://umarinzy1512531.medium.com/%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%94%E0%B8%B1%E0%B8%81-%E0%B8%A3%E0%B8%AD-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A1%E0%B8%B5%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%99%E0%B9%82%E0%B8%A2%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B8%96%E0%B8%B6%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9E%E0%B8%AD-the-waiting-trap-why-having-resources-and-0a1c0df6be36",
-      "by": "Umarin Kingkaew",
-      "time": 1797738724000,
-      "tags": [
-        "health",
-        "relationships",
-        "money"
-      ]
-    },
-    {
-      "title": "Three State Updates, One Render: How React Works Internally",
-      "url": "https://medium.com/@thepscreator/three-state-updates-one-render-how-react-works-internally-8f6331547f6c",
-      "by": "Pratham Shah",
-      "time": 1797738367000,
-      "tags": [
-        "frontend-development",
+        "technology",
         "programming",
-        "react"
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Four Callbacks Deep, One catch: Async Code in Node.js with Callbacks and Promises",
-      "url": "https://medium.com/@thepscreator/four-callbacks-deep-one-catch-async-code-in-node-js-with-callbacks-and-promises-4594c5dcf656",
-      "by": "Pratham Shah",
-      "time": 1797738344000,
+      "title": "Documenting Architecture Decisions: The Four Sections That Earn Their Keep",
+      "url": "https://medium.com/@ujasdevelopment/documenting-architecture-decisions-the-four-sections-that-earn-their-keep-40bf8809a442",
+      "by": "Ujas",
+      "time": 1797771662000,
       "tags": [
-        "programming",
-        "software-development",
-        "nodejs"
+        "software-architecture",
+        "documentation",
+        "engineering"
       ]
     },
     {
-      "title": "React State Not Updating? 6 Causes and How to Fix Each One",
-      "url": "https://medium.com/@s.saru7072/react-state-not-updating-6-causes-and-how-to-fix-each-one-a9967be0c1ac",
-      "by": "Sarukhan Muthuraman",
-      "time": 1797738332000,
+      "title": "Rust Is Eating AI Tooling. Here’s How I’d Learn It in 2027",
+      "url": "https://medium.com/@phannchea300/rust-is-eating-ai-tooling-heres-how-i-d-learn-it-in-2027-f24aa3af780a",
+      "by": "Phannchea",
+      "time": 1797771661000,
       "tags": [
-        "react",
-        "programming",
-        "reactjs"
-      ]
-    },
-    {
-      "title": "Calling APIs Like a Pro: Pagination, Retries and Rate Limits",
-      "url": "https://medium.com/@ajaynarayan60/calling-apis-like-a-pro-pagination-retries-and-rate-limits-08e50ad1b3fa",
-      "by": "Ajay Narayan",
-      "time": 1797737461000,
-      "tags": [
-        "data-engineering",
         "python",
-        "web-scraping"
+        "rust",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "The Year 2038 Problem: Why Some Computers Will Think It’s 1901",
+      "url": "https://medium.com/@highsongs2020/the-year-2038-problem-why-some-computers-will-think-its-1901-518776743535",
+      "by": "SOVANNARO",
+      "time": 1797771661000,
+      "tags": [
+        "technology",
+        "programming",
+        "cybersecurity"
+      ]
+    },
+    {
+      "title": "Biological Evolution vs. Vibe Coding: Why Neither One Refactors",
+      "url": "https://medium.com/@quanru/biological-evolution-vs-vibe-coding-why-neither-one-refactors-825e0993d87b",
+      "by": "LifeOS for Obsidian",
+      "time": 1797771278000,
+      "tags": [
+        "ai",
+        "software-engineering",
+        "programming"
       ]
     }
   ]

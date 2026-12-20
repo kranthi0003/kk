@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T04:19:30.000Z",
+  "generated": "2026-12-20T13:10:47.744Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -124,6 +124,17 @@
       "imdb": "https://www.imdb.com/title/tt43580360/"
     },
     {
+      "title": "Dare Devil",
+      "lang": "Tamil",
+      "date": null,
+      "precision": null,
+      "by": "Adhik Ravichandran",
+      "desc": "Upcoming film directed by Adhik Ravichandran",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Dare_Devil_film_poster.jpg/120px-Dare_Devil_film_poster.jpg",
+      "url": "https://en.wikipedia.org/wiki/Dare_Devil_(film)",
+      "imdb": null
+    },
+    {
       "title": "Demonte Colony 3",
       "lang": "Tamil",
       "date": null,
@@ -144,17 +155,6 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Fauzi_%282027_film%29_poster.jpg/120px-Fauzi_%282027_film%29_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Fauzi_(film)",
       "imdb": "https://www.imdb.com/title/tt29295821/"
-    },
-    {
-      "title": "Jai Hind Jai Sindh: A Love Story",
-      "lang": "Hindi",
-      "date": null,
-      "precision": null,
-      "by": null,
-      "desc": "Indian film",
-      "poster": null,
-      "url": "https://en.wikipedia.org/wiki/Jai_Hind_Jai_Sindh%3A_A_Love_Story",
-      "imdb": "https://www.imdb.com/title/tt40412562/"
     }
   ]
 }
