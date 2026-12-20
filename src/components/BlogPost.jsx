@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import SubpageNav from './SubpageNav'
 import { getPost, categoryLabel, formatDate, topicsForPost, topicLabel } from '../lib/blog'
 import { DopamineArticle } from './Dopamine'
 
@@ -164,13 +165,7 @@ export default function BlogPost({ slug, onBack }) {
         <div style={{ width: `${progress * 100}%`, height: '100%', background: ACCENT, transition: 'width .1s linear' }} />
       </div>
 
-      {/* back to blog */}
-      <button onClick={onBack} title="Back to the blog"
-        className="fixed top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-muted-foreground hover:text-foreground transition-colors"
-        style={{ background: 'color-mix(in oklab, var(--color-card) 70%, transparent)', border: '1px solid var(--color-border)', backdropFilter: 'blur(8px)' }}>
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        <span className="hidden sm:inline">Blog</span>
-      </button>
+      <SubpageNav active="blog" onBack={onBack} backLabel="Blog" />
 
       {!post ? (
         <div className="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6">

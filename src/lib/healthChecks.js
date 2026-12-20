@@ -52,9 +52,7 @@ function imgProbe(url) {
 // Imported rather than repeated: a probe testing a different model from
 // the one the site actually uses is worse than no probe at all.
 import { PRIMARY as GROQ_MODEL } from './groq'
-
-const SB = 'https://urfmdrhuagbgvghjolvf.supabase.co'
-const SB_KEY = 'sb_publishable_GB-5ytPAF6UkOuLpOaCHPw_6p3GrwSz'
+import { SUPABASE_URL as SB, SUPABASE_KEY as SB_KEY } from './supabase'
 const GH_USER = 'kranthi0003'
 
 // The chatbot backend.

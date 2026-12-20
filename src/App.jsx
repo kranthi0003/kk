@@ -11,8 +11,6 @@ import Connect from './components/Contact'
 import Footer from './components/Footer'
 import ResumeViewer from './components/ResumeViewer'
 import AIChatbot from './components/AIChatbot'
-import ThemeToggle from './components/ThemeToggle'
-import ChangelogFeed from './components/ChangelogFeed'
 import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
 import { startFlow } from './lib/flow'
 
@@ -167,7 +165,6 @@ export default function App() {
 function AppPages({ route, intro }) {
   const [matrixActive, setMatrixActive] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
-  const [booted, setBooted] = useState(true)
   const homeRef = useRef(null)
   // The extras are heavy to mount (a 3D scene, physics, sockets), and
   // mounting them while the intro animated made it stutter. Download them

@@ -31,8 +31,7 @@
 // — retired, rate limited, or an empty answer — retries once on the other
 // one, and whichever works is remembered for the rest of the session.
 
-const SUPABASE_URL = 'https://urfmdrhuagbgvghjolvf.supabase.co'
-const SUPABASE_ANON_KEY = 'sb_publishable_GB-5ytPAF6UkOuLpOaCHPw_6p3GrwSz'
+import { SUPABASE_URL, SUPABASE_KEY as SUPABASE_ANON_KEY } from './supabase'
 
 export const PRIMARY = 'openai/gpt-oss-20b'
 const FALLBACK = 'groq/compound-mini'

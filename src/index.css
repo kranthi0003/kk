@@ -250,7 +250,7 @@ h4, h5, h6 {
 
 .rail-btn {
   position: fixed;
-  z-index: 50;
+  z-index: 40;
   right: var(--rail-right);
   top: calc(var(--rail-top) + var(--rail-i, 0) * (var(--rail-size) + var(--rail-gap)));
   width: var(--rail-size);
@@ -463,8 +463,8 @@ html.rail-falling .rail-btn:not(.rail-loose) { opacity: 0; }
 /* Rising in from below. */
 .flowing .flow-pending {
   translate: 0 calc((1 - var(--flow-in)) * var(--flow-rise));
-  scale: calc(0.94 + var(--flow-in) * 0.06);
-  opacity: calc(var(--flow-in) * 1.1 - 0.1);
+  scale: calc(0.95 + var(--flow-in) * 0.05);
+  opacity: calc(0.28 + var(--flow-in) * 0.72);
 }
 /* Only things near the screen get their own layer while they move. */
 .flowing .flow-near.flow-pending { will-change: translate, scale, opacity; }
@@ -485,12 +485,12 @@ html.rail-falling .rail-btn:not(.rail-loose) { opacity: 0; }
 /* A section still rising while it already leaves (a short one on a tall
    screen) multiplies the two fades. */
 .flowing .section-animate.flow-pending.flow-leaving {
-  opacity: calc((var(--flow-in) * 1.1 - 0.1) * (1 - var(--flow-out) * 0.6));
+  opacity: calc((0.28 + var(--flow-in) * 0.72) * (1 - var(--flow-out) * 0.55));
 }
 
-/* Words light up in order, about two fading at a time. */
+/* Words light up in order, keeping unread words comfortably legible. */
 .flowing [data-flow='words'] .fw {
-  opacity: calc(0.14 + 0.86 * clamp(0, var(--flow-words, 1) * (var(--n) + 2) - var(--i) - 1, 1));
+  opacity: calc(0.5 + 0.5 * clamp(0, var(--flow-words, 1) * (var(--n) + 2) - var(--i) - 1, 1));
 }
 
 /* The hero sinks back and drifts down, slower than the page, as you

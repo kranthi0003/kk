@@ -1,6 +1,6 @@
 import React, { Suspense, useRef, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Environment, Html, Float, RoundedBox, SoftShadows, useGLTF, useAnimations } from '@react-three/drei'
+import { OrbitControls, Environment, Html, Float, RoundedBox, useGLTF, useAnimations } from '@react-three/drei'
 
 import * as THREE from 'three'
 
@@ -66,9 +66,25 @@ export default function Workspace({ onBack, embedded = false }) {
     return () => clearInterval(id)
   }, [])
   const [gameMode, setGameMode] = useState(false)
+  const [zoomActive, setZoomActive] = useState(false)
   const [near, setNear] = useState(null)
   const [chatOpen, setChatOpen] = useState(false)
   const controlsRef = useRef()
+  const embedRef = useRef(null)
+
+  useEffect(() => {
+    if (!embedded || !zoomActive) return
+    const onKey = (e) => { if (e.key === 'Escape') setZoomActive(false) }
+    const onDown = (e) => {
+      if (embedRef.current && !embedRef.current.contains(e.target)) setZoomActive(false)
+    }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [embedded, zoomActive])
 
   const [secretFound, setSecretFound] = useState(() => {
     try { return JSON.parse(localStorage.getItem('ws:secrets') || '[]') } catch { return [] }
@@ -113,9 +129,9 @@ export default function Workspace({ onBack, embedded = false }) {
       const item = HOTSPOTS.find(h => h.id === hovered)
       setHint(item ? `→ ${item.label}` : '')
     } else {
-      setHint('Drag to look · click items · or hit PLAY')
+      setHint(embedded && !zoomActive ? 'Drag to look · click to enable zoom · or hit PLAY' : 'Drag to look · click items · or hit PLAY')
     }
-  }, [hovered, near, gameMode])
+  }, [hovered, near, gameMode, embedded, zoomActive])
 
   // Keyboard E to interact in game mode
   useEffect(() => {
@@ -157,7 +173,11 @@ export default function Workspace({ onBack, embedded = false }) {
   // Embedded mode: no top bar, fills parent, includes floating Play/Day buttons
   if (embedded) {
     return (
-      <div className="relative w-full h-full">
+      <div
+        ref={embedRef}
+        className="relative w-full h-full"
+        onPointerDown={() => { if (!zoomActive) setZoomActive(true) }}
+      >
         <Canvas
           shadows
           camera={{ position: [3.2, 2.2, 4.0], fov: 45 }}
@@ -173,7 +193,7 @@ export default function Workspace({ onBack, embedded = false }) {
           </Suspense>
           <OrbitControls
             ref={controlsRef}
-            target={[0, 0.9, 0]} enablePan={false} enabled={!gameMode}
+            target={[0, 0.9, 0]} enablePan={false} enableZoom={zoomActive} enabled={!gameMode}
             minDistance={3.5} maxDistance={8}
             minPolarAngle={Math.PI / 5} maxPolarAngle={Math.PI / 2.2}
             autoRotate={!gameMode} autoRotateSpeed={0.4}
@@ -427,8 +447,6 @@ export default function Workspace({ onBack, embedded = false }) {
 function Scene({ onHover, onClick, hovered, isDay, gameMode, onNear }) {
   return (
     <group>
-      <SoftShadows size={20} samples={10} focus={0.7} />
-
       {/* IBL environment — adds realistic reflections to metals/glass.
           Switches preset by time of day. background={false} keeps the
           existing scene backdrop while still lighting materials. */}
@@ -2109,23 +2127,31 @@ function getActivity() {
 function GuestbookWall() {
   const [notes, setNotes] = React.useState([])
   React.useEffect(() => {
+    let active = true
+    let sb = null
+    let ch = null
     // Lazy import supabase to avoid circular
     import('../lib/supabase').then(({ default: supabase }) => {
+      if (!active) return
+      sb = supabase
       supabase.from('guestbook')
         .select('id,name,message,created_at')
         .order('created_at', { ascending: false })
         .limit(15)
         .then(({ data }) => {
-          if (data) setNotes(data)
+          if (active && data) setNotes(data)
         })
       // Subscribe to inserts for live updates
-      const ch = supabase.channel('workspace-guestbook')
+      ch = supabase.channel('workspace-guestbook')
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'guestbook' }, (payload) => {
-          setNotes(n => [payload.new, ...n].slice(0, 15))
+          if (active) setNotes(n => [payload.new, ...n].slice(0, 15))
         })
         .subscribe()
-      return () => { supabase.removeChannel(ch) }
     })
+    return () => {
+      active = false
+      if (sb && ch) sb.removeChannel(ch)
+    }
   }, [])
 
   const colors = ['#fde047', '#f97316', '#3fb950', '#58a6ff', '#22c55e', '#3b82f6']

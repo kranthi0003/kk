@@ -38,10 +38,14 @@ function NavStatus() {
   const ref = useRef()
 
   useEffect(() => {
+    let alive = true
     const check = async () => {
       const start = performance.now()
+      const isLocal = typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1|\:\:1)$/.test(window.location.hostname)
+      const probeUrl = isLocal ? `${window.location.origin}/favicon.svg` : 'https://kranthikiran.com'
       try {
-        await fetch('https://kranthikiran.com', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        await fetch(probeUrl, { method: 'HEAD', mode: isLocal ? 'same-origin' : 'no-cors', cache: 'no-store' })
+        if (!alive) return
         const latency = Math.round(performance.now() - start)
         
         // Gather real page metrics
@@ -75,14 +79,21 @@ function NavStatus() {
           checkedAt: new Date(),
         })
       } catch {
-        setMetrics({ status: 'down', latency: null, checkedAt: new Date() })
+        if (alive) setMetrics({ status: 'down', latency: null, checkedAt: new Date() })
       }
     }
-    // Delay first check so page fully loads
-    setTimeout(check, 750)
-    const i = setInterval(check, 750)
-    return () => clearInterval(i)
-  }, [])
+    const initTimer = setTimeout(check, open ? 0 : 1200)
+    const poll = open
+      ? setInterval(() => {
+          if (document.visibilityState === 'visible') check()
+        }, 15000)
+      : null
+    return () => {
+      alive = false
+      clearTimeout(initTimer)
+      if (poll) clearInterval(poll)
+    }
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -165,205 +176,13 @@ function NavStatus() {
             {/* Footer */}
             <div className="px-4 py-2 bg-muted/10 border-t border-border/10 text-center">
               <span className="text-[9px] font-mono text-muted-foreground">
-                checked {metrics?.checkedAt ? metrics.checkedAt.toLocaleTimeString() : '...'} • live · 0.75s
+                checked {metrics?.checkedAt ? metrics.checkedAt.toLocaleTimeString() : '...'} • {open ? 'refreshing · 15s' : 'paused when closed'}
               </span>
             </div>
           </div>
         </div>
       )}
     </div>
-  )
-}
-
-// Changelog dropdown — shows latest 4 commits
-function NavChangelog() {
-  const [open, setOpen] = useState(false)
-  const [commits, setCommits] = useState([])
-  const [loading, setLoading] = useState(true)
-  const ref = useRef()
-
-  useEffect(() => {
-    if (!open) return
-    const h = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
-    document.addEventListener('mousedown', h)
-    return () => document.removeEventListener('mousedown', h)
-  }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    try {
-      const cached = JSON.parse(sessionStorage.getItem('nav_changelog'))
-      if (cached && Date.now() - cached.ts < 300000) {
-        setCommits(cached.data)
-        setLoading(false)
-        return
-      }
-    } catch {}
-    fetch('https://api.github.com/repos/kranthi0003/kranthi-kiran-site/commits?per_page=4&sha=main')
-      .then(r => r.ok ? r.json() : [])
-      .then(data => {
-        setCommits(data)
-        sessionStorage.setItem('nav_changelog', JSON.stringify({ ts: Date.now(), data }))
-        setLoading(false)
-      })
-      .catch(() => setLoading(false))
-  }, [open])
-
-  const timeAgo = (d) => {
-    const s = Math.floor((Date.now() - new Date(d).getTime()) / 1000)
-    if (s < 60) return 'just now'
-    if (s < 3600) return `${Math.floor(s/60)}m ago`
-    if (s < 86400) return `${Math.floor(s/3600)}h ago`
-    return `${Math.floor(s/86400)}d ago`
-  }
-
-  return (
-    <div className="relative" ref={ref}>
-      <button
-        onClick={() => setOpen(o => !o)}
-        className={`p-2 rounded-full transition-colors duration-200 ${
-          open ? 'bg-accent/15 text-accent' : 'bg-muted hover:bg-border text-muted-foreground hover:text-foreground'
-        }`}
-        title="What's New"
-      >
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      </button>
-      {open && (
-        <div className="fixed right-4 left-4 sm:left-auto sm:absolute sm:right-0 top-16 sm:top-12 animate-fade-in-up z-50">
-          <div className="w-full sm:w-[320px] rounded-2xl border border-border/30 bg-card shadow-2xl shadow-black/20 overflow-hidden">
-            <div className="px-4 py-3 border-b border-border/20">
-              <span className="text-xs font-semibold text-foreground">What's New</span>
-            </div>
-            <div className="max-h-[280px] overflow-y-auto">
-              {loading ? (
-                <div className="flex items-center justify-center py-6">
-                  <div className="w-4 h-4 border-2 border-muted-foreground/20 border-t-muted-foreground/60 rounded-full animate-spin" />
-                </div>
-              ) : commits.map((c, i) => (
-                <a key={c.sha} href={c.html_url} target="_blank" rel="noopener noreferrer"
-                  className="flex gap-2.5 px-4 py-2.5 border-b border-border/10 hover:bg-muted/30 transition-colors">
-                  <div className="mt-1.5 flex-shrink-0">
-                    <div className={`w-2 h-2 rounded-full ${i === 0 ? 'bg-green-500' : 'bg-muted-foreground/30'}`} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-muted-foreground/50">{timeAgo(c.commit.author.date)}</p>
-                    <p className="text-xs text-foreground/80 leading-snug line-clamp-2">{c.commit.message.split('\n')[0]}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-            <button
-              onClick={() => { setOpen(false); window.dispatchEvent(new CustomEvent('toggle-changelog')) }}
-              className="w-full px-4 py-2.5 text-[11px] text-muted-foreground/50 hover:text-foreground transition-colors border-t border-border/20 text-center"
-            >
-              View full changelog →
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
-// Games quick-launch dropdown
-function NavGames() {
-  const [open, setOpen] = useState(false)
-  const ref = useRef()
-
-  useEffect(() => {
-    if (!open) return
-    const h = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
-    document.addEventListener('mousedown', h)
-    return () => document.removeEventListener('mousedown', h)
-  }, [open])
-
-  const games = [
-    { name: 'Snake', icon: '🐍', cmd: 'play snake', desc: 'Classic arcade' },
-    { name: 'Tic-Tac-Toe', icon: '❌', cmd: 'play ttt', desc: 'X vs O' },
-    { name: 'Wordle', icon: '🟩', cmd: 'play wordle', desc: 'Guess the word' },
-    { name: 'Memory', icon: '🃏', cmd: 'play memory', desc: 'Match pairs' },
-  ]
-
-  const launch = (cmd) => {
-    setOpen(false)
-    const el = document.getElementById('terminal')
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-    setTimeout(() => {
-      const input = document.querySelector('#terminal input')
-      if (input) {
-        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set
-        setter.call(input, cmd)
-        input.dispatchEvent(new Event('input', { bubbles: true }))
-        input.form?.requestSubmit()
-      }
-    }, 500)
-  }
-
-  return (
-    <div className="relative" ref={ref}>
-      <button
-        onClick={() => setOpen(o => !o)}
-        className={`p-2 rounded-full transition-colors duration-200 ${
-          open ? 'bg-blue-500/15 text-blue-500' : 'bg-muted hover:bg-border text-muted-foreground hover:text-foreground'
-        }`}
-        title="Games"
-      >
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      </button>
-      {open && (
-        <div className="fixed right-4 left-4 sm:left-auto sm:absolute sm:right-0 top-16 sm:top-12 animate-fade-in-up z-50">
-          <div className="w-full sm:w-[220px] rounded-2xl border border-border/30 bg-card shadow-2xl shadow-black/20 overflow-hidden">
-            <div className="px-4 py-3 border-b border-border/20">
-              <span className="text-xs font-semibold text-foreground">Quick Play</span>
-            </div>
-            {games.map(g => (
-              <button key={g.cmd} onClick={() => launch(g.cmd)}
-                className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-muted/30 transition-colors text-left border-b border-border/10 last:border-0">
-                <span className="text-base">{g.icon}</span>
-                <div>
-                  <p className="text-xs font-medium text-foreground">{g.name}</p>
-                  <p className="text-[10px] text-muted-foreground/50">{g.desc}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
-// Resume quick button
-function NavResume({ onResumeClick }) {
-  return (
-    <button
-      onClick={onResumeClick}
-      className="p-2 rounded-full bg-muted hover:bg-border text-muted-foreground hover:text-foreground transition-colors duration-200"
-      title="Resume / CV"
-    >
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-      </svg>
-    </button>
-  )
-}
-
-// AI Chat quick button
-function NavAIChat() {
-  return (
-    <button
-      onClick={() => document.querySelector('[data-chatbot-btn]')?.click()}
-      className="p-2 rounded-full bg-muted hover:bg-border text-muted-foreground hover:text-foreground transition-colors duration-200"
-      title="AI Chatbot"
-    >
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-      </svg>
-    </button>
   )
 }
 
@@ -405,11 +224,12 @@ export default function Navbar({ onSecretTrigger, onResumeClick }) {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 z-[60] transition-all duration-300 ${
         scrolled
           ? 'thq-nav-surface backdrop-blur-xl shadow-lg border-b border-black/5 dark:border-white/10'
           : 'bg-transparent'
       }`}
+      style={{ top: 'var(--status-banner-h, 0px)' }}
       role="navigation"
       aria-label="Main navigation"
       ref={navRef}
@@ -522,6 +342,10 @@ export default function Navbar({ onSecretTrigger, onResumeClick }) {
                 { icon: '🗓️', label: 'Timeline', action: () => { window.location.hash = '#/timeline' } },
                 { icon: '📍', label: 'Now', action: () => { window.location.hash = '#/now' } },
                 { icon: '🧰', label: 'Uses', action: () => { window.location.hash = '#/uses' } },
+                { icon: '📈', label: 'Lab', action: () => { window.location.hash = '#/reliability' } },
+                { icon: '🔒', label: 'Lock-In', action: () => { window.location.hash = '#/routine' } },
+                { icon: '₿', label: 'Bitcoin', action: () => { window.location.hash = '#/bitcoin' } },
+                { icon: '🩺', label: 'Status', action: () => window.dispatchEvent(new CustomEvent('system-status-open')) },
                 { icon: '🍱', label: 'Meals', action: () => { window.location.hash = '#/meals' } },
                 { icon: '🧴', label: 'Skin & Hair', action: () => { window.location.hash = '#/health' } },
                 { icon: '🏠', label: 'Home Base', action: () => { window.location.hash = '#/royalsquare' } },
@@ -591,37 +415,56 @@ function ToolsDropdown() {
     return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey) }
   }, [open])
 
-  const items = [
-    // Robot mode needs the physics field, which never starts under
-    // reduced motion — the balls are laid out on the floor instead. The
-    // toggle would be a menu entry that does nothing when pressed, so it
-    // isn't offered there. Same reason the game isn't.
-    { icon: <PeakIcon />,   label: 'EBC training',      onClick: () => { window.location.hash = '#/ebc' } },
-    { icon: <PodIcon />,    label: 'Robot mode',        evt: 'rail-swarm-toggle', motion: true },
-    { icon: <SwordsIcon />, label: 'Collab — Code & Battle', onClick: () => { window.location.hash = '#/collab' } },
-    { icon: <ChatIcon />,   label: 'Stranger Chat',       onClick: () => { window.location.hash = '#/stranger' } },
-    { icon: <CalcIcon />,   label: 'Dev Toolkit',       evt: 'toggle-dev-calc' },
-    { icon: <CodeIcon />,   label: 'Source Code',       evt: 'toggle-code-browser' },
-    { icon: <ClockIcon />,  label: 'Changelog',         evt: 'toggle-changelog' },
-    { icon: <ChatIcon />,   label: 'AI Chat',           onClick: () => document.querySelector('[data-chatbot-btn]')?.click() },
-    { icon: <MicIcon />,    label: 'Ask the site',      onClick: () => { window.location.hash = '#/ask' } },
-    { icon: <QRIcon />,     label: 'QR vCard',          evt: 'toggle-qr-vcard' },
-    { icon: <MemeIcon />,   label: 'Meme Generator',    evt: 'toggle-meme-gen' },
-    { icon: <NetIcon />,    label: 'Network DevTools',  evt: 'toggle-dev-net' },
-    { icon: <CronIcon />,   label: 'Actions',           evt: 'toggle-actions-tools' },
-    { icon: <PulseIcon />,  label: 'Service Status',    evt: 'toggle-service-status' },
-    { icon: <ReadIcon />,   label: 'Reading Mode',      onClick: () => document.body.classList.toggle('reading-mode') },
-    { icon: <PulseIcon />,  label: 'Reliability Lab',    onClick: () => { window.location.hash = '#/reliability' } },
-    { icon: <ReadIcon />,   label: 'Blog',               onClick: () => { window.location.hash = '#/blog' } },
-    { icon: <ReadIcon />,   label: 'Learning Timeline',  onClick: () => { window.location.hash = '#/timeline' } },
-    { icon: <ReadIcon />,   label: 'Now',                onClick: () => { window.location.hash = '#/now' } },
-    { icon: <ReadIcon />,   label: 'Knowledge Base',     onClick: () => { window.location.hash = '#/notes' } },
-    { icon: <ReadIcon />,   label: 'Uses',               onClick: () => { window.location.hash = '#/uses' } },
-    { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 21h6"/><path d="M9 7c0-1.2 1-1.5 1-3M14 7c0-1.2 1-1.5 1-3"/></svg>, label: 'Meal Plan', onClick: () => { window.location.hash = '#/meals' } },
-    { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>, label: 'Skin & Hair Journal', onClick: () => { window.location.hash = '#/health' } },
-    { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>, label: 'Royal Square', onClick: () => { window.location.hash = '#/royalsquare' } },
-    { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>, label: 'Ambient Sound', onClick: () => window.dispatchEvent(new CustomEvent('toggle-ambient')), full: true },
-  ].filter(i => !i.motion || !REDUCED)
+  const groups = [
+    {
+      label: 'Writing',
+      items: [
+        { icon: <ReadIcon />,   label: 'Blog',               onClick: () => { window.location.hash = '#/blog' } },
+        { icon: <ReadIcon />,   label: 'Knowledge Base',     onClick: () => { window.location.hash = '#/notes' } },
+        { icon: <ReadIcon />,   label: 'Now',                onClick: () => { window.location.hash = '#/now' } },
+        { icon: <ReadIcon />,   label: 'Learning Timeline',  onClick: () => { window.location.hash = '#/timeline' } },
+        { icon: <ReadIcon />,   label: 'Uses',               onClick: () => { window.location.hash = '#/uses' } },
+        { icon: <ReadIcon />,   label: 'Reading Mode',       onClick: () => document.body.classList.toggle('reading-mode') },
+      ],
+    },
+    {
+      label: 'Engineering',
+      items: [
+        { icon: <PulseIcon />,  label: 'Reliability Lab',    onClick: () => { window.location.hash = '#/reliability' } },
+        { icon: <PulseIcon />,  label: 'Service Status',     evt: 'toggle-service-status' },
+        { icon: <CalcIcon />,   label: 'Dev Toolkit',        evt: 'toggle-dev-calc' },
+        { icon: <CodeIcon />,   label: 'Source Code',        evt: 'toggle-code-browser' },
+        { icon: <NetIcon />,    label: 'Network DevTools',   evt: 'toggle-dev-net' },
+        { icon: <CronIcon />,   label: 'Actions',            evt: 'toggle-actions-tools' },
+        { icon: <ClockIcon />,  label: 'Changelog',          evt: 'toggle-changelog' },
+      ],
+    },
+    {
+      label: 'Interactive',
+      items: [
+        { icon: <ChatIcon />,   label: 'AI Chat',            onClick: () => document.querySelector('[data-chatbot-btn]')?.click() },
+        { icon: <MicIcon />,    label: 'Ask the site',       onClick: () => { window.location.hash = '#/ask' } },
+        { icon: <SwordsIcon />, label: 'Collab & Battle',    onClick: () => { window.location.hash = '#/collab' } },
+        { icon: <ChatIcon />,   label: 'Stranger Chat',      onClick: () => { window.location.hash = '#/stranger' } },
+        { icon: <QRIcon />,     label: 'QR vCard',           evt: 'toggle-qr-vcard' },
+        { icon: <MemeIcon />,   label: 'Meme Generator',     evt: 'toggle-meme-gen' },
+        { icon: <PodIcon />,    label: 'Robot mode',         evt: 'rail-swarm-toggle', motion: true },
+        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>, label: 'Ambient Sound', onClick: () => window.dispatchEvent(new CustomEvent('toggle-ambient')), full: true },
+      ],
+    },
+    {
+      label: 'Personal',
+      items: [
+        { icon: <PeakIcon />,   label: 'EBC training',       onClick: () => { window.location.hash = '#/ebc' } },
+        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 21h6"/><path d="M9 7c0-1.2 1-1.5 1-3M14 7c0-1.2 1-1.5 1-3"/></svg>, label: 'Meal Plan', onClick: () => { window.location.hash = '#/meals' } },
+        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>, label: 'Skin & Hair', onClick: () => { window.location.hash = '#/health' } },
+        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>, label: 'Royal Square', onClick: () => { window.location.hash = '#/royalsquare' } },
+      ],
+    },
+  ].map(g => ({
+    ...g,
+    items: g.items.filter(i => (!i.motion || !REDUCED) && (!i.full || !IS_LITE)),
+  })).filter(g => g.items.length > 0)
 
   return (
     <div ref={ref} className="relative">
@@ -650,84 +493,62 @@ function ToolsDropdown() {
       </button>
       {open && (
         <div
-          className="absolute top-full right-0 mt-2 w-[340px] rounded-2xl overflow-hidden z-50 animate-fade-in-up"
+          className="absolute top-full right-0 mt-2 w-[360px] max-h-[calc(100vh-5.5rem-var(--status-banner-h,0px))] overflow-y-auto rounded-2xl z-[70] animate-fade-in-up"
           style={{
             background: 'var(--color-card)',
             backgroundImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in oklab, var(--chart-1) 14%, transparent) 0%, transparent 60%)',
             boxShadow: 'inset 0 1px 0 0 rgba(255,255,255,0.06), inset 0 0 0 1px var(--color-border), 0 24px 60px -10px rgba(0,0,0,0.6), 0 8px 24px -4px color-mix(in oklab, var(--chart-1) 30%, transparent)',
           }}
         >
-          <div className="px-4 py-2.5 border-b border-border/40">
+          <div className="sticky top-0 z-10 px-4 py-2.5 border-b border-border/40 backdrop-blur-md"
+               style={{ background: 'color-mix(in oklab, var(--color-card) 92%, transparent)' }}>
             <p className="text-[10px] uppercase tracking-[0.12em] font-semibold"
                style={{ color: 'color-mix(in oklab, var(--chart-1) 70%, var(--color-muted-foreground))' }}>
               Tools &amp; Features
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-1 p-2.5">
-            {items.map((it, i) => {
-              const tints = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
-              const tint = tints[i % 3]
-              return (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setOpen(false)
-                    if (it.onClick) it.onClick()
-                    else if (it.evt) window.dispatchEvent(new CustomEvent(it.evt))
-                  }}
-                  className="group flex flex-col items-center gap-1.5 px-2 py-3 rounded-xl transition-all [&_svg]:w-5 [&_svg]:h-5"
-                  style={{
-                    color: 'var(--color-muted-foreground)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = `color-mix(in oklab, ${tint} 12%, transparent)`
-                    e.currentTarget.style.color = 'var(--color-foreground)'
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'transparent'
-                    e.currentTarget.style.color = 'var(--color-muted-foreground)'
-                  }}
-                  title={it.label}
-                >
-                  <span style={{ color: tint }}>{it.icon}</span>
-                  <span className="text-[10px] font-medium text-center leading-tight">{it.label}</span>
-                </button>
-              )
-            })}
+          <div className="p-2.5 space-y-3">
+            {groups.map((g, gi) => (
+              <div key={g.label}>
+                <p className="px-2 mb-1 text-[9.5px] font-mono uppercase tracking-[0.14em] text-muted-foreground/70">
+                  {g.label}
+                </p>
+                <div className="grid grid-cols-3 gap-1">
+                  {g.items.map((it, i) => {
+                    const tints = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
+                    const tint = tints[(gi + i) % 3]
+                    return (
+                      <button
+                        key={it.label}
+                        onClick={() => {
+                          setOpen(false)
+                          if (it.onClick) it.onClick()
+                          else if (it.evt) window.dispatchEvent(new CustomEvent(it.evt))
+                        }}
+                        className="group flex flex-col items-center gap-1.5 px-2 py-2.5 rounded-xl transition-all [&_svg]:w-4 [&_svg]:h-4"
+                        style={{ color: 'var(--color-muted-foreground)' }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.background = `color-mix(in oklab, ${tint} 12%, transparent)`
+                          e.currentTarget.style.color = 'var(--color-foreground)'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.background = 'transparent'
+                          e.currentTarget.style.color = 'var(--color-muted-foreground)'
+                        }}
+                        title={it.label}
+                      >
+                        <span style={{ color: tint }}>{it.icon}</span>
+                        <span className="text-[10px] font-medium text-center leading-tight">{it.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
     </div>
-  )
-}
-
-const NewsDotIcon = () => (
-  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <circle cx="12" cy="12" r="3" fill="currentColor" />
-    <circle cx="12" cy="12" r="9" />
-  </svg>
-)
-
-// Icon-only button with custom tooltip on hover
-function IconBtn({ icon, tip, onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      className="group relative p-2.5 rounded-lg text-muted-foreground/60 hover:text-foreground hover:bg-muted/60 transition-all duration-150 [&_svg]:w-5 [&_svg]:h-5"
-    >
-      {icon}
-      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2.5 py-1 rounded-lg bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-[11px] font-medium whitespace-nowrap opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-150 shadow-lg z-50">
-        {tip}
-      </span>
-    </button>
-  )
-}
-
-function TechBadge({ children }) {
-  return (
-    <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted/40 text-muted-foreground/40 border border-border/20">
-      {children}
-    </span>
   )
 }
 
@@ -741,24 +562,9 @@ const ChatIcon = () => (
     <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
   </svg>
 )
-const GameIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-)
-const ResumeIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-  </svg>
-)
 const QRIcon = () => (
   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17 14h1m-1 3h1m-4-3h1m3 3h1" />
-  </svg>
-)
-const DiceIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12c0 1.232-.046 2.453-.138 3.662a4.006 4.006 0 01-3.7 3.7 48.678 48.678 0 01-7.324 0 4.006 4.006 0 01-3.7-3.7c-.017-.22-.032-.441-.046-.662M19.5 12l-3-9m3 9h-3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125h.872M4.5 12l3-9m-3 9h3.375c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125H4.628" />
   </svg>
 )
 const ReadIcon = () => (
@@ -766,30 +572,9 @@ const ReadIcon = () => (
     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
   </svg>
 )
-const SpeedIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-  </svg>
-)
-const CameraIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-  </svg>
-)
 const MemeIcon = () => (
   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
-  </svg>
-)
-const PaletteIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
-  </svg>
-)
-const BattleIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
   </svg>
 )
 const CalcIcon = () => (
@@ -806,24 +591,6 @@ const SwordsIcon = () => (
   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
     <path d="M14.5 17.5 21 11l-1-4-4-1-6.5 6.5M14.5 17.5 12 15m2.5 2.5L17 20l3-3-2.5-2.5" />
     <path d="M9.5 17.5 3 11l1-4 4-1 6.5 6.5M9.5 17.5 12 15m-2.5 2.5L7 20l-3-3 2.5-2.5" />
-  </svg>
-)
-const LeafIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21c-4-4-8-7.5-8-12a8 8 0 0116 0c0 4.5-4 8-8 12z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 13V7" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 10l3-3 3 3" />
-  </svg>
-)
-const FlameIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
-  </svg>
-)
-const LiveChatIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
   </svg>
 )
 const NetIcon = () => (
@@ -843,12 +610,3 @@ const CronIcon = () => (
     <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
   </svg>
 )
-
-function SocialLink({ href, title, children }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer"
-      className="p-1.5 rounded-md hover:bg-muted/60 text-muted-foreground/40 hover:text-foreground transition-colors" title={title}>
-      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">{children}</svg>
-    </a>
-  )
-}

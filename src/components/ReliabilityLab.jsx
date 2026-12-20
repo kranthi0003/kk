@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
+import SubpageNav from './SubpageNav'
 import {
   fetchRuns, computeDORA, doraTiers, deployFrequencySeries, incidents,
   collectVitals, saveVitalsSnapshot, rate, CWV_THRESHOLDS,
@@ -469,14 +470,11 @@ export default function ReliabilityLab({ onBack }) {
       <div className="pr-backdrop-noise" aria-hidden="true" />
 
       {/* Header */}
-      <header className="flex-shrink-0 relative z-10" style={{ borderBottom: '1px solid var(--color-border)', background: 'color-mix(in oklab, var(--color-card) 80%, transparent)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
+      <SubpageNav active="lab" onBack={onBack} />
+      <header className="flex-shrink-0 relative z-10 mt-14" style={{ borderBottom: '1px solid var(--color-border)', background: 'color-mix(in oklab, var(--color-card) 80%, transparent)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
         <div className="max-w-5xl mx-auto px-3 sm:px-5 pt-3">
           <div className="flex items-center gap-3">
-            <button onClick={onBack} className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors flex-shrink-0">
-              <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-              <span className="hidden sm:inline">Back to site</span>
-            </button>
-            <div className="flex-1 min-w-0 text-center">
+            <div className="flex-1 min-w-0 text-center sm:text-left">
               <h1 className="font-heading text-base sm:text-lg tracking-tight" style={{ fontWeight: 500 }}>Reliability Lab</h1>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">

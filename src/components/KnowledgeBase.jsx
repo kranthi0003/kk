@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import SubpageNav from './SubpageNav'
 import { TOPICS, topicCount, postsByTopic, notePosts, tilPosts, categoryLabel, topicLabel, formatDate } from '../lib/blog'
 
 // The Knowledge Base — a growing, searchable set of technical notes grouped by
@@ -63,12 +64,7 @@ export default function KnowledgeBase({ onBack }) {
       <div className="pr-backdrop-glow" aria-hidden="true" />
       <div className="pr-backdrop-noise" aria-hidden="true" />
 
-      <button onClick={onBack} title="Back to site"
-        className="fixed top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-muted-foreground hover:text-foreground transition-colors"
-        style={{ background: 'color-mix(in oklab, var(--color-card) 70%, transparent)', border: '1px solid var(--color-border)', backdropFilter: 'blur(8px)' }}>
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        <span className="hidden sm:inline">Back</span>
-      </button>
+      <SubpageNav active="notes" onBack={onBack} />
 
       <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-24 pb-24">
         <header className="mb-9">

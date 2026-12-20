@@ -6,6 +6,17 @@ function GitHubHeatmap() {
   const [weeks, setWeeks] = useState([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : true
+  )
+
+  useEffect(() => {
+    const syncTheme = () => setIsDark(document.documentElement.classList.contains('dark'))
+    syncTheme()
+    const obs = new MutationObserver(syncTheme)
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => obs.disconnect()
+  }, [])
 
   useEffect(() => {
     const cached = sessionStorage.getItem('gh_heatmap2')
@@ -45,13 +56,12 @@ function GitHubHeatmap() {
 
   const levelColors = ['bg-[#161b22]', 'bg-[#0e4429]', 'bg-[#006d32]', 'bg-[#26a641]', 'bg-[#39d353]']
   const levelColorsLight = ['bg-[#ebedf0]', 'bg-[#9be9a8]', 'bg-[#40c463]', 'bg-[#30a14e]', 'bg-[#216e39]']
-  const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
   const colors = isDark ? levelColors : levelColorsLight
 
   return (
     <div>
-      <div className="flex gap-[3px] overflow-hidden">
-        {weeks.slice(-Math.floor((weeks.length > 26 ? 26 : weeks.length))).map((week, wi) => (
+      <div className="flex gap-[3px] overflow-x-auto pb-1">
+        {weeks.map((week, wi) => (
           <div key={wi} className="flex flex-col gap-[3px] flex-shrink-0">
             {week.map((day, di) => (
               <div
@@ -87,11 +97,19 @@ function BentoClockCard() {
     const timer = setInterval(() => setTime(new Date()), 1000)
     return () => clearInterval(timer)
   }, [])
-  const ist = new Date(time.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }))
-  const hours = ist.getHours().toString().padStart(2, '0')
-  const mins = ist.getMinutes().toString().padStart(2, '0')
-  const secs = ist.getSeconds().toString().padStart(2, '0')
-  const isDay = ist.getHours() >= 6 && ist.getHours() < 19
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(time)
+  const getPart = (type) => parts.find(p => p.type === type)?.value || '00'
+  const hours = getPart('hour')
+  const mins = getPart('minute')
+  const secs = getPart('second')
+  const hourNum = Number(hours)
+  const isDay = hourNum >= 6 && hourNum < 19
 
   return (
     <div className={`reveal col-span-2 sm:col-span-1 rounded-2xl p-5 flex flex-col justify-between ${CARD}`} style={tintStyle(7)}>
@@ -121,11 +139,15 @@ function BentoReflectionCard() {
   const [i, setI] = useState(0)
   const [show, setShow] = useState(true)
   useEffect(() => {
+    let swapTimer = null
     const id = setInterval(() => {
       setShow(false)
-      setTimeout(() => { setI(n => (n + 1) % REFLECTIONS.length); setShow(true) }, 500)
+      swapTimer = setTimeout(() => { setI(n => (n + 1) % REFLECTIONS.length); setShow(true) }, 500)
     }, 7500)
-    return () => clearInterval(id)
+    return () => {
+      clearInterval(id)
+      if (swapTimer) clearTimeout(swapTimer)
+    }
   }, [])
   const r = REFLECTIONS[i]
   return (

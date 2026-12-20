@@ -10,8 +10,9 @@
 // timeline. Results are cached/persisted in localStorage so trends build up.
 
 import { onLCP, onINP, onCLS, onFCP, onTTFB } from 'web-vitals'
+import { REPO } from './site'
 
-export const REPO = 'kranthi0003/kranthi-kiran-site'
+export { REPO }
 const RUNS_URL = `https://api.github.com/repos/${REPO}/actions/runs?per_page=100`
 const DEPLOY_WORKFLOW = 'Build and Deploy' // the workflow that builds + ships to gh-pages
 const RUNS_CACHE_KEY = 'rel:runs:v1'

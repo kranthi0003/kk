@@ -15,7 +15,7 @@ function getInitials(name) {
   return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
 }
 
-const COLORS = ['bg-blue-500/20 text-blue-400', 'bg-blue-500/20 text-blue-400', 'bg-green-500/20 text-green-400', 'bg-amber-500/20 text-amber-400', 'bg-rose-500/20 text-rose-400', 'bg-cyan-500/20 text-cyan-400']
+const COLORS = ['bg-blue-500/20 text-blue-400', 'bg-violet-500/20 text-violet-400', 'bg-green-500/20 text-green-400', 'bg-amber-500/20 text-amber-400', 'bg-rose-500/20 text-rose-400', 'bg-cyan-500/20 text-cyan-400']
 
 export default function Guestbook() {
   const [entries, setEntries] = useState([])
@@ -23,13 +23,10 @@ export default function Guestbook() {
   const [message, setMessage] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
-  const [admin, setAdmin] = useState(false)
   const formRef = useRef()
 
   useEffect(() => {
     fetchEntries()
-    // Check if admin mode was previously activated this session
-    if (sessionStorage.getItem('gb_admin') === '1') setAdmin(true)
   }, [])
 
   const fetchEntries = async () => {
@@ -41,27 +38,11 @@ export default function Guestbook() {
     if (data) setEntries(data)
   }
 
-  const deleteEntry = async (id) => {
-    if (!admin) return
-    await supabase.from('guestbook').delete().eq('id', id)
-    fetchEntries()
-  }
-
   const handleSubmit = async (e) => {
     e.preventDefault()
     const n = name.trim()
     const m = message.trim()
     if (!n || !m) return
-
-    // Secret admin activation: name = "admin" and message = password
-    if (n.toLowerCase() === 'admin' && m === 'kk2026') {
-      setAdmin(true)
-      sessionStorage.setItem('gb_admin', '1')
-      setName('')
-      setMessage('')
-      setError('')
-      return
-    }
 
     if (m.length > 280) { setError('Keep it under 280 chars'); return }
 
@@ -142,17 +123,6 @@ export default function Guestbook() {
                 </div>
                 <p className="text-sm text-muted-foreground mt-0.5 break-words">{entry.message}</p>
               </div>
-              {admin && (
-                <button
-                  onClick={() => deleteEntry(entry.id)}
-                  className="p-1 rounded text-muted-foreground/30 hover:text-red-500 transition-colors flex-shrink-0"
-                  title="Delete"
-                >
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              )}
             </div>
             )
           })}

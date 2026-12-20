@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
+import { REPO } from '../lib/site'
 
-const REPO = 'kranthi0003/kranthi-kiran-site'
 const CACHE_KEY = 'changelog_data'
 const CACHE_TTL = 5 * 60 * 1000 // 5 min
 

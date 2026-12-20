@@ -1,9 +1,9 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react'
+import { REPO } from '../lib/site'
 
 const MonacoEditor = lazy(() => import('@monaco-editor/react'))
 
 // Fetch file tree + contents from GitHub API
-const REPO = 'kranthi0003/kranthi-kiran-site'
 const BRANCH = 'main'
 const API = `https://api.github.com/repos/${REPO}`
 
@@ -47,7 +47,7 @@ export default function CodeBrowser() {
     const lines = [
       '> Connecting to github.com...',
       '> Fetching repository tree...',
-      '> kranthi0003/kranthi-kiran-site',
+      `> ${REPO}`,
       '> Loading Monaco editor...',
       '> Mounting file system...',
       '> Ready.',
@@ -266,7 +266,7 @@ export default function CodeBrowser() {
 
         {/* Breadcrumb */}
         <div className="flex items-center gap-1.5 text-[12px] text-white/30 overflow-hidden">
-          <span className="text-white/50">kranthi-kiran-site</span>
+          <span className="text-white/50">{REPO.split('/')[1]}</span>
           {selectedFile && selectedFile.split('/').map((part, i, arr) => (
             <span key={i} className="flex items-center gap-1.5">
               <span className="text-white/15">/</span>

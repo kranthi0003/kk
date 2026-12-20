@@ -6,7 +6,7 @@ import RollingGreeting from './RollingGreeting'
 export default function Hero({ onResumeClick }) {
   return (
     <section id="home" data-flow="hero" className="relative min-h-screen flex items-center pt-16 md:pt-20 overflow-hidden">
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-6 md:py-10 lg:py-16 w-full">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-6 pb-20 md:py-10 lg:py-16 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-10 lg:gap-16 items-center">
 
           {/* ─── LEFT: Portrait + socials ─── */}
@@ -28,7 +28,7 @@ export default function Hero({ onResumeClick }) {
                   style={{ boxShadow: 'inset 0 1px 0 0 color-mix(in oklab, white 12%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 18%, transparent)' }} />
               </div>
               <div className="absolute bottom-3 left-3">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-background/95 backdrop-blur text-xs font-medium text-foreground shadow-md" style={{ border: '1px solid color-mix(in oklab, var(--color-border) 45%, transparent)' }}>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-card/95 backdrop-blur-md text-xs font-medium text-foreground shadow-md border border-border/70">
                   Kranthi
                 </span>
               </div>
@@ -138,7 +138,7 @@ export default function Hero({ onResumeClick }) {
 
         {/* Scroll down arrow */}
         <div className="flex justify-center mt-14 lg:mt-16 animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
-          <a href="#about" aria-label="scroll down" className="text-muted-foreground/60 hover:text-foreground transition-colors">
+          <a href="#experience" aria-label="scroll down" className="text-muted-foreground/60 hover:text-foreground transition-colors">
             <svg className="w-6 h-6 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
             </svg>

@@ -166,8 +166,12 @@ export default function VisitorTracker() {
       sessionStorage.setItem('visitor_geo', JSON.stringify(geo))
     }
 
+    let cancelled = false
+    let interval = null
+
     fetchGeo()
       .finally(() => {
+        if (cancelled) return
         const trackData = () => ({
           visitor_id: VISITOR_ID,
           ...geo,
@@ -181,19 +185,19 @@ export default function VisitorTracker() {
           online_at: new Date().toISOString(),
         })
 
-        channel
-          .on('presence', { event: 'sync' }, () => {})
-          .subscribe(async (status) => {
-            if (status === 'SUBSCRIBED') {
-              channelReady = true
-              await channel.track(trackData())
-            } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR') {
-              channelReady = false
-            }
-          })
+        channel.subscribe(async (status) => {
+          if (cancelled) return
+          if (status === 'SUBSCRIBED') {
+            channelReady = true
+            await channel.track(trackData())
+          } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR') {
+            channelReady = false
+          }
+        })
 
         // Update section every 5s
-        const interval = setInterval(async () => {
+        interval = setInterval(async () => {
+          if (cancelled || document.visibilityState !== 'visible') return
           const sections = ['home', 'experience', 'techstack', 'about', 'terminal', 'projects', 'travel', 'connect', 'guestbook']
           for (const id of sections) {
             const el = document.getElementById(id)
@@ -209,11 +213,11 @@ export default function VisitorTracker() {
             }
           }
         }, 5000)
-
-        return () => clearInterval(interval)
       })
 
     return () => {
+      cancelled = true
+      if (interval) clearInterval(interval)
       unsubscribeVisitorChannel()
     }
   }, [])

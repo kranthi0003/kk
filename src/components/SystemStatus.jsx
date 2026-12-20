@@ -13,13 +13,16 @@ const CHECK_LABEL = { ok: 'Operational', slow: 'Slow', down: 'Down', checking: '
 export default function SystemStatus() {
   const [results, setResults] = useState({})
   const [open, setOpen] = useState(false)
-  const [dismissed, setDismissed] = useState(false)
+  const [dismissed, setDismissed] = useState(() => {
+    try { return sessionStorage.getItem('status_banner_dismissed') === '1' } catch { return false }
+  })
   const [lastRun, setLastRun] = useState(null)
   const [running, setRunning] = useState(false)
   const [history, setHistory] = useState({}) // per-check rolling latency samples
   const prevOverall = useRef(null)
   const runningRef = useRef(false)
   const lastRunAt = useRef(0)
+  const bannerRef = useRef(null)
 
   const groupStatus = {}
   for (const g of GROUPS) groupStatus[g.id] = rollupGroup(results, g)
@@ -65,6 +68,7 @@ export default function SystemStatus() {
     window.dispatchEvent(new CustomEvent('system-status-change', { detail: { overall } }))
     if (prevOverall.current && prevOverall.current !== overall && overall !== 'operational') {
       setDismissed(false) // status changed for the worse → surface it again
+      try { sessionStorage.removeItem('status_banner_dismissed') } catch {}
     }
     prevOverall.current = overall
   }, [overall])
@@ -85,21 +89,48 @@ export default function SystemStatus() {
     ? `${affected.map(g => g.label).join(', ')} ${affected.length > 1 ? 'are' : 'is'} down`
     : `${affected.map(g => g.label).join(', ')} ${affected.length > 1 ? 'are' : 'is'} degraded`
 
+  useEffect(() => {
+    const root = document.documentElement
+    if (!showBanner) {
+      root.style.setProperty('--status-banner-h', '0px')
+      return
+    }
+    const update = () => {
+      const h = bannerRef.current ? bannerRef.current.offsetHeight : 36
+      root.style.setProperty('--status-banner-h', `${h}px`)
+    }
+    update()
+    let ro = null
+    if (typeof ResizeObserver !== 'undefined' && bannerRef.current) {
+      ro = new ResizeObserver(update)
+      ro.observe(bannerRef.current)
+    }
+    return () => {
+      ro?.disconnect()
+      root.style.setProperty('--status-banner-h', '0px')
+    }
+  }, [showBanner, bannerText])
+
+  const dismissBanner = () => {
+    setDismissed(true)
+    try { sessionStorage.setItem('status_banner_dismissed', '1') } catch {}
+  }
+
   return (
     <>
       {/* Incident banner — only when something is off */}
       {showBanner && (
-        <div className="fixed top-0 left-0 right-0 z-[1000] flex items-center justify-center gap-3 px-4 py-2 text-[12px] font-medium text-white shadow-lg"
+        <div ref={bannerRef} className="fixed top-0 left-0 right-0 z-[1000] min-h-[36px] flex items-center justify-center gap-3 px-4 py-2 text-[12px] font-medium text-white shadow-lg"
           style={{ background: bannerColor }}>
-          <span className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
+          <span className="flex items-center gap-2 min-w-0 truncate">
+            <span className="relative flex h-2 w-2 flex-shrink-0">
               <span className="absolute inline-flex h-full w-full rounded-full bg-white/70 animate-ping" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
             </span>
-            <b>{overall === 'outage' ? 'Incident' : 'Degraded'}:</b> {bannerText}
+            <span className="truncate"><b>{overall === 'outage' ? 'Incident' : 'Degraded'}:</b> {bannerText}</span>
           </span>
-          <button onClick={() => setOpen(true)} className="underline underline-offset-2 hover:opacity-80">View status</button>
-          <button onClick={() => setDismissed(true)} aria-label="Dismiss" className="ml-1 text-white/70 hover:text-white font-bold">✕</button>
+          <button onClick={() => setOpen(true)} className="underline underline-offset-2 hover:opacity-80 flex-shrink-0">View status</button>
+          <button onClick={dismissBanner} aria-label="Dismiss" className="ml-1 text-white/80 hover:text-white font-bold flex-shrink-0">✕</button>
         </div>
       )}
 

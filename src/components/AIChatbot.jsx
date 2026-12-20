@@ -151,7 +151,7 @@ export default function AIChatbot() {
   return (
     <>
       {nudge && !open && (
-        <div className="fixed bottom-20 right-6 z-50 animate-fade-in-up">
+        <div className="fixed bottom-24 right-4 md:bottom-20 md:right-6 z-50 animate-fade-in-up">
           <div className="relative bg-foreground text-background px-4 py-2.5 rounded-xl shadow-lg max-w-[210px]">
             <p className="text-xs font-medium">hey, it's me 👋 well, my AI twin. ask me anything</p>
             <div className="absolute -bottom-1.5 right-5 w-3 h-3 bg-foreground rotate-45" />
@@ -166,7 +166,7 @@ export default function AIChatbot() {
         data-chatbot-btn
         aria-label={open ? 'Close chat' : 'Chat with my AI twin'}
         aria-expanded={open}
-        className={`fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center ${open ? 'bg-foreground/10 text-foreground backdrop-blur-sm' : 'bg-foreground text-background hover:scale-105'}`}
+        className={`fixed bottom-12 right-4 md:bottom-6 md:right-6 z-50 w-11 h-11 md:w-12 md:h-12 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center ${open ? 'bg-foreground/10 text-foreground backdrop-blur-sm' : 'bg-foreground text-background hover:scale-105'}`}
       >
         {!open && !nudge && <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-500 border-2 border-background animate-pulse" />}
         {open ? (
@@ -181,7 +181,7 @@ export default function AIChatbot() {
 
       {open && (
         <div role="dialog" aria-label="Chat with my AI twin"
-          className="fixed bottom-20 right-4 sm:right-6 z-50 w-[372px] max-w-[calc(100vw-2rem)] rounded-2xl overflow-hidden flex flex-col animate-fade-in-up"
+          className="fixed bottom-24 right-4 md:bottom-20 sm:right-6 z-50 w-[372px] max-w-[calc(100vw-2rem)] rounded-2xl overflow-hidden flex flex-col animate-fade-in-up"
           style={{
             height: '540px', maxHeight: 'calc(100vh - 7rem)',
             background: 'color-mix(in oklab, var(--color-card) 94%, transparent)',

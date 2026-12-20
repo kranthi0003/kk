@@ -60,7 +60,7 @@ export default function TechStack() {
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] mb-4" style={{ color: eyebrowColors[i % 4] }}>{group.title}</p>
                 <div className="flex-1 flex flex-wrap content-center gap-2">
                   {group.items.map(s => (
-                    <span key={s} className="px-3 py-1.5 rounded-lg text-[11.5px] font-medium bg-[oklch(15%_0.015_285)] text-foreground/90 border border-border/80 hover:border-accent/50 hover:text-accent transition-colors">
+                    <span key={s} className="px-3 py-1.5 rounded-lg text-[11.5px] font-medium bg-muted/70 dark:bg-[oklch(15%_0.015_285)] text-foreground/90 border border-border/80 hover:border-accent/50 hover:text-accent transition-colors">
                       {s}
                     </span>
                   ))}

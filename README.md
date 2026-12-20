@@ -41,7 +41,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 🌍 **3D Travel Globe** | Interactive globe of cities visited |
 | 💻 **Terminal + Games** | In-browser CLI with games |
 | 📋 **Live GitHub Feed** | Real-time commits via GitHub REST API |
-| 📸 **Share Card Generator** | Branded cards via `html2canvas` |
+| 📸 **Share Card Generator** | Branded cards drawn on Canvas |
 | 📇 **QR vCard** | Scannable contact card via `qrcode.react` |
 | 🧮 **Calculators** | Dev calc, carbon calc, salary calc |
 | 📈 **Dashboards** | Crypto dashboard, DevNet, service/system status, weather |
@@ -50,7 +50,6 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 📰 **Content** | Blog, Now, Uses, Timeline, Knowledge Base, Music and Meal Plan pages |
 | 🔒 **Private pages** | Password-protected trip plans, a goal page, study guides (nested diagrams, guided traces and keyboard-accessible component inspection; drills and flashcards) and a planner with encrypted on-device progress tracking; content is encrypted with `scripts/private-payload.mjs` |
 | 🥚 **Easter eggs** | Konami/matrix effect, dopamine teaser, hidden `#/skota` & `#/allthebest` notes |
-| 📱 **PWA** | Installable via `vite-plugin-pwa`, offline-ready |
 
 Private study diagrams use scene-local coordinates, parent-group IDs and stable edge IDs for walkthrough highlighting. Keep course copy, labels, explanations, examples and sources in the encrypted payload; the renderer contains only layout and interaction logic.
 
@@ -72,8 +71,7 @@ The AI twin (the floating chat in `src/components/AIChatbot.jsx`, and `#/me` in 
 **3D** · Three.js 0.184 · `@react-three/fiber` 8 · `@react-three/drei` 9
 **Editor** · `@monaco-editor/react` · `jszip` (project downloads)
 **Backend / Realtime** · Supabase (`@supabase/supabase-js`) · GitHub REST API
-**Utilities** · `html2canvas` (share cards) · `qrcode.react` (vCard) · `web-vitals`
-**PWA** · `vite-plugin-pwa`
+**Utilities** · `qrcode.react` (vCard) · `web-vitals`
 **Hosting** · GitHub Pages (custom domain via `CNAME`, auto-deploy from `main`)
 
 ---
@@ -159,7 +157,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 
 ```
 ├── index.html                # Vite entry
-├── vite.config.js            # Vite + PWA config
+├── vite.config.js            # Vite config
 ├── tailwind.config.js        # Tailwind theme
 ├── postcss.config.js
 ├── package.json              # scripts & deps

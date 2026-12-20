@@ -1,6 +1,8 @@
 import React from 'react'
 import Words from './Words'
 
+import { REPO_URL } from '../lib/site'
+
 /* Things that exist, run, and can be clicked. */
 const shipped = [
   {
@@ -19,7 +21,7 @@ const shipped = [
     tech: ['react', 'tailwind', 'vite', 'groq-ai'],
     status: 'active',
     url: 'https://kranthikiran.com',
-    github: 'https://github.com/kranthi0003/kranthi-kiran-site',
+    github: REPO_URL,
   },
 ]
 
@@ -188,7 +190,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {shipped.map((p, i) => <Card key={p.name} p={p} i={i} />)}
         </div>
 
