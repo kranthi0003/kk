@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T13:11:45.393Z",
+  "generated": "2026-12-21T04:22:18.281Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Monologue #21 — The Future Is Always Coming",
-      "url": "https://medium.com/@nottavish/monologue-21-the-future-is-always-coming-e6ecb64abfdc",
-      "by": "NotTavishButUsingTheName",
-      "time": 1797771744000,
+      "title": "Excel Conditional Formatting from Java Code: Thresholds, Extremes, Data Bars, and Color Scales",
+      "url": "https://medium.com/@sirio1234/excel-conditional-formatting-from-java-code-thresholds-extremes-data-bars-and-color-scales-877632c888f0",
+      "by": "Alle Y",
+      "time": 1797826263000,
       "tags": [
-        "corporate-culture",
-        "software-engineering",
-        "ai-hype"
-      ]
-    },
-    {
-      "title": "Two Companies, One Tool, One Breach: What Terraform Cloud’s 5-Day Shutdown Taught Us",
-      "url": "https://medium.com/@amuythida/two-companies-one-tool-one-breach-what-terraform-clouds-5-day-shutdown-taught-us-9cd724769914",
-      "by": "Amuy Thida",
-      "time": 1797771662000,
-      "tags": [
-        "devops",
-        "cybersecurity",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Claude Will Refuse LLM Pretraining Work: 12 Tech Stories Engineers Need This Week",
-      "url": "https://medium.com/@jashambaliya1/claude-will-refuse-llm-pretraining-work-12-tech-stories-engineers-need-this-week-8e6de1b8fad9",
-      "by": "Jash Ambaliya",
-      "time": 1797771662000,
-      "tags": [
-        "software-engineering",
+        "excel",
         "programming",
-        "artificial-intelligence"
+        "java"
       ]
     },
     {
-      "title": "Monolith vs Modular Monolith vs Microservices",
-      "url": "https://istephenm.medium.com/monolith-vs-modular-monolith-vs-microservices-f96c01193849",
-      "by": "Stephen M",
-      "time": 1797771662000,
+      "title": "The Problem With Putting Everything in Redis",
+      "url": "https://medium.com/@yaninyzwitty/the-problem-with-putting-everything-in-redis-ab5f6f4a7b80",
+      "by": "Yaninyz witty",
+      "time": 1797826033000,
       "tags": [
-        "design-systems",
-        "typescript",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Your AI Coding Agent Might Be Quietly Wearing Out Your SSD",
-      "url": "https://medium.com/@khmerlux8878/your-ai-coding-agent-might-be-quietly-wearing-out-your-ssd-1a00dcf50198",
-      "by": "Vang Akara",
-      "time": 1797771662000,
-      "tags": [
+        "golang",
         "software-engineering",
+        "writing"
+      ]
+    },
+    {
+      "title": "Python, Rust, and Rattle: Which One Should a Security Fresher Learn?",
+      "url": "https://medium.com/@guna-techAI/python-rust-and-rattle-which-one-should-a-security-fresher-learn-00d55998a832",
+      "by": "GUNASEELAN",
+      "time": 1797825760000,
+      "tags": [
         "artificial-intelligence",
-        "programming"
+        "cybersecurity",
+        "python"
       ]
     },
     {
-      "title": "Your CLAUDE.md Rules May Be Making Claude Worse: What Anthropic’s New Post Teaches Us",
-      "url": "https://medium.com/@riddlegame2021/your-claude-md-rules-may-be-making-claude-worse-what-anthropics-new-post-teaches-us-3abd92a42f83",
-      "by": "James",
-      "time": 1797771662000,
+      "title": "Driving For a Living — Software Lessons Learned",
+      "url": "https://medium.com/@sean.duggan/driving-for-a-living-software-lessons-learned-2d1c94a1cebf",
+      "by": "Sean Duggan",
+      "time": 1797825674000,
       "tags": [
+        "life-lessons",
+        "paratransit-software",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Kaggle Put $3,668,000 in Prizes on the Table in 2025. Here Is the Hourly Math",
+      "url": "https://medium.com/@jashambaliya1/kaggle-put-3-668-000-in-prizes-on-the-table-in-2025-here-is-the-hourly-math-37cd62c9547e",
+      "by": "Jash Ambaliya",
+      "time": 1797825661000,
+      "tags": [
+        "make-money-online",
         "technology",
-        "programming",
-        "artificial-intelligence"
+        "careers"
       ]
     },
     {
-      "title": "Documenting Architecture Decisions: The Four Sections That Earn Their Keep",
-      "url": "https://medium.com/@ujasdevelopment/documenting-architecture-decisions-the-four-sections-that-earn-their-keep-40bf8809a442",
-      "by": "Ujas",
-      "time": 1797771662000,
+      "title": "Docker Interview Questions for SREs (Must Prepare)",
+      "url": "https://medium.com/@sre-devops-interview/docker-interview-questions-for-sres-must-prepare-1bc3b0f676ea",
+      "by": "Tanishq Arora",
+      "time": 1797825661000,
       "tags": [
-        "software-architecture",
-        "documentation",
-        "engineering"
+        "docker",
+        "devops",
+        "interview-questions"
       ]
     },
     {
-      "title": "Rust Is Eating AI Tooling. Here’s How I’d Learn It in 2027",
-      "url": "https://medium.com/@phannchea300/rust-is-eating-ai-tooling-heres-how-i-d-learn-it-in-2027-f24aa3af780a",
-      "by": "Phannchea",
-      "time": 1797771661000,
+      "title": "The Real Lifespan of a Daily Proxy: What Happens When You Route Live Traffic Through Public Nodes",
+      "url": "https://medium.com/@unedixeni814/the-real-lifespan-of-a-daily-proxy-what-happens-when-you-route-live-traffic-through-public-nodes-40aaf4121817",
+      "by": "yeye",
+      "time": 1797825480000,
+      "tags": [
+        "web-scraping",
+        "networking",
+        "seo"
+      ]
+    },
+    {
+      "title": "AI Agents Are the Most-Wanted Skill in India Right Now. Python Still Beats Them.",
+      "url": "https://medium.com/@bandamythri/ai-agents-are-the-most-wanted-skill-in-india-right-now-python-still-beats-them-fa5ab50722c6",
+      "by": "Mythri Banda",
+      "time": 1797825402000,
+      "tags": [
+        "programming",
+        "machine-learning",
+        "career-advice"
+      ]
+    },
+    {
+      "title": "Stop Building Basic Chatbots. Build AI Agents With Python Instead.",
+      "url": "https://medium.com/@komalbaparmar007/stop-building-basic-chatbots-build-ai-agents-with-python-instead-465d30a2d088",
+      "by": "Yamishift",
+      "time": 1797825361000,
       "tags": [
         "python",
-        "rust",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "The Year 2038 Problem: Why Some Computers Will Think It’s 1901",
-      "url": "https://medium.com/@highsongs2020/the-year-2038-problem-why-some-computers-will-think-its-1901-518776743535",
-      "by": "SOVANNARO",
-      "time": 1797771661000,
-      "tags": [
-        "technology",
-        "programming",
-        "cybersecurity"
-      ]
-    },
-    {
-      "title": "Biological Evolution vs. Vibe Coding: Why Neither One Refactors",
-      "url": "https://medium.com/@quanru/biological-evolution-vs-vibe-coding-why-neither-one-refactors-825e0993d87b",
-      "by": "LifeOS for Obsidian",
-      "time": 1797771278000,
-      "tags": [
         "ai",
-        "software-engineering",
-        "programming"
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Your AI Agent Worked All Night. Who Paid for It?",
+      "url": "https://medium.com/@shahbaz1139141/your-ai-agent-worked-all-night-who-paid-for-it-9a4bc58b5e5e",
+      "by": "SHAHBAZ AHMED",
+      "time": 1797825056000,
+      "tags": [
+        "startup",
+        "web-development",
+        "coding"
       ]
     }
   ]
