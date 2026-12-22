@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T04:22:18.281Z",
+  "generated": "2026-12-22T02:34:18.938Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Excel Conditional Formatting from Java Code: Thresholds, Extremes, Data Bars, and Color Scales",
-      "url": "https://medium.com/@sirio1234/excel-conditional-formatting-from-java-code-thresholds-extremes-data-bars-and-color-scales-877632c888f0",
-      "by": "Alle Y",
-      "time": 1797826263000,
+      "title": "12 AI Engineering Projects That Build Production-Ready Skills",
+      "url": "https://medium.com/system-design-architecture-deep-dives/12-ai-engineering-projects-that-build-production-ready-skills-8dcfa639fca4",
+      "by": "Navya Devadiga",
+      "time": 1797906630000,
       "tags": [
-        "excel",
-        "programming",
-        "java"
-      ]
-    },
-    {
-      "title": "The Problem With Putting Everything in Redis",
-      "url": "https://medium.com/@yaninyzwitty/the-problem-with-putting-everything-in-redis-ab5f6f4a7b80",
-      "by": "Yaninyz witty",
-      "time": 1797826033000,
-      "tags": [
-        "golang",
         "software-engineering",
-        "writing"
-      ]
-    },
-    {
-      "title": "Python, Rust, and Rattle: Which One Should a Security Fresher Learn?",
-      "url": "https://medium.com/@guna-techAI/python-rust-and-rattle-which-one-should-a-security-fresher-learn-00d55998a832",
-      "by": "GUNASEELAN",
-      "time": 1797825760000,
-      "tags": [
-        "artificial-intelligence",
-        "cybersecurity",
-        "python"
-      ]
-    },
-    {
-      "title": "Driving For a Living — Software Lessons Learned",
-      "url": "https://medium.com/@sean.duggan/driving-for-a-living-software-lessons-learned-2d1c94a1cebf",
-      "by": "Sean Duggan",
-      "time": 1797825674000,
-      "tags": [
-        "life-lessons",
-        "paratransit-software",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Kaggle Put $3,668,000 in Prizes on the Table in 2025. Here Is the Hourly Math",
-      "url": "https://medium.com/@jashambaliya1/kaggle-put-3-668-000-in-prizes-on-the-table-in-2025-here-is-the-hourly-math-37cd62c9547e",
-      "by": "Jash Ambaliya",
-      "time": 1797825661000,
-      "tags": [
-        "make-money-online",
-        "technology",
-        "careers"
-      ]
-    },
-    {
-      "title": "Docker Interview Questions for SREs (Must Prepare)",
-      "url": "https://medium.com/@sre-devops-interview/docker-interview-questions-for-sres-must-prepare-1bc3b0f676ea",
-      "by": "Tanishq Arora",
-      "time": 1797825661000,
-      "tags": [
-        "docker",
-        "devops",
-        "interview-questions"
-      ]
-    },
-    {
-      "title": "The Real Lifespan of a Daily Proxy: What Happens When You Route Live Traffic Through Public Nodes",
-      "url": "https://medium.com/@unedixeni814/the-real-lifespan-of-a-daily-proxy-what-happens-when-you-route-live-traffic-through-public-nodes-40aaf4121817",
-      "by": "yeye",
-      "time": 1797825480000,
-      "tags": [
-        "web-scraping",
-        "networking",
-        "seo"
-      ]
-    },
-    {
-      "title": "AI Agents Are the Most-Wanted Skill in India Right Now. Python Still Beats Them.",
-      "url": "https://medium.com/@bandamythri/ai-agents-are-the-most-wanted-skill-in-india-right-now-python-still-beats-them-fa5ab50722c6",
-      "by": "Mythri Banda",
-      "time": 1797825402000,
-      "tags": [
-        "programming",
-        "machine-learning",
-        "career-advice"
-      ]
-    },
-    {
-      "title": "Stop Building Basic Chatbots. Build AI Agents With Python Instead.",
-      "url": "https://medium.com/@komalbaparmar007/stop-building-basic-chatbots-build-ai-agents-with-python-instead-465d30a2d088",
-      "by": "Yamishift",
-      "time": 1797825361000,
-      "tags": [
-        "python",
-        "ai",
+        "backend-development",
         "artificial-intelligence"
       ]
     },
     {
-      "title": "Your AI Agent Worked All Night. Who Paid for It?",
-      "url": "https://medium.com/@shahbaz1139141/your-ai-agent-worked-all-night-who-paid-for-it-9a4bc58b5e5e",
-      "by": "SHAHBAZ AHMED",
-      "time": 1797825056000,
+      "title": "The Cheap Model Got the Hard Question. Nobody Noticed.",
+      "url": "https://medium.com/@jaberadam2001/the-cheap-model-got-the-hard-question-nobody-noticed-08ca986add8c",
+      "by": "Adam Jaber",
+      "time": 1797906500000,
       "tags": [
-        "startup",
+        "software-engineering",
+        "programming",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "MCP Beyond the Hype: Who Decides What an AI Agent Can Do?",
+      "url": "https://medium.com/@avi.tomar1405/mcp-beyond-the-hype-who-decides-what-an-ai-agent-can-do-6f191faf5f21",
+      "by": "Avi",
+      "time": 1797906247000,
+      "tags": [
+        "ai-agent",
+        "api-design",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Your AI-Generated Code Passed CI. What Did CI Actually Prove?",
+      "url": "https://medium.com/@avi.tomar1405/your-ai-generated-code-passed-ci-what-did-ci-actually-prove-acf3b225b758",
+      "by": "Avi",
+      "time": 1797906151000,
+      "tags": [
+        "software-testing",
+        "software-engineering",
+        "programming"
+      ]
+    },
+    {
+      "title": "Next.js Explained: Why It Became the Default React Framework",
+      "url": "https://medium.com/@thepscreator/next-js-explained-why-it-became-the-default-react-framework-421ccfa499e6",
+      "by": "Pratham Shah",
+      "time": 1797906021000,
+      "tags": [
+        "javascript",
+        "nextjs",
+        "web-development"
+      ]
+    },
+    {
+      "title": "One Boolean Column, Two Migrations: Prisma, Drizzle, and ORMs Explained",
+      "url": "https://medium.com/@thepscreator/one-boolean-column-two-migrations-prisma-drizzle-and-orms-explained-c4233e56b77c",
+      "by": "Pratham Shah",
+      "time": 1797905990000,
+      "tags": [
         "web-development",
-        "coding"
+        "programming",
+        "javascript"
+      ]
+    },
+    {
+      "title": "Good Models, Too Many Walls: Why I’m Done With Anthropic",
+      "url": "https://medium.com/@ashinno43/good-models-too-many-walls-why-im-done-with-anthropic-13857a53eb70",
+      "by": "Ashley",
+      "time": 1797905644000,
+      "tags": [
+        "programming",
+        "anthropic-claude",
+        "software-development"
+      ]
+    },
+    {
+      "title": "LLM Model Pinning in 2026: Why the Same Model Name Doesn’t Mean the Same Model",
+      "url": "https://medium.com/@ravinnpawar/llm-model-pinning-in-2026-why-the-same-model-name-doesnt-mean-the-same-model-9de5dbe9be3c",
+      "by": "Ravindra Pawar",
+      "time": 1797905538000,
+      "tags": [
+        "artificial-intelligence",
+        "software-engineering",
+        "llm"
+      ]
+    },
+    {
+      "title": "I Gave an AI a Browser and Asked It to Find Bugs",
+      "url": "https://thisarupanagoda.medium.com/i-gave-an-ai-a-browser-and-asked-it-to-find-bugs-690531564baa",
+      "by": "Thia Panagoda",
+      "time": 1797905407000,
+      "tags": [
+        "software-engineering",
+        "artificial-intelligence",
+        "software-testing"
+      ]
+    },
+    {
+      "title": "Deploy a Python agent to Amazon Bedrock AgentCore from EC2, step by step",
+      "url": "https://medium.com/@vishnuthejabhadri/deploy-a-python-agent-to-amazon-bedrock-agentcore-from-ec2-step-by-step-e70497864204",
+      "by": "Vishnuthejabhadri",
+      "time": 1797904994000,
+      "tags": [
+        "aws",
+        "amazon-bedrock",
+        "devops"
       ]
     }
   ]
