@@ -13,7 +13,7 @@ function PostCard({ post }) {
       onMouseEnter={(e) => { e.currentTarget.style.borderColor = `color-mix(in oklab, ${ACCENT} 38%, transparent)` }}
       onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border)' }}>
       <div className="flex items-center gap-2 mb-2.5">
-        <span className="text-[10.5px] font-mono uppercase tracking-[0.2em]" style={{ color: ACCENT }}>{categoryLabel(post.category)}</span>
+        <span className="text-[11px] font-mono uppercase tracking-[0.18em]" style={{ color: ACCENT }}>{categoryLabel(post.category)}</span>
       </div>
       <h3 className="font-heading text-[1.35rem] leading-snug mb-1.5" style={{ fontWeight: 500 }}>{post.title}</h3>
       {post.subtitle && <p className="text-[12.5px] italic text-muted-foreground/80 mb-1.5 leading-snug">{post.subtitle}</p>}
@@ -35,8 +35,8 @@ function FeaturedCard({ post }) {
       onMouseEnter={(e) => { e.currentTarget.style.borderColor = `color-mix(in oklab, ${ACCENT} 40%, transparent)`; e.currentTarget.style.borderLeftColor = ACCENT }}
       onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border)'; e.currentTarget.style.borderLeftColor = ACCENT }}>
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-[10px] font-mono uppercase tracking-[0.2em] px-2 py-0.5 rounded-full" style={{ color: ACCENT, background: `color-mix(in oklab, ${ACCENT} 12%, transparent)`, border: `1px solid color-mix(in oklab, ${ACCENT} 30%, transparent)` }}>Featured</span>
-        <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-muted-foreground">{categoryLabel(post.category)}</span>
+        <span className="text-[11px] font-mono uppercase tracking-[0.18em] px-2 py-0.5 rounded-full" style={{ color: ACCENT, background: `color-mix(in oklab, ${ACCENT} 12%, transparent)`, border: `1px solid color-mix(in oklab, ${ACCENT} 30%, transparent)` }}>Featured</span>
+        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground">{categoryLabel(post.category)}</span>
       </div>
       <h2 className="font-heading text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.06] mb-2" style={{ fontWeight: 500 }}>{post.title}</h2>
       {post.subtitle && <p className="text-[clamp(1.05rem,2.2vw,1.35rem)] text-muted-foreground mb-3">{post.subtitle}</p>}

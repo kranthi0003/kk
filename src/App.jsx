@@ -7,6 +7,7 @@ import About from './components/About'
 import TechStack from './components/TechStack'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
+import DopamineTeaser from './components/DopamineTeaser'
 import Connect from './components/Contact'
 import Footer from './components/Footer'
 import ResumeViewer from './components/ResumeViewer'
@@ -70,9 +71,7 @@ const Splat = lazy(() => import('./components/Splat'))
 // One lazy chunk for the whole of the full-site experience. A narrow
 // screen never requests it, so none of it is downloaded.
 const SiteExtras = lazy(() => import('./components/SiteExtras'))
-const ExtraAfterHero = lazy(() => import('./components/SiteExtras').then(m => ({ default: m.ExtraAfterHero })))
-const ExtraAfterTech = lazy(() => import('./components/SiteExtras').then(m => ({ default: m.ExtraAfterTech })))
-const ExtraAfterAbout = lazy(() => import('./components/SiteExtras').then(m => ({ default: m.ExtraAfterAbout })))
+const ExtraSandbox = lazy(() => import('./components/SiteExtras').then(m => ({ default: m.ExtraSandbox })))
 const ExtraGuestbook = lazy(() => import('./components/SiteExtras').then(m => ({ default: m.ExtraGuestbook })))
 const ExtraBackdrop = lazy(() => import('./components/SiteExtras').then(m => ({ default: m.ExtraBackdrop })))
 
@@ -729,18 +728,20 @@ function AppPages({ route, intro }) {
       <div className="pr-backdrop-noise" aria-hidden="true" />
       {extras && <Suspense fallback={null}><ExtraBackdrop /></Suspense>}
       <div ref={homeRef} className="min-h-screen text-foreground [--header-height:68px]">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-accent-foreground focus:text-sm focus:font-medium">
+        Skip to main content
+      </a>
       <MobileBanner />
       <ScrollProgress />
       <Navbar onSecretTrigger={handleSecretTrigger} onResumeClick={() => setResumeOpen(true)} />
-      <main>
+      <main id="main-content">
         <Hero onResumeClick={() => setResumeOpen(true)} />
-        {extras && <Suspense fallback={null}><ExtraAfterHero /></Suspense>}
         <div className="section-animate"><Experience /></div>
         <div className="section-animate"><TechStack /></div>
-        {extras && <Suspense fallback={null}><ExtraAfterTech /></Suspense>}
         <div className="section-animate"><Projects /></div>
+        <div className="section-animate"><DopamineTeaser /></div>
         <div className="section-animate"><About /></div>
-        {extras && <Suspense fallback={null}><ExtraAfterAbout /></Suspense>}
+        {extras && <Suspense fallback={null}><ExtraSandbox /></Suspense>}
         <div className="section-animate"><Connect /></div>
         {extras && <Suspense fallback={null}><ExtraGuestbook /></Suspense>}
       </main>

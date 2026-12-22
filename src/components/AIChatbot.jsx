@@ -7,8 +7,8 @@ import { RealMe, TwinText } from './TwinText'
 // (see src/lib/twin.js). Replies arrive as a few short texts with a typing
 // pause between them, the way I'd actually reply.
 const GREETING = [
-  'hey! 👋 this is my AI twin',
-  "it only knows what I've actually written and said, so it's close to talking to me. ask me anything: work, projects, life",
+  'Hi — this is my AI twin.',
+  "It only knows what I've actually written and said, so ask me anything about my work, projects, or life.",
 ]
 const START = ['What do you actually do at GitHub?', 'What certifications do you have?', 'What do you do outside work?', 'How does this AI twin work?']
 
@@ -153,9 +153,9 @@ export default function AIChatbot() {
       {nudge && !open && (
         <div className="fixed bottom-24 right-4 md:bottom-20 md:right-6 z-50 animate-fade-in-up">
           <div className="relative bg-foreground text-background px-4 py-2.5 rounded-xl shadow-lg max-w-[210px]">
-            <p className="text-xs font-medium">hey, it's me 👋 well, my AI twin. ask me anything</p>
+            <p className="text-xs font-medium">Hi — I'm Kranthi's AI twin. Ask me anything.</p>
             <div className="absolute -bottom-1.5 right-5 w-3 h-3 bg-foreground rotate-45" />
-            <button type="button" onClick={() => setNudge(false)} aria-label="Dismiss" className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-muted text-foreground flex items-center justify-center text-[10px] hover:bg-border transition-colors">✕</button>
+            <button type="button" onClick={() => setNudge(false)} aria-label="Dismiss" className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-muted text-foreground flex items-center justify-center text-[11px] hover:bg-border transition-colors">✕</button>
           </div>
         </div>
       )}
@@ -168,7 +168,7 @@ export default function AIChatbot() {
         aria-expanded={open}
         className={`fixed bottom-12 right-4 md:bottom-6 md:right-6 z-50 w-11 h-11 md:w-12 md:h-12 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center ${open ? 'bg-foreground/10 text-foreground backdrop-blur-sm' : 'bg-foreground text-background hover:scale-105'}`}
       >
-        {!open && !nudge && <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-500 border-2 border-background animate-pulse" />}
+        {!open && !nudge && <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-background" />}
         {open ? (
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         ) : (

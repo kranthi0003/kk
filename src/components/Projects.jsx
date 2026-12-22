@@ -8,17 +8,27 @@ const shipped = [
   {
     name: 'sketchgate',
     title: 'Distributed Rate Limiter',
-    desc: 'High-availability rate limiter with penalty queues. Sliding window counters, adaptive throttling.',
+    desc: 'High-availability rate limiter in Go with penalty queues, sliding window counters, and adaptive throttling for cloud-native setups.',
+    flow: ['Req', 'Window', 'Penalty', 'Limit'],
     tech: ['go', 'distributed-systems', 'cloud-native'],
     status: 'active',
     url: null,
     github: 'https://github.com/kranthi0003/SketchGate',
   },
   {
+    name: 'streak',
+    title: 'Focus & Habit Extension',
+    desc: 'Open-source, privacy-first browser extension for digital wellbeing. Blocks distracting sites with no account, tracking, or server.',
+    tech: ['browser-ext', 'privacy', 'mit'],
+    status: 'active',
+    url: null,
+    github: 'https://github.com/kranthi0003/streak',
+  },
+  {
     name: 'kranthikiran.com',
     title: 'This Portfolio Site',
-    desc: 'React + Tailwind + Vite. Boot sequence, 3D globe, AI chatbot, terminal with games, matrix easter egg.',
-    tech: ['react', 'tailwind', 'vite', 'groq-ai'],
+    desc: 'React + Tailwind + Vite deployed via GitHub Actions. Writing, lab tools, AI twin, 3D workspace, and personal trackers.',
+    tech: ['react', 'tailwind', 'vite'],
     status: 'active',
     url: 'https://kranthikiran.com',
     github: REPO_URL,
@@ -141,7 +151,18 @@ function Card({ p, i, reserveTitle = false }) {
           </p>
         )}
 
-        <p className={`mt-3 text-[13px] leading-relaxed text-muted-foreground ${p.question ? '' : 'line-clamp-3'}`}>{p.desc}</p>
+        <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{p.desc}</p>
+
+        {p.flow && (
+          <div className="mt-3 flex items-center justify-between gap-1 rounded-lg bg-muted/40 border border-border/50 px-2.5 py-2 whitespace-nowrap overflow-x-auto" aria-label="Architecture flow">
+            {p.flow.map((step, idx) => (
+              <React.Fragment key={step}>
+                <span className="text-[11px] font-mono text-foreground/85">{step}</span>
+                {idx < p.flow.length - 1 && <span className="text-[11px] text-accent" aria-hidden="true">→</span>}
+              </React.Fragment>
+            ))}
+          </div>
+        )}
 
         <div className="mt-auto pt-4">
           <div className="flex items-end justify-between gap-3 border-t border-border/40 pt-3">
@@ -188,7 +209,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {shipped.map((p, i) => <Card key={p.name} p={p} i={i} />)}
         </div>
 

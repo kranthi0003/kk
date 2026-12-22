@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react'
 
 export default function TypingText({ phrases, typingSpeed = 100, deletingSpeed = 50, pauseDuration = 2000, className = '' }) {
-  const [text, setText] = useState('')
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const [text, setText] = useState(() => (reduced && phrases.length ? phrases[0] : ''))
   const [phraseIndex, setPhraseIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
 
   useEffect(() => {
-    if (!phrases.length) return
+    if (reduced || !phrases.length) return
 
     let timer
     const currentPhrase = phrases[phraseIndex]

@@ -98,7 +98,7 @@ function Bars({ data, color = 'var(--color-accent)', height = 64 }) {
         <div key={i} className="flex-1 flex flex-col items-center justify-end h-full group">
           <div className="w-full rounded-t transition-all" title={`${d.label}: ${d.count}`}
             style={{ height: `${(d.count / max) * 100}%`, minHeight: d.count ? 3 : 1, background: d.count ? color : 'var(--color-border)', opacity: d.count ? 1 : 0.5 }} />
-          <div className="text-[9px] text-muted-foreground/70 mt-1 truncate w-full text-center">{d.label}</div>
+          <div className="text-[11px] text-muted-foreground mt-1 truncate w-full text-center">{d.label}</div>
         </div>
       ))}
     </div>
@@ -119,7 +119,7 @@ function Donut({ ratio, color = GOOD, size = 96, label }) {
       </svg>
       <div className="absolute text-center">
         <div className="text-lg font-mono tabular-nums" style={{ color }}>{(pct * 100).toFixed(1)}%</div>
-        {label && <div className="text-[10px] text-muted-foreground">{label}</div>}
+        {label && <div className="text-[11px] text-muted-foreground">{label}</div>}
       </div>
     </div>
   )

@@ -7,7 +7,7 @@ export default function Hero({ onResumeClick }) {
   return (
     <section id="home" data-flow="hero" className="relative min-h-screen flex items-center pt-16 md:pt-20 overflow-hidden">
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-6 pb-20 md:py-10 lg:py-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-10 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-7 sm:gap-10 lg:gap-16 items-center">
 
           {/* ─── LEFT: Portrait + socials ─── */}
           <div className="flex flex-col items-center lg:items-start animate-fade-in-up">
@@ -21,16 +21,11 @@ export default function Hero({ onResumeClick }) {
                 <img
                   src={profile}
                   alt="Kranthi Kiran Akkumahanthi"
-                  className="w-[280px] h-[340px] sm:w-[320px] sm:h-[380px] lg:w-[340px] lg:h-[420px] object-cover rounded-[13px] block"
+                  className="w-[224px] h-[272px] sm:w-[320px] sm:h-[380px] lg:w-[340px] lg:h-[420px] object-cover rounded-[13px] block"
                 />
                 {/* faint inner highlight so the frame reads as glass, not a hard line */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-[13px]"
                   style={{ boxShadow: 'inset 0 1px 0 0 color-mix(in oklab, white 12%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 18%, transparent)' }} />
-              </div>
-              <div className="absolute bottom-3 left-3">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-card/95 backdrop-blur-md text-xs font-medium text-foreground shadow-md border border-border/70">
-                  Kranthi
-                </span>
               </div>
             </div>
 
@@ -80,7 +75,7 @@ export default function Hero({ onResumeClick }) {
             </p>
 
             <h2
-              className="font-heading text-xl sm:text-2xl lg:text-3xl mb-6 animate-fade-in-up"
+              className="font-heading text-xl sm:text-2xl lg:text-3xl mb-6 min-h-[2.6em] sm:min-h-[1.35em] flex items-start justify-center lg:justify-start animate-fade-in-up"
               style={{ animationDelay: '0.3s', fontWeight: 400, fontStyle: 'italic', color: 'var(--color-accent)' }}
             >
               <TypingText
@@ -95,12 +90,12 @@ export default function Hero({ onResumeClick }) {
               I make computers talk to each other reliably. It's less romantic than it sounds.
             </p>
 
-            {/* Status pill — moved down next to the CTAs */}
+            {/* Status pill — calm single live dot */}
             <div className="mb-6 flex justify-center lg:justify-start animate-fade-in-up" style={{ animationDelay: '0.45s' }}>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border bg-card/20 backdrop-blur text-xs font-medium text-muted-foreground/90" style={{ borderColor: 'color-mix(in oklab, var(--color-border) 40%, transparent)' }}>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border bg-card/40 backdrop-blur text-xs font-medium text-muted-foreground" style={{ borderColor: 'color-mix(in oklab, var(--color-border) 60%, transparent)' }}>
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500/90" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-50" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 Currently at GitHub · Microsoft
               </span>
@@ -136,10 +131,10 @@ export default function Hero({ onResumeClick }) {
           </div>
         </div>
 
-        {/* Scroll down arrow */}
-        <div className="flex justify-center mt-14 lg:mt-16 animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
+        {/* Scroll down arrow — calm without bouncing */}
+        <div className="flex justify-center mt-12 lg:mt-14 animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
           <a href="#experience" aria-label="scroll down" className="text-muted-foreground/60 hover:text-foreground transition-colors">
-            <svg className="w-6 h-6 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </a>
