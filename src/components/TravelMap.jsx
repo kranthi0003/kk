@@ -67,13 +67,11 @@ export default function TravelMap() {
   const select = (id) => setPinned((prev) => (prev === id ? null : id))
 
   return (
-    <section id="travel" className="py-20 px-6">
+    <section id="travel" className="py-16 md:py-20 px-6">
       <div className="max-w-6xl mx-auto">
-        <h2 className="reveal font-heading font-bold text-3xl sm:text-4xl text-center mb-3">
-          <Words>
-            Places I've Been{' '}
-            <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">✈️</span>
-          </Words>
+        <p className="reveal font-mono text-xs text-accent uppercase tracking-[0.2em] text-center mb-3">Travel</p>
+        <h2 className="reveal font-heading font-medium text-3xl sm:text-4xl text-center mb-3">
+          <Words>Places I've Been</Words>
         </h2>
         <p className="reveal text-center text-muted-foreground mb-10 max-w-lg mx-auto text-sm">
           <Words>A map of where I've wandered — cities, temples, and a few trips that needed a passport.</Words>

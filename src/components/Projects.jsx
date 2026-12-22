@@ -124,35 +124,30 @@ function Card({ p, i, reserveTitle = false }) {
       {/* Meta row: slug identifies the card, the pill says how real it is. */}
       <div className="flex items-center gap-3 px-5 pt-4 pb-3">
         <span className="min-w-0 flex-1 truncate font-mono text-[11px] tracking-wide text-muted-foreground">{p.name}</span>
-        <span className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border px-2 py-[3px] text-[9px] font-semibold uppercase tracking-[0.14em] ${s.ring} ${s.text}`}>
+        <span className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${s.ring} ${s.text}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} />
           {s.label}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col px-5 pb-5">
-        {/* Research titles vary between one and two lines, so reserve two to keep
-            the questions below them on a shared baseline. Shipped titles all fit
-            one line, so reserving there would only add dead space. */}
-        <h3 className={`font-heading text-[15px] font-semibold leading-snug text-foreground ${reserveTitle ? 'min-h-[2.6rem]' : ''}`}>
+        <h3 className={`font-heading text-lg font-medium leading-snug text-foreground ${reserveTitle ? 'min-h-[2.8rem]' : ''}`}>
           {p.title}
         </h3>
 
-        {/* On a research card the question is the point, so it leads. */}
         {p.question && (
-          <p className="mt-1 border-l-2 border-accent/40 pl-3 text-xs italic leading-relaxed text-foreground/85">
+          <p className="mt-1.5 border-l-2 border-accent/40 pl-3 text-[12.5px] italic leading-relaxed text-foreground/85">
             {p.question}
           </p>
         )}
 
-        <p className={`mt-3 text-xs leading-relaxed text-muted-foreground ${p.question ? '' : 'line-clamp-3'}`}>{p.desc}</p>
+        <p className={`mt-3 text-[13px] leading-relaxed text-muted-foreground ${p.question ? '' : 'line-clamp-3'}`}>{p.desc}</p>
 
-        {/* mt-auto pins the footer so chips align across every card in a row. */}
         <div className="mt-auto pt-4">
           <div className="flex items-end justify-between gap-3 border-t border-border/40 pt-3">
             <div className="flex flex-wrap gap-1.5">
               {p.tech.slice(0, 3).map(t => (
-                <span key={t} className="px-2 py-0.5 rounded text-[10px] font-mono bg-muted/50 text-muted-foreground">{t}</span>
+                <span key={t} className="px-2 py-0.5 rounded text-[11px] font-mono bg-muted/60 text-muted-foreground">{t}</span>
               ))}
             </div>
             {hasLinks && (
@@ -177,16 +172,19 @@ function Card({ p, i, reserveTitle = false }) {
 }
 
 export default function Projects() {
+  const [showAllResearch, setShowAllResearch] = React.useState(false)
+  const visibleResearch = showAllResearch ? research : research.slice(0, 3)
+
   return (
-    <section id="projects" className="py-24 px-6">
+    <section id="projects" className="py-16 md:py-20 px-6">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-10 reveal">
           <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Engineering</p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 600 }}>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 500 }}>
             <Words>What I've built</Words>
           </h2>
           <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
-            <Words>A couple of things I ship and run — and below them, the systems questions I want to answer next.</Words>
+            <Words>Systems I ship and run — plus the open research questions I want to explore next.</Words>
           </p>
         </div>
 
@@ -194,26 +192,35 @@ export default function Projects() {
           {shipped.map((p, i) => <Card key={p.name} p={p} i={i} />)}
         </div>
 
-        {/* Research directions */}
-        <div className="mt-20 mb-10 text-center reveal">
-          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Research directions</p>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl tracking-tight" style={{ fontWeight: 600 }}>
+        {/* Research directions — featured 3 by default so shipped work leads */}
+        <div className="mt-16 mb-8 text-center reveal">
+          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-2">Research directions</p>
+          <h3 className="font-heading text-2xl sm:text-3xl tracking-tight" style={{ fontWeight: 500 }}>
             <Words>Questions I want to answer</Words>
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-2xl mx-auto">
-            <Words>
-              Systems problems I actually hit at work — distributed storage, consensus under partial failure,
-              and the parts of CI nobody can reproduce. These are proposals, not shipped code.
-            </Words>
+          </h3>
+          <p className="text-muted-foreground text-sm mt-2 max-w-xl mx-auto">
+            Proposals drawn from distributed storage, consensus under gray failure, and CI reliability.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {research.map((p, i) => <Card key={p.name} p={p} i={i} reserveTitle />)}
+          {visibleResearch.map((p, i) => <Card key={p.name} p={p} i={i} reserveTitle />)}
         </div>
 
+        {research.length > 3 && (
+          <div className="reveal text-center mt-6">
+            <button
+              type="button"
+              onClick={() => setShowAllResearch(v => !v)}
+              className="btn-outline !min-h-[2.35rem] !px-4 !text-xs"
+            >
+              {showAllResearch ? 'Show fewer proposals' : `Show ${research.length - 3} more proposals`}
+            </button>
+          </div>
+        )}
+
         {/* View all */}
-        <div className="reveal text-center mt-10">
+        <div className="reveal text-center mt-8">
           <a
             href="https://github.com/kranthi0003"
             target="_blank"

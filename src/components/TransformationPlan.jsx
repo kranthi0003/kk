@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import SubpageNav from './SubpageNav'
 import {
   FOODS, MEALS, LABELS, UNITS, MACRO_TARGETS, MICRO_TARGETS, FISH_SWAPS, WHY,
   sum, nutrientsOf, dayTotals, dayFoods, topSources, richIn, nextMeal, weeklyShopping,
@@ -151,8 +152,9 @@ const CSS = `
 --color-primary:oklch(94% calc(0.006 * var(--site-chroma)) var(--site-hue));
 --color-primary-foreground:oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10))}
 .tp-root{--tp-line:color-mix(in oklab,var(--color-border) 85%,transparent);font-family:'Sora',system-ui,sans-serif;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.tp-root h1,.tp-root h2,.tp-root h3{font-family:'Sora',system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em}
-.tp-root h1{font-weight:800;letter-spacing:-0.035em}
+.tp-root h1,.tp-root h2{font-family:'Newsreader',Georgia,serif;font-weight:500;letter-spacing:-0.015em}
+.tp-root h3{font-family:'Sora',system-ui,sans-serif;font-weight:600;letter-spacing:-0.015em}
+.tp-root h1{font-weight:500;letter-spacing:-0.02em}
 .tp-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted-foreground)}
 .tp-root [data-today],.tp-root #plan-shopping{scroll-margin-top:16px}
 .tp-root :focus{outline:none}
@@ -763,19 +765,15 @@ export default function TransformationPlan({ onBack }) {
   return (
     <main className="tp-root min-h-screen text-foreground" style={{ background: 'var(--color-background)' }}>
       <style>{CSS}</style>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-20">
-        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 h-9 -ml-1 px-1 rounded-lg text-[14px] text-muted-foreground hover:text-foreground transition-colors">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-          Back
-        </button>
-
-        <header className="mt-6">
+      <SubpageNav active="routine" onBack={onBack} />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-20">
+        <header>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <span className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: tint(ACCENT, 40) }}>{LOCKIN.name}</span>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em]" style={{ color: tint(ACCENT, 40) }}>{LOCKIN.name}</span>
             <span className="text-[13px] font-medium text-muted-foreground">{status}</span>
           </p>
-          <h1 className="mt-2.5 text-[34px] sm:text-[46px] leading-[1.05]">Workout and diet</h1>
-          <div className="mt-6 grid grid-cols-3 gap-1.5 min-[375px]:gap-2 sm:gap-3 sm:max-w-2xl">
+          <h1 className="mt-2.5 text-[36px] sm:text-[48px] leading-[1.06]">Workout and diet</h1>
+          <div className="mt-6 grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3">
             <Tile icon="🏋️" label="Today’s workout" value={WORKOUT[today].name} sub={WORKOUT[today].time} onClick={() => jump('workout')} />
             <Tile icon="🍽️" label="Next meal" value={next.name} sub={nb(next.time)} onClick={() => jump('meal')} />
             <Tile icon="🛒" label="Shopping" value={`${bought} of ${SHOP_TOTAL}`} onClick={toShopping} />

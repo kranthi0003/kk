@@ -500,6 +500,12 @@ export default function Sidecar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
+  useEffect(() => {
+    const onToggle = () => setOpen(o => !o)
+    window.addEventListener('toggle-sidecar', onToggle)
+    return () => window.removeEventListener('toggle-sidecar', onToggle)
+  }, [])
+
   const close = () => {
     setShown(false)
     setTimeout(() => setOpen(false), 300)
@@ -507,17 +513,6 @@ export default function Sidecar() {
 
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        aria-label="Open the Sidecar"
-        title="The Sidecar — rates, timezones and what GitHub is starring"
-        className="group fixed top-20 right-6 z-50 w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-transform hover:scale-105"
-        style={{ background: 'var(--color-accent)', color: 'var(--color-accent-foreground)', boxShadow: '0 8px 24px -6px color-mix(in oklab, var(--color-accent) 55%, transparent)' }}
-      >
-        <svg className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M11 17l-5-5 5-5" /><path d="M18 17l-5-5 5-5" />
-        </svg>
-      </button>
 
       {open && (
         <div className="fixed inset-0 z-[1200]" role="dialog" aria-modal="true" aria-label="The Sidecar">

@@ -108,7 +108,7 @@ export const GROUPS = [
     ],
   },
   {
-    id: 'btc', label: 'Bitcoin ticker', critical: true,
+    id: 'btc', label: 'Bitcoin ticker', critical: false,
     blurb: 'Live BTC price on the wallet + dashboard',
     checks: [
       { id: 'coinbase', label: 'Coinbase', primary: true, run: () => httpProbe('https://api.exchange.coinbase.com/products/BTC-USD/ticker') },
@@ -223,7 +223,7 @@ export async function runAllChecks(onUpdate) {
 
 export const STATUS_META = {
   operational: { label: 'All systems operational', color: '#22c55e', dot: '#22c55e' },
-  degraded: { label: 'Degraded performance', color: '#f59e0b', dot: '#f59e0b' },
-  outage: { label: 'Major outage', color: '#ef4444', dot: '#ef4444' },
+  degraded: { label: 'Some feeds unreachable', color: '#f59e0b', dot: '#f59e0b' },
+  outage: { label: 'Core site issue', color: '#ef4444', dot: '#ef4444' },
   checking: { label: 'Running checks…', color: '#94a3b8', dot: '#94a3b8' },
 }

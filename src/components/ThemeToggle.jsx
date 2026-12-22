@@ -118,6 +118,12 @@ export default function ThemeToggle({ onRapidClick }) {
     }).catch(() => {})
   }
 
+  useEffect(() => {
+    const onClose = () => setOpen(false)
+    window.addEventListener('close-popovers', onClose)
+    return () => window.removeEventListener('close-popovers', onClose)
+  }, [])
+
   // Kept from the original toggle: five quick clicks is an easter egg.
   // The prop was never actually passed by any caller, so fall back to the
   // same window event the command palette uses.
@@ -183,7 +189,7 @@ export default function ThemeToggle({ onRapidClick }) {
   const isDefault = hue === DEFAULT_HUE && chroma === DEFAULT_CHROMA && !disco
 
   return (
-    <div ref={wrapRef} className="relative" onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
+    <div ref={wrapRef} className="relative">
       <button
         ref={btnRef}
         onClick={onSphereClick}
@@ -207,7 +213,7 @@ export default function ThemeToggle({ onRapidClick }) {
 
       {open && (
         <div
-          className="absolute top-full right-0 mt-2 rounded-2xl z-50 animate-fade-in-up p-4"
+          className="absolute top-full right-0 mt-2 rounded-2xl z-[80] animate-fade-in-up p-4"
           style={{
             width: 224,
             background: 'var(--color-card)',

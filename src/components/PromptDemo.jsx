@@ -201,7 +201,7 @@ export default function PromptDemo() {
   const current = reduced ? null : STEPS[i]
 
   return (
-    <section id="prompt" className="py-20 px-6" ref={hostRef}>
+    <section id="prompt" className="py-16 md:py-20 px-6" ref={hostRef}>
       <div className="max-w-3xl mx-auto">
         <div className="reveal text-center mb-10">
           <p className="font-mono text-sm text-accent mb-2">~/prompt</p>

@@ -38,13 +38,20 @@ const experiences = [
   },
 ]
 
+const PinIcon = () => (
+  <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+)
+
 export default function Experience() {
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-16 md:py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-10 reveal">
           <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Where I've shipped</p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 600 }}>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 500 }}>
             <Words>Experience</Words>
           </h2>
           <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
@@ -61,35 +68,35 @@ export default function Experience() {
                 href={exp.companyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`reveal relative flex-1 max-w-[260px] bg-card hover:shadow-lg transition-all duration-300 p-6 flex flex-col group ${['pr-tint-violet','pr-tint-magenta','pr-tint-coral','pr-tint-violet'][i % 4]}`}
+                className={`reveal relative flex-1 max-w-[300px] bg-card hover:shadow-lg transition-all duration-300 p-6 flex flex-col group ${['pr-tint-violet','pr-tint-magenta','pr-tint-coral','pr-tint-violet'][i % 4]}`}
               >
                 {/* Current badge */}
                 {exp.current && (
-                  <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/15 border border-green-500/30">
+                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-500/15 border border-green-500/30">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
                     </span>
-                    <span className="text-[9px] font-mono text-green-500 font-bold">CURRENT</span>
+                    <span className="text-[11px] font-mono text-green-600 dark:text-green-400 font-semibold">Current</span>
                   </div>
                 )}
 
                 {/* Logo */}
-                <div className="w-12 h-12 rounded-md bg-background border border-border/50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-md border border-border/60 bg-[#12161f] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                   <img src={exp.logo} alt={exp.company} className="w-7 h-7 object-contain" />
                 </div>
 
                 {/* Company + Title */}
-                <p className="font-heading font-bold text-base mb-0.5">{exp.company}</p>
-                <p className="text-xs font-medium text-accent mb-2">{exp.title}</p>
+                <p className="font-heading font-medium text-lg mb-0.5">{exp.company}</p>
+                <p className="text-xs font-medium text-accent mb-2.5">{exp.title}</p>
 
                 {/* Description */}
-                <p className="text-[11px] text-muted-foreground leading-relaxed mb-4 flex-1">{exp.description}</p>
+                <p className="text-[13px] text-muted-foreground leading-relaxed mb-4 flex-1">{exp.description}</p>
 
                 {/* Footer: period + location */}
-                <div className="flex items-center justify-between text-[10px] text-muted-foreground/70 font-mono pt-3 border-t border-border/10">
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono pt-3 border-t border-border/40">
                   <span>{exp.period}</span>
-                  <span>📍 {exp.location}</span>
+                  <span className="inline-flex items-center gap-1"><PinIcon />{exp.location}</span>
                 </div>
 
                 {/* Color accent */}
@@ -101,10 +108,10 @@ export default function Experience() {
 
               {/* Arrow connector */}
               {i < experiences.length - 1 && (
-                <div className="reveal flex flex-col items-center justify-center px-2 flex-shrink-0 self-center">
+                <div className="reveal flex flex-col items-center justify-center px-2.5 flex-shrink-0 self-center">
                   <div className="flex items-center text-accent/40">
-                    <div className="w-5 h-[2px] bg-accent/20 rounded-full" />
-                    <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[7px] border-l-accent/30" />
+                    <div className="w-5 h-[2px] bg-accent/25 rounded-full" />
+                    <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[7px] border-l-accent/35" />
                   </div>
                 </div>
               )}
@@ -123,23 +130,23 @@ export default function Experience() {
                 className={`reveal relative w-full max-w-sm bg-card p-5 flex items-start gap-4 transition-all ${['pr-tint-violet','pr-tint-magenta','pr-tint-coral','pr-tint-violet'][i % 4]}`}
               >
                 {exp.current && (
-                  <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/15 border border-green-500/30">
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-green-500/15 border border-green-500/30">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
                     </span>
-                    <span className="text-[9px] font-mono text-green-500 font-bold">CURRENT</span>
+                    <span className="text-[11px] font-mono text-green-600 dark:text-green-400 font-semibold">Current</span>
                   </div>
                 )}
-                <div className="w-11 h-11 rounded-md bg-background border border-border/50 flex items-center justify-center flex-shrink-0">
+                <div className="w-11 h-11 rounded-md border border-border/60 bg-[#12161f] flex items-center justify-center flex-shrink-0">
                   <img src={exp.logo} alt={exp.company} className="w-6 h-6 object-contain" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-heading font-bold text-sm">{exp.company} <span className="font-normal text-xs text-accent">· {exp.title}</span></p>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">{exp.description}</p>
-                  <div className="flex items-center gap-3 mt-2 text-[10px] text-muted-foreground/60 font-mono">
+                <div className="flex-1 min-w-0 pr-16">
+                  <p className="font-heading font-medium text-base">{exp.company} <span className="font-body font-normal text-xs text-accent">· {exp.title}</span></p>
+                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">{exp.description}</p>
+                  <div className="flex items-center gap-3 mt-2 text-[11px] text-muted-foreground font-mono">
                     <span>{exp.period}</span>
-                    <span>📍 {exp.location}</span>
+                    <span className="inline-flex items-center gap-1"><PinIcon />{exp.location}</span>
                   </div>
                 </div>
               </a>
@@ -147,8 +154,8 @@ export default function Experience() {
               {/* Vertical arrow */}
               {i < experiences.length - 1 && (
                 <div className="reveal flex flex-col items-center py-1">
-                  <div className="h-4 w-[2px] bg-accent/20 rounded-full" />
-                  <div className="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[7px] border-t-accent/30" />
+                  <div className="h-4 w-[2px] bg-accent/25 rounded-full" />
+                  <div className="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[7px] border-t-accent/35" />
                 </div>
               )}
             </React.Fragment>

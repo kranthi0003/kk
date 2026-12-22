@@ -6,11 +6,10 @@ export default function AstroDitherSection() {
     <section id="astro-experiment" className="relative py-16 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <div className="reveal text-center mb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] mb-3"
-             style={{ color: 'color-mix(in oklab, var(--chart-2) 75%, var(--color-muted-foreground))' }}>
+          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">
             Experiment · interactive
           </p>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl tracking-tight" style={{ fontWeight: 600 }}>
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl tracking-tight" style={{ fontWeight: 500 }}>
             <Words>Fun <span className="text-gradient-violet">things</span> I built</Words>
           </h2>
         </div>

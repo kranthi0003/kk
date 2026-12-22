@@ -56,7 +56,7 @@ export default function SaladsTeaser() {
   const more = rotated.slice(1, 5)
 
   return (
-    <section className="py-20 sm:py-28 px-6">
+    <section className="py-16 md:py-20 px-6">
       <div className="max-w-2xl mx-auto">
         <div className="reveal flex items-baseline justify-between gap-4 mb-6">
           <p className="text-[11px] font-mono uppercase tracking-[0.28em]" style={{ color: 'var(--color-brand)' }}>
@@ -91,11 +91,11 @@ export default function SaladsTeaser() {
             >
               <div className="flex items-stretch">
                 <img
-                  src={featured.thumb}
+                  src={featured.photo || featured.thumb}
                   alt=""
                   loading="lazy"
-                  width="128"
-                  height="128"
+                  width="144"
+                  height="144"
                   className="w-28 sm:w-36 object-cover flex-shrink-0"
                   style={{ background: 'color-mix(in oklab, var(--color-foreground) 8%, transparent)' }}
                 />

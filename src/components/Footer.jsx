@@ -2,21 +2,21 @@ import React from 'react'
 import { SystemStatusPill } from './SystemStatus'
 
 const links = [
-  { label: 'GitHub', href: 'https://github.com/kranthi0003', icon: '🐙' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/akkiran003', icon: '💼' },
-  { label: 'X', href: 'https://x.com/kranthikiran03', icon: '𝕏' },
-  { label: 'Email', href: 'mailto:kranthikiranakkumahanthi@gmail.com', icon: '✉️' },
+  { label: 'GitHub', href: 'https://github.com/kranthi0003' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/akkiran003' },
+  { label: 'X', href: 'https://x.com/kranthikiran03' },
+  { label: 'Email', href: 'mailto:kranthikiranakkumahanthi@gmail.com' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="py-10 border-t border-border/60 mt-10">
+    <footer className="pt-10 pb-20 md:pb-14 border-t border-border/60 mt-8">
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
 
           {/* Left — branding */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-heading font-semibold text-xs">
+            <div className="w-9 h-9 rounded-md bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-heading font-medium text-xs">
               KK
             </div>
             <div>
@@ -43,13 +43,13 @@ export default function Footer() {
 
           {/* Right — meta */}
           <div className="text-center sm:text-right">
-            <div className="flex sm:justify-end mb-1.5">
+            <div className="flex justify-center sm:justify-end mb-1.5">
               <SystemStatusPill />
             </div>
-            <p className="text-[11px] text-muted-foreground/70">
+            <p className="text-[11px] text-muted-foreground">
               © {new Date().getFullYear()} · React + Tailwind + Vite
             </p>
-            <p className="text-[10px] text-muted-foreground/50 mt-0.5">
+            <p className="text-[11px] text-muted-foreground/75 mt-0.5">
               AI by Groq · Globe by Three.js · GitHub Pages
             </p>
           </div>
