@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T02:47:44.339Z",
+  "generated": "2026-12-22T04:20:46.111Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,111 @@
   ],
   "medium": [
     {
-      "title": "the most dangerous sentence in devops is “i made a small change directly in prod”",
-      "url": "https://whodeven.medium.com/the-most-dangerous-sentence-in-devops-is-i-made-a-small-change-directly-in-prod-9f21af00b258",
-      "by": "Deven",
-      "time": 1797907340000,
+      "title": "Your AI Coding Agent Just Became the Biggest Attack Surface in Your Repo",
+      "url": "https://laliththomala.medium.com/your-ai-coding-agent-just-became-the-biggest-attack-surface-in-your-repo-48e56d70147a",
+      "by": "Lalith Thomala",
+      "time": 1797912961000,
       "tags": [
-        "site-reliability-engineer",
-        "kubernetes",
+        "devops",
+        "cybersecurity",
+        "ai"
+      ]
+    },
+    {
+      "title": "Your AI Has a 95% Pass Rate. But Who Is It Failing?",
+      "url": "https://medium.com/@boring.saas.infra/your-ai-has-a-95-pass-rate-but-who-is-it-failing-86b779a6ebd2",
+      "by": "Alex",
+      "time": 1797912600000,
+      "tags": [
+        "quality-assurance",
+        "artificial-intelligence",
+        "technology"
+      ]
+    },
+    {
+      "title": "How to Approach Any HLD Interview + Back-of-the-Envelope Estimation (With Worked Examples)",
+      "url": "https://sahilkhaire.medium.com/how-to-approach-any-hld-interview-back-of-the-envelope-estimation-with-worked-examples-4b8e2f769216",
+      "by": "Sahil Khaire",
+      "time": 1797912493000,
+      "tags": [
+        "scalability",
+        "software-architecture",
+        "distributed-systems"
+      ]
+    },
+    {
+      "title": "Blinded by Design: The Cybersecurity Problem We Already Know How to Solve\nBy Jake Raberts A.",
+      "url": "https://medium.com/@jakeraberts94/blinded-by-design-the-cybersecurity-problem-we-already-know-how-to-solve-by-jake-raberts-a-e6f0098a7daf",
+      "by": "Jakeraberts",
+      "time": 1797912224000,
+      "tags": [
+        "hacking",
+        "cybersecurity",
+        "cyber-attacker"
+      ]
+    },
+    {
+      "title": "Your Website Is Up. Your Cron Job Is Dead.",
+      "url": "https://medium.com/@liveprobe/your-website-is-up-your-cron-job-is-dead-6882c2edf1c0",
+      "by": "LiveProbe",
+      "time": 1797912142000,
+      "tags": [
         "devops"
       ]
     },
     {
-      "title": "The Engineering Skill Hiding Inside the AI Governance Boom: 5 Things to Learn First",
-      "url": "https://iffywhy.medium.com/the-engineering-skill-hiding-inside-the-ai-governance-boom-5-things-to-learn-first-b0fd619e6fa0",
-      "by": "Sakshi",
-      "time": 1797907089000,
+      "title": "Why a Postgres Table Grows 4x With Zero New Rows (and How VACUUM Fixes It)",
+      "url": "https://medium.com/@jashambaliya1/why-a-postgres-table-grows-4x-with-zero-new-rows-and-how-vacuum-fixes-it-f42675d04188",
+      "by": "Jash Ambaliya",
+      "time": 1797912062000,
       "tags": [
-        "technology",
-        "ai-governance",
-        "software-engineering"
+        "software-engineering",
+        "backend",
+        "database"
       ]
     },
     {
-      "title": "The Expression Was Only Supposed to Display a Value. It Accessed the Application Instead.",
-      "url": "https://medium.com/codetodeploy/the-expression-was-only-supposed-to-display-a-value-it-accessed-the-application-instead-632f1698618d",
-      "by": "Fateyaly",
-      "time": 1797906958000,
+      "title": "True Azure Cost Reduction vs. Discounts: A 5-Step Order of Operations",
+      "url": "https://medium.com/@jeetbang2051/true-azure-cost-reduction-vs-discounts-a-5-step-order-of-operations-6bae9026153e",
+      "by": "Jeetbang",
+      "time": 1797912035000,
       "tags": [
-        "programming",
+        "software-architecture",
+        "azure",
+        "cloud-computing"
+      ]
+    },
+    {
+      "title": "Gemini Leaked Strangers’ Chat Titles. I Rebuilt the Bug in 32 Lines.",
+      "url": "https://medium.com/@yrastogi90/gemini-leaked-strangers-chat-titles-i-rebuilt-the-bug-in-32-lines-7de32680f924",
+      "by": "Yash Rastogi",
+      "time": 1797912022000,
+      "tags": [
         "cybersecurity",
-        "coding"
+        "javascrıpt",
+        "websocket"
       ]
     },
     {
-      "title": "AI Just Outgrew the Walkie-Talkie: Inside OpenAI’s GPT-Live-1.2 and Full-Duplex Video",
-      "url": "https://medium.com/@ruler547/ai-just-outgrew-the-walkie-talkie-inside-openais-gpt-live-1-2-and-full-duplex-video-3b0a82d20aef",
-      "by": "Siddhesh Surve",
-      "time": 1797906920000,
-      "tags": [
-        "voice-ai",
-        "artificial-intelligence",
-        "openai"
-      ]
-    },
-    {
-      "title": "42% of Laravel Developers Ship Mostly AI-Generated Code — Yet They Write More Tests",
-      "url": "https://sadiqueali.medium.com/42-of-laravel-developers-ship-mostly-ai-generated-code-yet-they-write-more-tests-5c8240ca1cf1",
-      "by": "Sadique Ali",
-      "time": 1797906661000,
-      "tags": [
-        "laravel",
-        "php",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "Your Flutter App’s AI Should Ask Before It Deletes",
-      "url": "https://medium.com/@debasmitasarkar.93/your-flutter-apps-ai-should-ask-before-it-deletes-6aeaaad26556",
-      "by": "Debasmita Sarkar",
-      "time": 1797906661000,
+      "title": "You Told Your AI Not to Stop. So It Broke the Rule.",
+      "url": "https://medium.com/@dayanandthombare/you-told-your-ai-not-to-stop-so-it-broke-the-rule-997e9e0a3525",
+      "by": "Dayanand Thombare",
+      "time": 1797912001000,
       "tags": [
         "artificial-intelligence",
-        "dart",
-        "claude"
-      ]
-    },
-    {
-      "title": "12 AI Engineering Projects That Build Production-Ready Skills",
-      "url": "https://medium.com/system-design-architecture-deep-dives/12-ai-engineering-projects-that-build-production-ready-skills-8dcfa639fca4",
-      "by": "Navya Devadiga",
-      "time": 1797906630000,
-      "tags": [
-        "software-engineering",
-        "backend-development",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "The Cheap Model Got the Hard Question. Nobody Noticed.",
-      "url": "https://medium.com/@jaberadam2001/the-cheap-model-got-the-hard-question-nobody-noticed-08ca986add8c",
-      "by": "Adam Jaber",
-      "time": 1797906500000,
-      "tags": [
-        "software-engineering",
         "programming",
-        "artificial-intelligence"
+        "software-development"
       ]
     },
     {
-      "title": "My Differential Test Passed. Haiku’s Refactor Still Broke 6,300 Cases",
-      "url": "https://ari-dev.medium.com/my-differential-test-passed-haikus-refactor-still-broke-6-300-cases-ef98c0813bf1",
-      "by": "Ari Maulana",
-      "time": 1797906439000,
+      "title": "Your LLM Pod Keeps Restarting Before It Serves a Single Token. Here’s the Real Reason",
+      "url": "https://medium.com/devops-simplified/your-llm-pod-keeps-restarting-before-it-serves-a-single-token-heres-the-real-reason-d0e42fcf0a43",
+      "by": "Braham Garg",
+      "time": 1797912000000,
       "tags": [
-        "refactoring",
-        "ai-agent",
-        "software-testing"
-      ]
-    },
-    {
-      "title": "MCP Beyond the Hype: Who Decides What an AI Agent Can Do?",
-      "url": "https://medium.com/@avi.tomar1405/mcp-beyond-the-hype-who-decides-what-an-ai-agent-can-do-6f191faf5f21",
-      "by": "Avi",
-      "time": 1797906247000,
-      "tags": [
-        "ai-agent",
-        "api-design",
-        "artificial-intelligence"
+        "ai",
+        "devops",
+        "aws"
       ]
     }
   ]
