@@ -31,41 +31,35 @@ export default function AmbientPlayer() {
         onMouseLeave={() => setHover(false)}
       >
         {/* soft divider from the name — calm separation, no box */}
-        <span aria-hidden="true" className="hidden sm:block flex-shrink-0 mr-3" style={{ width: 1, height: 22, background: 'var(--color-border)', opacity: 0.5 }} />
+        <span aria-hidden="true" className="hidden sm:block flex-shrink-0 mr-2.5" style={{ width: 1, height: 18, background: 'var(--color-border)', opacity: 0.6 }} />
 
-        {/* Vibrant "now playing" chip. Shows dancing equalizer bars by default;
-            reveals the play/pause icon on hover so it's clearly a control. */}
+        {/* Compact play/pause equalizer chip */}
         <button
           onClick={toggle}
           disabled={!built}
-          title={built ? (playing ? 'Pause music' : 'Play music') : 'Loading…'}
+          title={built ? (playing ? `Pause: ${track.title}` : 'Play ambient radio') : 'Loading…'}
           aria-label={playing ? 'Pause music' : 'Play music'}
           className="relative flex items-center justify-center flex-shrink-0 transition-all hover:scale-105"
           style={{ width: 32, height: 32, borderRadius: 999,
             background: playing
-              ? 'color-mix(in oklab, var(--color-accent) 22%, transparent)'
-              : 'color-mix(in oklab, var(--color-accent) 12%, transparent)',
+              ? 'color-mix(in oklab, var(--color-accent) 20%, transparent)'
+              : 'color-mix(in oklab, var(--color-accent) 10%, transparent)',
             color: 'var(--color-accent)',
-            boxShadow: playing ? '0 0 12px -2px color-mix(in oklab, var(--color-accent) 55%, transparent)' : 'none' }}
+            boxShadow: playing ? '0 0 12px -2px color-mix(in oklab, var(--color-accent) 50%, transparent)' : 'none' }}
         >
-          {!everPlayed && !prefersReduced && (
-            <span aria-hidden="true" className="absolute rounded-full" style={{ inset: -1, border: '1.5px solid var(--color-accent)', animation: 'amb-ring 2.4s ease-out infinite' }} />
-          )}
           {hover ? (
-            // On hover: the actual play/pause control
             playing ? (
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
             ) : (
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }}><path d="M8 5v14l11-7z" /></svg>
             )
           ) : (
-            // Default: vibrant equalizer bars (dancing when playing, resting when paused)
-            <span className="flex items-end gap-[2px]" style={{ height: 15 }} aria-hidden="true">
+            <span className="flex items-end gap-[2px]" style={{ height: 14 }} aria-hidden="true">
               {[1, 2, 3, 4].map((n) => (
                 <span key={n} style={{
                   width: 2.5, borderRadius: 2, background: 'currentColor',
                   height: playing ? undefined : 4,
-                  opacity: playing ? 1 : 0.55,
+                  opacity: playing ? 1 : 0.6,
                   animation: (playing && !prefersReduced) ? `amb-eq${n} ${0.9 + n * 0.12}s ease-in-out infinite` : 'none',
                 }} />
               ))}
@@ -73,30 +67,12 @@ export default function AmbientPlayer() {
           )}
         </button>
 
-        {/* Open the full music library / playlists page */}
-        <button
-          onClick={() => { window.location.hash = '#/music' }}
-          title="Open your music library & playlists"
-          aria-label="Open music library and playlists"
-          className="flex-shrink-0 inline-flex items-center gap-1.5 ml-2 rounded-full px-2.5 py-1 font-semibold transition-all hover:scale-105"
-          style={{
-            fontSize: 11,
-            background: 'color-mix(in oklab, var(--color-accent) 15%, transparent)',
-            color: 'var(--color-accent)',
-            boxShadow: 'inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 32%, transparent)',
-          }}
-        >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
-          </svg>
-          <span className="hidden sm:inline">Playlists</span>
-        </button>
-
-        {/* Label — open, no box; also a hit target */}
-        <div onClick={toggle} className="hidden sm:flex flex-col justify-center cursor-pointer select-none min-w-0 ml-2.5">
-          <span className="text-[11.5px] font-medium leading-tight truncate" style={{ color: 'var(--color-foreground)', maxWidth: 132 }}>{playing ? track.title : 'Play music'}</span>
-          <span className="text-[9.5px] leading-tight truncate text-muted-foreground" style={{ maxWidth: 132 }}>{playing ? track.by : 'ambient radio'}</span>
-        </div>
+        {/* Compact track indicator when playing (desktop only) */}
+        {playing && (
+          <div onClick={toggle} className="hidden xl:flex flex-col justify-center cursor-pointer select-none min-w-0 ml-2.5">
+            <span className="text-[11.5px] font-medium leading-tight truncate text-foreground" style={{ maxWidth: 120 }}>{track.title}</span>
+          </div>
+        )}
 
         {/* Hover-reveal (desktop): prev / next / volume — open, no box */}
         <div

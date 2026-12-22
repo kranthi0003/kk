@@ -52,11 +52,11 @@ const socials = [
 
 export default function Connect() {
   return (
-    <section id="connect" className="py-24 px-6">
+    <section id="connect" className="py-16 md:py-20 px-6">
       <div className="max-w-5xl mx-auto">
-        <div className="reveal text-center mb-12">
+        <div className="reveal text-center mb-10">
           <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Connect</p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 600 }}>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 500 }}>
             <Words>Let's build something</Words>
           </h2>
           <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
@@ -85,7 +85,7 @@ export default function Connect() {
         </div>
 
         <div className="reveal bg-card p-8 text-center pr-tint-violet">
-          <h3 className="font-heading text-xl md:text-2xl tracking-tight mb-2" style={{ fontWeight: 600 }}>
+          <h3 className="font-heading text-xl md:text-2xl tracking-tight mb-2" style={{ fontWeight: 500 }}>
             <Words>Interested in cloud infrastructure &amp; distributed systems</Words>
           </h3>
           <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
@@ -93,9 +93,14 @@ export default function Connect() {
           </p>
           <a
             href="mailto:kranthikiranakkumahanthi@gmail.com"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-accent text-accent-foreground font-medium text-sm hover:opacity-90 transition-opacity"
+            className="btn-primary"
           >
-            <MailIcon /> Say hello
+            Say hello
+            <span className="btn-arrow-circle">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
           </a>
         </div>
       </div>

@@ -106,7 +106,7 @@ function MobileBanner() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-[999] flex items-center justify-center gap-3 py-2 px-4 text-[11.5px] backdrop-blur-md"
+      className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center gap-3 py-2 px-4 text-[11.5px] backdrop-blur-md"
       style={{
         background: 'color-mix(in oklab, var(--color-card) 92%, transparent)',
         borderTop: '1px solid var(--color-border)',
@@ -134,8 +134,15 @@ function MobileBanner() {
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash || (window.location.pathname === '/battle' ? '#/battle' : ''))
-  // The study guide, planner, Bitcoin plan, meal plan, workout plan, skin and hair journal, badge page, confession and AI twin open straight away, without the intro.
-  const [intro, setIntro] = useState(() => !/^#\/(tam(\/[\w-]+)?|meta|bitcoin|stack|meals|routine|transformation(\/[\w-]+)?|health(\/[\w-]+)?|orangebadge|confession|me(\?[\w=&-]*)?)\/*$/i.test(window.location.hash) && wantsAgentIntro())
+  // Let visitors land straight on the hero; replay the cursor-swarm intro via ?intro=1.
+  const [intro, setIntro] = useState(() => {
+    try {
+      const wantsQuery = new URLSearchParams(window.location.search).get('intro') === '1'
+      return wantsQuery && wantsAgentIntro()
+    } catch {
+      return false
+    }
+  })
   const [revealing, setRevealing] = useState(false)
   const revealPage = useCallback(() => setRevealing(true), [])
   const finishIntro = useCallback(() => setIntro(false), [])

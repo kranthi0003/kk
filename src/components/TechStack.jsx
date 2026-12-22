@@ -32,14 +32,15 @@ const earnedLabel = (iso) => {
   return `${MONTHS[Number(m) - 1]} ${y}`
 }
 
+const chartText = (token) => `color-mix(in oklab, ${token} 76%, var(--color-foreground))`
+
 export default function TechStack() {
   return (
-    <section id="techstack" className="py-20 px-6">
+    <section id="techstack" className="py-16 md:py-20 px-6">
       <div className="max-w-5xl mx-auto">
-        {/* Section header — provisionr style: small eyebrow + large quiet heading */}
-        <div className="text-center mb-12 reveal">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] mb-3" style={{ color: 'oklch(75% 0.22 285)' }}>Stack</p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 600 }}>
+        <div className="text-center mb-10 reveal">
+          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Stack</p>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 500 }}>
             <Words>Tools I build with</Words>
           </h2>
           <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
@@ -47,20 +48,19 @@ export default function TechStack() {
           </p>
         </div>
 
-        {/* Integration grid — provisionr-style cards with hover gradient line */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
           {skillGroups.map((group, i) => {
             const tints = ['pr-tint-violet', 'pr-tint-magenta', 'pr-tint-coral', 'pr-tint-violet']
-            const eyebrowColors = ['oklch(75% 0.22 285)', 'oklch(72% 0.27 320)', 'oklch(75% 0.20 25)', 'oklch(75% 0.22 285)']
+            const tokens = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-1)']
             return (
               <div
                 key={group.title}
                 className={`reveal hover-lift group relative rounded-lg bg-card p-5 flex flex-col hover:border-accent/40 transition-colors ${tints[i % 4]}`}
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] mb-4" style={{ color: eyebrowColors[i % 4] }}>{group.title}</p>
-                <div className="flex-1 flex flex-wrap content-center gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] mb-4" style={{ color: chartText(tokens[i % 4]) }}>{group.title}</p>
+                <div className="flex-1 flex flex-wrap content-start gap-2">
                   {group.items.map(s => (
-                    <span key={s} className="px-3 py-1.5 rounded-lg text-[11.5px] font-medium bg-muted/70 dark:bg-[oklch(15%_0.015_285)] text-foreground/90 border border-border/80 hover:border-accent/50 hover:text-accent transition-colors">
+                    <span key={s} className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-background/70 text-foreground/90 border border-border/80 hover:border-accent/50 hover:text-accent transition-colors">
                       {s}
                     </span>
                   ))}
@@ -70,38 +70,38 @@ export default function TechStack() {
           })}
         </div>
 
-        {/* Certs — clean rounded-md cards, no rainbow */}
         <div className="text-center mb-5 reveal">
-          <p className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: 'oklch(75% 0.22 285)' }}>Certifications</p>
+          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em]">Certifications</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {certs.map((c, i) => {
             const tints = ['pr-tint-violet', 'pr-tint-magenta', 'pr-tint-coral']
-            const tagColors = ['oklch(75% 0.22 285)', 'oklch(72% 0.27 320)', 'oklch(75% 0.20 25)']
+            const tokens = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
             const tint = tints[i % 3]
-            const tagColor = tagColors[i % 3]
+            const token = tokens[i % 3]
+            const tagColor = chartText(token)
             const goArticle = () => { window.location.hash = `#/blog/${c.slug}` }
             return (
               <div
                 key={c.name}
-                className={`reveal hover-lift group flex items-center gap-3 px-3 py-2.5 rounded-md bg-card hover:border-accent/50 transition-colors ${tint}`}
+                className={`reveal hover-lift group flex items-center gap-3 px-3.5 py-3 rounded-md bg-card hover:border-accent/50 transition-colors ${tint}`}
               >
-                <span className="w-9 h-9 rounded-md flex items-center justify-center text-[10px] font-bold flex-shrink-0"
-                  style={{ background: `color-mix(in oklab, ${tagColor} 12%, transparent)`, border: `1px solid color-mix(in oklab, ${tagColor} 35%, transparent)`, color: tagColor }}>
+                <span className="w-10 h-10 rounded-md flex items-center justify-center text-[11px] font-mono font-semibold flex-shrink-0"
+                  style={{ background: `color-mix(in oklab, ${token} 12%, transparent)`, border: `1px solid color-mix(in oklab, ${token} 35%, transparent)`, color: tagColor }}>
                   {c.tag}
                 </span>
-                <button onClick={goArticle} className="flex flex-col min-w-0 flex-1 text-left" title={`Read the story: ${c.name}`}>
-                  <span className="text-xs font-semibold text-foreground leading-tight truncate group-hover:text-accent transition-colors">{c.name}</span>
-                  <span className="text-[10px] text-muted-foreground leading-tight mt-0.5 truncate">
+                <button type="button" onClick={goArticle} className="flex flex-col min-w-0 flex-1 text-left" title={`Read the story: ${c.name}`}>
+                  <span className="text-[13px] font-semibold text-foreground leading-tight truncate group-hover:text-accent transition-colors">{c.name}</span>
+                  <span className="text-[11px] text-muted-foreground leading-tight mt-0.5 truncate">
                     <span className="tabular-nums">{earnedLabel(c.date)}</span>
-                    <span className="opacity-40 mx-1">·</span>
-                    Read the story →
+                    <span className="opacity-50 mx-1">·</span>
+                    Read story →
                   </span>
                 </button>
                 <a href={c.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
-                  className="text-[10px] text-muted-foreground hover:text-accent transition-colors flex-shrink-0 inline-flex items-center gap-0.5"
+                  className="text-[11px] font-medium text-muted-foreground hover:text-accent transition-colors flex-shrink-0 inline-flex items-center gap-0.5"
                   title="Verify credential">
-                  Verify ✓
+                  Verify
                 </a>
               </div>
             )

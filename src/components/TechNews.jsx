@@ -66,7 +66,7 @@ const SOURCES = [
   { id: 'reddit', name: 'Reddit', label: 'Reddit', icon: '👽', host: 'reddit.com', baked: true },
 ]
 
-export default function TechNews({ side = 'right' }) {
+export default function TechNews({ side = 'right', headless = false }) {
   const [open, setOpen] = useState(false)
   const [source, setSource] = useState('hn')
   const [items, setItems] = useState([])
@@ -101,6 +101,12 @@ export default function TechNews({ side = 'right' }) {
     }
   }
 
+  useEffect(() => {
+    const onToggle = () => setOpen(o => !o)
+    window.addEventListener('toggle-tech-news', onToggle)
+    return () => window.removeEventListener('toggle-tech-news', onToggle)
+  }, [])
+
   // Lazy load only when opened the first time, then refresh on source change while open
   useEffect(() => {
     if (!open) return
@@ -129,10 +135,12 @@ export default function TechNews({ side = 'right' }) {
 
   const sideClasses = side === 'left' ? 'left-0' : 'right-0'
 
+  if (headless && !open) return null
+
   return (
-    <div ref={rootRef} className="relative hidden lg:inline-flex">
+    <div ref={rootRef} className={headless ? 'fixed inset-0 z-[1100] flex items-start justify-center pt-16 px-4 bg-black/50 backdrop-blur-sm' : 'relative hidden lg:inline-flex'} onClick={headless ? (e) => { if (e.target === e.currentTarget) setOpen(false) } : undefined}>
       {/* Trigger pill — sits inline in the navbar action bar */}
-      <button
+      {!headless && <button
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
         aria-haspopup="true"
@@ -159,12 +167,14 @@ export default function TechNews({ side = 'right' }) {
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
-      </button>
+      </button>}
 
-      {/* Dropdown panel — anchored beneath the trigger */}
+      {/* Dropdown / modal panel */}
       {open && (
         <div
-          className={`absolute top-full mt-2 ${sideClasses} w-[340px] xl:w-[380px] rounded-2xl bg-card border border-border shadow-2xl overflow-hidden z-50 animate-fade-in-up`}
+          className={headless
+            ? 'w-full max-w-[440px] rounded-2xl bg-card border border-border shadow-2xl overflow-hidden animate-fade-in-up'
+            : `absolute top-full mt-2 ${sideClasses} w-[340px] xl:w-[380px] rounded-2xl bg-card border border-border shadow-2xl overflow-hidden z-50 animate-fade-in-up`}
           style={{ animationDelay: '0s' }}
         >
           {/* Header with source tabs */}
@@ -192,6 +202,16 @@ export default function TechNews({ side = 'right' }) {
             >
               ↻
             </button>
+            {headless && (
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close tech news"
+                className="px-1.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 text-sm flex-shrink-0"
+              >
+                ✕
+              </button>
+            )}
           </div>
 
           {/* Scrollable list */}

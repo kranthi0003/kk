@@ -1,22 +1,100 @@
 import React, { useState, useEffect, useRef } from 'react'
-
-// Matches the guard inside railGravity: with reduced motion the balls
-// never enter the physics field at all.
-const REDUCED = typeof window !== 'undefined' && window.matchMedia
-  ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  : false
 import { IS_LITE } from '../lib/lite'
 import Heartbeat from './Heartbeat'
 import TechNews from './TechNews'
 import ThemeToggle from './ThemeToggle'
 import MatrixToggle from './MatrixToggle'
 import StockTicker from './StockTicker'
-import LockInLink from './LockInLink'
 import TokenLink from './TokenLink'
 import AmbientPlayer from './AmbientPlayer'
 import { SystemStatusDot } from './SystemStatus'
 
-// The Bitcoin icon opens the Bitcoin plan, which also shows the wallet.
+// Matches the guard inside railGravity: with reduced motion the balls
+// never enter the physics field at all.
+const REDUCED = typeof window !== 'undefined' && window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  : false
+
+const go = (hash) => () => { window.location.hash = hash }
+const emit = (evt) => () => window.dispatchEvent(new CustomEvent(evt))
+
+// Primary navigation shown inline in the desktop bar and at the top of the mobile menu.
+const primaryLinks = [
+  { label: 'Experience', href: '#experience', section: 'experience' },
+  { label: 'Projects', href: '#projects', section: 'projects' },
+  { label: 'About', href: '#about', section: 'about' },
+  { label: 'Writing', href: '#/blog' },
+  { label: 'Connect', href: '#connect', section: 'connect' },
+]
+
+// Organized secondary directory shared by the desktop Explore menu and mobile drawer.
+function buildExploreGroups() {
+  return [
+    {
+      label: 'Writing',
+      items: [
+        { icon: <ReadIcon />, label: 'Blog', action: go('#/blog') },
+        { icon: <NoteIcon />, label: 'Knowledge Base', action: go('#/notes') },
+        { icon: <ClockIcon />, label: 'Now', action: go('#/now') },
+        { icon: <ListIcon />, label: 'Timeline', action: go('#/timeline') },
+        { icon: <BoxIcon />, label: 'Uses', action: go('#/uses') },
+        { icon: <EyeIcon />, label: 'Reading Mode', action: () => document.body.classList.toggle('reading-mode') },
+      ],
+    },
+    {
+      label: 'Engineering',
+      items: [
+        { icon: <PulseIcon />, label: 'Reliability Lab', action: go('#/reliability') },
+        { icon: <ServerIcon />, label: 'Service Status', action: emit('toggle-service-status'), full: true },
+        { icon: <CodeIcon />, label: 'Dev Toolkit', action: emit('toggle-dev-calc'), full: true },
+        { icon: <FolderIcon />, label: 'Source Code', action: emit('toggle-code-browser'), full: true },
+        { icon: <NetIcon />, label: 'Network Tools', action: emit('toggle-dev-net'), full: true },
+        { icon: <CronIcon />, label: 'Actions', action: emit('toggle-actions-tools'), full: true },
+        { icon: <NewsIcon />, label: 'Tech News', action: emit('toggle-tech-news') },
+        { icon: <ClockIcon />, label: 'Changelog', action: emit('toggle-changelog'), full: true },
+      ],
+    },
+    {
+      label: 'Life & Interests',
+      items: [
+        { icon: <TargetIcon />, label: 'Routine (Lock-In)', action: go('#/routine') },
+        { icon: <PeakIcon />, label: 'EBC Training', action: go('#/ebc') },
+        { icon: <PlateIcon />, label: 'Meal Plan', action: go('#/meals') },
+        { icon: <DropIcon />, label: 'Skin & Hair', action: go('#/health') },
+        { icon: <HomeIcon />, label: 'Royal Square', action: go('#/royalsquare') },
+        { icon: <FlagIcon />, label: 'F1', action: go('#/f1') },
+        { icon: <PlayCircleIcon />, label: 'Cricket', action: go('#/cricket') },
+        { icon: <FilmIcon />, label: 'Movies', action: go('#/movies') },
+        { icon: <MusicIcon />, label: 'Music', action: go('#/music') },
+        { icon: <LeafIcon />, label: 'Salads', action: go('#/salads') },
+        { icon: <CameraIcon />, label: 'Photos', action: go('#/photos') },
+        { icon: <TagIcon />, label: 'Brands', action: go('#/brands') },
+        { icon: <CapIcon />, label: 'OMSCS', action: go('#/omscs') },
+      ],
+    },
+    {
+      label: 'Interactive & More',
+      items: [
+        { icon: <ChatIcon />, label: 'AI Twin Chat', action: () => document.querySelector('[data-chatbot-btn]')?.click() },
+        { icon: <MicIcon />, label: 'Ask the Site', action: go('#/ask') },
+        { icon: <SwordsIcon />, label: 'Collab & Battle', action: go('#/collab') },
+        { icon: <UsersIcon />, label: 'Stranger Chat', action: go('#/stranger') },
+        { icon: <PanelIcon />, label: 'The Sidecar', action: emit('toggle-sidecar'), full: true },
+        { icon: <TrendIcon />, label: 'Stocks', action: go('#/stocks') },
+        { icon: <CoinIcon />, label: 'Bitcoin Plan', action: go('#/bitcoin') },
+        { icon: <RocketIcon />, label: 'Space Explorer', action: go('#/space') },
+        { icon: <QRIcon />, label: 'QR vCard', action: emit('toggle-qr-vcard'), full: true },
+        { icon: <SparkIcon />, label: 'Meme Generator', action: emit('toggle-meme-gen'), full: true },
+        { icon: <PodIcon />, label: 'Floating Orbs', action: emit('toggle-rail-toys'), full: true, motion: true },
+        { icon: <MusicIcon />, label: 'Ambient Sound', action: emit('toggle-ambient'), full: true },
+      ],
+    },
+  ].map(g => ({
+    ...g,
+    items: g.items.filter(i => (!i.motion || !REDUCED) && (!i.full || !IS_LITE)),
+  })).filter(g => g.items.length > 0)
+}
+
 function NavBitcoin() {
   return (
     <a
@@ -47,29 +125,23 @@ function NavStatus() {
         await fetch(probeUrl, { method: 'HEAD', mode: isLocal ? 'same-origin' : 'no-cors', cache: 'no-store' })
         if (!alive) return
         const latency = Math.round(performance.now() - start)
-        
-        // Gather real page metrics
         const perf = performance.getEntriesByType('navigation')[0] || {}
         const resources = performance.getEntriesByType('resource')
         const totalSize = resources.reduce((sum, r) => sum + (r.transferSize || 0), 0)
         const jsCount = resources.filter(r => r.initiatorType === 'script').length
         const cssCount = resources.filter(r => r.initiatorType === 'link' || r.name?.endsWith('.css')).length
         const imgCount = resources.filter(r => r.initiatorType === 'img').length
-        
-        // Memory (Chrome only)
         const mem = performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(0) : null
-        
-        // FCP
         const paintEntries = performance.getEntriesByType('paint')
         const fcp = paintEntries.find(e => e.name === 'first-contentful-paint')
-        
+
         setMetrics({
           status: 'up',
           latency,
           domLoad: Math.round(perf.domContentLoadedEventEnd - perf.startTime) || null,
           fullLoad: Math.round(perf.loadEventEnd - perf.startTime) || null,
           resources: resources.length,
-          totalSize: totalSize > 0 ? (totalSize / 1024).toFixed(0) : Math.round(performance.getEntriesByType('resource').reduce((s, r) => s + (r.encodedBodySize || 0), 0) / 1024),
+          totalSize: totalSize > 0 ? (totalSize / 1024).toFixed(0) : Math.round(resources.reduce((s, r) => s + (r.encodedBodySize || 0), 0) / 1024),
           ttfb: Math.round(perf.responseStart - perf.startTime) || null,
           fcp: fcp ? Math.round(fcp.startTime) : null,
           jsCount,
@@ -107,76 +179,65 @@ function NavStatus() {
   return (
     <div className="relative" ref={ref}>
       <button
+        type="button"
         onClick={() => setOpen(o => !o)}
         className="p-2 rounded-full bg-muted hover:bg-border transition-colors duration-200 relative"
-        aria-label="Site status"
+        aria-label="Site telemetry"
+        title="Site telemetry"
         data-status-btn
       >
-        <span className={`block w-4 h-4 rounded-full border-2 ${
-          !metrics ? 'border-yellow-400 bg-yellow-400/20 animate-pulse' :
-          isUp ? 'border-green-400 bg-green-400/20' : 'border-red-400 bg-red-400/20'
+        <span className={`block w-3.5 h-3.5 rounded-full border-2 ${
+          !metrics ? 'border-amber-400 bg-amber-400/20 animate-pulse' :
+          isUp ? 'border-emerald-400 bg-emerald-400/20' : 'border-red-400 bg-red-400/20'
         }`} />
       </button>
       {open && (
-        <div className="fixed right-4 left-4 sm:left-auto sm:absolute sm:right-0 top-16 sm:top-12 animate-fade-in-up z-50">
-          <div className="w-full sm:w-[320px] rounded-2xl border border-border/30 bg-card shadow-2xl shadow-black/20 overflow-hidden">
-            {/* Header */}
-            <div className="px-4 py-3 border-b border-border/20 flex items-center gap-2">
+        <div className="fixed right-4 left-4 sm:left-auto sm:absolute sm:right-0 bottom-12 sm:bottom-11 animate-fade-in-up z-[90]">
+          <div className="w-full sm:w-[320px] rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
+            <div className="px-4 py-3 border-b border-border/60 flex items-center gap-2">
               <span className="relative flex h-2 w-2">
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isUp ? 'bg-green-400' : 'bg-red-400'}`} />
-                <span className={`relative inline-flex rounded-full h-2 w-2 ${isUp ? 'bg-green-500' : 'bg-red-500'}`} />
+                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isUp ? 'bg-emerald-400' : 'bg-red-400'}`} />
+                <span className={`relative inline-flex rounded-full h-2 w-2 ${isUp ? 'bg-emerald-500' : 'bg-red-500'}`} />
               </span>
-              <span className="text-[10px] font-mono font-semibold text-foreground">kranthikiran.com</span>
-              <span className={`ml-auto text-[9px] font-mono font-bold ${isUp ? 'text-green-500' : 'text-red-500'}`}>
+              <span className="text-[11px] font-mono font-semibold text-foreground">kranthikiran.com</span>
+              <span className={`ml-auto text-[11px] font-mono font-semibold ${isUp ? 'text-emerald-500' : 'text-red-500'}`}>
                 {isUp ? 'ONLINE' : 'OFFLINE'}
               </span>
             </div>
 
-            {/* ECG Heartbeat */}
             {metrics && isUp && (
-              <div className="px-3 border-b border-border/10">
+              <div className="px-3 border-b border-border/40">
                 <Heartbeat />
               </div>
             )}
 
-            {/* Metrics grid */}
             {metrics && isUp && (
               <div className="p-3 grid grid-cols-3 gap-2">
-                <div className="p-2 rounded-lg bg-muted/30">
-                  <p className="text-[7px] text-muted-foreground font-mono uppercase">Response</p>
-                  <p className="text-sm font-mono font-bold text-foreground">{metrics.latency}<span className="text-[8px] text-muted-foreground">ms</span></p>
-                </div>
-                <div className="p-2 rounded-lg bg-muted/30">
-                  <p className="text-[7px] text-muted-foreground font-mono uppercase">TTFB</p>
-                  <p className="text-sm font-mono font-bold text-foreground">{metrics.ttfb || '—'}<span className="text-[8px] text-muted-foreground">ms</span></p>
-                </div>
-                <div className="p-2 rounded-lg bg-muted/30">
-                  <p className="text-[7px] text-muted-foreground font-mono uppercase">FCP</p>
-                  <p className="text-sm font-mono font-bold text-foreground">{metrics.fcp || '—'}<span className="text-[8px] text-muted-foreground">ms</span></p>
-                </div>
-                <div className="p-2 rounded-lg bg-muted/30">
-                  <p className="text-[7px] text-muted-foreground font-mono uppercase">DOM Ready</p>
-                  <p className="text-sm font-mono font-bold text-foreground">{metrics.domLoad || '—'}<span className="text-[8px] text-muted-foreground">ms</span></p>
-                </div>
-                <div className="p-2 rounded-lg bg-muted/30">
-                  <p className="text-[7px] text-muted-foreground font-mono uppercase">Full Load</p>
-                  <p className="text-sm font-mono font-bold text-foreground">{metrics.fullLoad || '—'}<span className="text-[8px] text-muted-foreground">ms</span></p>
-                </div>
-                <div className="p-2 rounded-lg bg-muted/30">
-                  <p className="text-[7px] text-muted-foreground font-mono uppercase">Transfer</p>
-                  <p className="text-sm font-mono font-bold text-foreground">{metrics.totalSize}<span className="text-[8px] text-muted-foreground">KB</span></p>
-                </div>
-                <div className="col-span-3 pt-1 flex items-center justify-between text-[8px] font-mono text-muted-foreground/60">
-                  <span>{metrics.resources} resources ({metrics.jsCount} js · {metrics.cssCount} css · {metrics.imgCount} img)</span>
-                  {metrics.memMB && <span>{metrics.memMB}MB heap</span>}
+                {[
+                  ['Response', metrics.latency, 'ms'],
+                  ['TTFB', metrics.ttfb || '—', 'ms'],
+                  ['FCP', metrics.fcp || '—', 'ms'],
+                  ['DOM', metrics.domLoad || '—', 'ms'],
+                  ['Load', metrics.fullLoad || '—', 'ms'],
+                  ['Transfer', metrics.totalSize, 'KB'],
+                ].map(([label, val, unit]) => (
+                  <div key={label} className="p-2 rounded-lg bg-muted/40">
+                    <p className="text-[10px] text-muted-foreground font-mono uppercase">{label}</p>
+                    <p className="text-sm font-mono font-semibold text-foreground tabular-nums">
+                      {val}<span className="text-[10px] text-muted-foreground ml-0.5">{unit}</span>
+                    </p>
+                  </div>
+                ))}
+                <div className="col-span-3 pt-1 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                  <span>{metrics.resources} req ({metrics.jsCount} js · {metrics.cssCount} css · {metrics.imgCount} img)</span>
+                  {metrics.memMB && <span>{metrics.memMB}MB</span>}
                 </div>
               </div>
             )}
 
-            {/* Footer */}
-            <div className="px-4 py-2 bg-muted/10 border-t border-border/10 text-center">
-              <span className="text-[9px] font-mono text-muted-foreground">
-                checked {metrics?.checkedAt ? metrics.checkedAt.toLocaleTimeString() : '...'} • {open ? 'refreshing · 15s' : 'paused when closed'}
+            <div className="px-4 py-2 bg-muted/20 border-t border-border/40 text-center">
+              <span className="text-[11px] font-mono text-muted-foreground">
+                checked {metrics?.checkedAt ? metrics.checkedAt.toLocaleTimeString() : '…'} · 15s
               </span>
             </div>
           </div>
@@ -186,226 +247,17 @@ function NavStatus() {
   )
 }
 
-// `full` marks a link whose section only exists on the full site, so the
-// lite menu doesn't offer an anchor that scrolls nowhere.
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'About', href: '#about' },
-  { label: 'Engineering', href: '#projects' },
-  { label: 'Travel', href: '#travel', full: true },
-  { label: 'Connect', href: '#connect' },
-].filter(l => !l.full || !IS_LITE)
-
-export default function Navbar({ onSecretTrigger, onResumeClick }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-  const navRef = useRef()
-
-  // Track scroll and active section
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20)
-
-      // Find which section is currently in view
-      const sections = navLinks.map(l => l.href.slice(1))
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i])
-        if (el && el.getBoundingClientRect().top <= 150) {
-          setActiveSection(sections[i])
-          break
-        }
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  return (
-    <nav
-      className={`fixed left-0 right-0 z-[60] transition-all duration-300 ${
-        scrolled
-          ? 'thq-nav-surface backdrop-blur-xl shadow-lg border-b border-black/5 dark:border-white/10'
-          : 'bg-transparent'
-      }`}
-      style={{ top: 'var(--status-banner-h, 0px)' }}
-      role="navigation"
-      aria-label="Main navigation"
-      ref={navRef}
-    >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center">
-        {/* Left — Logo + ambient music */}
-        <div className="flex items-center gap-2 sm:gap-3 mr-auto min-w-0">
-        <a href="#home" className="flex items-center group flex-shrink-0">
-          <span className="font-heading font-semibold text-lg text-foreground group-hover:text-accent transition-colors">
-            KK
-          </span>
-        </a>
-          {!IS_LITE && <AmbientPlayer />}
-        </div>
-
-        {/* Center — Nav links removed for a cleaner, minimal bar */}
-
-        {/* Right side — responsive clusters */}
-        <div className="flex items-center gap-2">
-          {/* $ALMOST sits in the bar except where the bar is full: on a phone
-              showing the full site (it's in the menu there), and from 1024 to
-              1279px, where the desktop icons take all the room. */}
-          <div className={`${IS_LITE ? 'flex' : 'hidden md:flex'} lg:hidden xl:flex`}><TokenLink /></div>
-
-          {/* Desktop icons */}
-          <div className="hidden lg:flex items-center gap-2">
-            <StockTicker />
-            <SystemStatusDot />
-            <LockInLink />
-            <ToolsDropdown />
-            <TechNews side="right" />
-            <NavBitcoin />
-            <NavStatus />
-            <MatrixToggle />
-            <ThemeToggle />
-          </div>
-
-          {/* Mobile — icons + hamburger */}
-          <div className="flex md:hidden items-center gap-2">
-            {!IS_LITE && <>
-              <SystemStatusDot />
-              <NavBitcoin />
-              <NavStatus />
-              <MatrixToggle />
-            </>}
-            <ThemeToggle />
-            <button
-              onClick={() => setMobileOpen(o => !o)}
-              className="p-2 rounded-lg hover:bg-muted transition-colors"
-              aria-label="Toggle menu"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                {mobileOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden thq-nav-surface-2 backdrop-blur-xl border-b border-border">
-          <div className="px-6 py-3 flex flex-col gap-0.5">
-            {!IS_LITE && <div className="flex justify-center gap-2 mb-1"><LockInLink /><TokenLink /></div>}
-            {navLinks.map(link => {
-              const isActive = activeSection === link.href.slice(1)
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`px-3 py-2.5 rounded-lg font-body text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'text-accent bg-accent/10'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
-          </div>
-          {/* Action grid */}
-          <div className="px-6 pt-2 pb-4 border-t border-border/20">
-            <p className="text-[10px] text-muted-foreground/40 uppercase tracking-wider mb-2 font-semibold">Quick Actions</p>
-            <div className="grid grid-cols-4 gap-2">
-              {[
-                { icon: '🤝', label: 'Collab', action: () => { window.location.hash = '#/collab' } },
-                { icon: '🎭', label: 'Stranger', action: () => { window.location.hash = '#/stranger' } },
-                { icon: '🧮', label: 'Dev Tools', action: () => window.dispatchEvent(new CustomEvent('toggle-dev-calc')), full: true },
-                { icon: '📂', label: 'Source', action: () => window.dispatchEvent(new CustomEvent('toggle-code-browser')), full: true },
-                { icon: '📋', label: 'Changelog', action: () => window.dispatchEvent(new CustomEvent('toggle-changelog')), full: true },
-                { icon: '🤖', label: 'AI Chat', action: () => document.querySelector('[data-chatbot-btn]')?.click() },
-                { icon: '🎙️', label: 'Ask', action: () => { window.location.hash = '#/ask' } },
-                { icon: '📱', label: 'QR Card', action: () => window.dispatchEvent(new CustomEvent('toggle-qr-vcard')), full: true },
-                { icon: '😂', label: 'Meme Gen', action: () => window.dispatchEvent(new CustomEvent('toggle-meme-gen')), full: true },
-                { icon: '📖', label: 'Read Mode', action: () => document.body.classList.toggle('reading-mode') },
-                { icon: '⚡', label: 'Speed', action: () => window.dispatchEvent(new CustomEvent('toggle-speed-test')), full: true },
-                { icon: '📸', label: 'Share Card', action: () => window.dispatchEvent(new CustomEvent('toggle-share-card')), full: true },
-                { icon: '🌍', label: 'Carbon', action: () => window.dispatchEvent(new CustomEvent('toggle-carbon-calc')), full: true },
-                { icon: '💬', label: 'Live Chat', action: () => window.dispatchEvent(new CustomEvent('toggle-live-chat')), full: true },
-                { icon: '⚔️', label: 'Battle', action: () => { window.location.hash = '#/battle' } },
-                { icon: '🏔️', label: 'EBC', action: () => { window.location.hash = '#/ebc' } },
-                { icon: '📝', label: 'Blog', action: () => { window.location.hash = '#/blog' } },
-                { icon: '📚', label: 'Notes', action: () => { window.location.hash = '#/notes' } },
-                { icon: '🗓️', label: 'Timeline', action: () => { window.location.hash = '#/timeline' } },
-                { icon: '📍', label: 'Now', action: () => { window.location.hash = '#/now' } },
-                { icon: '🧰', label: 'Uses', action: () => { window.location.hash = '#/uses' } },
-                { icon: '📈', label: 'Lab', action: () => { window.location.hash = '#/reliability' } },
-                { icon: '🔒', label: 'Lock-In', action: () => { window.location.hash = '#/routine' } },
-                { icon: '₿', label: 'Bitcoin', action: () => { window.location.hash = '#/bitcoin' } },
-                { icon: '🩺', label: 'Status', action: () => window.dispatchEvent(new CustomEvent('system-status-open')) },
-                { icon: '🍱', label: 'Meals', action: () => { window.location.hash = '#/meals' } },
-                { icon: '🧴', label: 'Skin & Hair', action: () => { window.location.hash = '#/health' } },
-                { icon: '🏠', label: 'Home Base', action: () => { window.location.hash = '#/royalsquare' } },
-                { icon: '🏎️', label: 'F1', action: () => { window.location.hash = '#/f1' } },
-                { icon: '🎵', label: 'Ambient', action: () => window.dispatchEvent(new CustomEvent('toggle-ambient')), full: true },
-              // A lite build doesn't mount the tools, so offering them here
-              // would be a grid of buttons that do nothing when pressed.
-              ].filter(a => !a.full || !IS_LITE).map(a => (
-                <button key={a.label} onClick={() => { a.action(); setMobileOpen(false) }}
-                  className="flex flex-col items-center gap-1 py-2.5 rounded-xl bg-muted/30 hover:bg-muted/60 transition-colors">
-                  <span className="text-lg">{a.icon}</span>
-                  <span className="text-[9px] text-muted-foreground/60 font-medium">{a.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </nav>
-  )
-}
-
-function PeakIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M2.6 19.4 9.4 6.6l4.1 7.2 2.1-3.2 5.8 8.8z" />
-      <path d="M7.6 11.6 9.4 8.4l1.8 3.2" />
-    </svg>
-  )
-}
-
-function MicIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="9" y="3" width="6" height="11" rx="3" />
-      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
-    </svg>
-  )
-}
-
-// A pod: the head-and-antenna shape the swarm mode turns the balls into.
-function PodIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="4" y="8" width="16" height="11" rx="3" />
-      <path d="M12 5.2V8" />
-      <circle cx="12" cy="4" r="1.4" />
-      <circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none" />
-      <circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-// Tools dropdown — consolidates all action-bar features into a single grid menu
-function ToolsDropdown() {
+function ExploreDropdown() {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
+  const groups = buildExploreGroups()
+
+  useEffect(() => {
+    const onClose = () => setOpen(false)
+    window.addEventListener('close-popovers', onClose)
+    return () => window.removeEventListener('close-popovers', onClose)
+  }, [])
+
   useEffect(() => {
     if (!open) return
     const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
@@ -415,136 +267,71 @@ function ToolsDropdown() {
     return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey) }
   }, [open])
 
-  const groups = [
-    {
-      label: 'Writing',
-      items: [
-        { icon: <ReadIcon />,   label: 'Blog',               onClick: () => { window.location.hash = '#/blog' } },
-        { icon: <ReadIcon />,   label: 'Knowledge Base',     onClick: () => { window.location.hash = '#/notes' } },
-        { icon: <ReadIcon />,   label: 'Now',                onClick: () => { window.location.hash = '#/now' } },
-        { icon: <ReadIcon />,   label: 'Learning Timeline',  onClick: () => { window.location.hash = '#/timeline' } },
-        { icon: <ReadIcon />,   label: 'Uses',               onClick: () => { window.location.hash = '#/uses' } },
-        { icon: <ReadIcon />,   label: 'Reading Mode',       onClick: () => document.body.classList.toggle('reading-mode') },
-      ],
-    },
-    {
-      label: 'Engineering',
-      items: [
-        { icon: <PulseIcon />,  label: 'Reliability Lab',    onClick: () => { window.location.hash = '#/reliability' } },
-        { icon: <PulseIcon />,  label: 'Service Status',     evt: 'toggle-service-status' },
-        { icon: <CalcIcon />,   label: 'Dev Toolkit',        evt: 'toggle-dev-calc' },
-        { icon: <CodeIcon />,   label: 'Source Code',        evt: 'toggle-code-browser' },
-        { icon: <NetIcon />,    label: 'Network DevTools',   evt: 'toggle-dev-net' },
-        { icon: <CronIcon />,   label: 'Actions',            evt: 'toggle-actions-tools' },
-        { icon: <ClockIcon />,  label: 'Changelog',          evt: 'toggle-changelog' },
-      ],
-    },
-    {
-      label: 'Interactive',
-      items: [
-        { icon: <ChatIcon />,   label: 'AI Chat',            onClick: () => document.querySelector('[data-chatbot-btn]')?.click() },
-        { icon: <MicIcon />,    label: 'Ask the site',       onClick: () => { window.location.hash = '#/ask' } },
-        { icon: <SwordsIcon />, label: 'Collab & Battle',    onClick: () => { window.location.hash = '#/collab' } },
-        { icon: <ChatIcon />,   label: 'Stranger Chat',      onClick: () => { window.location.hash = '#/stranger' } },
-        { icon: <QRIcon />,     label: 'QR vCard',           evt: 'toggle-qr-vcard' },
-        { icon: <MemeIcon />,   label: 'Meme Generator',     evt: 'toggle-meme-gen' },
-        { icon: <PodIcon />,    label: 'Robot mode',         evt: 'rail-swarm-toggle', motion: true },
-        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>, label: 'Ambient Sound', onClick: () => window.dispatchEvent(new CustomEvent('toggle-ambient')), full: true },
-      ],
-    },
-    {
-      label: 'Personal',
-      items: [
-        { icon: <PeakIcon />,   label: 'EBC training',       onClick: () => { window.location.hash = '#/ebc' } },
-        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 21h6"/><path d="M9 7c0-1.2 1-1.5 1-3M14 7c0-1.2 1-1.5 1-3"/></svg>, label: 'Meal Plan', onClick: () => { window.location.hash = '#/meals' } },
-        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>, label: 'Skin & Hair', onClick: () => { window.location.hash = '#/health' } },
-        { icon: <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>, label: 'Royal Square', onClick: () => { window.location.hash = '#/royalsquare' } },
-      ],
-    },
-  ].map(g => ({
-    ...g,
-    items: g.items.filter(i => (!i.motion || !REDUCED) && (!i.full || !IS_LITE)),
-  })).filter(g => g.items.length > 0)
-
   return (
     <div ref={ref} className="relative">
       <button
-        onClick={() => setOpen(o => !o)}
+        type="button"
+        onClick={() => {
+          const next = !open
+          if (next) window.dispatchEvent(new CustomEvent('close-popovers'))
+          setOpen(next)
+        }}
         aria-expanded={open}
-        title="Tools"
-        className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[12px] font-semibold transition-all"
+        aria-haspopup="true"
+        className="flex items-center gap-1.5 h-8 px-3 rounded-full border text-[12.5px] font-medium transition-colors"
         style={{
-          background: open
-            ? 'color-mix(in oklab, var(--chart-1) 12%, transparent)'
-            : 'color-mix(in oklab, var(--chart-1) 4%, transparent)',
-          borderColor: open
-            ? 'color-mix(in oklab, var(--chart-1) 60%, transparent)'
-            : 'color-mix(in oklab, var(--chart-1) 22%, transparent)',
+          background: open ? 'color-mix(in oklab, var(--color-accent) 14%, transparent)' : 'transparent',
+          borderColor: open ? 'color-mix(in oklab, var(--color-accent) 55%, transparent)' : 'var(--color-border)',
           color: open ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
         }}
       >
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <span>Tools</span>
-        <svg className={`w-3 h-3 transition-transform ${open ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <span>Explore</span>
+        <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </button>
+
       {open && (
         <div
-          className="absolute top-full right-0 mt-2 w-[360px] max-h-[calc(100vh-5.5rem-var(--status-banner-h,0px))] overflow-y-auto rounded-2xl z-[70] animate-fade-in-up"
+          className="absolute top-full right-0 mt-2.5 w-[min(700px,calc(100vw-2rem))] rounded-2xl z-[80] overflow-hidden animate-fade-in-up"
           style={{
             background: 'var(--color-card)',
-            backgroundImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in oklab, var(--chart-1) 14%, transparent) 0%, transparent 60%)',
-            boxShadow: 'inset 0 1px 0 0 rgba(255,255,255,0.06), inset 0 0 0 1px var(--color-border), 0 24px 60px -10px rgba(0,0,0,0.6), 0 8px 24px -4px color-mix(in oklab, var(--chart-1) 30%, transparent)',
+            boxShadow: 'inset 0 1px 0 0 rgba(255,255,255,0.06), inset 0 0 0 1px var(--color-border), 0 24px 60px -16px rgba(0,0,0,0.55)',
           }}
         >
-          <div className="sticky top-0 z-10 px-4 py-2.5 border-b border-border/40 backdrop-blur-md"
-               style={{ background: 'color-mix(in oklab, var(--color-card) 92%, transparent)' }}>
-            <p className="text-[10px] uppercase tracking-[0.12em] font-semibold"
-               style={{ color: 'color-mix(in oklab, var(--chart-1) 70%, var(--color-muted-foreground))' }}>
-              Tools &amp; Features
-            </p>
-          </div>
-          <div className="p-2.5 space-y-3">
-            {groups.map((g, gi) => (
-              <div key={g.label}>
-                <p className="px-2 mb-1 text-[9.5px] font-mono uppercase tracking-[0.14em] text-muted-foreground/70">
+          <div className="p-5 grid grid-cols-4 gap-5">
+            {groups.map(g => (
+              <div key={g.label} className="min-w-0">
+                <p className="px-2 mb-2 text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
                   {g.label}
                 </p>
-                <div className="grid grid-cols-3 gap-1">
-                  {g.items.map((it, i) => {
-                    const tints = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
-                    const tint = tints[(gi + i) % 3]
-                    return (
-                      <button
-                        key={it.label}
-                        onClick={() => {
-                          setOpen(false)
-                          if (it.onClick) it.onClick()
-                          else if (it.evt) window.dispatchEvent(new CustomEvent(it.evt))
-                        }}
-                        className="group flex flex-col items-center gap-1.5 px-2 py-2.5 rounded-xl transition-all [&_svg]:w-4 [&_svg]:h-4"
-                        style={{ color: 'var(--color-muted-foreground)' }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.background = `color-mix(in oklab, ${tint} 12%, transparent)`
-                          e.currentTarget.style.color = 'var(--color-foreground)'
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.background = 'transparent'
-                          e.currentTarget.style.color = 'var(--color-muted-foreground)'
-                        }}
-                        title={it.label}
-                      >
-                        <span style={{ color: tint }}>{it.icon}</span>
-                        <span className="text-[10px] font-medium text-center leading-tight">{it.label}</span>
-                      </button>
-                    )
-                  })}
+                <div className="flex flex-col gap-0.5">
+                  {g.items.map(it => (
+                    <button
+                      key={it.label}
+                      type="button"
+                      onClick={() => { setOpen(false); it.action() }}
+                      className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-[12.5px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:flex-shrink-0"
+                    >
+                      <span className="text-accent/80">{it.icon}</span>
+                      <span className="truncate">{it.label}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="px-5 py-3 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <StockTicker />
+              <TokenLink />
+            </div>
+            <div className="flex items-center gap-2">
+              <NavBitcoin />
+              <NavStatus />
+              <MatrixToggle />
+            </div>
           </div>
         </div>
       )}
@@ -552,61 +339,235 @@ function ToolsDropdown() {
   )
 }
 
-const ClockIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+export default function Navbar({ onResumeClick }) {
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const navRef = useRef()
+  const exploreGroups = buildExploreGroups()
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20)
+      const sections = ['home', ...primaryLinks.filter(l => l.section).map(l => l.section)]
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i])
+        if (el && el.getBoundingClientRect().top <= 160) {
+          setActiveSection(sections[i])
+          break
+        }
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [mobileOpen])
+
+  const toggleMobile = () => {
+    const next = !mobileOpen
+    if (next) window.dispatchEvent(new CustomEvent('close-popovers'))
+    setMobileOpen(next)
+  }
+
+  return (
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
+          scrolled || mobileOpen
+            ? 'thq-nav-surface backdrop-blur-xl border-b border-border/70'
+            : 'bg-transparent'
+        }`}
+        role="navigation"
+        aria-label="Main navigation"
+        ref={navRef}
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          {/* Left — Monogram + compact ambient player */}
+          <div className="flex items-center gap-3 min-w-0">
+            <a
+              href="#home"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center group flex-shrink-0"
+              aria-label="Kranthi Kiran home"
+            >
+              <span className="font-heading font-medium text-lg tracking-tight text-foreground group-hover:text-accent transition-colors">
+                KK
+              </span>
+            </a>
+            <AmbientPlayer />
+          </div>
+
+          {/* Center — Primary portfolio links (desktop) */}
+          <div className="hidden lg:flex items-center gap-1">
+            {primaryLinks.map(link => {
+              const isActive = link.section && activeSection === link.section
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  data-active={isActive ? 'true' : undefined}
+                  className={`nav-link-gradient px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                    isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              )
+            })}
+          </div>
+
+          {/* Right — Clean desktop controls */}
+          <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
+            <ExploreDropdown />
+            <SystemStatusDot />
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={onResumeClick}
+              className="h-8 px-3.5 rounded-full text-[12.5px] font-medium transition-colors border border-border bg-card/70 text-foreground hover:border-accent/50 hover:text-accent"
+            >
+              Resume
+            </button>
+          </div>
+
+          {/* Right — Roomy mobile controls */}
+          <div className="flex lg:hidden items-center gap-2 flex-shrink-0">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={toggleMobile}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              className="p-2 rounded-lg text-foreground hover:bg-muted transition-colors"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                {mobileOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Opaque mobile drawer — prevents popover bleed-through or floating overlap */}
+        {mobileOpen && (
+          <div
+            className="lg:hidden border-t border-border max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
+            style={{ background: 'var(--color-background)' }}
+          >
+            <div className="px-5 py-4 flex flex-col gap-1">
+              {primaryLinks.map(link => {
+                const isActive = link.section && activeSection === link.section
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      isActive ? 'text-accent bg-accent/10' : 'text-foreground hover:bg-muted/60'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                )
+              })}
+              <button
+                type="button"
+                onClick={() => { setMobileOpen(false); onResumeClick?.() }}
+                className="mt-2 h-10 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
+              >
+                View Resume
+              </button>
+            </div>
+
+            <div className="px-5 py-4 border-t border-border space-y-5">
+              {exploreGroups.map(g => (
+                <div key={g.label}>
+                  <p className="px-1 mb-2 text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
+                    {g.label}
+                  </p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {g.items.map(it => (
+                      <button
+                        key={it.label}
+                        type="button"
+                        onClick={() => { setMobileOpen(false); it.action() }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-card border border-border/60 text-left text-[12.5px] font-medium text-foreground hover:border-accent/40 transition-colors [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:flex-shrink-0"
+                      >
+                        <span className="text-accent">{it.icon}</span>
+                        <span className="truncate">{it.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-2 flex-wrap">
+                <TokenLink />
+                <div className="flex items-center gap-2">
+                  <NavBitcoin />
+                  <NavStatus />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Headless modal sheet triggered via Explore -> Tech News */}
+      <TechNews headless />
+    </>
+  )
+}
+
+/* Uniform 1.8px stroke icons */
+const Icon = ({ children }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
   </svg>
 )
-const ChatIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-  </svg>
-)
-const QRIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17 14h1m-1 3h1m-4-3h1m3 3h1" />
-  </svg>
-)
-const ReadIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-  </svg>
-)
-const MemeIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
-  </svg>
-)
-const CalcIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-  </svg>
-)
-const CodeIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776" />
-  </svg>
-)
-const SwordsIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M14.5 17.5 21 11l-1-4-4-1-6.5 6.5M14.5 17.5 12 15m2.5 2.5L17 20l3-3-2.5-2.5" />
-    <path d="M9.5 17.5 3 11l1-4 4-1 6.5 6.5M9.5 17.5 12 15m-2.5 2.5L7 20l-3-3 2.5-2.5" />
-  </svg>
-)
-const NetIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
-  </svg>
-)
-const PulseIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h4l3-9 4 18 3-9h4" />
-  </svg>
-)
-const CronIcon = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <circle cx="12" cy="12" r="9" strokeLinecap="round" strokeLinejoin="round" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
-  </svg>
-)
+
+const ReadIcon = () => <Icon><path d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.41.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25" /></Icon>
+const NoteIcon = () => <Icon><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></Icon>
+const ClockIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>
+const ListIcon = () => <Icon><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></Icon>
+const BoxIcon = () => <Icon><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></Icon>
+const EyeIcon = () => <Icon><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></Icon>
+const PulseIcon = () => <Icon><path d="M3 12h4l3-9 4 18 3-9h4" /></Icon>
+const ServerIcon = () => <Icon><rect x="2" y="3" width="20" height="7" rx="2" /><rect x="2" y="14" width="20" height="7" rx="2" /><path d="M6 6.5h.01M6 17.5h.01" /></Icon>
+const CodeIcon = () => <Icon><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></Icon>
+const FolderIcon = () => <Icon><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></Icon>
+const NetIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></Icon>
+const CronIcon = () => <Icon><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></Icon>
+const NewsIcon = () => <Icon><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9h4" /></Icon>
+const TargetIcon = () => <Icon><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></Icon>
+const PeakIcon = () => <Icon><path d="M2.6 19.4 9.4 6.6l4.1 7.2 2.1-3.2 5.8 8.8z" /></Icon>
+const PlateIcon = () => <Icon><path d="M4 11h16a8 8 0 0 1-16 0z" /><path d="M9 21h6" /></Icon>
+const DropIcon = () => <Icon><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z" /></Icon>
+const HomeIcon = () => <Icon><path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z" /></Icon>
+const FlagIcon = () => <Icon><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></Icon>
+const PlayCircleIcon = () => <Icon><circle cx="12" cy="12" r="9" /><polygon points="10 8 16 12 10 16 10 8" /></Icon>
+const FilmIcon = () => <Icon><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M7 4v16M17 4v16M2 12h20" /></Icon>
+const MusicIcon = () => <Icon><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></Icon>
+const LeafIcon = () => <Icon><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" /></Icon>
+const CameraIcon = () => <Icon><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></Icon>
+const TagIcon = () => <Icon><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><circle cx="7" cy="7" r="1" /></Icon>
+const CapIcon = () => <Icon><path d="M22 10l-10-5-10 5 10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></Icon>
+const ChatIcon = () => <Icon><path d="M8 10h.01M12 10h.01M16 10h.01M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z" /></Icon>
+const MicIcon = () => <Icon><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></Icon>
+const SwordsIcon = () => <Icon><path d="M14.5 17.5 21 11l-1-4-4-1-6.5 6.5" /><path d="M9.5 17.5 3 11l1-4 4-1 6.5 6.5" /></Icon>
+const UsersIcon = () => <Icon><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></Icon>
+const PanelIcon = () => <Icon><rect x="3" y="4" width="18" height="16" rx="2" /><line x1="15" y1="4" x2="15" y2="20" /></Icon>
+const TrendIcon = () => <Icon><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></Icon>
+const CoinIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1 5 4a2.5 2.5 0 0 1-5 0M12 6v12" /></Icon>
+const RocketIcon = () => <Icon><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /></Icon>
+const QRIcon = () => <Icon><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM20 14h1M14 20h7" /></Icon>
+const SparkIcon = () => <Icon><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z" /></Icon>
+const PodIcon = () => <Icon><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 5.2V8" /><circle cx="12" cy="4" r="1.2" /><circle cx="9" cy="13" r="1" /><circle cx="15" cy="13" r="1" /></Icon>

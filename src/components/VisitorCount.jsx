@@ -28,7 +28,7 @@ export default function VisitorCount() {
     <button
       onClick={toggle}
       title={ghosts ? 'Hide other visitors’ cursors' : 'Show other visitors’ cursors'}
-      className="hidden md:inline-flex fixed bottom-6 left-6 z-40 items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md shadow-lg animate-fade-in-up transition-opacity hover:opacity-85 border border-border/70 bg-card/90 text-foreground"
+      className="hidden md:inline-flex fixed bottom-6 left-6 z-30 items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md shadow-lg animate-fade-in-up transition-opacity hover:opacity-85 border border-border/70 bg-card/90 text-foreground"
     >
       <span className="relative flex h-2 w-2">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -37,7 +37,7 @@ export default function VisitorCount() {
       <span className="text-[11px] font-mono text-muted-foreground">
         <span className="text-foreground font-semibold">{count}</span> viewing now
       </span>
-      <span className="text-[10px] font-mono text-muted-foreground border-l border-border/70 pl-2">
+      <span className="text-[11px] font-mono text-muted-foreground border-l border-border/70 pl-2">
         {ghosts ? 'cursors on' : 'cursors off'}
       </span>
     </button>

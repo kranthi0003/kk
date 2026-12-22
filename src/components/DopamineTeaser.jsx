@@ -14,7 +14,7 @@ export default function DopamineTeaser() {
   const goBlog = () => { window.location.hash = '#/blog' }
 
   return (
-    <section className="py-20 sm:py-28 px-6">
+    <section className="py-16 md:py-20 px-6">
       <div className="max-w-2xl mx-auto">
         {/* Section header */}
         <div className="reveal flex items-baseline justify-between gap-4 mb-6">

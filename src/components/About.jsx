@@ -74,11 +74,11 @@ function GitHubHeatmap() {
         ))}
       </div>
       <div className="flex items-center justify-between mt-2">
-        <p className="text-[10px] text-muted-foreground/50 font-mono">{total} contributions in the last year</p>
+        <p className="text-[11px] text-muted-foreground font-mono">{total} contributions in the last year</p>
         <div className="flex items-center gap-1">
-          <span className="text-[9px] text-muted-foreground/40">Less</span>
+          <span className="text-[11px] text-muted-foreground mr-0.5">Less</span>
           {colors.map((c, i) => <div key={i} className={`w-[10px] h-[10px] rounded-sm ${c}`} />)}
-          <span className="text-[9px] text-muted-foreground/40">More</span>
+          <span className="text-[11px] text-muted-foreground ml-0.5">More</span>
         </div>
       </div>
     </div>
@@ -90,6 +90,12 @@ const tintStyle = (pct = 6) => ({
   border: '1px solid color-mix(in oklab, var(--color-border) 50%, transparent)',
   background: `linear-gradient(150deg, color-mix(in oklab, var(--color-brand) ${pct}%, var(--color-card)), var(--color-card) 70%)`,
 })
+
+const MiniIcon = ({ children }) => (
+  <svg className="w-4 h-4 flex-shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+)
 
 function BentoClockCard() {
   const [time, setTime] = useState(new Date())
@@ -114,15 +120,19 @@ function BentoClockCard() {
   return (
     <div className={`reveal col-span-2 sm:col-span-1 rounded-2xl p-5 flex flex-col justify-between ${CARD}`} style={tintStyle(7)}>
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">Vizag, India</p>
-        <span className="text-base">{isDay ? '☀️' : '🌙'}</span>
+        <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">Vizag, India</p>
+        <MiniIcon>
+          {isDay
+            ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></>
+            : <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />}
+        </MiniIcon>
       </div>
       <div className="flex-1 flex items-center justify-center py-3">
-        <p className="font-mono text-4xl font-bold tracking-tight">
+        <p className="font-mono text-4xl font-semibold tracking-tight tabular-nums">
           <span className="text-foreground">{hours}</span>
           <span className="animate-pulse" style={{ color: 'var(--color-brand)' }}>:</span>
           <span className="text-foreground">{mins}</span>
-          <span className="text-muted-foreground/40 text-lg ml-1">{secs}</span>
+          <span className="text-muted-foreground text-lg ml-1">{secs}</span>
         </p>
       </div>
     </div>
@@ -153,27 +163,27 @@ function BentoReflectionCard() {
   return (
     <div className={`reveal col-span-2 rounded-2xl overflow-hidden flex flex-col justify-center px-6 py-5 relative ${CARD}`} style={tintStyle(10)}>
       <span aria-hidden="true" className="absolute top-2 left-4 font-serif text-5xl leading-none select-none" style={{ color: 'color-mix(in oklab, var(--color-brand) 22%, transparent)' }}>“</span>
-      <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-widest mb-3">Reflection</p>
+      <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest mb-3">Reflection</p>
       <div style={{ opacity: show ? 1 : 0, transform: show ? 'none' : 'translateY(6px)', transition: 'opacity .5s ease, transform .5s ease' }}>
-        <p className="font-serif italic text-foreground/90 leading-snug" style={{ fontSize: 'clamp(1.1rem, 2.1vw, 1.5rem)' }}>{r.t}</p>
-        <p className="font-serif text-[12px] tracking-[0.14em] text-muted-foreground/60 mt-4">— {r.by}</p>
+        <p className="font-serif italic text-foreground/90 leading-snug" style={{ fontSize: 'clamp(1.1rem, 2.1vw, 1.45rem)' }}>{r.t}</p>
+        <p className="font-serif text-[12px] tracking-[0.12em] text-muted-foreground mt-4">— {r.by}</p>
       </div>
     </div>
   )
 }
 
 const CURRENTLY = [
-  { icon: '💼', text: <>Keeping systems reliable at <span className="font-semibold" style={{ color: 'var(--color-brand)' }}>GitHub</span></> },
-  { icon: '🏔️', text: <>Chasing weekend summits &amp; trails</> },
-  { icon: '🎧', text: <>The ambient radio on this site</> },
-  { icon: '🎮', text: <>Valorant — ranked grind</> },
+  { icon: <MiniIcon><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></MiniIcon>, text: <>Keeping systems reliable at <span className="font-semibold" style={{ color: 'var(--color-brand)' }}>GitHub</span></> },
+  { icon: <MiniIcon><path d="M2.6 19.4 9.4 6.6l4.1 7.2 2.1-3.2 5.8 8.8z" /></MiniIcon>, text: <>Chasing weekend summits &amp; trails</> },
+  { icon: <MiniIcon><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></MiniIcon>, text: <>The ambient radio on this site</> },
+  { icon: <MiniIcon><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></MiniIcon>, text: <>Valorant — ranked grind</> },
 ]
 
 export default function About() {
   return (
-    <section id="about" className="py-24">
+    <section id="about" className="py-16 md:py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="reveal text-center mb-12">
+        <div className="reveal text-center mb-10">
           <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">About</p>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl" style={{ fontWeight: 500 }}><Words>A bit about me</Words></h2>
           <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
@@ -185,12 +195,12 @@ export default function About() {
 
           {/* ── Currently ── */}
           <div className={`reveal col-span-2 sm:col-span-1 rounded-2xl p-5 flex flex-col ${CARD}`} style={tintStyle(6)}>
-            <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-widest mb-3">Currently</p>
+            <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest mb-3">Currently</p>
             <div className="space-y-2.5 flex-1 flex flex-col justify-center">
               {CURRENTLY.map((c, i) => (
                 <div key={i} className="flex items-center gap-2.5">
-                  <span className="text-sm">{c.icon}</span>
-                  <p className="text-[11.5px] text-foreground/90 leading-tight">{c.text}</p>
+                  {c.icon}
+                  <p className="text-[12.5px] text-foreground/90 leading-tight">{c.text}</p>
                 </div>
               ))}
             </div>
@@ -203,10 +213,10 @@ export default function About() {
           <BentoReflectionCard />
 
           {/* ── GitHub contributions — full width ── */}
-          <div className={`reveal col-span-2 sm:col-span-4 rounded-2xl p-4 flex flex-col justify-center overflow-hidden ${CARD}`} style={tintStyle(5)}>
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-widest">GitHub Contributions</p>
-              <a href="https://github.com/kranthi0003" target="_blank" rel="noopener noreferrer" className="text-[10px] hover:underline" style={{ color: 'var(--color-brand)' }}>@kranthi0003</a>
+          <div className={`reveal col-span-2 sm:col-span-4 rounded-2xl p-5 flex flex-col justify-center overflow-hidden ${CARD}`} style={tintStyle(5)}>
+            <div className="flex items-center justify-between mb-3">
+              <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest">GitHub Contributions</p>
+              <a href="https://github.com/kranthi0003" target="_blank" rel="noopener noreferrer" className="text-[11px] font-medium hover:underline" style={{ color: 'var(--color-brand)' }}>@kranthi0003</a>
             </div>
             <GitHubHeatmap />
           </div>

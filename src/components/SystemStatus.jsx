@@ -83,7 +83,9 @@ export default function SystemStatus() {
   }, [])
 
   const affected = GROUPS.filter(g => groupStatus[g.id] === 'down' || groupStatus[g.id] === 'degraded')
-  const showBanner = !dismissed && (overall === 'outage' || overall === 'degraded') && affected.length > 0
+  // Keep status discreet in the navbar dot and footer pill rather than shifting
+  // the header with a red top banner when a visitor's network blocks external APIs.
+  const showBanner = false
   const bannerColor = overall === 'outage' ? '#ef4444' : '#f59e0b'
   const bannerText = overall === 'outage'
     ? `${affected.map(g => g.label).join(', ')} ${affected.length > 1 ? 'are' : 'is'} down`

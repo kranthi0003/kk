@@ -26,20 +26,13 @@ const GROUPS = [
     ],
   },
   {
-    status: 'In progress',
-    color: 'var(--color-brand)',
-    items: [
-      { name: '[Add what you are studying right now]', when: '' },
-    ],
-  },
-  {
     status: 'On the horizon',
-    color: '#7aa2f7',
+    color: 'var(--color-accent)',
     items: [
       { name: 'GitHub Advanced Security', when: 'planned' },
       { name: 'Terraform Associate', when: 'planned' },
       { name: 'CKAD — Certified Kubernetes App Developer', when: 'planned' },
-      { name: 'OMSCS — Georgia Tech', when: '[2027]' },
+      { name: 'OMSCS — Georgia Tech', when: '2027 · planned' },
     ],
   },
 ]

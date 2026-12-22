@@ -83,7 +83,7 @@ export default function QuoteFlip() {
   const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip() } }
 
   return (
-    <section className="py-24 sm:py-32 px-6">
+    <section className="py-12 md:py-16 px-6">
       <div
         role="button"
         tabIndex={0}

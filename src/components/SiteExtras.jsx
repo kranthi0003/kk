@@ -116,25 +116,45 @@ export function ExtraBackdrop() {
 }
 
 export default function SiteExtras({ matrixActive, onMatrixComplete }) {
+  const [toysOn, setToysOn] = React.useState(() => {
+    try { return localStorage.getItem('rail_toys') === '1' } catch { return false }
+  })
+
+  React.useEffect(() => {
+    const onToggle = () => {
+      setToysOn(prev => {
+        const next = !prev
+        try { localStorage.setItem('rail_toys', next ? '1' : '0') } catch {}
+        return next
+      })
+    }
+    window.addEventListener('toggle-rail-toys', onToggle)
+    return () => window.removeEventListener('toggle-rail-toys', onToggle)
+  }, [])
+
   return (
     <>
       <MatrixEasterEgg active={matrixActive} onComplete={onMatrixComplete} />
 
       <Sidecar />
-      <F1Banner />
-      <CricketButton />
-      <MusicButton />
-      <CookingButton />
-      <MoviesRailButton />
-      <PhotographyRailButton />
-      <BrandsRailButton />
-      <OmscsRailButton />
-      <StocksRailButton />
-      <CryptoRailButton />
-      <SpaceRailButton />
-      <EbcRailButton />
-      <RailGravity />
-      <BallGame />
+      {toysOn && (
+        <>
+          <F1Banner />
+          <CricketButton />
+          <MusicButton />
+          <CookingButton />
+          <MoviesRailButton />
+          <PhotographyRailButton />
+          <BrandsRailButton />
+          <OmscsRailButton />
+          <StocksRailButton />
+          <CryptoRailButton />
+          <SpaceRailButton />
+          <EbcRailButton />
+          <RailGravity />
+          <BallGame />
+        </>
+      )}
 
       <VisitorTracker />
       <VisitorCount />

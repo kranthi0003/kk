@@ -154,8 +154,8 @@ export default function BallGame() {
   // keeps it away from the visitor count on the left, and it stops 6rem
   // short of the edge to leave the chat button alone.
   const shell = wide
-    ? 'fixed bottom-4 right-24 z-[60] flex justify-end pointer-events-none'
-    : 'fixed left-4 top-20 z-[60] pointer-events-none'
+    ? 'fixed bottom-6 right-24 z-40 flex justify-end pointer-events-none'
+    : 'fixed bottom-14 left-4 z-40 pointer-events-none'
   const skin = {
     background: 'color-mix(in oklab, var(--color-card) 92%, transparent)',
     boxShadow: 'inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 55%, var(--color-border)), 0 8px 28px rgba(0,0,0,0.34)',
