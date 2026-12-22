@@ -130,7 +130,7 @@ function BentoClockCard() {
       <div className="flex-1 flex items-center justify-center py-3">
         <p className="font-mono text-4xl font-semibold tracking-tight tabular-nums">
           <span className="text-foreground">{hours}</span>
-          <span className="animate-pulse" style={{ color: 'var(--color-brand)' }}>:</span>
+          <span style={{ color: 'var(--color-brand)' }}>:</span>
           <span className="text-foreground">{mins}</span>
           <span className="text-muted-foreground text-lg ml-1">{secs}</span>
         </p>

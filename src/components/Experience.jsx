@@ -14,6 +14,10 @@ const experiences = [
     companyUrl: 'https://github.com',
     color: '#0969da',
     description: 'Distributed systems, Git internals & platform reliability at scale.',
+    highlights: [
+      'GitHub Actions CI/CD, reusable workflows, runners & secrets for enterprise teams',
+      'Root-cause analysis of queued runs, concurrency & token permissions at scale',
+    ],
     current: true,
   },
   {
@@ -25,6 +29,10 @@ const experiences = [
     companyUrl: 'https://www.couchbase.com',
     color: '#ef4444',
     description: 'Enterprise NoSQL support for Netflix, Apple & Salesforce.',
+    highlights: [
+      'Diagnosed distributed database failure modes, failover & rebalance events',
+      'Supported buckets, XDCR replication & high-availability cluster ops',
+    ],
   },
   {
     logo: awsLogo,
@@ -35,6 +43,10 @@ const experiences = [
     companyUrl: 'https://aws.amazon.com',
     color: '#f59e0b',
     description: 'Distributed systems at scale serving millions of customers.',
+    highlights: [
+      'Four years operating production AWS workloads and distributed services',
+      'Built reliability habits grounded in real incidents and fault recovery',
+    ],
   },
 ]
 
@@ -68,15 +80,12 @@ export default function Experience() {
                 href={exp.companyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`reveal relative flex-1 max-w-[300px] bg-card hover:shadow-lg transition-all duration-300 p-6 flex flex-col group ${['pr-tint-violet','pr-tint-magenta','pr-tint-coral','pr-tint-violet'][i % 4]}`}
+                className={`reveal relative flex-1 max-w-[320px] bg-card hover:shadow-lg transition-all duration-300 p-6 flex flex-col group ${['pr-tint-violet','pr-tint-magenta','pr-tint-coral','pr-tint-violet'][i % 4]}`}
               >
                 {/* Current badge */}
                 {exp.current && (
                   <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-500/15 border border-green-500/30">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
-                    </span>
+                    <span className="inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
                     <span className="text-[11px] font-mono text-green-600 dark:text-green-400 font-semibold">Current</span>
                   </div>
                 )}
@@ -91,7 +100,17 @@ export default function Experience() {
                 <p className="text-xs font-medium text-accent mb-2.5">{exp.title}</p>
 
                 {/* Description */}
-                <p className="text-[13px] text-muted-foreground leading-relaxed mb-4 flex-1">{exp.description}</p>
+                <p className="text-[13px] text-muted-foreground leading-relaxed mb-3">{exp.description}</p>
+
+                {/* Role highlights */}
+                <ul className="space-y-1.5 mb-5 flex-1">
+                  {exp.highlights.map(h => (
+                    <li key={h} className="flex items-start gap-2 text-[12px] text-foreground/80 leading-snug">
+                      <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 {/* Footer: period + location */}
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono pt-3 border-t border-border/40">
@@ -131,19 +150,24 @@ export default function Experience() {
               >
                 {exp.current && (
                   <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-green-500/15 border border-green-500/30">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
-                    </span>
+                    <span className="inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
                     <span className="text-[11px] font-mono text-green-600 dark:text-green-400 font-semibold">Current</span>
                   </div>
                 )}
                 <div className="w-11 h-11 rounded-md border border-border/60 bg-[#12161f] flex items-center justify-center flex-shrink-0">
                   <img src={exp.logo} alt={exp.company} className="w-6 h-6 object-contain" />
                 </div>
-                <div className="flex-1 min-w-0 pr-16">
-                  <p className="font-heading font-medium text-base">{exp.company} <span className="font-body font-normal text-xs text-accent">· {exp.title}</span></p>
+                <div className="flex-1 min-w-0">
+                  <p className="font-heading font-medium text-base pr-16">{exp.company} <span className="font-body font-normal text-xs text-accent">· {exp.title}</span></p>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-1">{exp.description}</p>
+                  <ul className="space-y-1 mt-2">
+                    {exp.highlights.map(h => (
+                      <li key={h} className="flex items-start gap-1.5 text-[11.5px] text-foreground/80 leading-snug">
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <div className="flex items-center gap-3 mt-2 text-[11px] text-muted-foreground font-mono">
                     <span>{exp.period}</span>
                     <span className="inline-flex items-center gap-1"><PinIcon />{exp.location}</span>
