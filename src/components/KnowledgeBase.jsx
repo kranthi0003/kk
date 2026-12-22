@@ -38,9 +38,9 @@ function NoteRow({ post }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1">
           {post.til && (
-            <span className="text-[9px] font-mono font-semibold uppercase tracking-[0.14em] px-1.5 py-0.5 rounded" style={{ color: ACCENT, background: `color-mix(in oklab, ${ACCENT} 13%, transparent)`, border: `1px solid color-mix(in oklab, ${ACCENT} 32%, transparent)` }}>TIL</span>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] px-1.5 py-0.5 rounded" style={{ color: ACCENT, background: `color-mix(in oklab, ${ACCENT} 13%, transparent)`, border: `1px solid color-mix(in oklab, ${ACCENT} 32%, transparent)` }}>TIL</span>
           )}
-          <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground/80">{categoryLabel(post.category)}</span>
+          <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">{categoryLabel(post.category)}</span>
         </div>
         <div className="text-[15px] font-medium leading-snug truncate" style={{ color: 'var(--color-foreground)' }}>{post.title}</div>
         {post.excerpt && <p className="text-[12.5px] leading-relaxed text-muted-foreground mt-0.5 line-clamp-2">{post.excerpt}</p>}

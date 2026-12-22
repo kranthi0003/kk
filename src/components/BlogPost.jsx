@@ -5,20 +5,46 @@ import { DopamineArticle } from './Dopamine'
 
 const ACCENT = 'var(--color-brand)'
 
-// Reveal-on-scroll for prose blocks.
+// Reveal-on-scroll for prose blocks (respects prefers-reduced-motion).
 function Reveal({ children }) {
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const ref = useRef(null)
-  const [shown, setShown] = useState(false)
+  const [shown, setShown] = useState(reduced)
   useEffect(() => {
+    if (reduced) return
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect() } }, { threshold: 0.1 })
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [reduced])
   return (
-    <div ref={ref} style={{ opacity: shown ? 1 : 0, transform: shown ? 'none' : 'translateY(16px)', transition: 'opacity .8s ease, transform .8s ease' }}>
+    <div ref={ref} style={reduced ? undefined : { opacity: shown ? 1 : 0, transform: shown ? 'none' : 'translateY(16px)', transition: 'opacity .8s ease, transform .8s ease' }}>
       {children}
+    </div>
+  )
+}
+
+function CodeBlock({ text }) {
+  const [copied, setCopied] = useState(false)
+  const copy = () => {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+    }).catch(() => {})
+  }
+  return (
+    <div className="relative group">
+      <pre className="rounded-xl p-4 pr-16 overflow-x-auto text-[12.5px] leading-relaxed font-mono" style={{ background: 'color-mix(in oklab, var(--color-card) 72%, transparent)', border: '1px solid var(--color-border)', color: 'var(--color-foreground)' }}>
+        <code>{text}</code>
+      </pre>
+      <button
+        type="button"
+        onClick={copy}
+        className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-background/80 border border-border text-muted-foreground hover:text-foreground transition-colors"
+      >
+        {copied ? 'Copied' : 'Copy'}
+      </button>
     </div>
   )
 }
@@ -79,7 +105,7 @@ function Block({ b }) {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 rounded-2xl p-4" style={{ background: 'color-mix(in oklab, var(--color-card) 55%, transparent)', border: '1px solid var(--color-border)' }}>
           {b.items.map((f, i) => (
             <div key={i}>
-              <div className="text-[10px] uppercase tracking-wide text-muted-foreground/80">{f.k}</div>
+              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">{f.k}</div>
               <div className="text-[14px] font-medium mt-0.5" style={{ color: 'var(--color-foreground)' }}>{f.v}</div>
             </div>
           ))}
@@ -93,11 +119,7 @@ function Block({ b }) {
         </div>
       )
     case 'code':
-      return (
-        <pre className="rounded-xl p-4 overflow-x-auto text-[12.5px] leading-relaxed font-mono" style={{ background: 'color-mix(in oklab, var(--color-card) 72%, transparent)', border: '1px solid var(--color-border)', color: 'var(--color-foreground)' }}>
-          <code>{b.text}</code>
-        </pre>
-      )
+      return <CodeBlock text={b.text} />
     default:
       return <p className="text-[clamp(1rem,2.2vw,1.15rem)] leading-[1.75] text-muted-foreground">{b.text}</p>
   }
@@ -111,7 +133,7 @@ function Prose({ post }) {
         <div className="flex items-center gap-2 mb-4">
           <span className="text-[11px] font-mono uppercase tracking-[0.28em]" style={{ color: ACCENT }}>{categoryLabel(post.category)}</span>
           {post.til && (
-            <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.15em] px-2 py-0.5 rounded-full" style={{ color: ACCENT, background: `color-mix(in oklab, ${ACCENT} 14%, transparent)`, border: `1px solid color-mix(in oklab, ${ACCENT} 34%, transparent)` }}>TIL</span>
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full" style={{ color: ACCENT, background: `color-mix(in oklab, ${ACCENT} 14%, transparent)`, border: `1px solid color-mix(in oklab, ${ACCENT} 34%, transparent)` }}>TIL</span>
           )}
         </div>
         <h1 className="font-heading text-[clamp(2rem,6vw,3.2rem)] leading-[1.08] mb-3" style={{ fontWeight: 500 }}>{post.title}</h1>
@@ -122,7 +144,7 @@ function Prose({ post }) {
             <span className="flex items-center gap-1.5">
               {topics.map(t => (
                 <button key={t} onClick={() => { window.location.hash = '#/notes' }}
-                  className="px-2 py-0.5 rounded-full text-[10.5px] not-italic transition-colors hover:text-foreground"
+                  className="px-2 py-0.5 rounded-full text-[11px] not-italic transition-colors hover:text-foreground"
                   style={{ background: 'color-mix(in oklab, var(--color-card) 55%, transparent)', border: '1px solid var(--color-border)' }}>
                   {topicLabel(t)}
                 </button>

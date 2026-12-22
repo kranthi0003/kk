@@ -23,6 +23,7 @@ export default function Guestbook() {
   const [message, setMessage] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [showAll, setShowAll] = useState(false)
   const formRef = useRef()
 
@@ -51,6 +52,7 @@ export default function Guestbook() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (honeypot.trim()) { setMessage(''); return }
     const n = name.trim()
     const m = message.trim()
     if (!n || !m) return
@@ -85,6 +87,16 @@ export default function Guestbook() {
 
         {/* Form */}
         <form ref={formRef} onSubmit={handleSubmit} className="reveal bg-card p-4 mb-6 pr-tint-violet">
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={e => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="flex gap-3 mb-3">
             <input
               type="text"
