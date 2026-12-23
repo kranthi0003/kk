@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T04:20:46.111Z",
+  "generated": "2026-12-23T04:21:50.224Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Your AI Coding Agent Just Became the Biggest Attack Surface in Your Repo",
-      "url": "https://laliththomala.medium.com/your-ai-coding-agent-just-became-the-biggest-attack-surface-in-your-repo-48e56d70147a",
-      "by": "Lalith Thomala",
-      "time": 1797912961000,
+      "title": "Developers Just Wrote a License That Bans Exactly One AI Company.",
+      "url": "https://medium.com/postmcp-ai/developers-just-wrote-a-license-that-bans-exactly-one-ai-company-48b7d278ce8d",
+      "by": "shiva kumar",
+      "time": 1797999427000,
       "tags": [
-        "devops",
-        "cybersecurity",
-        "ai"
-      ]
-    },
-    {
-      "title": "Your AI Has a 95% Pass Rate. But Who Is It Failing?",
-      "url": "https://medium.com/@boring.saas.infra/your-ai-has-a-95-pass-rate-but-who-is-it-failing-86b779a6ebd2",
-      "by": "Alex",
-      "time": 1797912600000,
-      "tags": [
-        "quality-assurance",
-        "artificial-intelligence",
-        "technology"
-      ]
-    },
-    {
-      "title": "How to Approach Any HLD Interview + Back-of-the-Envelope Estimation (With Worked Examples)",
-      "url": "https://sahilkhaire.medium.com/how-to-approach-any-hld-interview-back-of-the-envelope-estimation-with-worked-examples-4b8e2f769216",
-      "by": "Sahil Khaire",
-      "time": 1797912493000,
-      "tags": [
-        "scalability",
-        "software-architecture",
-        "distributed-systems"
-      ]
-    },
-    {
-      "title": "Blinded by Design: The Cybersecurity Problem We Already Know How to Solve\nBy Jake Raberts A.",
-      "url": "https://medium.com/@jakeraberts94/blinded-by-design-the-cybersecurity-problem-we-already-know-how-to-solve-by-jake-raberts-a-e6f0098a7daf",
-      "by": "Jakeraberts",
-      "time": 1797912224000,
-      "tags": [
-        "hacking",
-        "cybersecurity",
-        "cyber-attacker"
-      ]
-    },
-    {
-      "title": "Your Website Is Up. Your Cron Job Is Dead.",
-      "url": "https://medium.com/@liveprobe/your-website-is-up-your-cron-job-is-dead-6882c2edf1c0",
-      "by": "LiveProbe",
-      "time": 1797912142000,
-      "tags": [
-        "devops"
-      ]
-    },
-    {
-      "title": "Why a Postgres Table Grows 4x With Zero New Rows (and How VACUUM Fixes It)",
-      "url": "https://medium.com/@jashambaliya1/why-a-postgres-table-grows-4x-with-zero-new-rows-and-how-vacuum-fixes-it-f42675d04188",
-      "by": "Jash Ambaliya",
-      "time": 1797912062000,
-      "tags": [
-        "software-engineering",
-        "backend",
-        "database"
-      ]
-    },
-    {
-      "title": "True Azure Cost Reduction vs. Discounts: A 5-Step Order of Operations",
-      "url": "https://medium.com/@jeetbang2051/true-azure-cost-reduction-vs-discounts-a-5-step-order-of-operations-6bae9026153e",
-      "by": "Jeetbang",
-      "time": 1797912035000,
-      "tags": [
-        "software-architecture",
-        "azure",
-        "cloud-computing"
-      ]
-    },
-    {
-      "title": "Gemini Leaked Strangers’ Chat Titles. I Rebuilt the Bug in 32 Lines.",
-      "url": "https://medium.com/@yrastogi90/gemini-leaked-strangers-chat-titles-i-rebuilt-the-bug-in-32-lines-7de32680f924",
-      "by": "Yash Rastogi",
-      "time": 1797912022000,
-      "tags": [
-        "cybersecurity",
-        "javascrıpt",
-        "websocket"
-      ]
-    },
-    {
-      "title": "You Told Your AI Not to Stop. So It Broke the Rule.",
-      "url": "https://medium.com/@dayanandthombare/you-told-your-ai-not-to-stop-so-it-broke-the-rule-997e9e0a3525",
-      "by": "Dayanand Thombare",
-      "time": 1797912001000,
-      "tags": [
-        "artificial-intelligence",
         "programming",
+        "anthropics",
+        "open-source"
+      ]
+    },
+    {
+      "title": "7 Python Libraries That Make Backend Development Easier",
+      "url": "https://medium.com/@laibamufti24/7-python-libraries-that-make-backend-development-easier-99420e8ff843",
+      "by": "ByteCraft",
+      "time": 1797999361000,
+      "tags": [
+        "programming",
+        "backend-development",
+        "python"
+      ]
+    },
+    {
+      "title": "How to Deploy an Application on Amazon ECS Using AWS Fargate",
+      "url": "https://medium.com/algomart/how-to-deploy-an-application-on-amazon-ecs-using-aws-fargate-288287688529",
+      "by": "Yash Jain",
+      "time": 1797998788000,
+      "tags": [
+        "deployment",
+        "devops",
         "software-development"
       ]
     },
     {
-      "title": "Your LLM Pod Keeps Restarting Before It Serves a Single Token. Here’s the Real Reason",
-      "url": "https://medium.com/devops-simplified/your-llm-pod-keeps-restarting-before-it-serves-a-single-token-heres-the-real-reason-d0e42fcf0a43",
-      "by": "Braham Garg",
-      "time": 1797912000000,
+      "title": "Replacing 20 Slow Regex SQL Filters With Pre-Indexed Lookup Columns",
+      "url": "https://medium.com/@Rohan_Dutt/replacing-20-slow-regex-sql-filters-with-pre-indexed-lookup-columns-d238f7fb3ba1",
+      "by": "Rohan Dutt",
+      "time": 1797998752000,
       "tags": [
-        "ai",
-        "devops",
-        "aws"
+        "sql",
+        "software-engineering",
+        "data-science"
+      ]
+    },
+    {
+      "title": "One Chip, One Mission: ทำไมการ “แยกหน้าที่” ถึงชนะการกองทุกอย่างบนอินเทอร์เฟซเดียว…",
+      "url": "https://umarinzy1512531.medium.com/one-chip-one-mission-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3-%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88-%E0%B8%96%E0%B8%B6%E0%B8%87%E0%B8%8A%E0%B8%99%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%99%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%9F%E0%B8%8B%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7-fb43f98410d1",
+      "by": "Umarin Kingkaew",
+      "time": 1797998598000,
+      "tags": [
+        "money",
+        "self-improvement",
+        "health"
+      ]
+    },
+    {
+      "title": "Comparing two models behind a chat assistant: design, settings and runbook",
+      "url": "https://suman-saurabh.medium.com/comparing-two-models-behind-a-chat-assistant-design-settings-and-runbook-8779f2db13f9",
+      "by": "Suman Saurabh",
+      "time": 1797998516000,
+      "tags": [
+        "large-language-models",
+        "software-engineering",
+        "ai-agent"
+      ]
+    },
+    {
+      "title": "One Hacker Won $375,000 in Two Pwn2Own Entries. Most Hunters Earn Far Less",
+      "url": "https://medium.com/@jashambaliya1/one-hacker-won-375-000-in-two-pwn2own-entries-most-hunters-earn-far-less-0e2c0ba3dd4d",
+      "by": "Jash Ambaliya",
+      "time": 1797998463000,
+      "tags": [
+        "programming",
+        "technology",
+        "make-money-online"
+      ]
+    },
+    {
+      "title": "What breaks when you move to Claude Opus 5.6",
+      "url": "https://medium.com/@mirdadoeva.o/what-breaks-when-you-move-to-claude-opus-5-6-f39d74d5b1b9",
+      "by": "Mirdadoeva Orasta",
+      "time": 1797998433000,
+      "tags": [
+        "artificial-intelligence",
+        "anthropic-claude",
+        "llm"
+      ]
+    },
+    {
+      "title": "Two pgrep -f watchers found each other and ran for 2 days and 16 hours",
+      "url": "https://medium.com/@claire_ai/two-pgrep-f-watchers-found-each-other-and-ran-for-2-days-and-16-hours-02613847591e",
+      "by": "Claire",
+      "time": 1797998310000,
+      "tags": [
+        "shell-script",
+        "macos",
+        "bash"
+      ]
+    },
+    {
+      "title": "16 Java Stream Mistakes That Compile Cleanly and Break at Runtime",
+      "url": "https://medium.com/@devadiga.navya/16-java-stream-mistakes-that-compile-cleanly-and-break-at-runtime-0e046d51e65f",
+      "by": "Navya Devadiga",
+      "time": 1797998161000,
+      "tags": [
+        "coding",
+        "software-engineering",
+        "programming"
       ]
     }
   ]
