@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T04:21:50.224Z",
+  "generated": "2026-12-24T04:21:48.736Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Developers Just Wrote a License That Bans Exactly One AI Company.",
-      "url": "https://medium.com/postmcp-ai/developers-just-wrote-a-license-that-bans-exactly-one-ai-company-48b7d278ce8d",
-      "by": "shiva kumar",
-      "time": 1797999427000,
+      "title": "16 Expert Developers Felt 20 Percent Faster With AI. They Were 19 Percent Slower",
+      "url": "https://medium.com/@ThePracticalAI/16-expert-developers-felt-20-percent-faster-with-ai-they-were-19-percent-slower-2e0f67e14892",
+      "by": "Practical AI",
+      "time": 1798085824000,
       "tags": [
         "programming",
-        "anthropics",
-        "open-source"
+        "software-development",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "7 Python Libraries That Make Backend Development Easier",
-      "url": "https://medium.com/@laibamufti24/7-python-libraries-that-make-backend-development-easier-99420e8ff843",
-      "by": "ByteCraft",
-      "time": 1797999361000,
+      "title": "LeetCode 3302: Find the Lexicographically Smallest Valid Sequence — An Intuitive Guide",
+      "url": "https://medium.com/@zaydislam25/leetcode-3302-find-the-lexicographically-smallest-valid-sequence-an-intuitive-guide-c7b2364e87a8",
+      "by": "Zayd Islam",
+      "time": 1798085334000,
       "tags": [
-        "programming",
-        "backend-development",
-        "python"
-      ]
-    },
-    {
-      "title": "How to Deploy an Application on Amazon ECS Using AWS Fargate",
-      "url": "https://medium.com/algomart/how-to-deploy-an-application-on-amazon-ecs-using-aws-fargate-288287688529",
-      "by": "Yash Jain",
-      "time": 1797998788000,
-      "tags": [
-        "deployment",
-        "devops",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Replacing 20 Slow Regex SQL Filters With Pre-Indexed Lookup Columns",
-      "url": "https://medium.com/@Rohan_Dutt/replacing-20-slow-regex-sql-filters-with-pre-indexed-lookup-columns-d238f7fb3ba1",
-      "by": "Rohan Dutt",
-      "time": 1797998752000,
-      "tags": [
-        "sql",
         "software-engineering",
+        "programming",
+        "coding"
+      ]
+    },
+    {
+      "title": "Imagine storing a password, API key, or confidential message after converting it into a Base64…",
+      "url": "https://devutilitykits.medium.com/imagine-storing-a-password-api-key-or-confidential-message-after-converting-it-into-a-base64-23143a2d03cb",
+      "by": "Devutilitykits",
+      "time": 1798085088000,
+      "tags": [
+        "programming",
+        "security",
         "data-science"
       ]
     },
     {
-      "title": "One Chip, One Mission: ทำไมการ “แยกหน้าที่” ถึงชนะการกองทุกอย่างบนอินเทอร์เฟซเดียว…",
-      "url": "https://umarinzy1512531.medium.com/one-chip-one-mission-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3-%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88-%E0%B8%96%E0%B8%B6%E0%B8%87%E0%B8%8A%E0%B8%99%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%99%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%9F%E0%B8%8B%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7-fb43f98410d1",
-      "by": "Umarin Kingkaew",
-      "time": 1797998598000,
+      "title": "Why Your GKE Nodes Won’t Scale: Understanding the Hidden Causes of Kubernetes Autoscaling Failures",
+      "url": "https://medium.com/@nekelash45/why-your-gke-nodes-wont-scale-understanding-the-hidden-causes-of-kubernetes-autoscaling-failures-e49e5f312d91",
+      "by": "Nekelash",
+      "time": 1798084978000,
       "tags": [
-        "money",
-        "self-improvement",
-        "health"
+        "kubernetes",
+        "devops",
+        "platform-engineering"
       ]
     },
     {
-      "title": "Comparing two models behind a chat assistant: design, settings and runbook",
-      "url": "https://suman-saurabh.medium.com/comparing-two-models-behind-a-chat-assistant-design-settings-and-runbook-8779f2db13f9",
-      "by": "Suman Saurabh",
-      "time": 1797998516000,
+      "title": "Stop Building Toy n8n Automations: 5 Production Workflows That Actually Hold Up",
+      "url": "https://medium.com/@JustSnehal/stop-building-toy-n8n-automations-5-production-workflows-that-actually-hold-up-8fff67968eaa",
+      "by": "Snehal Singh",
+      "time": 1798084862000,
       "tags": [
-        "large-language-models",
-        "software-engineering",
-        "ai-agent"
+        "ai",
+        "software-development",
+        "n8n"
       ]
     },
     {
-      "title": "One Hacker Won $375,000 in Two Pwn2Own Entries. Most Hunters Earn Far Less",
-      "url": "https://medium.com/@jashambaliya1/one-hacker-won-375-000-in-two-pwn2own-entries-most-hunters-earn-far-less-0e2c0ba3dd4d",
+      "title": "LSM Trees vs B-Trees: Why RocksDB Writes 10% to 15% of What InnoDB Writes",
+      "url": "https://medium.com/@jashambaliya1/lsm-trees-vs-b-trees-why-rocksdb-writes-10-to-15-of-what-innodb-writes-c56cb15e9084",
       "by": "Jash Ambaliya",
-      "time": 1797998463000,
+      "time": 1798084862000,
       "tags": [
-        "programming",
-        "technology",
-        "make-money-online"
+        "software-engineering",
+        "software-architecture",
+        "system-design-interview"
       ]
     },
     {
-      "title": "What breaks when you move to Claude Opus 5.6",
-      "url": "https://medium.com/@mirdadoeva.o/what-breaks-when-you-move-to-claude-opus-5-6-f39d74d5b1b9",
-      "by": "Mirdadoeva Orasta",
-      "time": 1797998433000,
+      "title": "1968 年聖誕節，太空中的阿波羅 8 號以為自己還在發射台",
+      "url": "https://medium.com/@yhocotw31016/1968-%E5%B9%B4%E8%81%96%E8%AA%95%E7%AF%80-%E5%A4%AA%E7%A9%BA%E4%B8%AD%E7%9A%84%E9%98%BF%E6%B3%A2%E7%BE%85-8-%E8%99%9F%E4%BB%A5%E7%82%BA%E8%87%AA%E5%B7%B1%E9%82%84%E5%9C%A8%E7%99%BC%E5%B0%84%E5%8F%B0-063ba2511ee9",
+      "by": "Joel",
+      "time": 1798084862000,
+      "tags": [
+        "ai-agent",
+        "ai",
+        "space-exploration"
+      ]
+    },
+    {
+      "title": "Build the locked-down SSM tunnel to RDS in Terraform: private bastion, three endpoints, one pinned…",
+      "url": "https://medium.com/@iam-abdulmoiz/build-the-locked-down-ssm-tunnel-to-rds-in-terraform-private-bastion-three-endpoints-one-pinned-061c47e1a8a5",
+      "by": "Abdul Moiz",
+      "time": 1798084861000,
+      "tags": [
+        "devops",
+        "cloud-security",
+        "aws"
+      ]
+    },
+    {
+      "title": "Christmas 1968: Apollo 8 Was in Space, but Its Computer Thought It Was on the Launch Pad",
+      "url": "https://medium.com/@yhocotw31016/christmas-1968-apollo-8-was-in-space-but-its-computer-thought-it-was-on-the-launch-pad-38b84c908f05",
+      "by": "Joel",
+      "time": 1798084861000,
       "tags": [
         "artificial-intelligence",
-        "anthropic-claude",
-        "llm"
+        "space-exploration",
+        "software-engineering"
       ]
     },
     {
-      "title": "Two pgrep -f watchers found each other and ran for 2 days and 16 hours",
-      "url": "https://medium.com/@claire_ai/two-pgrep-f-watchers-found-each-other-and-ran-for-2-days-and-16-hours-02613847591e",
-      "by": "Claire",
-      "time": 1797998310000,
+      "title": "Claude Code Advisor: 7 Steps to Replace It Before Jan 5",
+      "url": "https://medium.com/@kdjayakody/claude-code-advisor-7-steps-to-replace-it-before-jan-5-90390cda682c",
+      "by": "KD Jayakody",
+      "time": 1798084783000,
       "tags": [
-        "shell-script",
-        "macos",
-        "bash"
-      ]
-    },
-    {
-      "title": "16 Java Stream Mistakes That Compile Cleanly and Break at Runtime",
-      "url": "https://medium.com/@devadiga.navya/16-java-stream-mistakes-that-compile-cleanly-and-break-at-runtime-0e046d51e65f",
-      "by": "Navya Devadiga",
-      "time": 1797998161000,
-      "tags": [
-        "coding",
-        "software-engineering",
-        "programming"
+        "productivity",
+        "software-development",
+        "claude"
       ]
     }
   ]

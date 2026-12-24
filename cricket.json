@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T04:21:53.691Z",
+  "generated": "2026-12-24T04:21:52.864Z",
   "season": "2026",
   "sources": [
     {
@@ -209,8 +209,8 @@
         "pos": 2,
         "code": "IND",
         "team": "India",
-        "matches": 76,
-        "points": 20268,
+        "matches": 77,
+        "points": 20545,
         "rating": 267
       },
       {
@@ -265,8 +265,8 @@
         "pos": 9,
         "code": "SL",
         "team": "Sri Lanka",
-        "matches": 52,
-        "points": 11489,
+        "matches": 53,
+        "points": 11700,
         "rating": 221
       },
       {

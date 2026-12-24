@@ -1,18 +1,7 @@
 {
-  "generated": "2026-12-23T04:20:59.395Z",
+  "generated": "2026-12-24T04:20:38.953Z",
   "source": "Wikipedia + Wikidata",
   "films": [
-    {
-      "title": "King",
-      "lang": "Hindi",
-      "date": "2026-12-24",
-      "precision": "day",
-      "by": "Siddharth Anand",
-      "desc": "Upcoming Indian film by Siddharth Anand",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/King_%28Hindi_film%29.jpg/120px-King_%28Hindi_film%29.jpg",
-      "url": "https://en.wikipedia.org/wiki/King_(2026_film)",
-      "imdb": "https://www.imdb.com/title/tt28228084/"
-    },
     {
       "title": "Love & War",
       "lang": "Hindi",
@@ -45,17 +34,6 @@
       "poster": null,
       "url": "https://en.wikipedia.org/wiki/Golmaal_5",
       "imdb": "https://www.imdb.com/title/tt9598520/"
-    },
-    {
-      "title": "Dada",
-      "lang": "Telugu",
-      "date": null,
-      "precision": null,
-      "by": null,
-      "desc": "2026 Indian film",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0d/Dada_%282026_film%29_poster.jpg/120px-Dada_%282026_film%29_poster.jpg",
-      "url": "https://en.wikipedia.org/wiki/Dada_(2026_film)",
-      "imdb": null
     },
     {
       "title": "Dharman",
@@ -155,6 +133,28 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Fauzi_%282027_film%29_poster.jpg/120px-Fauzi_%282027_film%29_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Fauzi_(film)",
       "imdb": "https://www.imdb.com/title/tt29295821/"
+    },
+    {
+      "title": "Gladiators - In Pursuit of Challenges",
+      "lang": "Tamil",
+      "date": null,
+      "precision": null,
+      "by": "A.L. Vijay",
+      "desc": "2026 documentary film by A.L. Vijay",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Gladiators_-_In_Pursuit_of_Challenges_poster.jpg/120px-Gladiators_-_In_Pursuit_of_Challenges_poster.jpg",
+      "url": "https://en.wikipedia.org/wiki/Gladiators_-_In_Pursuit_of_Challenges",
+      "imdb": "https://www.imdb.com/title/tt39289007/"
+    },
+    {
+      "title": "Irandu Vaanam",
+      "lang": "Tamil",
+      "date": null,
+      "precision": null,
+      "by": "Ram Kumar",
+      "desc": "Upcoming film by Ram Kumar",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d1/Irandu_Vaanam.jpg/120px-Irandu_Vaanam.jpg",
+      "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam",
+      "imdb": "https://www.imdb.com/title/tt26439541/"
     }
   ]
 }
