@@ -40,6 +40,7 @@ const PhotographyPage = lazy(() => import('./components/PhotographyPage'))
 const BrandsPage = lazy(() => import('./components/BrandsPage'))
 const OmscsPage = lazy(() => import('./components/OmscsPage'))
 const StocksPage = lazy(() => import('./components/StocksPage'))
+const ModelTracker = lazy(() => import('./components/ModelTracker'))
 const JobsPage = lazy(() => import('./components/JobsPage'))
 const AskPage = lazy(() => import('./components/AskPage'))
 const EbcPage = lazy(() => import('./components/EbcPage'))
@@ -484,6 +485,14 @@ function AppPages({ route, intro }) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
         <StocksPage onBack={() => { window.location.hash = '' }} />
+      </Suspense>
+    )
+  }
+
+  if (route === '#/models') {
+    return (
+      <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading model tracker…</div></div>}>
+        <ModelTracker onBack={() => { window.location.hash = '' }} />
       </Suspense>
     )
   }

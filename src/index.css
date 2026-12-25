@@ -1411,3 +1411,130 @@ html.agent-intro-handoff #home .animate-fade-in-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* ─── Hero: featured tools drifting left to right below the photo and intro ─── */
+/* Reuses the site's `marquee` keyframes (0 → -50%) in reverse, so content moves rightwards. */
+.ts { position: relative; display: flex; align-items: center; gap: 10px; }
+.ts-view { flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent); }
+.ts-track { display: flex; width: max-content; animation: marquee var(--ts-dur, 60s) linear infinite reverse; }
+.ts-track.is-paused, .ts-track:focus-within { animation-play-state: paused; }
+@media (hover: hover) { .ts-view:hover .ts-track { animation-play-state: paused; } }
+.ts-group { flex: none; display: flex; list-style: none; margin: 0; padding: 0; }
+.ts-item { position: relative; flex: none; padding: 2px 34px; }
+/* A quiet dot between every pair of items, including across copies, so the loop has even spacing */
+.ts-item::after { content: ''; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 999px;
+  background: color-mix(in oklab, var(--color-foreground) 22%, transparent); }
+.ts-tag { display: flex; align-items: center; gap: 12px; padding: 4px 6px 4px 4px; border-radius: 14px; text-align: left; color: inherit; text-decoration: none; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background-color .2s ease; }
+.ts-tag:hover, .ts-item.is-active .ts-tag { background: color-mix(in oklab, var(--color-foreground) 5%, transparent); }
+.ts-tag:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.ts-icon { flex: none; display: block; width: 44px; height: 44px; border-radius: 11px; overflow: hidden;
+  box-shadow: 0 8px 18px -12px rgba(8, 10, 24, .7), 0 0 0 1px color-mix(in oklab, var(--color-foreground) 12%, transparent); }
+.ts-icon svg { display: block; width: 100%; height: 100%; }
+.ts-text { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.ts-name { font-size: 14.5px; font-weight: 600; line-height: 1.2; color: var(--color-foreground); }
+.ts-line { font-size: 12.5px; line-height: 1.3; color: color-mix(in oklab, var(--color-muted-foreground) 40%, var(--color-foreground)); }
+.ts-status { font-weight: 600; }
+.ts-status::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 999px; background: #e0a43a; vertical-align: 1px; }
+.ts-status.is-live::before { background: #1f9d63; }
+/* Left end: the chat bubble and its greeting sit at the right */
+.ts-pause { order: -1; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; color: var(--color-foreground);
+  border: 1px solid var(--color-border); background: color-mix(in oklab, var(--color-card) 80%, transparent); transition: background-color .2s; }
+.ts-pause:hover { background: var(--color-muted); }
+.ts-pause:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.ts-pause svg { width: 12px; height: 12px; }
+
+/* Reduced motion: one static, centred row with no copies */
+.ts.is-static .ts-view { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+.ts.is-static .ts-track { width: auto; animation: none; justify-content: center; }
+.ts.is-static .ts-group { flex-wrap: wrap; justify-content: center; }
+.ts.is-static .ts-item:last-child::after { display: none; }
+
+/* The card opens above its item and stays inside the strip's width */
+.ts-pop { position: absolute; z-index: 30; transform: translate(-50%, -100%);
+  padding: 11px 13px 12px; border-radius: 12px; text-align: left; color: var(--color-foreground);
+  background: color-mix(in oklab, var(--color-card) 96%, transparent); border: 1px solid var(--color-border);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); backdrop-filter: blur(8px); animation: ts-pop .16s ease-out; }
+.ts-pop-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ts-pop-name { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ts-pop-status { flex: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--color-border); color: color-mix(in oklab, var(--color-muted-foreground) 45%, var(--color-foreground)); }
+.ts-pop-status.is-live::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 999px; background: #1f9d63; vertical-align: 1px; }
+.ts-pop-line { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: color-mix(in oklab, var(--color-muted-foreground) 40%, var(--color-foreground)); }
+.ts-pop-cta { margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--color-accent); }
+a.ts-pop-cta { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+@keyframes ts-pop { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+
+/* From md up the chat bubble and its one-time greeting (fixed, right-6, up to 210px wide)
+   own the bottom-right corner, so the strip stops before that column. */
+@media (min-width: 768px) {
+  .ts { padding-right: 246px; }
+}
+
+@media (max-width: 639px) {
+  .ts-item { padding: 4px 22px; }
+  .ts-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .ts-name { font-size: 14px; }
+  .ts-view { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-track { animation: none; }
+  .ts-tag, .ts-pause { transition: none; }
+  .ts-pop { animation: none; }
+}
+
+/* ─── Navbar Tools button + panel (ToolsMenu) ─── */
+.tm-btn { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 5px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; color: var(--color-foreground); white-space: nowrap;
+  border: 1px solid color-mix(in oklab, var(--color-accent) 50%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 18%, transparent), color-mix(in oklab, var(--color-accent) 8%, transparent));
+  box-shadow: 0 0 0 0 transparent, 0 6px 18px -10px color-mix(in oklab, var(--color-accent) 70%, transparent);
+  transition: border-color .2s, background .2s, transform .2s; }
+.tm-btn:hover, .tm-btn.is-open { border-color: color-mix(in oklab, var(--color-accent) 80%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 26%, transparent), color-mix(in oklab, var(--color-accent) 12%, transparent)); }
+.tm-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tm-btn.is-compact { gap: 6px; padding: 0 8px 0 4px; height: 34px; }
+.tm-stack { display: inline-flex; }
+.tm-mini { position: relative; display: block; width: 22px; height: 22px; border-radius: 7px; overflow: hidden; box-shadow: 0 0 0 2px var(--color-background); }
+.tm-mini + .tm-mini { margin-left: -4px; }
+.tm-mini svg, .tm-icon svg { display: block; width: 100%; height: 100%; }
+.tm-count { display: grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600;
+  background: var(--color-accent); color: var(--color-accent-foreground); }
+.tm-chev { width: 13px; height: 13px; opacity: .7; transition: transform .2s; }
+
+.tm-panel { position: fixed; z-index: 80; top: 3.75rem; left: 1rem; right: 1rem; max-height: calc(100dvh - 5rem); overflow-y: auto;
+  padding: 14px 10px 10px; border-radius: 18px; background: var(--color-card);
+  box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.06), inset 0 0 0 1px var(--color-border), 0 24px 60px -16px rgba(0,0,0,0.55);
+  animation: ts-pop .16s ease-out; }
+@media (min-width: 1024px) {
+  .tm-panel { position: absolute; top: 100%; left: auto; right: 0; margin-top: 10px; width: 350px; }
+}
+.tm-head { padding: 0 8px 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-muted-foreground) 70%, var(--color-foreground)); }
+.tm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.tm-row { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; color: inherit; text-decoration: none; }
+.tm-row.is-link { transition: background .15s; }
+.tm-row.is-link:hover { background: color-mix(in oklab, var(--color-foreground) 6%, transparent); }
+.tm-row.is-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.tm-icon { flex: none; width: 42px; height: 42px; border-radius: 11px; overflow: hidden; box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-border) 80%, transparent); }
+.tm-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tm-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tm-name { font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--color-foreground); }
+.tm-status { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--color-border); color: color-mix(in oklab, var(--color-muted-foreground) 45%, var(--color-foreground)); }
+.tm-status::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 999px; background: #e0a43a; vertical-align: 1px; }
+.tm-status.is-live::before { background: #1f9d63; }
+.tm-line { font-size: 12.5px; line-height: 1.35; color: color-mix(in oklab, var(--color-muted-foreground) 40%, var(--color-foreground)); }
+.tm-go { flex: none; width: 16px; height: 16px; color: var(--color-accent); }
+.tm-foot { margin: 6px 8px 2px; padding-top: 9px; border-top: 1px dashed var(--color-border); font-size: 12px;
+  color: color-mix(in oklab, var(--color-muted-foreground) 60%, var(--color-foreground)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-btn, .tm-chev, .tm-row { transition: none; }
+  .tm-panel { animation: none; }
+}
