@@ -2,12 +2,11 @@ import React from 'react'
 import profile from '../../assets/profile.png'
 import TypingText from './TypingText'
 import RollingGreeting from './RollingGreeting'
-import ToolStrip from './ToolStrip'
 
 export default function Hero({ onResumeClick }) {
   return (
-    <section id="home" data-flow="hero" className="relative min-h-screen flex flex-col justify-center pt-16 md:pt-20 lg:pt-16 overflow-hidden">
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-6 pb-8 md:py-10 lg:pt-4 lg:pb-6 w-full">
+    <section id="home" data-flow="hero" className="relative min-h-screen flex items-center pt-16 md:pt-20 overflow-hidden">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-6 pb-20 md:py-10 lg:py-16 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-7 sm:gap-10 lg:gap-16 items-center">
 
           {/* ─── LEFT: Portrait + socials ─── */}
@@ -132,18 +131,14 @@ export default function Hero({ onResumeClick }) {
           </div>
         </div>
 
-      </div>
-
-      {/* Featured tools, drifting left to right across the full width */}
-      <ToolStrip className="relative z-10 w-full pl-4 sm:pl-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }} />
-
-      {/* Scroll down arrow — calm without bouncing */}
-      <div className="relative z-10 flex justify-center mt-4 pb-6 animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
-        <a href="#experience" aria-label="scroll down" className="text-muted-foreground/60 hover:text-foreground transition-colors">
-          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </a>
+        {/* Scroll down arrow — calm without bouncing */}
+        <div className="flex justify-center mt-12 lg:mt-14 animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
+          <a href="#experience" aria-label="scroll down" className="text-muted-foreground/60 hover:text-foreground transition-colors">
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
   )
