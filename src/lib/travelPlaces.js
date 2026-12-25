@@ -62,7 +62,7 @@ export const ABROAD_PLACES = [
 ]
 
 export const CATEGORY_STYLE = {
-  home:        { fill: '#93c5fd', label: 'Home' },
-  destination: { fill: '#3b82f6', label: 'Destinations' },
-  temple:      { fill: '#38bdf8', label: 'Temples & Pilgrimage' },
+  home:        { fill: 'var(--k-hot)', label: 'Home' },
+  destination: { fill: 'var(--color-brand)', label: 'Destinations' },
+  temple:      { fill: 'color-mix(in oklab, var(--chart-2) 80%, var(--color-foreground))', label: 'Temples & Pilgrimage' },
 }

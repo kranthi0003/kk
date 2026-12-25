@@ -49,17 +49,16 @@ export default function StockTicker() {
       target="_blank"
       rel="noopener noreferrer"
       title={q ? `Microsoft (MSFT) — $${q.c.toFixed(2)}, ${up ? '+' : ''}${q.d.toFixed(2)} (${up ? '+' : ''}${q.dp.toFixed(2)}%) today` : 'Microsoft (MSFT)'}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono transition-colors hover:bg-muted"
-      style={{ border: '1px solid var(--color-border)' }}
+      className="kk-ctl font-mono !text-[0.8125rem] !font-normal"
       aria-label="Microsoft share price"
     >
-      <span className="font-semibold text-foreground tracking-tight">MSFT</span>
+      <span>MSFT</span>
       {loading ? (
         <span className="text-muted-foreground animate-pulse">···</span>
       ) : (
         <>
           <span className="text-foreground tabular-nums">${q.c.toFixed(2)}</span>
-          <span className="tabular-nums inline-flex items-center gap-0.5" style={{ color }}>
+          <span className="tabular-nums inline-flex items-center gap-1" style={{ color: `color-mix(in oklab, ${color} 74%, var(--color-foreground))` }}>
             <span aria-hidden="true" style={{ fontSize: '8px' }}>{up ? '▲' : '▼'}</span>
             {Math.abs(q.dp).toFixed(2)}%
           </span>

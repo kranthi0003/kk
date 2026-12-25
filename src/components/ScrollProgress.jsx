@@ -7,7 +7,7 @@ export default function ScrollProgress() {
     const handleScroll = () => {
       const scrollTop = window.scrollY
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0)
+      setProgress(docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -15,11 +15,6 @@ export default function ScrollProgress() {
   }, [])
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent">
-      <div
-        className="h-full bg-gradient-to-r from-accent via-primary to-accent transition-[width] duration-75 ease-out shadow-[0_0_8px_var(--color-accent)]"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+    <div className="kk-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
   )
 }

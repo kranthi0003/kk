@@ -196,29 +196,22 @@ export default function ThemeToggle({ onRapidClick }) {
         aria-label="Site colour and appearance"
         aria-expanded={open}
         title="Site colour"
-        className="pr-toggle relative inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors"
+        className="pr-toggle"
       >
-        {/* The sphere — a live swatch of the current site colour. */}
+        {/* A live swatch of the current site colour. */}
         <span
-          className="block w-[19px] h-[19px] rounded-full transition-transform duration-300"
+          className="block w-[18px] h-[18px] rounded-full"
           style={{
-            background: 'radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--color-brand) 55%, white), var(--color-brand) 62%, color-mix(in oklab, var(--color-brand) 72%, black))',
-            boxShadow: open
-              ? '0 0 0 2px color-mix(in oklab, var(--color-brand) 45%, transparent), 0 2px 8px -2px color-mix(in oklab, var(--color-brand) 70%, transparent)'
-              : '0 1px 4px -1px color-mix(in oklab, var(--color-brand) 60%, transparent)',
-            transform: open ? 'scale(1.08)' : 'scale(1)',
+            background: 'var(--color-brand)',
+            boxShadow: open ? '0 0 0 3px var(--color-background), 0 0 0 5px var(--color-brand)' : 'none',
           }}
         />
       </button>
 
       {open && (
         <div
-          className="absolute top-full right-0 mt-2 rounded-2xl z-[80] animate-fade-in-up p-4"
-          style={{
-            width: 224,
-            background: 'var(--color-card)',
-            boxShadow: 'inset 0 0 0 1px var(--color-border), 0 20px 50px -12px rgba(0,0,0,0.6)',
-          }}
+          className="kk-pop kk-sheet p-5"
+          style={{ width: 244 }}
         >
           {/* Hue wheel */}
           <div className="flex justify-center mb-3">
@@ -265,7 +258,7 @@ export default function ThemeToggle({ onRapidClick }) {
                 onClick={toggleDark}
                 aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={dark ? 'Light mode' : 'Dark mode'}
-                className="absolute inset-0 m-auto flex items-center justify-center rounded-full transition-colors hover:bg-muted/50"
+                className="kk-icon-btn absolute inset-0 m-auto !rounded-full"
                 style={{ width: RING - THICKNESS * 2 - 10, height: RING - THICKNESS * 2 - 10 }}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px] text-foreground">
@@ -279,9 +272,9 @@ export default function ThemeToggle({ onRapidClick }) {
 
           {/* Vibrancy */}
           <label className="block mb-3">
-            <span className="flex items-center justify-between text-[10px] uppercase tracking-[0.14em] font-semibold text-muted-foreground mb-1.5">
+            <span className="flex items-center justify-between mb-2 text-sm" style={{ color: 'var(--k-text)' }}>
               Vibrancy
-              <span className="tabular-nums font-mono normal-case tracking-normal opacity-70">{chroma.toFixed(2)}x</span>
+              <span className="tabular-nums font-mono text-xs">{chroma.toFixed(2)}x</span>
             </span>
             <input
               type="range" min="0" max="2" step="0.05" value={chroma}
@@ -313,13 +306,13 @@ export default function ThemeToggle({ onRapidClick }) {
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono text-muted-foreground/70 tabular-nums">
+            <span className="text-xs font-mono tabular-nums" style={{ color: 'var(--k-text)' }}>
               {disco ? 'disco' : `hue ${hue}\u00b0`}
             </span>
             <button
               onClick={reset}
               disabled={isDefault}
-              className="text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors disabled:opacity-35 disabled:cursor-default"
+              className="text-sm font-medium text-foreground disabled:opacity-40 disabled:cursor-default"
             >
               Reset
             </button>
@@ -330,15 +323,11 @@ export default function ThemeToggle({ onRapidClick }) {
             onClick={toggleDisco}
             aria-pressed={disco}
             title={disco ? 'Stop the disco' : 'Full disco mode'}
-            className="mt-3 w-full rounded-xl py-2 text-[11px] font-bold uppercase tracking-[0.22em] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+            className="kk-ctl mt-4 w-full justify-center"
             style={disco ? {
               color: 'oklch(18% 0 0)',
               backgroundImage: 'linear-gradient(90deg, oklch(75% 0.2 0), oklch(78% 0.2 60), oklch(78% 0.2 140), oklch(75% 0.2 220), oklch(72% 0.2 300), oklch(75% 0.2 360))',
-            } : {
-              color: 'var(--color-foreground)',
-              backgroundImage: 'none',
-              boxShadow: 'inset 0 0 0 1px var(--color-border)',
-            }}
+            } : undefined}
           >
             {disco ? 'Disco on \u00b7 stop' : 'YOLO'}
           </button>

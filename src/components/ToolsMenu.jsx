@@ -48,7 +48,7 @@ export default function ToolsMenu({ compact = false, onOpen }) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={compact ? `Tools (${tools.length})` : undefined}
-        className={`tm-btn ${compact ? 'is-compact' : ''} ${open ? 'is-open' : ''}`}
+        className="kk-top-btn"
       >
         <span className="tm-stack" aria-hidden="true">
           {tools.slice(0, 3).map((t, i) => (
@@ -57,14 +57,14 @@ export default function ToolsMenu({ compact = false, onOpen }) {
         </span>
         <span>Tools</span>
         {!compact && <span className="tm-count" aria-hidden="true">{tools.length}</span>}
-        <svg className={`tm-chev ${open ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg className="kk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </button>
 
       {open && (
-        <div id={panelId} role="region" aria-label="Tools I'm building" className="tm-panel">
-          <p className="tm-head">Tools I'm building</p>
+        <div id={panelId} role="region" aria-label="Tools I'm building" className="kk-pop kk-sheet tm-panel">
+          <p className="kk-label tm-head">Tools I'm building</p>
           <ul className="tm-list">
             {tools.map((t) => {
               const live = /^live$/i.test(t.status)
@@ -74,7 +74,7 @@ export default function ToolsMenu({ compact = false, onOpen }) {
                   <span className="tm-text">
                     <span className="tm-top">
                       <span className="tm-name">{t.name}</span>
-                      <span className={`tm-status ${live ? 'is-live' : ''}`}>{t.status}</span>
+                      <span className={`kk-chip tm-status ${live ? 'is-live' : ''}`}>{t.status}</span>
                     </span>
                     <span className="tm-line">{t.tagline}</span>
                   </span>

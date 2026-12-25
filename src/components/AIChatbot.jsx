@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import profile from '../../assets/profile.png'
 import { askTwin, faceAvailable, loadBrain, suggestionsFrom } from '../lib/twin'
+import { DotArt } from './Dots'
 import { RealMe, TwinText } from './TwinText'
 
 // The floating chat: my AI twin, answering in first person from src/brain
@@ -12,27 +13,40 @@ const GREETING = [
 ]
 const START = ['What do you actually do at GitHub?', 'What certifications do you have?', 'What do you do outside work?', 'How does this AI twin work?']
 
+const BUBBLE = [
+  '.ooooooo.',
+  'o.......o',
+  'o.......o',
+  'o.o.o.o.o',
+  'o.......o',
+  'o.......o',
+  '.ooooooo.',
+  '..oo.....',
+  '..o......',
+]
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
 let nextId = 1
 const greeting = () => GREETING.map((text) => ({ id: nextId++, role: 'assistant', text, turn: 0 }))
 
 // Earlier turns for the twin, with each reply's texts joined back together.
-function historyOf(messages) {
+function historyOf(messages, typed) {
   const out = []
   for (const m of messages) {
     if (m.turn === 0 || m.note) continue
+    const text = m.role === 'user' ? typed[m.turn] : m.text
     const prev = out[out.length - 1]
-    if (prev && prev.role === m.role && prev.turn === m.turn) prev.text += `\n\n${m.text}`
-    else out.push({ role: m.role, text: m.text, turn: m.turn })
+    if (prev && prev.role === m.role && prev.turn === m.turn) prev.text += `\n\n${text}`
+    else out.push({ role: m.role, text, turn: m.turn })
   }
   return out
 }
 
 function Face({ size = 24 }) {
   return (
-    <span className="relative flex-shrink-0" style={{ width: size, height: size }}>
-      <img src={profile} alt="" className="w-full h-full rounded-full object-cover" style={{ boxShadow: '0 0 0 1.5px color-mix(in oklab, var(--color-accent) 55%, transparent)' }} />
+    <span className="block flex-shrink-0" style={{ width: size, height: size }}>
+      <img src={profile} alt="" className="w-full h-full object-cover" style={{ borderRadius: size > 30 ? 10 : 'var(--r-s)', objectPosition: '32% 18%' }} />
     </span>
   )
 }
@@ -40,6 +54,9 @@ function Face({ size = 24 }) {
 export default function AIChatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState(greeting)
+  // What the visitor typed, by turn. It's kept apart from the twin's replies,
+  // because those are the only texts that get turned into links.
+  const [typed, setTyped] = useState({})
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [typing, setTyping] = useState(false)
@@ -102,8 +119,10 @@ export default function AIChatbot() {
     const mine = run.current
     turn.current += 1
     pool.current.asked.add(text)
-    const before = messages
-    setMessages((m) => [...m, { id: nextId++, role: 'user', text, turn: turn.current }])
+    const asking = turn.current
+    const history = historyOf(messages, typed)
+    setTyped((all) => ({ ...all, [asking]: text }))
+    setMessages((m) => [...m, { id: nextId++, role: 'user', turn: asking }])
     setInput('')
     setBusy(true)
     setTyping(true)
@@ -111,7 +130,7 @@ export default function AIChatbot() {
     ctl.current = new AbortController()
     try {
       const brain = await loadBrain()
-      const res = await askTwin({ brain, history: historyOf(before), message: text, signal: ctl.current.signal })
+      const res = await askTwin({ brain, history, message: text, signal: ctl.current.signal })
       if (run.current !== mine) return
       if (!res.ok) {
         setTyping(false)
@@ -142,6 +161,7 @@ export default function AIChatbot() {
     setBusy(false)
     setTyping(false)
     setMessages(greeting())
+    setTyped({})
     pool.current.asked.clear()
     nextSuggestions()
   }
@@ -151,12 +171,9 @@ export default function AIChatbot() {
   return (
     <>
       {nudge && !open && (
-        <div className="fixed bottom-24 right-4 md:bottom-20 md:right-6 z-50 animate-fade-in-up">
-          <div className="relative bg-foreground text-background px-4 py-2.5 rounded-xl shadow-lg max-w-[210px]">
-            <p className="text-xs font-medium">Hi — I'm Kranthi's AI twin. Ask me anything.</p>
-            <div className="absolute -bottom-1.5 right-5 w-3 h-3 bg-foreground rotate-45" />
-            <button type="button" onClick={() => setNudge(false)} aria-label="Dismiss" className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-muted text-foreground flex items-center justify-center text-[11px] hover:bg-border transition-colors">✕</button>
-          </div>
+        <div className="kk-nudge animate-fade-in-up">
+          <p>Hi — I'm Kranthi's AI twin. Ask me anything.</p>
+          <button type="button" onClick={() => setNudge(false)} aria-label="Dismiss">✕</button>
         </div>
       )}
 
@@ -166,43 +183,32 @@ export default function AIChatbot() {
         data-chatbot-btn
         aria-label={open ? 'Close chat' : 'Chat with my AI twin'}
         aria-expanded={open}
-        className={`fixed bottom-12 right-4 md:bottom-6 md:right-6 z-50 w-11 h-11 md:w-12 md:h-12 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center ${open ? 'bg-foreground/10 text-foreground backdrop-blur-sm' : 'bg-foreground text-background hover:scale-105'}`}
+        className="kk-chat-btn"
       >
-        {!open && !nudge && <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-background" />}
+        {!open && !nudge && <span className="kk-chat-on" aria-hidden="true" />}
         {open ? (
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         ) : (
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z" />
-            <path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z" />
-          </svg>
+          <DotArt rows={BUBBLE} style={{ width: 27, height: 27 }} />
         )}
       </button>
 
       {open && (
         <div role="dialog" aria-label="Chat with my AI twin"
-          className="fixed bottom-24 right-4 md:bottom-20 sm:right-6 z-50 w-[372px] max-w-[calc(100vw-2rem)] rounded-2xl overflow-hidden flex flex-col animate-fade-in-up"
-          style={{
-            height: '540px', maxHeight: 'calc(100vh - 7rem)',
-            background: 'color-mix(in oklab, var(--color-card) 94%, transparent)',
-            border: '1px solid color-mix(in oklab, var(--color-border) 70%, transparent)',
-            backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
-            boxShadow: '0 24px 70px -16px rgba(0,0,0,.6)',
-          }}>
-          <div className="px-4 py-3 flex items-center justify-between flex-shrink-0 border-b"
-            style={{ borderColor: 'color-mix(in oklab, var(--color-border) 50%, transparent)', background: 'linear-gradient(180deg, color-mix(in oklab, var(--color-accent) 9%, transparent), transparent)' }}>
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="relative">
-                <Face size={34} />
-                <span className="absolute -bottom-1 -right-1.5 px-1 rounded-md text-[8px] font-bold leading-[13px]" style={{ background: 'var(--color-accent)', color: 'var(--color-accent-foreground)', boxShadow: '0 0 0 2px var(--color-card)' }}>AI</span>
+          className="kk-chat kk-sheet animate-fade-in-up">
+          <div className="pl-4 pr-3 py-3 flex items-center justify-between gap-2 flex-shrink-0 border-b border-border">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="relative flex-shrink-0">
+                <Face size={40} />
+                <span className="kk-chat-ai">AI</span>
               </span>
-              <div className="leading-tight min-w-0">
-                <div className="text-[13.5px] font-semibold text-foreground">Kranthi</div>
-                <div className="text-[10.5px] text-muted-foreground truncate">AI twin · built from my own words</div>
+              <div className="min-w-0">
+                <div className="font-medium leading-tight text-foreground">Kranthi</div>
+                <div className="mt-0.5 text-[0.8125rem] leading-snug" style={{ color: 'var(--k-text)' }}>AI twin · built from my own words</div>
               </div>
             </div>
-            <div className="flex items-center gap-1">
-              <button type="button" onClick={toFace} className="h-8 px-2.5 rounded-lg inline-flex items-center gap-1.5 text-[11.5px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors" title={face ? 'Talk face to face' : 'Talk out loud'}>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <button type="button" onClick={toFace} className="kk-ctl" title={face ? 'Talk face to face' : 'Talk out loud'}>
                 {face ? (
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M15.5 10.5l4.6-2.6a.6.6 0 01.9.5v7.2a.6.6 0 01-.9.5l-4.6-2.6M4.5 18h9a2 2 0 002-2V8a2 2 0 00-2-2h-9a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                 ) : (
@@ -210,13 +216,13 @@ export default function AIChatbot() {
                 )}
                 {face ? 'Face to face' : 'Talk'}
               </button>
-              <button type="button" onClick={reset} className="w-8 h-8 rounded-lg grid place-items-center text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors" title="New chat" aria-label="New chat">
+              <button type="button" onClick={reset} className="kk-icon-btn !w-9 !h-9" title="New chat" aria-label="New chat">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
               </button>
             </div>
           </div>
 
-          <div ref={scrollRef} role="log" aria-live="polite" aria-label="Conversation" className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5 scrollbar-hide">
+          <div ref={scrollRef} role="log" aria-live="polite" aria-label="Conversation" className="flex-1 overflow-y-auto px-4 py-4 space-y-2 scrollbar-hide">
             {messages.map((msg, i) => {
               const mine = msg.role === 'user'
               const next = messages[i + 1]
@@ -225,11 +231,8 @@ export default function AIChatbot() {
                 <div key={msg.id} className={lastOfGroup ? 'pb-1.5' : ''}>
                   <div className={`flex items-end gap-2 ${mine ? 'justify-end' : 'justify-start'}`}>
                     {!mine && (lastOfGroup ? <Face /> : <span className="w-6 flex-shrink-0" />)}
-                    <div className={`max-w-[80%] px-3.5 py-2 text-[13px] leading-relaxed rounded-2xl ${mine ? (lastOfGroup ? 'rounded-br-md' : '') : (lastOfGroup ? 'rounded-bl-md' : '')}`}
-                      style={mine
-                        ? { background: 'linear-gradient(135deg, var(--color-accent), var(--color-primary))', color: 'var(--color-accent-foreground)' }
-                        : { background: 'color-mix(in oklab, var(--color-muted) 60%, transparent)', color: 'var(--color-foreground)', boxShadow: 'inset 0 0 0 1px color-mix(in oklab, var(--color-border) 45%, transparent)' }}>
-                      {mine ? msg.text : <TwinText text={msg.text} />}
+                    <div className={`kk-say ${mine ? 'is-mine' : ''}`}>
+                      {mine ? typed[msg.turn] : <TwinText text={msg.text} />}
                     </div>
                   </div>
                   {msg.real && <RealMe className="pl-8 pt-2" />}
@@ -239,43 +242,30 @@ export default function AIChatbot() {
             {typing && (
               <div className="flex items-end gap-2 justify-start">
                 <Face />
-                <div className="rounded-2xl rounded-bl-md px-4 py-3 flex items-center gap-1" style={{ background: 'color-mix(in oklab, var(--color-muted) 60%, transparent)' }}>
+                <div className="kk-say !py-4 flex items-center gap-1.5">
                   <span className="sr-only">typing</span>
-                  {[0, 150, 300].map((d) => <span key={d} aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50 animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
+                  {[0, 150, 300].map((d) => <span key={d} aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-muted-foreground motion-safe:animate-bounce" style={{ animationDelay: `${d}ms` }} />)}
                 </div>
               </div>
             )}
           </div>
 
           {!busy && (
-            <div className="px-3.5 pb-2 flex flex-wrap gap-1.5">
+            <div className="px-4 pb-3 flex flex-wrap gap-1.5">
               {suggestions.map((q) => (
-                <button key={q} type="button" onClick={() => send(q)}
-                  className="px-3 py-1 rounded-full text-[11px] font-medium transition-colors text-muted-foreground hover:text-foreground"
-                  style={{ background: 'color-mix(in oklab, var(--color-accent) 7%, transparent)', boxShadow: 'inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 20%, transparent)' }}>
-                  {q}
-                </button>
+                <button key={q} type="button" onClick={() => send(q)} className="kk-ask">{q}</button>
               ))}
             </div>
           )}
 
-          <form onSubmit={(e) => { e.preventDefault(); send(input) }} className="px-3 pb-3 pt-1 flex-shrink-0">
-            <style>{`
-              .chat-typebox { background: color-mix(in oklab, var(--color-muted) 45%, transparent); box-shadow: inset 0 0 0 1px var(--color-border); }
-              .chat-typebox:focus-within { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-accent) 55%, transparent), 0 0 0 3px color-mix(in oklab, var(--color-accent) 16%, transparent); }
-              .chat-send:not(:disabled):hover { transform: scale(1.08); }
-              .chat-send:not(:disabled):active { transform: scale(0.94); }
-            `}</style>
-            <div className="chat-typebox flex items-center gap-1.5 rounded-full pl-4 pr-1.5 py-1.5 transition-shadow">
-              <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Message me…" aria-label="Message"
-                maxLength={500} className="flex-1 bg-transparent text-[13.5px] text-foreground placeholder:text-muted-foreground/60 outline-none" />
-              <button type="submit" disabled={busy || !input.trim()} aria-label="Send"
-                className="chat-send w-8 h-8 rounded-full grid place-items-center flex-shrink-0 transition-transform disabled:opacity-30 disabled:cursor-not-allowed"
-                style={{ background: 'linear-gradient(135deg, var(--color-accent), var(--color-primary))', color: 'var(--color-accent-foreground)', boxShadow: '0 2px 8px -2px color-mix(in oklab, var(--color-accent) 55%, transparent)' }}>
+          <form onSubmit={(e) => { e.preventDefault(); send(input) }} className="px-3 pb-3 flex-shrink-0">
+            <div className="kk-type">
+              <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Message me…" aria-label="Message" maxLength={500} />
+              <button type="submit" disabled={busy || !input.trim()} aria-label="Send">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" /></svg>
               </button>
             </div>
-            <div className="text-center text-[10px] text-muted-foreground/70 mt-1.5">AI twin, not me typing live · it can get things wrong</div>
+            <div className="mt-2 text-center text-xs" style={{ color: 'var(--k-quiet)' }}>AI twin, not me typing live · it can get things wrong</div>
           </form>
         </div>
       )}

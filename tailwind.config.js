@@ -8,10 +8,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['Newsreader', 'Georgia', 'serif'],
-        body: ['Sora', 'Inter', 'sans-serif'],
-        serif: ['Newsreader', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        // The families themselves are set once, in src/index.css.
+        heading: ['var(--font-display)'],
+        body: ['var(--font-sans)'],
+        sans: ['var(--font-sans)'],
+        serif: ['var(--font-serif)'],
+        mono: ['var(--font-mono)'],
       },
       borderRadius: {
         DEFAULT: '0.625rem',

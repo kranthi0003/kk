@@ -28,15 +28,11 @@ export default function VisitorCount() {
     <button
       onClick={toggle}
       title={ghosts ? 'Hide other visitors’ cursors' : 'Show other visitors’ cursors'}
-      className="hidden md:inline-flex fixed bottom-6 left-6 z-30 items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md shadow-lg animate-fade-in-up transition-opacity hover:opacity-85 border border-border/70 bg-card/90 text-foreground"
+      className="kk-sheet kk-viewers animate-fade-in-up"
     >
-      <span className="relative flex h-2 w-2">
-        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-      </span>
-      <span className="text-[11px] font-mono text-muted-foreground">
-        <span className="text-foreground font-semibold">{count}</span> viewing now
-      </span>
-      <span className="text-[11px] font-mono text-muted-foreground border-l border-border/70 pl-2">
+      <span className="kk-live" style={{ '--dot': '#1fa36b' }} aria-hidden="true" />
+      <span><b>{count}</b> viewing now</span>
+      <span>
         {ghosts ? 'cursors on' : 'cursors off'}
       </span>
     </button>

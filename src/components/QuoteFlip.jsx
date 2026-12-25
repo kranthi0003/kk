@@ -83,63 +83,14 @@ export default function QuoteFlip() {
   const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip() } }
 
   return (
-    <section className="py-12 md:py-16 px-6">
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={flip}
-        onKeyDown={onKey}
-        aria-label="Tap to flip between a quote and a joke"
-        className="reveal group max-w-2xl mx-auto text-center cursor-pointer select-none outline-none"
-      >
-        <span
-          aria-hidden="true"
-          className="block w-px h-10 mx-auto mb-10 transition-all duration-500"
-          style={{ background: 'linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-border) 90%, transparent))' }}
-        />
-
-        <div
-          className="relative flex flex-col items-center justify-center rounded-2xl px-4 sm:px-8 py-6 transition-all duration-500"
-          style={{
-            minHeight: '4.2em',
-            background: isJoke ? 'color-mix(in oklab, var(--color-accent) 9%, transparent)' : 'transparent',
-            boxShadow: isJoke ? 'inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 22%, transparent)' : 'none',
-          }}
-        >
-          {isJoke && (
-            <span className="text-3xl sm:text-4xl mb-3 block transition-transform duration-500 group-hover:scale-110" aria-hidden="true">
-              {current.emo}
-            </span>
-          )}
-          <p
-            className={isJoke
-              ? 'font-medium text-foreground leading-snug'
-              : 'font-serif italic text-muted-foreground/70 leading-relaxed'}
-            style={{
-              fontSize: 'clamp(1.05rem, 2.6vw, 1.6rem)',
-              fontVariantLigatures: decoding ? 'none' : undefined,
-            }}
-          >
-            {display}
-          </p>
-
-          <p
-            className={`mt-6 text-xs md:text-sm tracking-[0.2em] transition-colors ${
-              isJoke ? 'font-mono uppercase' : 'font-serif'
-            }`}
-            style={{ color: isJoke ? 'color-mix(in oklab, var(--color-accent) 85%, var(--color-foreground))' : 'color-mix(in oklab, var(--color-muted-foreground) 55%, transparent)' }}
-          >
-            {isJoke ? `// ${current.tag}` : `— ${current.by}`}
-          </p>
-        </div>
-
-        {/* Discoverability hint — quiet, fades once they've flipped. */}
-        <span
-          className={`mt-6 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground/40 transition-opacity duration-500 ${
-            hintSeen ? 'opacity-0' : 'opacity-100 group-hover:text-muted-foreground/70'
-          }`}
-        >
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <section className="kk-flip">
+      <div role="button" tabIndex={0} onClick={flip} onKeyDown={onKey} aria-label="Tap to flip between a quote and a joke">
+        {isJoke && <span className="kk-flip-emo" aria-hidden="true">{current.emo}</span>}
+        <p style={{ fontVariantLigatures: decoding ? 'none' : undefined }}>{display}</p>
+        <p>{isJoke ? `// ${current.tag}` : `— ${current.by}`}</p>
+        {/* Discoverability hint — fades once they've flipped. */}
+        <span className="kk-chip" style={{ opacity: hintSeen ? 0 : 1 }}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 11.5V6a2 2 0 0 1 4 0v5" /><path d="M13 11V4.5a2 2 0 0 1 4 0V13" />
             <path d="M17 11.5a2 2 0 0 1 4 0V16a6 6 0 0 1-6 6h-2a7 7 0 0 1-5-2l-3.5-3.6a2 2 0 0 1 3-2.6l1.5 1.4V6a2 2 0 0 1 4 0v5" />
           </svg>
