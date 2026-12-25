@@ -265,13 +265,11 @@ export function SystemStatusPill() {
   const meta = STATUS_META[overall] || STATUS_META.checking
   return (
     <button onClick={() => window.dispatchEvent(new CustomEvent('system-status-open'))}
-      className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+      type="button"
+      className="inline-flex items-center gap-2.5"
       title="View system status">
-      <span className="relative flex h-2 w-2">
-        {overall !== 'operational' && overall !== 'checking' && <span className="absolute inline-flex h-full w-full rounded-full animate-ping" style={{ background: meta.dot, opacity: 0.6 }} />}
-        <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: meta.dot }} />
-      </span>
-      {meta.label}
+      <span className={`kk-live ${overall !== 'operational' && overall !== 'checking' ? 'is-on' : ''}`} style={{ '--dot': meta.dot }} aria-hidden="true" />
+      <span className="kk-link !font-normal !text-sm !p-0" style={{ backgroundSize: '0 2px' }}>{meta.label}</span>
     </button>
   )
 }

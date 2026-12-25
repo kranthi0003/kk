@@ -105,26 +105,16 @@ function MobileBanner() {
   }
 
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center gap-3 py-2 px-4 text-[11.5px] backdrop-blur-md"
-      style={{
-        background: 'color-mix(in oklab, var(--color-card) 92%, transparent)',
-        borderTop: '1px solid var(--color-border)',
-      }}
-    >
-      <span className="text-muted-foreground">
+    <div className="kk-lite">
+      <span>
         {IS_LITE ? 'Lite version' : 'Full version'}
       </span>
-      <button
-        onClick={swap}
-        className="font-medium underline underline-offset-2 text-foreground hover:opacity-70 transition-opacity"
-      >
-        {IS_LITE ? 'Show everything' : 'Switch to lite'}
+      <button type="button" onClick={swap}>
+        <span className="kk-link">{IS_LITE ? 'Show everything' : 'Switch to lite'}</span>
       </button>
       <button
         onClick={() => { setDismissed(true); try { sessionStorage.setItem('mobile_banner_off', '1') } catch {} }}
         aria-label="Dismiss"
-        className="ml-1 text-muted-foreground/60 hover:text-foreground transition-colors"
       >
         ✕
       </button>
@@ -730,14 +720,10 @@ function AppPages({ route, intro }) {
 
   return (
     <>
-      
-      {/* Provisionr-style 3-layer fixed backdrop */}
       <div className="pr-backdrop-base" aria-hidden="true" />
-      <div className="pr-backdrop-glow" aria-hidden="true" />
-      <div className="pr-backdrop-noise" aria-hidden="true" />
       {extras && <Suspense fallback={null}><ExtraBackdrop /></Suspense>}
-      <div ref={homeRef} className="min-h-screen text-foreground [--header-height:68px]">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent focus:text-accent-foreground focus:text-sm focus:font-medium">
+      <div ref={homeRef} className="kk-home min-h-screen text-foreground">
+      <a href="#main-content" className="btn-primary kk-skip">
         Skip to main content
       </a>
       <MobileBanner />

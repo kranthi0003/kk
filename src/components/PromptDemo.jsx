@@ -201,43 +201,24 @@ export default function PromptDemo() {
   const current = reduced ? null : STEPS[i]
 
   return (
-    <section id="prompt" className="py-16 md:py-20 px-6" ref={hostRef}>
-      <div className="max-w-3xl mx-auto">
-        <div className="reveal text-center mb-10">
-          <p className="font-mono text-sm text-accent mb-2">~/prompt</p>
-          <h2 className="font-heading text-3xl sm:text-4xl tracking-tight" style={{ fontWeight: 500 }}>
-            <Words>A prompt that knows where it is</Words>
-          </h2>
-          <p className="text-muted-foreground text-sm mt-2">
-            <Words>Watch the line rebuild itself — branch, dirty state, runtime, timing, exit status</Words>
-          </p>
+    <section id="prompt" className="kk-lab" ref={hostRef}>
+      <div className="kk-lab-head">
+        <p className="kk-label is-path">~/prompt</p>
+        <h2 className="kk-lab-title"><Words>A prompt that knows where it is</Words></h2>
+        <p><Words>Watch the line rebuild itself — branch, dirty state, runtime, timing, exit status</Words></p>
+      </div>
+
+      <div className="kk-lab-stage kk-term">
+        <div className="kk-term-bar">
+          <span className="kk-lights" aria-hidden="true"><i /><i /><i /></span>
+          <span>kranthi@mbp — zsh</span>
+          <button type="button" onClick={replay} aria-label="Replay the demo from the start">replay</button>
         </div>
-
-        <div className="reveal pd-window rounded-2xl border shadow-2xl overflow-hidden bg-card">
-          <div className="flex items-center px-4 py-2.5 border-b border-border/20 bg-muted/30">
-            <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-              <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-              <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-            </div>
-            <div className="flex-1 text-center">
-              <span className="text-[11px] text-muted-foreground font-mono">kranthi@mbp — zsh</span>
-            </div>
-            <button
-              onClick={replay}
-              className="text-[10px] font-mono text-muted-foreground hover:text-accent transition-colors px-2 py-0.5 rounded"
-              aria-label="Replay the demo from the start"
-            >
-              replay
-            </button>
-          </div>
-
-          <div ref={scrollRef} className="pd-screen" aria-hidden="true">
-            <div className="pd-feed">
-              <div className="pd-banner">Last login: Wed Aug 20 09:14:22 on ttys002</div>
-              {history.map((s, n) => <Block key={n} step={s} />)}
-              {current && <Block step={current} typed={typed} caret />}
-            </div>
+        <div ref={scrollRef} className="pd-screen" aria-hidden="true">
+          <div className="pd-feed">
+            <div className="pd-banner">Last login: Wed Aug 20 09:14:22 on ttys002</div>
+            {history.map((s, n) => <Block key={n} step={s} />)}
+            {current && <Block step={current} typed={typed} caret />}
           </div>
         </div>
 
@@ -252,14 +233,11 @@ export default function PromptDemo() {
       </div>
 
       <style>{`
-        .pd-window { border-color: color-mix(in oklab, var(--color-border) 50%, transparent); }
         .pd-screen {
-          height: 300px; overflow: hidden; padding: 14px 18px 18px;
-          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-          font-size: 12.5px; line-height: 1.65;
-          background: color-mix(in oklab, var(--color-card) 92%, var(--color-background));
+          flex: 1 1 0; min-height: 0; overflow: hidden; padding: 20px 24px 24px;
+          font-family: var(--font-mono); font-size: 13.5px; line-height: 1.7;
         }
-        .pd-banner { color: var(--color-muted-foreground); opacity: .55; margin-bottom: 12px; }
+        .pd-banner { color: var(--k-quiet); margin-bottom: 14px; }
         .pd-block + .pd-block { margin-top: 12px; }
 
         .pd-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
@@ -268,36 +246,36 @@ export default function PromptDemo() {
 
         /* Directory follows the site accent; the rest are semantic and fixed so
            they stay distinguishable at any hue the colour picker lands on. */
-        .pd-dir  { color: var(--color-accent); font-weight: 500; }
-        .pd-git  { color: #c678dd; }
-        .pd-node { color: #6cc24a; }
-        .pd-took { color: #d1a34a; }
-        .pd-dirty { color: #e5534b; margin-left: 1px; }
+        .pd-dir  { color: var(--k-accent); font-weight: 500; }
+        .pd-git  { color: color-mix(in oklab, #b45fd0 72%, var(--color-foreground)); }
+        .pd-node { color: var(--k-ok); }
+        .pd-took { color: var(--k-warn); }
+        .pd-dirty { color: var(--k-bad); margin-left: 1px; }
 
         .pd-cmdline { display: flex; align-items: baseline; gap: 8px; margin-top: 1px; }
-        .pd-caret { color: #6cc24a; font-weight: 600; }
-        .pd-caret-err { color: #e5534b; }
+        .pd-caret { color: var(--k-ok); font-weight: 600; }
+        .pd-caret-err { color: var(--k-bad); }
         .pd-cmd { color: var(--color-foreground); word-break: break-word; }
 
         .pd-cursor {
           display: inline-block; width: 7px; height: 14px; translate: 0 2px;
-          background: var(--color-accent); animation: pd-blink 1.05s steps(1) infinite;
+          background: var(--k-hot); animation: pd-blink 1.05s steps(1) infinite;
         }
         @keyframes pd-blink { 0%,50% { opacity: 1 } 50.01%,100% { opacity: 0 } }
 
-        .pd-out { color: var(--color-muted-foreground); padding-left: 2px; }
-        .pd-o-dim  { opacity: .72; }
-        .pd-o-ok   { color: #6cc24a; }
-        .pd-o-err  { color: #e5534b; }
-        .pd-o-link { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+        .pd-out { color: var(--k-text); padding-left: 2px; }
+        .pd-o-dim  { color: var(--k-quiet); }
+        .pd-o-ok   { color: var(--k-ok); }
+        .pd-o-err  { color: var(--k-bad); }
+        .pd-o-link { color: var(--k-accent); text-decoration: underline; text-underline-offset: 2px; }
 
         @media (max-width: 640px) {
-          .pd-screen { height: 268px; font-size: 11.5px; padding: 12px 14px 14px; }
+          .pd-screen { font-size: 12px; padding: 14px 16px 16px; }
           .pd-prompt { gap: 2px 10px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .pd-cursor { animation: none; }
-          .pd-screen { height: auto; max-height: 420px; overflow-y: auto; }
+          .pd-screen { overflow-y: auto; }
         }
       `}</style>
     </section>

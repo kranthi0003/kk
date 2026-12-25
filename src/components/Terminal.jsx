@@ -4,18 +4,18 @@ import Words from './Words'
 
 // Use CSS var tokens instead of hardcoded hex
 const T = {
-  accent: 'var(--color-accent)',
+  accent: 'var(--k-accent)',
   fg: 'var(--color-foreground)',
-  muted: 'var(--color-muted-foreground)',
-  dim: 'color-mix(in srgb, var(--color-muted-foreground) 60%, transparent)',
-  green: '#10b981',
-  yellow: '#f59e0b',
-  cyan: '#06b6d4',
-  purple: '#0969da',
-  red: '#ef4444',
-  pink: '#3fb950',
-  blue: '#0077b5',
-  spotify: '#1db954',
+  muted: 'var(--k-text)',
+  dim: 'var(--k-quiet)',
+  green: 'var(--k-ok)',
+  yellow: 'var(--k-warn)',
+  cyan: 'var(--k-accent)',
+  purple: 'var(--k-accent)',
+  red: 'var(--k-bad)',
+  pink: 'var(--k-ok)',
+  blue: 'var(--k-accent)',
+  spotify: 'var(--k-ok)',
 }
 
 const colorize = (text, color) => ({ text, color })
@@ -650,129 +650,91 @@ export default function Terminal() {
         setHistoryIdx(-1)
         setInput('')
       }
-    } else if (e.key === 'Tab') {
-      e.preventDefault()
+    } else if (e.key === 'Tab' && !e.shiftKey) {
+      // Completes a command; with nothing to complete, Tab moves on as usual.
       const partial = input.trim().toLowerCase()
       if (partial) {
         const allCmds = [...Object.keys(COMMANDS), 'play snake', 'play ttt', 'play wordle', 'play memory', 'games']
         const match = allCmds.find(c => c.startsWith(partial))
-        if (match) setInput(match)
+        if (match && match !== input) {
+          e.preventDefault()
+          setInput(match)
+        }
       }
     }
   }
 
+  const runPrompt = (cmd) => {
+    setInput(cmd)
+    setTimeout(() => inputRef.current?.form?.requestSubmit(), 0)
+  }
+
   return (
-    <section id="terminal" className="py-16 md:py-20 px-6">
-      <div className="max-w-3xl mx-auto">
-        <div className="reveal text-center mb-10">
-          <p className="font-mono text-sm text-accent mb-2">~/terminal</p>
-          <h2 className="font-heading text-3xl sm:text-4xl tracking-tight" style={{ fontWeight: 500 }}><Words>AI Shell Translator</Words></h2>
-          <p className="text-muted-foreground text-sm mt-2"><Words>Describe what you want in plain English · Also has games & architecture diagrams</Words></p>
+    <section id="terminal" className="kk-lab">
+      <div className="kk-lab-head">
+        <p className="kk-label is-path">~/terminal</p>
+        <h2 className="kk-lab-title"><Words>AI Shell Translator</Words></h2>
+        <p><Words>Describe what you want in plain English · Also has games & architecture diagrams</Words></p>
+      </div>
+
+      <div className="kk-lab-stage kk-term">
+        <div className="kk-term-bar">
+          <span className="kk-lights" aria-hidden="true"><i /><i /><i /></span>
+          <span>kranthi@portfolio ~ zsh</span>
+          <span style={{ color: T.green }}>● AI</span>
+          <button type="button" onClick={() => { setHistory([]); setGame(null) }}>clear</button>
         </div>
 
-        <div className="reveal rounded-2xl border shadow-2xl overflow-hidden bg-card" style={{ borderColor: 'color-mix(in oklab, var(--color-border) 50%, transparent)' }}>
-          {/* Title bar */}
-          <div className="flex items-center px-4 py-2.5 border-b border-border/20 bg-muted/30">
-            <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-              <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-              <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+        <div ref={scrollRef} className="kk-term-body" onClick={() => inputRef.current?.focus()}>
+          {history.map((entry, i) => (
+            <div key={i} className="mb-1">
+              {entry.type === 'input' ? (
+                <div className="flex gap-2">
+                  <span className="kk-prompt">❯</span>
+                  <span className="text-foreground">{entry.text}</span>
+                </div>
+              ) : (
+                entry.lines.map((line, j) => (
+                  <div key={j} className="whitespace-pre" style={{ color: line.color || T.muted }}>{line.text}</div>
+                ))
+              )}
             </div>
-            <div className="flex-1 text-center">
-              <span className="text-[11px] text-muted-foreground font-mono">kranthi@portfolio ~ zsh</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-[9px] font-mono text-green-500">● AI</span>
-              <button
-                onClick={() => { setHistory([]); setGame(null) }}
-                className="text-[9px] font-mono text-muted-foreground/40 hover:text-muted-foreground transition-colors"
-              >
-                clear
-              </button>
-            </div>
-          </div>
+          ))}
 
-          {/* Terminal body */}
-          <div
-            ref={scrollRef}
-            className="p-5 h-[280px] sm:h-[320px] overflow-y-auto font-mono text-[13px] leading-relaxed cursor-text scroll-smooth"
-            onClick={() => inputRef.current?.focus()}
-          >
-            {history.map((entry, i) => (
-              <div key={i} className="mb-1">
-                {entry.type === 'input' ? (
-                  <div className="flex gap-2">
-                    <span className="text-accent flex-shrink-0">❯</span>
-                    <span className="text-foreground">{entry.text}</span>
-                  </div>
-                ) : (
-                  entry.lines.map((line, j) => (
-                    <div key={j} className="whitespace-pre" style={{ color: line.color || 'var(--color-muted-foreground)' }}>{line.text}</div>
-                  ))
-                )}
-              </div>
-            ))}
+          {/* Live game area */}
+          {game && <div className="my-2">{renderGame()}</div>}
 
-            {/* Live game area */}
-            {game && (
-              <div className="my-2">
-                {renderGame()}
-              </div>
-            )}
-
-            {/* Input line */}
-            <form onSubmit={handleSubmit} className="flex gap-2 items-center">
-              <span className="text-accent flex-shrink-0">❯</span>
-              <input
-                id="terminal-input"
-                ref={inputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-foreground outline-none caret-accent font-mono text-[13px]"
-                spellCheck={false}
-                autoComplete="off"
-                placeholder="describe what you need..."
-              />
-            </form>
-          </div>
+          <form onSubmit={handleSubmit} className="flex gap-2 items-center">
+            <span className="kk-prompt">❯</span>
+            <input
+              id="terminal-input"
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              spellCheck={false}
+              autoComplete="off"
+              aria-label="Terminal"
+              placeholder="describe what you need..."
+            />
+          </form>
         </div>
+      </div>
 
-        {/* Categorized quick actions */}
-        <div className="reveal mt-5 space-y-3">
-          <div className="flex flex-wrap justify-center gap-2">
-            <span className="text-[9px] font-mono text-muted-foreground/40 uppercase tracking-wider self-center mr-1">Try:</span>
-            {prompts.map(cmd => (
-              <button
-                key={cmd}
-                onClick={() => { setInput(cmd); setTimeout(() => inputRef.current?.form?.requestSubmit(), 0) }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in oklab, var(--color-accent) 40%, transparent)' }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'color-mix(in oklab, var(--color-border) 45%, transparent)' }}
-                style={{ borderColor: 'color-mix(in oklab, var(--color-border) 45%, transparent)' }}
-                className="px-3 py-1.5 rounded-full text-[11px] font-mono text-muted-foreground border hover:text-foreground hover:bg-muted/30 transition-all"
-              >
-                {cmd.startsWith('design') ? '🏗️ ' : ''}{cmd}
-              </button>
-            ))}
-          </div>
-          <div className="flex justify-center gap-2">
-            <span className="text-[9px] font-mono text-muted-foreground/40 uppercase tracking-wider self-center mr-1">Play:</span>
-            {['🐍 snake', '❌ ttt', '📝 wordle', '🃏 memory'].map(g => {
-              const cmd = 'play ' + g.split(' ')[1]
-              return (
-                <button
-                  key={cmd}
-                  onClick={() => { setInput(cmd); setTimeout(() => inputRef.current?.form?.requestSubmit(), 0) }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in oklab, var(--color-accent) 40%, transparent)' }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'color-mix(in oklab, var(--color-border) 45%, transparent)' }}
-                  style={{ borderColor: 'color-mix(in oklab, var(--color-border) 45%, transparent)' }}
-                  className="px-3 py-1.5 rounded-full text-[11px] font-mono text-muted-foreground border hover:text-foreground hover:bg-muted/30 transition-all"
-                >
-                  {g}
-                </button>
-              )
-            })}
-          </div>
+      <div className="kk-lab-more">
+        <div className="kk-tries">
+          <span>Try:</span>
+          {prompts.map(cmd => (
+            <button key={cmd} type="button" onClick={() => runPrompt(cmd)} className="kk-ask">
+              {cmd.startsWith('design') ? '🏗️ ' : ''}{cmd}
+            </button>
+          ))}
+        </div>
+        <div className="kk-tries">
+          <span>Play:</span>
+          {['🐍 snake', '❌ ttt', '📝 wordle', '🃏 memory'].map(g => (
+            <button key={g} type="button" onClick={() => runPrompt(`play ${g.split(' ')[1]}`)} className="kk-ask">{g}</button>
+          ))}
         </div>
       </div>
     </section>

@@ -10,49 +10,28 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="pt-10 pb-20 md:pb-14 border-t border-border/60 mt-8">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-
-          {/* Left — branding */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-heading font-medium text-xs">
-              KK
-            </div>
+    <footer className="kk-foot">
+      <div className="kk-wrap">
+        <div className="kk-foot-main">
+          <div className="flex items-center gap-4">
+            <span className="kk-monogram" aria-hidden="true">KK</span>
             <div>
-              <p className="text-sm font-medium text-foreground">Kranthi Kiran</p>
-              <p className="text-[11px] text-muted-foreground">SE-III · GitHub</p>
+              <p className="font-medium leading-snug text-foreground">Kranthi Kiran</p>
+              <p>SE-III · GitHub</p>
             </div>
           </div>
-
-          {/* Center — social links */}
-          <div className="flex items-center gap-2">
+          <ul>
             {links.map(l => (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-1 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
-                title={l.label}
-              >
-                {l.label}
-              </a>
+              <li key={l.label}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer" className="kk-fill" title={l.label}>{l.label}</a>
+              </li>
             ))}
-          </div>
-
-          {/* Right — meta */}
-          <div className="text-center sm:text-right">
-            <div className="flex justify-center sm:justify-end mb-1.5">
-              <SystemStatusPill />
-            </div>
-            <p className="text-[11px] text-muted-foreground">
-              © {new Date().getFullYear()} · React + Tailwind + Vite
-            </p>
-            <p className="text-[11px] text-muted-foreground/75 mt-0.5">
-              AI by Groq · Globe by Three.js · GitHub Pages
-            </p>
-          </div>
+          </ul>
+        </div>
+        <div className="kk-credit">
+          <SystemStatusPill />
+          <p>© {new Date().getFullYear()} · React + Tailwind + Vite</p>
+          <p>AI by Groq · Globe by Three.js · GitHub Pages</p>
         </div>
       </div>
     </footer>

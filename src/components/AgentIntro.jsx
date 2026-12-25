@@ -20,8 +20,8 @@ const WORD = 'Kranthi'
 const SITE = 'kranthikiran.com'
 // One lead per letter, in the order the work flows.
 const LEADS = ['planner', 'architect', 'designer', 'coder', 'tester', 'reviewer', 'shipper']
-const WORD_FONT = "Sora, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-const LABEL_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+const WORD_FONT = "Geist, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+const LABEL_FONT = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 // The pointer the ghost cursors use, with its tip at (1, 1).
 const ARROW = 'M1 1l14.5 8.6-6.4 1.3-2.7 6.1L1 1z'
 
@@ -345,7 +345,7 @@ export default function AgentIntro({ onReveal, onDone }) {
     // Give the display face a moment to arrive, then lay out for real.
     // The squads are still flying in, so nothing has been claimed yet.
     const fonts = document.fonts
-    const spec = '800 100px Sora'
+    const spec = '800 100px Geist'
     const had = fonts && fonts.check ? fonts.check(spec) : true
     Promise.race([fonts && fonts.load ? fonts.load(spec) : Promise.resolve(), new Promise((r) => setTimeout(r, 260))])
       .catch(() => {})

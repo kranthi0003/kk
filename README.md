@@ -77,6 +77,17 @@ The AI twin (the floating chat in `src/components/AIChatbot.jsx`, and `#/me` in 
 
 ---
 
+## 🎨 Design
+
+The home page is set in Geist and Geist Mono, on flat panels with one line around them, with small mono labels in brackets and pictures made of dots. It all lives in `src/index.css`:
+
+- **Fonts:** `--font-sans`, `--font-display`, `--font-serif` and `--font-mono`, which Tailwind's `font-*` classes read. The files and their licences are in `public/fonts`. A page with its own look keeps Newsreader, Sora and JetBrains Mono by being in the `.own-type` list.
+- **Colour:** every `--k-*` token is mixed from the palette, so it follows the visitor's hue and the light, dark, Matrix and disco modes. `--k-hot` is the one warm accent, for a cursor, a map pin or a single highlight. Live dots are green.
+- **Parts:** `kk-sheet` (panel), `kk-head` and `kk-label` (section headings), `kk-link`, `kk-chip`, `kk-ctl`, `btn-primary` and `btn-secondary`.
+- **Dots:** `src/lib/dotField.js` moves the grids behind the first and last screens, and stops when they are off screen or motion is reduced. `src/components/Dots.jsx` draws icons from rows of characters.
+
+---
+
 ## 🚀 Quick Start
 
 ```bash

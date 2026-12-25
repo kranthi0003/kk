@@ -1,14 +1,17 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import { prefersStill, useOnScreen } from '../lib/useOnScreen'
 
 export default function TypingText({ phrases, typingSpeed = 100, deletingSpeed = 50, pauseDuration = 2000, className = '' }) {
-  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const reduced = prefersStill()
+  const ref = useRef(null)
+  const seen = useOnScreen(ref)
   const [text, setText] = useState(() => (reduced && phrases.length ? phrases[0] : ''))
   const [phraseIndex, setPhraseIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
 
   useEffect(() => {
-    if (reduced || !phrases.length) return
+    if (reduced || !seen || !phrases.length) return
 
     let timer
     const currentPhrase = phrases[phraseIndex]
@@ -38,21 +41,18 @@ export default function TypingText({ phrases, typingSpeed = 100, deletingSpeed =
     }
 
     return () => clearTimeout(timer)
-  }, [text, phraseIndex, isDeleting, isPaused, phrases, typingSpeed, deletingSpeed, pauseDuration])
+  }, [text, phraseIndex, isDeleting, isPaused, phrases, typingSpeed, deletingSpeed, pauseDuration, seen, reduced])
 
   const cursorAnimation = useMemo(() => {
+    if (reduced || !seen) return 'none'
     if (!isDeleting && !isPaused && text.length < (phrases[phraseIndex]?.length || 0)) return 'none'
-    return isDeleting ? 'blink 0.5s infinite' : 'blink 1s infinite'
-  }, [isDeleting, isPaused, text, phraseIndex, phrases])
+    return isDeleting ? 'kk-blink 0.5s infinite' : 'kk-blink 1s infinite'
+  }, [isDeleting, isPaused, text, phraseIndex, phrases, seen, reduced])
 
   return (
-    <span className={className}>
+    <span ref={ref} className={className}>
       {text}
-      <span
-        className="inline-block w-0.5 bg-current ml-1"
-        style={{ height: '1em', animation: cursorAnimation }}
-      />
-      <style>{`@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }`}</style>
+      <span className="kk-caret" style={{ animation: cursorAnimation }} />
     </span>
   )
 }

@@ -22,53 +22,41 @@ export default function SandboxSection() {
   const current = TABS.find(t => t.id === active) || TABS[0]
 
   return (
-    <section id="sandbox" className="py-16 md:py-20 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="reveal text-center mb-8">
-          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Sandbox</p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 500 }}>
-            <Words>Interactive lab &amp; extras</Words>
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
-            Tools, maps, and weekend experiments — pick a tab to explore without stretching the scroll.
-          </p>
+    <section id="sandbox" className="kk-section">
+      <div className="kk-wrap">
+        <div className="kk-head reveal">
+          <p className="kk-label">Sandbox</p>
+          <h2 className="kk-h2"><Words>Interactive lab &amp; extras</Words></h2>
+          <p>Tools, maps, and weekend experiments — pick a tab to explore without stretching the scroll.</p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Interactive sandbox tabs"
-          className="reveal flex flex-wrap items-center justify-center gap-2 mb-6"
-        >
-          {TABS.map(tab => {
-            const isActive = tab.id === active
-            return (
+        {/* Fades in without moving: the 3D scene measures itself on screen. */}
+        <div className="reveal" data-flow-soft="">
+          <div role="tablist" aria-label="Interactive sandbox tabs" className="kk-tabs">
+            {TABS.map(tab => (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
                 id={`sandbox-tab-${tab.id}`}
-                aria-selected={isActive}
+                aria-selected={tab.id === active}
                 aria-controls={`sandbox-panel-${tab.id}`}
                 onClick={() => setActive(tab.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border ${
-                  isActive
-                    ? 'bg-accent text-accent-foreground border-transparent'
-                    : 'bg-card/60 text-muted-foreground border-border hover:text-foreground hover:border-accent/40'
-                }`}
+                className="kk-tab"
               >
-                {tab.label}
+                <span>{tab.label}</span>
               </button>
-            )
-          })}
-        </div>
+            ))}
+          </div>
 
-        <div
-          role="tabpanel"
-          id={`sandbox-panel-${current.id}`}
-          aria-labelledby={`sandbox-tab-${current.id}`}
-          className="[&>section]:!py-6 [&>section]:!px-0"
-        >
-          {current.render()}
+          <div
+            role="tabpanel"
+            id={`sandbox-panel-${current.id}`}
+            aria-labelledby={`sandbox-tab-${current.id}`}
+            className="kk-sheet kk-pad"
+          >
+            {current.render()}
+          </div>
         </div>
       </div>
     </section>

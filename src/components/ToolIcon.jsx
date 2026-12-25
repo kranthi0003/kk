@@ -47,7 +47,7 @@ function PlainIcon({ tool }) {
         </linearGradient>
       </defs>
       <rect width="52" height="52" rx="13" fill={`url(#${id})`} />
-      <text x="26" y="36" textAnchor="middle" fontFamily="Newsreader, Georgia, serif" fontSize="28" fill="#fff">
+      <text x="26" y="36" textAnchor="middle" fontWeight="500" fontSize="28" fill="#fff">
         {tool.name.slice(0, 1)}
       </text>
     </svg>

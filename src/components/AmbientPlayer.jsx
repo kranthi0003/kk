@@ -18,34 +18,28 @@ export default function AmbientPlayer() {
   return (
     <>
       <style>{`
-        @keyframes amb-ring { 0%,100%{transform:scale(1);opacity:.55} 50%{transform:scale(1.5);opacity:0} }
-        @keyframes amb-eq1 { 0%,100%{height:4px} 50%{height:13px} }
-        @keyframes amb-eq2 { 0%,100%{height:11px} 50%{height:5px} }
-        @keyframes amb-eq3 { 0%,100%{height:6px} 50%{height:14px} }
-        @keyframes amb-eq4 { 0%,100%{height:13px} 50%{height:7px} }
+        @keyframes amb-eq1 { 0%,100%{height:4px} 50%{height:16px} }
+        @keyframes amb-eq2 { 0%,100%{height:16px} 50%{height:8px} }
+        @keyframes amb-eq3 { 0%,100%{height:8px} 50%{height:16px} }
+        @keyframes amb-eq4 { 0%,100%{height:12px} 50%{height:4px} }
+        .amb-eq { width: 4px; background: radial-gradient(circle, currentColor 1.45px, transparent 1.75px) 0 100% / 4px 4px; }
       `}</style>
 
       <div
         className="relative flex items-center flex-shrink-0"
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
+        onFocus={(e) => { if (e.target.matches(':focus-visible')) setHover(true) }}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHover(false) }}
       >
-        {/* soft divider from the name — calm separation, no box */}
-        <span aria-hidden="true" className="hidden sm:block flex-shrink-0 mr-2.5" style={{ width: 1, height: 18, background: 'var(--color-border)', opacity: 0.6 }} />
-
         {/* Compact play/pause equalizer chip */}
         <button
           onClick={toggle}
           disabled={!built}
           title={built ? (playing ? `Pause: ${track.title}` : 'Play ambient radio') : 'Loading…'}
           aria-label={playing ? 'Pause music' : 'Play music'}
-          className="relative flex items-center justify-center flex-shrink-0 transition-all hover:scale-105"
-          style={{ width: 32, height: 32, borderRadius: 999,
-            background: playing
-              ? 'color-mix(in oklab, var(--color-accent) 20%, transparent)'
-              : 'color-mix(in oklab, var(--color-accent) 10%, transparent)',
-            color: 'var(--color-accent)',
-            boxShadow: playing ? '0 0 12px -2px color-mix(in oklab, var(--color-accent) 50%, transparent)' : 'none' }}
+          className="kk-icon-btn"
+          style={{ background: playing ? 'var(--k-raised-hover)' : undefined, color: 'var(--color-brand)' }}
         >
           {hover ? (
             playing ? (
@@ -54,13 +48,11 @@ export default function AmbientPlayer() {
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }}><path d="M8 5v14l11-7z" /></svg>
             )
           ) : (
-            <span className="flex items-end gap-[2px]" style={{ height: 14 }} aria-hidden="true">
-              {[1, 2, 3, 4].map((n) => (
-                <span key={n} style={{
-                  width: 2.5, borderRadius: 2, background: 'currentColor',
-                  height: playing ? undefined : 4,
-                  opacity: playing ? 1 : 0.6,
-                  animation: (playing && !prefersReduced) ? `amb-eq${n} ${0.9 + n * 0.12}s ease-in-out infinite` : 'none',
+            <span className="flex items-end gap-px" style={{ height: 16 }} aria-hidden="true">
+              {[8, 16, 12, 4].map((h, n) => (
+                <span key={n} className="amb-eq" style={{
+                  height: h,
+                  animation: (playing && !prefersReduced) ? `amb-eq${n + 1} ${0.9 + n * 0.12}s steps(3) infinite` : 'none',
                 }} />
               ))}
             </span>

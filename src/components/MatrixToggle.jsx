@@ -37,12 +37,8 @@ export default function MatrixToggle() {
     <button
       ref={btnRef}
       onClick={handleClick}
-      className={`relative inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors ${
-        on
-          ? 'text-[#22ff88] hover:bg-[#22ff88]/10'
-          : 'text-[color:var(--color-foreground)] hover:text-[color:var(--color-accent)] hover:bg-[color:var(--color-accent)]/10'
-      }`}
-      style={on ? { filter: 'drop-shadow(0 0 4px rgba(34,255,136,0.7))' } : undefined}
+      className="kk-icon-btn"
+      style={on ? { background: 'var(--k-raised-hover)', color: '#22ff88' } : undefined}
       aria-pressed={on}
       aria-label={on ? 'Exit Matrix mode' : 'Enter Matrix mode'}
       title={on ? 'Exit the Matrix' : 'Enter the Matrix'}

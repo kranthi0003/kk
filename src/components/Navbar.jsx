@@ -101,11 +101,11 @@ function NavBitcoin() {
   return (
     <a
       href="#/bitcoin"
-      className="inline-flex items-center justify-center p-2 rounded-full transition-colors duration-200 bg-muted hover:bg-border text-muted-foreground hover:text-accent"
+      className="kk-icon-btn"
       aria-label="Bitcoin plan and wallet"
       title="Bitcoin plan and wallet"
     >
-      <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <svg className="w-[18px] h-[18px]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M5.5 13v1.25c0 .138.112.25.25.25h1a.25.25 0 0 0 .25-.25V13h.5v1.25c0 .138.112.25.25.25h1a.25.25 0 0 0 .25-.25V13h.084c1.992 0 3.416-1.033 3.416-2.82 0-1.502-1.007-2.323-2.186-2.44v-.088c.97-.242 1.683-.974 1.683-2.19C11.997 3.93 10.847 3 9.092 3H9V1.75a.25.25 0 0 0-.25-.25h-1a.25.25 0 0 0-.25.25V3h-.573V1.75a.25.25 0 0 0-.25-.25h-1a.25.25 0 0 0-.25.25V3l-1.998.011a.25.25 0 0 0-.25.25v.989c0 .137.11.25.248.25l.755.005a.75.75 0 0 1 .745.75v5.505a.75.75 0 0 1-.75.75l-.755.005a.25.25 0 0 0-.248.25v.977c0 .137.11.25.248.25L5.5 13zm1.427-8.513h1.719c.906 0 1.438.498 1.438 1.312 0 .871-.575 1.362-1.877 1.362h-1.3V4.487zm0 4.051h1.985c1.03 0 1.62.354 1.62 1.318 0 .922-.605 1.36-1.612 1.36H6.927V8.538z"/>
       </svg>
     </a>
@@ -183,7 +183,7 @@ function NavStatus() {
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className="p-2 rounded-full bg-muted hover:bg-border transition-colors duration-200 relative"
+        className="kk-icon-btn"
         aria-label="Site telemetry"
         title="Site telemetry"
         data-status-btn
@@ -194,21 +194,18 @@ function NavStatus() {
         }`} />
       </button>
       {open && (
-        <div className="fixed right-4 left-4 sm:left-auto sm:absolute sm:right-0 bottom-12 sm:bottom-11 animate-fade-in-up z-[90]">
-          <div className="w-full sm:w-[320px] rounded-2xl border border-border bg-card shadow-2xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-border/60 flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isUp ? 'bg-emerald-400' : 'bg-red-400'}`} />
-                <span className={`relative inline-flex rounded-full h-2 w-2 ${isUp ? 'bg-emerald-500' : 'bg-red-500'}`} />
-              </span>
-              <span className="text-[11px] font-mono font-semibold text-foreground">kranthikiran.com</span>
-              <span className={`ml-auto text-[11px] font-mono font-semibold ${isUp ? 'text-emerald-500' : 'text-red-500'}`}>
+        <div className="kk-tele kk-sheet">
+          <div>
+            <div className="kk-tele-row">
+              <span className="kk-live is-on" style={{ '--dot': isUp ? '#1fa36b' : '#ef4444' }} aria-hidden="true" />
+              <span className="text-foreground">kranthikiran.com</span>
+              <span className="ml-auto" style={{ color: isUp ? 'color-mix(in oklab, #1fa36b 78%, var(--color-foreground))' : '#ef4444' }}>
                 {isUp ? 'ONLINE' : 'OFFLINE'}
               </span>
             </div>
 
             {metrics && isUp && (
-              <div className="px-3 border-b border-border/40">
+              <div className="px-3 kk-tele-beat">
                 <Heartbeat />
               </div>
             )}
@@ -223,25 +220,21 @@ function NavStatus() {
                   ['Load', metrics.fullLoad || '—', 'ms'],
                   ['Transfer', metrics.totalSize, 'KB'],
                 ].map(([label, val, unit]) => (
-                  <div key={label} className="p-2 rounded-lg bg-muted/40">
-                    <p className="text-[10px] text-muted-foreground font-mono uppercase">{label}</p>
-                    <p className="text-sm font-mono font-semibold text-foreground tabular-nums">
-                      {val}<span className="text-[10px] text-muted-foreground ml-0.5">{unit}</span>
-                    </p>
+                  <div key={label} className="kk-tele-cell">
+                    <p>{label}</p>
+                    <p>{val}<span>{unit}</span></p>
                   </div>
                 ))}
-                <div className="col-span-3 pt-1 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                <div className="col-span-3 px-1 pt-1 flex items-center justify-between font-mono text-[11px]">
                   <span>{metrics.resources} req ({metrics.jsCount} js · {metrics.cssCount} css · {metrics.imgCount} img)</span>
                   {metrics.memMB && <span>{metrics.memMB}MB</span>}
                 </div>
               </div>
             )}
 
-            <div className="px-4 py-2 bg-muted/20 border-t border-border/40 text-center">
-              <span className="text-[11px] font-mono text-muted-foreground">
-                checked {metrics?.checkedAt ? metrics.checkedAt.toLocaleTimeString() : '…'} · 15s
-              </span>
-            </div>
+            <p className="kk-tele-row justify-center !border-b-0 border-t" style={{ borderColor: 'var(--k-line)' }}>
+              checked {metrics?.checkedAt ? metrics.checkedAt.toLocaleTimeString() : '…'} · 15s
+            </p>
           </div>
         </div>
       )}
@@ -276,7 +269,7 @@ function ExploreDropdown() {
   }, [open])
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref}>
       <button
         ref={triggerRef}
         type="button"
@@ -287,56 +280,34 @@ function ExploreDropdown() {
         }}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex items-center gap-1.5 h-8 px-3 rounded-full border text-[12.5px] font-medium transition-colors"
-        style={{
-          background: open ? 'color-mix(in oklab, var(--color-accent) 14%, transparent)' : 'transparent',
-          borderColor: open ? 'color-mix(in oklab, var(--color-accent) 55%, transparent)' : 'var(--color-border)',
-          color: open ? 'var(--color-foreground)' : 'var(--color-muted-foreground)',
-        }}
+        className="kk-top-btn"
       >
         <span>Explore</span>
-        <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        <Chevron />
       </button>
 
       {open && (
-        <div
-          className="absolute top-full right-0 mt-2.5 w-[min(700px,calc(100vw-2rem))] rounded-2xl z-[80] overflow-hidden animate-fade-in-up"
-          style={{
-            background: 'var(--color-card)',
-            boxShadow: 'inset 0 1px 0 0 rgba(255,255,255,0.06), inset 0 0 0 1px var(--color-border), 0 24px 60px -16px rgba(0,0,0,0.55)',
-          }}
-        >
-          <div className="p-5 grid grid-cols-4 gap-5">
+        <div className="kk-pop kk-sheet kk-explore">
+          <div className="kk-explore-cols">
             {groups.map(g => (
               <div key={g.label} className="min-w-0">
-                <p className="px-2 mb-2 text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-                  {g.label}
-                </p>
-                <div className="flex flex-col gap-0.5">
-                  {g.items.map(it => (
-                    <button
-                      key={it.label}
-                      type="button"
-                      onClick={() => { setOpen(false); it.action() }}
-                      className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-[12.5px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:flex-shrink-0"
-                    >
-                      <span className="text-accent/80">{it.icon}</span>
-                      <span className="truncate">{it.label}</span>
-                    </button>
-                  ))}
-                </div>
+                <p className="kk-label">{g.label}</p>
+                {g.items.map(it => (
+                  <button key={it.label} type="button" onClick={() => { setOpen(false); it.action() }} className="kk-dir">
+                    {it.icon}
+                    <span className="truncate">{it.label}</span>
+                  </button>
+                ))}
               </div>
             ))}
           </div>
 
-          <div className="px-5 py-3 border-t border-border/70 bg-muted/20 flex items-center justify-between gap-3 flex-wrap">
+          <div className="kk-explore-foot">
             <div className="flex items-center gap-2">
               <StockTicker />
               <TokenLink />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <NavBitcoin />
               <NavStatus />
               <MatrixToggle />
@@ -387,67 +358,39 @@ export default function Navbar({ onResumeClick }) {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
-          scrolled || mobileOpen
-            ? 'thq-nav-surface backdrop-blur-xl border-b border-border/70'
-            : 'bg-transparent'
-        }`}
+        className={`kk-top ${scrolled || mobileOpen ? 'is-stuck' : ''}`}
         role="navigation"
         aria-label="Main navigation"
         ref={navRef}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          {/* Left — Monogram + compact ambient player */}
-          <div className="flex items-center gap-3 min-w-0">
-            <a
-              href="#home"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center group flex-shrink-0"
-              aria-label="Kranthi Kiran home"
-            >
-              <span className="font-heading font-medium text-lg tracking-tight text-foreground group-hover:text-accent transition-colors">
-                KK
-              </span>
-            </a>
-            <AmbientPlayer />
+        <div className="kk-wrap kk-top-row">
+          <a href="#home" onClick={() => setMobileOpen(false)} className="kk-brand" aria-label="Kranthi Kiran home">
+            <span className="kk-monogram">KK</span>
+          </a>
+          <AmbientPlayer />
+
+          <div className="kk-top-links">
+            {primaryLinks.map(link => (
+              <a
+                key={link.label}
+                href={link.href}
+                data-active={link.section && activeSection === link.section ? 'true' : undefined}
+                className="kk-fill"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
 
-          {/* Center — Primary portfolio links (desktop) */}
-          <div className="hidden lg:flex items-center gap-1">
-            {primaryLinks.map(link => {
-              const isActive = link.section && activeSection === link.section
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  data-active={isActive ? 'true' : undefined}
-                  className={`nav-link-gradient px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                    isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
-          </div>
-
-          {/* Right — Clean desktop controls */}
-          <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
+          <div className="kk-top-end is-wide">
             <ToolsMenu />
             <ExploreDropdown />
             <SystemStatusDot />
             <ThemeToggle />
-            <button
-              type="button"
-              onClick={onResumeClick}
-              className="h-8 px-3.5 rounded-full text-[12.5px] font-medium transition-colors border border-border bg-card/70 text-foreground hover:border-accent/50 hover:text-accent"
-            >
-              Resume
-            </button>
+            <button type="button" onClick={onResumeClick} className="kk-top-btn">Resume</button>
           </div>
 
-          {/* Right — Roomy mobile controls */}
-          <div className="flex lg:hidden items-center gap-2 flex-shrink-0">
+          <div className="kk-top-end is-narrow">
             <ToolsMenu compact onOpen={() => setMobileOpen(false)} />
             <ThemeToggle />
             <button
@@ -455,77 +398,61 @@ export default function Navbar({ onResumeClick }) {
               onClick={toggleMobile}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="p-2 rounded-lg text-foreground hover:bg-muted transition-colors"
+              className="kk-icon-btn"
+              style={{ background: 'var(--k-raised)', color: 'var(--color-foreground)' }}
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 {mobileOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
                 )}
               </svg>
             </button>
           </div>
         </div>
 
-        {/* Opaque mobile drawer — prevents popover bleed-through or floating overlap */}
+        {/* Phone menu: opaque, so nothing on the page shows through it. */}
         {mobileOpen && (
-          <div
-            className="lg:hidden border-t border-border max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
-            style={{ background: 'var(--color-background)' }}
-          >
-            <div className="px-5 py-4 flex flex-col gap-1">
-              {primaryLinks.map(link => {
-                const isActive = link.section && activeSection === link.section
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive ? 'text-accent bg-accent/10' : 'text-foreground hover:bg-muted/60'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                )
-              })}
-              <button
-                type="button"
-                onClick={() => { setMobileOpen(false); onResumeClick?.() }}
-                className="mt-2 h-10 rounded-full text-sm font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
-              >
-                View Resume
-              </button>
-            </div>
-
-            <div className="px-5 py-4 border-t border-border space-y-5">
-              {exploreGroups.map(g => (
-                <div key={g.label}>
-                  <p className="px-1 mb-2 text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
-                    {g.label}
-                  </p>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {g.items.map(it => (
-                      <button
-                        key={it.label}
-                        type="button"
-                        onClick={() => { setMobileOpen(false); it.action() }}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-card border border-border/60 text-left text-[12.5px] font-medium text-foreground hover:border-accent/40 transition-colors [&_svg]:w-3.5 [&_svg]:h-3.5 [&_svg]:flex-shrink-0"
-                      >
-                        <span className="text-accent">{it.icon}</span>
-                        <span className="truncate">{it.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+          <div className="kk-drawer lg:hidden">
+            <div className="kk-drawer-links">
+              {primaryLinks.map(link => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  data-active={link.section && activeSection === link.section ? 'true' : undefined}
+                >
+                  {link.label}
+                </a>
               ))}
-              <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-2 flex-wrap">
-                <TokenLink />
-                <div className="flex items-center gap-2">
-                  <NavBitcoin />
-                  <NavStatus />
+            </div>
+            <button
+              type="button"
+              onClick={() => { setMobileOpen(false); onResumeClick?.() }}
+              className="btn-primary w-full mt-5"
+            >
+              View Resume
+            </button>
+
+            {exploreGroups.map(g => (
+              <div key={g.label} className="kk-drawer-group">
+                <p className="kk-label">{g.label}</p>
+                <div className="kk-drawer-grid">
+                  {g.items.map(it => (
+                    <button key={it.label} type="button" onClick={() => { setMobileOpen(false); it.action() }} className="kk-dir">
+                      {it.icon}
+                      <span className="truncate">{it.label}</span>
+                    </button>
+                  ))}
                 </div>
+              </div>
+            ))}
+            <div className="mt-7 pt-5 border-t border-border flex items-center justify-between gap-2 flex-wrap">
+              <TokenLink />
+              <div className="flex items-center gap-1">
+                <NavBitcoin />
+                <NavStatus />
               </div>
             </div>
           </div>
@@ -537,6 +464,12 @@ export default function Navbar({ onResumeClick }) {
     </>
   )
 }
+
+const Chevron = () => (
+  <svg className="kk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+)
 
 /* Uniform 1.8px stroke icons */
 const Icon = ({ children }) => (

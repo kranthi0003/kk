@@ -1,11 +1,59 @@
 import React from 'react'
 import Words from './Words'
+import { DotArt } from './Dots'
+
+const ART = {
+  code: [
+    '.........#.....',
+    '...o.....#.o...',
+    '..o.....#...o..',
+    '.o......#....o.',
+    'o......#......o',
+    '.o....#......o.',
+    '..o...#.....o..',
+    '...o.#.....o...',
+    '.....#.........',
+  ],
+  cloud: [
+    '....oooo.....',
+    '...o....oo...',
+    '..o.......o..',
+    '.o.........o.',
+    'o...........o',
+    'o...........o',
+    '.ooooooooooo.',
+    '.............',
+    '..#########..',
+  ],
+  chart: [
+    'o...........#',
+    'o..........#.',
+    'o.........#..',
+    'o...#....#...',
+    'o..#.#..#....',
+    'o.#...##.....',
+    'o............',
+    'o............',
+    'ooooooooooooo',
+  ],
+  shell: [
+    'ooooooooooooo',
+    'o...........o',
+    'o.#.........o',
+    'o..#........o',
+    'o...#.......o',
+    'o..#........o',
+    'o.#...###...o',
+    'o...........o',
+    'ooooooooooooo',
+  ],
+}
 
 const skillGroups = [
-  { title: 'Languages', items: ['Python', 'Java', 'Ruby', 'Bash', 'Go', 'JavaScript'] },
-  { title: 'Cloud & Infra', items: ['AWS', 'Azure', 'Terraform', 'Docker', 'Kubernetes', 'Linux'] },
-  { title: 'Data & Monitoring', items: ['PostgreSQL', 'Couchbase', 'Redis', 'Prometheus', 'Grafana'] },
-  { title: 'DevOps & Tools', items: ['GitHub Actions', 'GitOps', 'CI/CD', 'Copilot', 'VSCode'] },
+  { title: 'Languages', art: ART.code, items: ['Python', 'Java', 'Ruby', 'Bash', 'Go', 'JavaScript'] },
+  { title: 'Cloud & Infra', art: ART.cloud, items: ['AWS', 'Azure', 'Terraform', 'Docker', 'Kubernetes', 'Linux'] },
+  { title: 'Data & Monitoring', art: ART.chart, items: ['PostgreSQL', 'Couchbase', 'Redis', 'Prometheus', 'Grafana'] },
+  { title: 'DevOps & Tools', art: ART.shell, items: ['GitHub Actions', 'GitOps', 'CI/CD', 'Copilot', 'VSCode'] },
 ]
 
 // `date` is the real credential issue date (not the article publication date).
@@ -32,81 +80,53 @@ const earnedLabel = (iso) => {
   return `${MONTHS[Number(m) - 1]} ${y}`
 }
 
-const chartText = (token) => `color-mix(in oklab, ${token} 76%, var(--color-foreground))`
+// The site's three chart colours, taken in turn.
+const tint = (i) => ({ '--tint': `var(--chart-${(i % 3) + 1})` })
 
 export default function TechStack() {
   return (
-    <section id="techstack" className="py-16 md:py-20 px-6">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-10 reveal">
-          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em] mb-3">Stack</p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl tracking-tight" style={{ fontWeight: 500 }}>
-            <Words>Tools I build with</Words>
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base mt-3 max-w-xl mx-auto">
-            <Words>The languages, platforms, and services I reach for daily.</Words>
-          </p>
+    <section id="techstack" className="kk-section">
+      <div className="kk-wrap">
+        <div className="kk-head reveal">
+          <p className="kk-label">Stack</p>
+          <h2 className="kk-h2"><Words>Tools I build with</Words></h2>
+          <p><Words>The languages, platforms, and services I reach for daily.</Words></p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
-          {skillGroups.map((group, i) => {
-            const tints = ['pr-tint-violet', 'pr-tint-magenta', 'pr-tint-coral', 'pr-tint-violet']
-            const tokens = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-1)']
-            return (
-              <div
-                key={group.title}
-                className={`reveal hover-lift group relative rounded-lg bg-card p-5 flex flex-col hover:border-accent/40 transition-colors ${tints[i % 4]}`}
-              >
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] mb-4" style={{ color: chartText(tokens[i % 4]) }}>{group.title}</p>
-                <div className="flex-1 flex flex-wrap content-start gap-2">
-                  {group.items.map(s => (
-                    <span key={s} className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-background/70 text-foreground/90 border border-border/80 hover:border-accent/50 hover:text-accent transition-colors">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
+        <div className="kk-sheet kk-slips reveal">
+          {skillGroups.map((group, i) => (
+            <div key={group.title} style={tint(i)}>
+              <DotArt rows={group.art} className="kk-slip-art" />
+              <p className="kk-h3">{group.title}</p>
+              <ul className="kk-tags">
+                {group.items.map(s => <li key={s}>{s}</li>)}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="text-center mb-5 reveal">
-          <p className="font-mono text-xs text-accent uppercase tracking-[0.2em]">Certifications</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {certs.map((c, i) => {
-            const tints = ['pr-tint-violet', 'pr-tint-magenta', 'pr-tint-coral']
-            const tokens = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
-            const tint = tints[i % 3]
-            const token = tokens[i % 3]
-            const tagColor = chartText(token)
-            const goArticle = () => { window.location.hash = `#/blog/${c.slug}` }
-            return (
-              <div
-                key={c.name}
-                className={`reveal hover-lift group flex items-center gap-3 px-3.5 py-3 rounded-md bg-card hover:border-accent/50 transition-colors ${tint}`}
+        <p className="kk-label kk-sub reveal">Certifications</p>
+        <ul className="kk-sheet kk-certs reveal">
+          {certs.map((c, i) => (
+            <li key={c.name}>
+              <span className="kk-cert-tag" style={tint(i)}>{c.tag}</span>
+              <button
+                type="button"
+                onClick={() => { window.location.hash = `#/blog/${c.slug}` }}
+                className="kk-cert"
+                title={`Read the story: ${c.name}`}
               >
-                <span className="w-10 h-10 rounded-md flex items-center justify-center text-[11px] font-mono font-semibold flex-shrink-0"
-                  style={{ background: `color-mix(in oklab, ${token} 12%, transparent)`, border: `1px solid color-mix(in oklab, ${token} 35%, transparent)`, color: tagColor }}>
-                  {c.tag}
+                <span className="kk-fill">{c.name}</span>
+                <span>
+                  <span className="tabular-nums">{earnedLabel(c.date)}</span>
+                  <span aria-hidden="true" className="mx-1.5">·</span>
+                  Read story →
                 </span>
-                <button type="button" onClick={goArticle} className="flex flex-col min-w-0 flex-1 text-left" title={`Read the story: ${c.name}`}>
-                  <span className="text-[13px] font-semibold text-foreground leading-tight truncate group-hover:text-accent transition-colors">{c.name}</span>
-                  <span className="text-[11px] text-muted-foreground leading-tight mt-0.5 truncate">
-                    <span className="tabular-nums">{earnedLabel(c.date)}</span>
-                    <span className="opacity-50 mx-1">·</span>
-                    Read story →
-                  </span>
-                </button>
-                <a href={c.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
-                  className="text-[11px] font-medium text-muted-foreground hover:text-accent transition-colors flex-shrink-0 inline-flex items-center gap-0.5"
-                  title="Verify credential">
-                  Verify
-                </a>
-              </div>
-            )
-          })}
-        </div>
+              </button>
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className="kk-verify" title="Verify credential">Verify</a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

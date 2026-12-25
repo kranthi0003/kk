@@ -67,38 +67,24 @@ export default function TravelMap() {
   const select = (id) => setPinned((prev) => (prev === id ? null : id))
 
   return (
-    <section id="travel" className="py-16 md:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <p className="reveal font-mono text-xs text-accent uppercase tracking-[0.2em] text-center mb-3">Travel</p>
-        <h2 className="reveal font-heading font-medium text-3xl sm:text-4xl text-center mb-3">
-          <Words>Places I've Been</Words>
-        </h2>
-        <p className="reveal text-center text-muted-foreground mb-10 max-w-lg mx-auto text-sm">
-          <Words>A map of where I've wandered — cities, temples, and a few trips that needed a passport.</Words>
-        </p>
+    <section id="travel" className="kk-lab">
+      <div className="kk-lab-head">
+        <p className="kk-label">Travel</p>
+        <h2 className="kk-lab-title"><Words>Places I've Been</Words></h2>
+        <p><Words>A map of where I've wandered — cities, temples, and a few trips that needed a passport.</Words></p>
+      </div>
 
-        <div className="reveal flex flex-col lg:flex-row gap-6 items-start">
-          {/* ── India map ── */}
-          <div className="w-full lg:flex-1 relative">
-            <div
-              className="relative rounded-2xl overflow-hidden"
-              style={{
-                background: 'radial-gradient(120% 90% at 60% 40%, color-mix(in oklab, var(--color-brand) 8%, transparent), transparent 60%), color-mix(in oklab, var(--color-card) 70%, #0c0a09)',
-                border: '1px solid color-mix(in oklab, var(--color-border) 45%, transparent)',
-              }}
-            >
+      {/* ── India, in dots ── */}
+      <div className="kk-lab-stage kk-map">
               <svg
                 ref={svgRef}
                 viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-                className="w-full h-auto block"
-                style={{ maxHeight: 560 }}
                 onMouseLeave={() => setActive(null)}
               >
                 <defs>
-                  <filter id="tm-glow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="2.4" result="b" />
-                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                  </filter>
+                  <pattern id="tm-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="1.25" className="kk-map-dot" />
+                  </pattern>
                 </defs>
 
                 {/* States */}
@@ -107,10 +93,8 @@ export default function TravelMap() {
                     <path
                       key={s.name}
                       d={s.d}
-                      fill="color-mix(in oklab, #1c1917 88%, var(--color-brand))"
-                      stroke="color-mix(in oklab, var(--color-brand) 32%, transparent)"
-                      strokeWidth="0.6"
-                      strokeLinejoin="round"
+                      fill="url(#tm-dots)"
+                      className="kk-map-state"
                     />
                   ))}
                 </g>
@@ -131,18 +115,12 @@ export default function TravelMap() {
                         onClick={() => select(p.id)}
                       >
                         {p.category === 'home' && (
-                          <circle r="4" fill="none" stroke={st.fill} strokeWidth="1.2" opacity="0.7">
-                            <animate attributeName="r" from="4" to="12" dur="1.8s" repeatCount="indefinite" />
-                            <animate attributeName="opacity" from="0.7" to="0" dur="1.8s" repeatCount="indefinite" />
-                          </circle>
+                          <circle r="8" fill="none" stroke={st.fill} strokeWidth="1.2" className="kk-map-home" />
                         )}
                         <circle
                           r={isCur ? r + 1.8 : r}
-                          fill={st.fill}
-                          stroke="#0c0a09"
-                          strokeWidth="0.8"
-                          filter={isCur ? 'url(#tm-glow)' : undefined}
-                          style={{ transition: 'r .12s ease' }}
+                          fill={isCur ? 'var(--k-hot)' : st.fill}
+                          className="kk-map-pin"
                         />
                       </g>
                     )
@@ -157,91 +135,66 @@ export default function TravelMap() {
                     return (
                       <g pointerEvents="none" transform={`translate(${bx} ${y - 9})`}>
                         <rect width={w} height="18" rx="5"
-                          fill="rgba(12,10,9,0.92)" stroke="color-mix(in oklab, var(--color-brand) 40%, transparent)" strokeWidth="0.6" />
-                        <text x={w / 2} y="12.5" textAnchor="middle" fontSize="9.5"
-                          fill="#f5e9d6" style={{ fontFamily: 'system-ui' }}>{currentPlace.name}</text>
+                          fill="var(--color-foreground)" />
+                        <text x={w / 2} y="12.5" textAnchor="middle" fontSize="9.5" fontWeight="500"
+                          fill="var(--color-background)">{currentPlace.name}</text>
                       </g>
                     )
                   })()}
                 </g>
               </svg>
 
-              {/* Legend */}
-              <div className="absolute bottom-3 left-3 flex flex-wrap gap-x-3 gap-y-1 px-3 py-2 rounded-xl text-[10px] font-mono pointer-events-none"
-                style={{ background: 'color-mix(in srgb, #0c0a09 72%, transparent)', backdropFilter: 'blur(6px)', border: '1px solid color-mix(in oklab, var(--color-border) 35%, transparent)' }}>
+              <div className="kk-map-key">
                 {GROUPS.map((g) => (
-                  <span key={g.key} className="flex items-center gap-1.5 text-muted-foreground">
-                    <span className="w-2 h-2 rounded-full" style={{ background: CATEGORY_STYLE[g.key].fill }} />
+                  <span key={g.key}>
+                    <span className="kk-live" style={{ '--dot': CATEGORY_STYLE[g.key].fill }} />
                     {g.label}
                   </span>
                 ))}
               </div>
-            </div>
-          </div>
+      </div>
 
-          {/* ── Sidebar ── */}
-          <div className="w-full lg:w-[300px] flex-shrink-0">
-            <div className="bg-card p-4 pr-tint-violet rounded-2xl">
-              <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest mb-4 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                {counts.total} places • {counts.states} states • {counts.abroad} abroad
+      <div className="kk-lab-more kk-places">
+        <p className="kk-chip">{counts.total} places • {counts.states} states • {counts.abroad} abroad</p>
+        <div className="kk-places-list" tabIndex={0} role="group" aria-label="Places I've Been">
+          {GROUPS.map((g) => (
+            <div key={g.key}>
+              <p>
+                <span aria-hidden="true">{g.icon}</span> {g.label} <span>· {byGroup[g.key].length}</span>
               </p>
-
-              <div className="max-h-[460px] overflow-y-auto pr-1 space-y-5">
-                {GROUPS.map((g) => (
-                  <div key={g.key}>
-                    <p className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] mb-2"
-                      style={{ color: CATEGORY_STYLE[g.key].fill }}>
-                      <span>{g.icon}</span> {g.label}
-                      <span className="text-muted-foreground/50 normal-case tracking-normal">· {byGroup[g.key].length}</span>
-                    </p>
-                    <div className="space-y-0.5">
-                      {byGroup[g.key].map((p) => (
-                        <button
-                          key={p.id}
-                          onClick={() => select(p.id)}
-                          onMouseEnter={() => setActive(p.id)}
-                          onMouseLeave={() => setActive(null)}
-                          className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-left transition-colors ${
-                            current === p.id ? 'bg-accent/10' : 'hover:bg-muted/40'
-                          }`}
-                        >
-                          <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: CATEGORY_STYLE[g.key].fill }} />
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-xs text-foreground truncate leading-tight">{p.name}</span>
-                            <span className="block text-[10px] text-muted-foreground truncate">{p.region}</span>
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {byGroup[g.key].map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => select(p.id)}
+                  onMouseEnter={() => setActive(p.id)}
+                  onMouseLeave={() => setActive(null)}
+                  aria-pressed={pinned === p.id}
+                  className={current === p.id ? 'is-on' : ''}
+                >
+                  <span className="kk-live" style={{ '--dot': CATEGORY_STYLE[g.key].fill }} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-foreground">{p.name}</span>
+                    <span className="block truncate">{p.region}</span>
+                  </span>
+                </button>
+              ))}
             </div>
-          </div>
+          ))}
         </div>
+      </div>
 
-        {/* ── Abroad ── */}
-        <div className="reveal mt-8">
-          <p className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] mb-3" style={{ color: 'var(--color-brand)' }}>
-            <span>✈️</span> Abroad
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {ABROAD_PLACES.map((p) => (
-              <div
-                key={p.id}
-                className="bg-card rounded-xl p-4"
-                style={{ border: '1px solid color-mix(in oklab, var(--color-border) 45%, transparent)' }}
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: 'var(--color-brand)' }} />
-                  <p className="font-medium text-sm text-foreground truncate">{p.name}</p>
-                </div>
-                <p className="text-[11px] text-muted-foreground truncate pl-4">{p.region}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* ── Abroad ── */}
+      <div className="kk-abroad">
+        <p className="kk-label"><span>✈️</span> Abroad</p>
+        <ul>
+          {ABROAD_PLACES.map((p) => (
+            <li key={p.id}>
+              <p>{p.name}</p>
+              <p>{p.region}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
