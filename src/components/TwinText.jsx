@@ -14,8 +14,10 @@ function target(raw) {
   const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
   try {
     const u = new URL(url)
-    if (/(^|\.)kranthikiran\.com$/i.test(u.hostname)) return { href: u.hash || '#', external: false }
-    return { href: u.href, external: true }
+    // Each link starts with a literal prefix, so none can become a script URL.
+    if (/(^|\.)kranthikiran\.com$/i.test(u.hostname)) return { href: `#${u.hash.slice(1)}`, external: false }
+    const rest = u.href.slice(`${u.protocol}//`.length)
+    return { href: u.protocol === 'http:' ? `http://${rest}` : `https://${rest}`, external: true }
   } catch {
     return null
   }
