@@ -35,6 +35,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 🎨 **AstroDither** | Dithered astro/generative visual experience (`#/astro`) |
 | 🤖 **AI twin** | Floating chat that answers as me, in the first person, from my own words; `#/me` talks out loud |
 | 🎙️ **Site agent** | Ask by voice; gpt-oss calls tools over the F1 and cricket data and every step is shown live (`#/ask`) |
+| 🧰 **Featured tools** | A strip below the homepage hero that drifts left to right (`src/components/ToolStrip.jsx`): Meeting Actions (in development) and the Model Tracker. It pauses on hover, focus, touch or the pause button, and stands still with reduced motion. Clicking or tapping shows a short card; linked tools open their page. The navbar also has a **Tools** button (`src/components/ToolsMenu.jsx`, compact on phones) that opens a panel listing every tool with its status. Add a tool with one entry in `src/lib/tools.js` (`name`, `tagline`, `line`, `status`); leave `href` empty until it is published. |
 | ⚔️ **Battle & Collab** | Battle minigame (`#/battle`) + multiplayer Monaco editor (`#/collab`) |
 | 💬 **Stranger Chat** | Anonymous realtime chat (`#/stranger`) |
 | 🃏 **Truth or Dare** | Party game (`#/tod`) |
@@ -142,6 +143,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 | `#/music` | Music library & playlists |
 | `#/reliability` | Reliability Lab (observability dashboard) |
 | `#/ask` | 🎙️ Voice agent over the F1 and cricket data |
+| `#/models` | Compare OpenRouter catalog ranks and prices, with changes from previous checks in this browser |
 | `#/bitcoin` | ₿ 13-year Bitcoin plan, cold-storage wallet and ledger (also `#/stack`); the navbar's Bitcoin icon opens it |
 | `#/me` | 🗣️ Talk to my AI twin out loud: a 3D me in a chair once `public/twin/me.glb` exists, a voice call until then (`#/me?preview` tries an avatar file) |
 | `#/vegas` | 🔒 Private, password-protected trip plan |

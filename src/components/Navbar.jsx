@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import ToolsMenu from './ToolsMenu'
 import { IS_LITE } from '../lib/lite'
 import Heartbeat from './Heartbeat'
 import TechNews from './TechNews'
@@ -52,6 +53,7 @@ function buildExploreGroups() {
         { icon: <CronIcon />, label: 'Actions', action: emit('toggle-actions-tools'), full: true },
         { icon: <NewsIcon />, label: 'Tech News', action: emit('toggle-tech-news') },
         { icon: <ClockIcon />, label: 'Changelog', action: emit('toggle-changelog'), full: true },
+        { icon: <TrendIcon />, label: 'Model tracker', action: go('#/models') },
       ],
     },
     {
@@ -431,6 +433,7 @@ export default function Navbar({ onResumeClick }) {
 
           {/* Right — Clean desktop controls */}
           <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
+            <ToolsMenu />
             <ExploreDropdown />
             <SystemStatusDot />
             <ThemeToggle />
@@ -445,6 +448,7 @@ export default function Navbar({ onResumeClick }) {
 
           {/* Right — Roomy mobile controls */}
           <div className="flex lg:hidden items-center gap-2 flex-shrink-0">
+            <ToolsMenu compact onOpen={() => setMobileOpen(false)} />
             <ThemeToggle />
             <button
               type="button"
