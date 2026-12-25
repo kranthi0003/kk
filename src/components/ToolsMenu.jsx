@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { tools } from '../lib/tools'
-import { ToolIcon } from './ToolStrip'
+import { ToolIcon } from './ToolIcon'
 
 // Navbar "Tools" button and panel, one row per entry in `tools`. Tools with a
 // link open it; tools without one are listed with their status only.
@@ -76,7 +76,7 @@ export default function ToolsMenu({ compact = false, onOpen }) {
                       <span className="tm-name">{t.name}</span>
                       <span className={`tm-status ${live ? 'is-live' : ''}`}>{t.status}</span>
                     </span>
-                    <span className="tm-line">{t.tagline || t.line}</span>
+                    <span className="tm-line">{t.tagline}</span>
                   </span>
                   {t.href && (
                     <svg className="tm-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

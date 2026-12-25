@@ -35,7 +35,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 🎨 **AstroDither** | Dithered astro/generative visual experience (`#/astro`) |
 | 🤖 **AI twin** | Floating chat that answers as me, in the first person, from my own words; `#/me` talks out loud |
 | 🎙️ **Site agent** | Ask by voice; gpt-oss calls tools over the F1 and cricket data and every step is shown live (`#/ask`) |
-| 🧰 **Featured tools** | A strip below the homepage hero that drifts left to right (`src/components/ToolStrip.jsx`): Meeting Actions (in development) and the Model Tracker. It pauses on hover, focus, touch or the pause button, and stands still with reduced motion. Clicking or tapping shows a short card; linked tools open their page. The navbar also has a **Tools** button (`src/components/ToolsMenu.jsx`, compact on phones) that opens a panel listing every tool with its status. Add a tool with one entry in `src/lib/tools.js` (`name`, `tagline`, `line`, `status`); leave `href` empty until it is published. |
+| 🧰 **Featured tools** | A **Tools** button in the navbar (`src/components/ToolsMenu.jsx`, compact on phones) opens a panel listing each tool with its icon and status: Meeting Actions (in development) and the Model Tracker (`#/models`). Add a tool with one entry in `src/lib/tools.js` (`name`, `tagline`, `status`); leave `href` empty until it is published. Icon artwork lives in `src/components/ToolIcon.jsx`. |
 | ⚔️ **Battle & Collab** | Battle minigame (`#/battle`) + multiplayer Monaco editor (`#/collab`) |
 | 💬 **Stranger Chat** | Anonymous realtime chat (`#/stranger`) |
 | 🃏 **Truth or Dare** | Party game (`#/tod`) |
