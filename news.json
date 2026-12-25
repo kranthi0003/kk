@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T04:21:48.736Z",
+  "generated": "2026-12-25T04:22:21.282Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,43 +74,65 @@
   ],
   "medium": [
     {
-      "title": "16 Expert Developers Felt 20 Percent Faster With AI. They Were 19 Percent Slower",
-      "url": "https://medium.com/@ThePracticalAI/16-expert-developers-felt-20-percent-faster-with-ai-they-were-19-percent-slower-2e0f67e14892",
-      "by": "Practical AI",
-      "time": 1798085824000,
+      "title": "How to Alert When a Databricks Job Fails, Runs Long, or Never Runs",
+      "url": "https://medium.com/@nksnaveen13/how-to-alert-when-a-databricks-job-fails-runs-long-or-never-runs-63983b6c37c1",
+      "by": "Naveen Sorout",
+      "time": 1798171675000,
       "tags": [
-        "programming",
-        "software-development",
-        "artificial-intelligence"
+        "site-reliability-engineer",
+        "data-engineering",
+        "observability"
       ]
     },
     {
-      "title": "LeetCode 3302: Find the Lexicographically Smallest Valid Sequence — An Intuitive Guide",
-      "url": "https://medium.com/@zaydislam25/leetcode-3302-find-the-lexicographically-smallest-valid-sequence-an-intuitive-guide-c7b2364e87a8",
-      "by": "Zayd Islam",
-      "time": 1798085334000,
+      "title": "A Solo Builder Won $500,000 at a Hackathon. Most of the Other 26,000 Got $0",
+      "url": "https://medium.com/@jashambaliya1/a-solo-builder-won-500-000-at-a-hackathon-most-of-the-other-26-000-got-0-9739c9440632",
+      "by": "Jash Ambaliya",
+      "time": 1798171262000,
       "tags": [
-        "software-engineering",
         "programming",
-        "coding"
+        "careers",
+        "software-development"
       ]
     },
     {
-      "title": "Imagine storing a password, API key, or confidential message after converting it into a Base64…",
-      "url": "https://devutilitykits.medium.com/imagine-storing-a-password-api-key-or-confidential-message-after-converting-it-into-a-base64-23143a2d03cb",
-      "by": "Devutilitykits",
-      "time": 1798085088000,
+      "title": "Production AI Agent Architecture in 2027: A Practical Guide",
+      "url": "https://medium.com/@mobilionsnl/production-ai-agent-architecture-in-2027-a-practical-guide-f02e27a88d7b",
+      "by": "Mobilions",
+      "time": 1798171243000,
       "tags": [
-        "programming",
-        "security",
-        "data-science"
+        "artificial-intelligence",
+        "ai-agent",
+        "software-engineering"
       ]
     },
     {
-      "title": "Why Your GKE Nodes Won’t Scale: Understanding the Hidden Causes of Kubernetes Autoscaling Failures",
-      "url": "https://medium.com/@nekelash45/why-your-gke-nodes-wont-scale-understanding-the-hidden-causes-of-kubernetes-autoscaling-failures-e49e5f312d91",
-      "by": "Nekelash",
-      "time": 1798084978000,
+      "title": "In EU Law, a Robot Software Update Can Create a New Machine",
+      "url": "https://medium.com/@subham11/in-eu-law-a-robot-software-update-can-create-a-new-machine-89b5d303b4b5",
+      "by": "Satyyam Das",
+      "time": 1798171197000,
+      "tags": [
+        "robotics",
+        "automation",
+        "regulation"
+      ]
+    },
+    {
+      "title": "I’ve Built for 50 Days With Almost No Users. Here’s What It Taught Me.",
+      "url": "https://medium.com/@ghostchattech/ive-built-for-50-days-with-almost-no-users-here-s-what-it-taught-me-3f8cd5ed7c78",
+      "by": "Ghost Chat",
+      "time": 1798171189000,
+      "tags": [
+        "programming",
+        "entrepreneurship",
+        "startup"
+      ]
+    },
+    {
+      "title": "Your Kyverno ClusterPolicy Can Still Be There and Do Nothing",
+      "url": "https://medium.com/@subham11/your-kyverno-clusterpolicy-can-still-be-there-and-do-nothing-225a378c1729",
+      "by": "Satyyam Das",
+      "time": 1798171082000,
       "tags": [
         "kubernetes",
         "devops",
@@ -118,69 +140,47 @@
       ]
     },
     {
-      "title": "Stop Building Toy n8n Automations: 5 Production Workflows That Actually Hold Up",
-      "url": "https://medium.com/@JustSnehal/stop-building-toy-n8n-automations-5-production-workflows-that-actually-hold-up-8fff67968eaa",
-      "by": "Snehal Singh",
-      "time": 1798084862000,
+      "title": "15 Frequently Asked Angular Interview Questions for Java Full Stack Developers",
+      "url": "https://medium.com/@pardeepgill82/15-frequently-asked-angular-interview-questions-for-java-full-stack-developers-f4d7566335d3",
+      "by": "Interview Playbook",
+      "time": 1798171012000,
       "tags": [
-        "ai",
-        "software-development",
-        "n8n"
+        "programming",
+        "interview",
+        "interview-questions"
       ]
     },
     {
-      "title": "LSM Trees vs B-Trees: Why RocksDB Writes 10% to 15% of What InnoDB Writes",
-      "url": "https://medium.com/@jashambaliya1/lsm-trees-vs-b-trees-why-rocksdb-writes-10-to-15-of-what-innodb-writes-c56cb15e9084",
-      "by": "Jash Ambaliya",
-      "time": 1798084862000,
-      "tags": [
-        "software-engineering",
-        "software-architecture",
-        "system-design-interview"
-      ]
-    },
-    {
-      "title": "1968 年聖誕節，太空中的阿波羅 8 號以為自己還在發射台",
-      "url": "https://medium.com/@yhocotw31016/1968-%E5%B9%B4%E8%81%96%E8%AA%95%E7%AF%80-%E5%A4%AA%E7%A9%BA%E4%B8%AD%E7%9A%84%E9%98%BF%E6%B3%A2%E7%BE%85-8-%E8%99%9F%E4%BB%A5%E7%82%BA%E8%87%AA%E5%B7%B1%E9%82%84%E5%9C%A8%E7%99%BC%E5%B0%84%E5%8F%B0-063ba2511ee9",
-      "by": "Joel",
-      "time": 1798084862000,
-      "tags": [
-        "ai-agent",
-        "ai",
-        "space-exploration"
-      ]
-    },
-    {
-      "title": "Build the locked-down SSM tunnel to RDS in Terraform: private bastion, three endpoints, one pinned…",
-      "url": "https://medium.com/@iam-abdulmoiz/build-the-locked-down-ssm-tunnel-to-rds-in-terraform-private-bastion-three-endpoints-one-pinned-061c47e1a8a5",
-      "by": "Abdul Moiz",
-      "time": 1798084861000,
-      "tags": [
-        "devops",
-        "cloud-security",
-        "aws"
-      ]
-    },
-    {
-      "title": "Christmas 1968: Apollo 8 Was in Space, but Its Computer Thought It Was on the Launch Pad",
-      "url": "https://medium.com/@yhocotw31016/christmas-1968-apollo-8-was-in-space-but-its-computer-thought-it-was-on-the-launch-pad-38b84c908f05",
-      "by": "Joel",
-      "time": 1798084861000,
+      "title": "Codex CLI 0.180: Check 7 New Exec Controls",
+      "url": "https://medium.com/@kdjayakody/codex-cli-0-180-check-7-new-exec-controls-bee63751b801",
+      "by": "KD Jayakody",
+      "time": 1798170916000,
       "tags": [
         "artificial-intelligence",
-        "space-exploration",
-        "software-engineering"
+        "developer-tools",
+        "openai"
       ]
     },
     {
-      "title": "Claude Code Advisor: 7 Steps to Replace It Before Jan 5",
-      "url": "https://medium.com/@kdjayakody/claude-code-advisor-7-steps-to-replace-it-before-jan-5-90390cda682c",
-      "by": "KD Jayakody",
-      "time": 1798084783000,
+      "title": "Prompt Engineering for Android Developers: From Basic Instructions to AI-Native Engineering",
+      "url": "https://medium.com/@quaser143/prompt-engineering-for-android-developers-from-basic-instructions-to-ai-native-engineering-992c067caee0",
+      "by": "Subhankar Bag",
+      "time": 1798170605000,
       "tags": [
-        "productivity",
-        "software-development",
-        "claude"
+        "ai-agent",
+        "software-engineering",
+        "context-engineering"
+      ]
+    },
+    {
+      "title": "Your Distributed Lock Expired. Now Two Servers Think They Own the Same Resource.",
+      "url": "https://medium.com/@theturtlecode/your-distributed-lock-expired-now-two-servers-think-they-own-the-same-resource-d104c5d62693",
+      "by": "The Turtle Code",
+      "time": 1798170361000,
+      "tags": [
+        "distributed-systems",
+        "concurrency",
+        "redis"
       ]
     }
   ]

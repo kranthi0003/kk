@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T04:21:52.864Z",
+  "generated": "2026-12-25T04:22:24.881Z",
   "season": "2026",
   "sources": [
     {
@@ -37,16 +37,16 @@
         "pos": 3,
         "code": "NZ",
         "team": "New Zealand",
-        "matches": 22,
-        "points": 2326,
+        "matches": 25,
+        "points": 2651,
         "rating": 106
       },
       {
         "pos": 4,
         "code": "IND",
         "team": "India",
-        "matches": 29,
-        "points": 3042,
+        "matches": 32,
+        "points": 3360,
         "rating": 105
       },
       {
