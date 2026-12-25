@@ -31,13 +31,14 @@ let nextId = 1
 const greeting = () => GREETING.map((text) => ({ id: nextId++, role: 'assistant', text, turn: 0 }))
 
 // Earlier turns for the twin, with each reply's texts joined back together.
-function historyOf(messages) {
+function historyOf(messages, typed) {
   const out = []
   for (const m of messages) {
     if (m.turn === 0 || m.note) continue
+    const text = m.role === 'user' ? typed[m.turn] : m.text
     const prev = out[out.length - 1]
-    if (prev && prev.role === m.role && prev.turn === m.turn) prev.text += `\n\n${m.text}`
-    else out.push({ role: m.role, text: m.text, turn: m.turn })
+    if (prev && prev.role === m.role && prev.turn === m.turn) prev.text += `\n\n${text}`
+    else out.push({ role: m.role, text, turn: m.turn })
   }
   return out
 }
@@ -53,6 +54,9 @@ function Face({ size = 24 }) {
 export default function AIChatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState(greeting)
+  // What the visitor typed, by turn. It's kept apart from the twin's replies,
+  // because those are the only texts that get turned into links.
+  const [typed, setTyped] = useState({})
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [typing, setTyping] = useState(false)
@@ -115,8 +119,10 @@ export default function AIChatbot() {
     const mine = run.current
     turn.current += 1
     pool.current.asked.add(text)
-    const before = messages
-    setMessages((m) => [...m, { id: nextId++, role: 'user', text, turn: turn.current }])
+    const asking = turn.current
+    const history = historyOf(messages, typed)
+    setTyped((all) => ({ ...all, [asking]: text }))
+    setMessages((m) => [...m, { id: nextId++, role: 'user', turn: asking }])
     setInput('')
     setBusy(true)
     setTyping(true)
@@ -124,7 +130,7 @@ export default function AIChatbot() {
     ctl.current = new AbortController()
     try {
       const brain = await loadBrain()
-      const res = await askTwin({ brain, history: historyOf(before), message: text, signal: ctl.current.signal })
+      const res = await askTwin({ brain, history, message: text, signal: ctl.current.signal })
       if (run.current !== mine) return
       if (!res.ok) {
         setTyping(false)
@@ -155,6 +161,7 @@ export default function AIChatbot() {
     setBusy(false)
     setTyping(false)
     setMessages(greeting())
+    setTyped({})
     pool.current.asked.clear()
     nextSuggestions()
   }
@@ -225,7 +232,7 @@ export default function AIChatbot() {
                   <div className={`flex items-end gap-2 ${mine ? 'justify-end' : 'justify-start'}`}>
                     {!mine && (lastOfGroup ? <Face /> : <span className="w-6 flex-shrink-0" />)}
                     <div className={`kk-say ${mine ? 'is-mine' : ''}`}>
-                      {mine ? msg.text : <TwinText text={msg.text} />}
+                      {mine ? typed[msg.turn] : <TwinText text={msg.text} />}
                     </div>
                   </div>
                   {msg.real && <RealMe className="pl-8 pt-2" />}
