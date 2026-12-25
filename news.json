@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T09:16:14.560Z",
+  "generated": "2026-12-25T13:46:18.067Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Best MLM Software Company in Anantapur — Smart MLM Software Development Solutions for Growing…",
-      "url": "https://medium.com/@sp10_99458/best-mlm-software-company-in-anantapur-smart-mlm-software-development-solutions-for-growing-3626ffd4a8d2",
-      "by": "sheetal",
-      "time": 1798190016000,
+      "title": "What Really Happens When You Type ssh user@server",
+      "url": "https://medium.com/@soumitrosarkar78/what-really-happens-when-you-type-ssh-user-server-d5ad1f89b228",
+      "by": "Soumitro Sarkar",
+      "time": 1798205812000,
       "tags": [
-        "software-engineering",
-        "software-development"
+        "devops",
+        "linux",
+        "ssh"
       ]
     },
     {
-      "title": "Finding Infinity in a Few Lines of Code",
-      "url": "https://devpytony.medium.com/finding-infinity-in-a-few-lines-of-code-b7a0e4275b74",
-      "by": "Anton Neviarovich",
-      "time": 1798189868000,
+      "title": "Stop Paying for Agent Retry Loops: Set Four Hard Budgets First",
+      "url": "https://medium.com/@promptmastershop/stop-paying-for-agent-retry-loops-set-four-hard-budgets-first-af21bbbe664e",
+      "by": "PromptMaster",
+      "time": 1798205808000,
       "tags": [
-        "generative-art",
-        "mathematics",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "AI Coding Tools Can Make You Faster. They Can Also Make You a Worse Developer.",
-      "url": "https://ai.plainenglish.io/ai-coding-tools-can-make-you-faster-they-can-also-make-you-a-worse-developer-5796b4e45553",
-      "by": "Muhammad Qasim",
-      "time": 1798189809000,
-      "tags": [
-        "coding",
-        "developer-productivity",
+        "llm",
+        "ai-agent",
         "programming"
       ]
     },
     {
-      "title": "The Invisible Work Behind a Clearer Video",
-      "url": "https://medium.com/@michaelmax1608/the-invisible-work-behind-a-clearer-video-cd95b46b0ff0",
-      "by": "michael max",
-      "time": 1798189605000,
+      "title": "First-Year Computer Science Roadmap: What I Wish I Knew",
+      "url": "https://vedantandhale.medium.com/first-year-computer-science-roadmap-what-i-wish-i-knew-ffc7d5047cad",
+      "by": "VedantAndhale",
+      "time": 1798205806000,
       "tags": [
+        "computer-science",
+        "career-advice",
+        "programming"
+      ]
+    },
+    {
+      "title": "Elon Musk’s Advice on Learning Finally Made Sense to Me.",
+      "url": "https://medium.com/@mdtaqui.jhar/elon-musks-advice-on-learning-finally-made-sense-to-me-2f309f504251",
+      "by": "Taqui imam",
+      "time": 1798205724000,
+      "tags": [
+        "productivity",
+        "elon-musk",
+        "programming"
+      ]
+    },
+    {
+      "title": "Your AI-Generated Code Passed Every Test. Is It Safe to Merge?",
+      "url": "https://medium.com/skillstuff/your-ai-generated-code-passed-every-test-is-it-safe-to-merge-9785a73dab1f",
+      "by": "TechByRahmat",
+      "time": 1798205568000,
+      "tags": [
+        "cybersecurity",
         "software-engineering",
-        "technology",
-        "internet"
+        "coding"
       ]
     },
     {
-      "title": "Why Exporting Long AI Chats Breaks Most Chrome Extensions (and How We Handled 392 Pages)",
-      "url": "https://medium.com/@aluotslan/why-exporting-long-ai-chats-breaks-most-chrome-extensions-and-how-we-handled-392-pages-7f7e8adb7999",
-      "by": "Emma",
-      "time": 1798189410000,
+      "title": "Building CodeAegis AI: Exploring the Engineering Behind an AI-Powered Code Review Tool",
+      "url": "https://medium.com/@pranaystudy86/building-codeaegis-ai-exploring-the-engineering-behind-an-ai-powered-code-review-tool-c21b05b48ce2",
+      "by": "Pranay",
+      "time": 1798205521000,
       "tags": [
-        "gemini",
-        "pdf",
-        "chrome-extension"
+        "generative-ai-tools",
+        "ai",
+        "software-engineering"
       ]
     },
     {
-      "title": "I built a locked door between AI agents and Kubernetes",
-      "url": "https://medium.com/@nitaasli/i-built-a-locked-door-between-ai-agents-and-kubernetes-76cf337626e6",
-      "by": "mochikuy",
-      "time": 1798189373000,
+      "title": "JavaScript: Callbacks, the Error-First Convention, and Callback Hell",
+      "url": "https://medium.com/@nisargratani/javascript-callbacks-the-error-first-convention-and-callback-hell-858e32526bb3",
+      "by": "Nisarg Ratani",
+      "time": 1798205462000,
       "tags": [
-        "kubernetes",
-        "ai-agent",
-        "cybersecurity"
+        "javascript",
+        "programming",
+        "backend-development"
       ]
     },
     {
-      "title": "Caddy and Docker in Production: the Whole Config Behind This Site",
-      "url": "https://medium.com/@rozoomnews/caddy-and-docker-in-production-the-whole-config-behind-this-site-e0407f85b593",
-      "by": "Rozoom News",
-      "time": 1798189373000,
+      "title": "Nomad vs. Kubernetes vs. ECS: Simpler Orchestration Compared for 2027",
+      "url": "https://shiv-jani.medium.com/nomad-vs-kubernetes-vs-ecs-simpler-orchestration-compared-for-2027-d339bda9145f",
+      "by": "Shiv Jani",
+      "time": 1798205462000,
       "tags": [
-        "hetzner",
-        "docker",
-        "devops"
+        "devops",
+        "hashicorp",
+        "kubernetes"
       ]
     },
     {
-      "title": "Best MLM Software Company in Rajahmundry — Advanced MLM Software Development Solutions",
-      "url": "https://medium.com/@sp9_13998/best-mlm-software-company-in-rajahmundry-advanced-mlm-software-development-solutions-43a825fded33",
-      "by": "sheetal",
-      "time": 1798189291000,
+      "title": "Claude Code vs Codex vs Cursor: One Has a New Name, Two Cost $20",
+      "url": "https://raghunitb.medium.com/claude-code-vs-codex-vs-cursor-one-has-a-new-name-two-cost-20-0355542ce4c4",
+      "by": "Raghunandan Gupta",
+      "time": 1798205461000,
       "tags": [
-        "software-engineering",
-        "software-development"
+        "software-development",
+        "artificial-intelligence",
+        "technology"
       ]
     },
     {
-      "title": "What is an encoder?",
-      "url": "https://medium.com/@untxen/what-is-an-encoder-7cb002f57107",
-      "by": "Sergio Gonzalez",
-      "time": 1798189263000,
+      "title": "I Hid the Price Column. The Edit Form Still Showed It.",
+      "url": "https://medium.com/@dadmodecoding/i-hid-the-price-column-the-edit-form-still-showed-it-978e5a567a5b",
+      "by": "DadModeCoding",
+      "time": 1798205461000,
       "tags": [
         "programming",
-        "software-engineering",
-        "automation"
-      ]
-    },
-    {
-      "title": "Claude Code’s Creator Has Changed How He Works.",
-      "url": "https://medium.com/jin-system-architect/claude-codes-creator-has-changed-how-he-works-aca44426b533",
-      "by": "JIN",
-      "time": 1798189256000,
-      "tags": [
-        "software-engineering",
-        "workflow",
-        "boris-cherny"
+        "security",
+        "web-development"
       ]
     }
   ]

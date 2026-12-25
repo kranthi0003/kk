@@ -97,12 +97,16 @@
     })();
   </script>
 
-  <!-- Fonts: Newsreader (serif display) + Sora (body) + JetBrains Mono -->
+  <!-- Fonts: the site is set in Geist and Geist Mono, served from public/fonts (src/index.css).
+       Newsreader, Sora and JetBrains Mono are for the pages with their own look (.own-type in
+       src/index.css); a browser downloads those only when one of these pages is open. -->
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/assets/index-BCDgOIxy.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DAbkPjR1.css">
+  <script type="module" crossorigin src="/assets/index-qvuLJMK0.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-HS4Q-4RB.css">
 </head>
 <body>
   <!-- React replaces this public profile when the interactive site mounts. -->
