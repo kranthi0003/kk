@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T09:04:17.385Z",
+  "generated": "2026-12-25T09:16:14.560Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,111 @@
   ],
   "medium": [
     {
-      "title": "Lovable or Cursor App? 10 Checks Before Launch",
-      "url": "https://devaland.medium.com/lovable-or-cursor-app-10-checks-before-launch-da09533c6bdf",
-      "by": "Marius Andronie",
-      "time": 1798188826000,
-      "tags": [
-        "supabase",
-        "vibe-coding",
-        "cybersecurity"
-      ]
-    },
-    {
-      "title": "Best MLM Software Company in Kakinada — Advanced MLM Software Development Solutions",
-      "url": "https://medium.com/@sp8_51679/best-mlm-software-company-in-kakinada-advanced-mlm-software-development-solutions-7d8f077d79de",
+      "title": "Best MLM Software Company in Anantapur — Smart MLM Software Development Solutions for Growing…",
+      "url": "https://medium.com/@sp10_99458/best-mlm-software-company-in-anantapur-smart-mlm-software-development-solutions-for-growing-3626ffd4a8d2",
       "by": "sheetal",
-      "time": 1798188797000,
+      "time": 1798190016000,
       "tags": [
         "software-engineering",
         "software-development"
       ]
     },
     {
-      "title": "Your Smartphone Is Too Powerful to Be Just a Smartphone",
-      "url": "https://medium.com/@hovik_35268/your-smartphone-is-too-powerful-to-be-just-a-smartphone-5e4443e6ea8a",
-      "by": "Hovik Aghajanyan",
-      "time": 1798188779000,
+      "title": "Finding Infinity in a Few Lines of Code",
+      "url": "https://devpytony.medium.com/finding-infinity-in-a-few-lines-of-code-b7a0e4275b74",
+      "by": "Anton Neviarovich",
+      "time": 1798189868000,
       "tags": [
-        "developer-tools",
-        "software-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "After 10 Years in Software Engineering, I Designed My First Digital Circuit",
-      "url": "https://medium.com/@connectwidamit/after-10-years-in-software-engineering-i-designed-my-first-digital-circuit-6b46dac41528",
-      "by": "Amith KS",
-      "time": 1798188672000,
-      "tags": [
-        "programming",
-        "fpga",
-        "edge-computing"
-      ]
-    },
-    {
-      "title": "GraphQL vs REST, Explained",
-      "url": "https://blog.stackademic.com/graphql-vs-rest-explained-00a597a11317",
-      "by": "Anurag Goel",
-      "time": 1798188624000,
-      "tags": [
-        "software-engineering",
-        "graphql",
-        "programming"
-      ]
-    },
-    {
-      "title": "What If Your AI Assistant Could Actually Understand Your Infrastructure?",
-      "url": "https://awstip.com/what-if-your-ai-assistant-could-actually-understand-your-infrastructure-ca7c27853be5",
-      "by": "Harshal Jethwa",
-      "time": 1798188387000,
-      "tags": [
-        "devops",
-        "mcp-server",
-        "cloud"
-      ]
-    },
-    {
-      "title": "Best MLM Software Company in Tirupati — Smart, Secure & Scalable MLM Software Solutions",
-      "url": "https://medium.com/@sp7_41229/best-mlm-software-company-in-tirupati-smart-secure-scalable-mlm-software-solutions-629e5c73caa7",
-      "by": "sheetal",
-      "time": 1798188224000,
-      "tags": [
-        "software-engineering",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Squash vs Rebase vs Merge: Which Git Strategy Should You Choose?",
-      "url": "https://medium.com/techieahead/squash-vs-rebase-vs-merge-which-git-strategy-should-you-choose-252e6d3c3878",
-      "by": "Aditi Saxena",
-      "time": 1798188210000,
-      "tags": [
-        "programming",
-        "software-development",
+        "generative-art",
+        "mathematics",
         "software-engineering"
       ]
     },
     {
-      "title": "UI Framework Ultimate Test",
-      "url": "https://medium.com/@resti.guay/ui-framework-ultimate-test-6a92ce5839e6",
-      "by": "Resti Guay",
-      "time": 1798187961000,
+      "title": "AI Coding Tools Can Make You Faster. They Can Also Make You a Worse Developer.",
+      "url": "https://ai.plainenglish.io/ai-coding-tools-can-make-you-faster-they-can-also-make-you-a-worse-developer-5796b4e45553",
+      "by": "Muhammad Qasim",
+      "time": 1798189809000,
       "tags": [
-        "lynjsx",
-        "programming",
-        "react"
+        "coding",
+        "developer-productivity",
+        "programming"
       ]
     },
     {
-      "title": "Before you buy more RAM, try compressing it",
-      "url": "https://medium.com/@aditimishra_541/before-you-buy-more-ram-try-compressing-it-fbbcf6aa5665",
-      "by": "Aditi Mishra",
-      "time": 1798187919000,
+      "title": "The Invisible Work Behind a Clearer Video",
+      "url": "https://medium.com/@michaelmax1608/the-invisible-work-behind-a-clearer-video-cd95b46b0ff0",
+      "by": "michael max",
+      "time": 1798189605000,
       "tags": [
         "software-engineering",
-        "cloud-computing",
-        "performance"
+        "technology",
+        "internet"
+      ]
+    },
+    {
+      "title": "Why Exporting Long AI Chats Breaks Most Chrome Extensions (and How We Handled 392 Pages)",
+      "url": "https://medium.com/@aluotslan/why-exporting-long-ai-chats-breaks-most-chrome-extensions-and-how-we-handled-392-pages-7f7e8adb7999",
+      "by": "Emma",
+      "time": 1798189410000,
+      "tags": [
+        "gemini",
+        "pdf",
+        "chrome-extension"
+      ]
+    },
+    {
+      "title": "I built a locked door between AI agents and Kubernetes",
+      "url": "https://medium.com/@nitaasli/i-built-a-locked-door-between-ai-agents-and-kubernetes-76cf337626e6",
+      "by": "mochikuy",
+      "time": 1798189373000,
+      "tags": [
+        "kubernetes",
+        "ai-agent",
+        "cybersecurity"
+      ]
+    },
+    {
+      "title": "Caddy and Docker in Production: the Whole Config Behind This Site",
+      "url": "https://medium.com/@rozoomnews/caddy-and-docker-in-production-the-whole-config-behind-this-site-e0407f85b593",
+      "by": "Rozoom News",
+      "time": 1798189373000,
+      "tags": [
+        "hetzner",
+        "docker",
+        "devops"
+      ]
+    },
+    {
+      "title": "Best MLM Software Company in Rajahmundry — Advanced MLM Software Development Solutions",
+      "url": "https://medium.com/@sp9_13998/best-mlm-software-company-in-rajahmundry-advanced-mlm-software-development-solutions-43a825fded33",
+      "by": "sheetal",
+      "time": 1798189291000,
+      "tags": [
+        "software-engineering",
+        "software-development"
+      ]
+    },
+    {
+      "title": "What is an encoder?",
+      "url": "https://medium.com/@untxen/what-is-an-encoder-7cb002f57107",
+      "by": "Sergio Gonzalez",
+      "time": 1798189263000,
+      "tags": [
+        "programming",
+        "software-engineering",
+        "automation"
+      ]
+    },
+    {
+      "title": "Claude Code’s Creator Has Changed How He Works.",
+      "url": "https://medium.com/jin-system-architect/claude-codes-creator-has-changed-how-he-works-aca44426b533",
+      "by": "JIN",
+      "time": 1798189256000,
+      "tags": [
+        "software-engineering",
+        "workflow",
+        "boris-cherny"
       ]
     }
   ]
