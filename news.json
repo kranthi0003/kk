@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T04:22:21.282Z",
+  "generated": "2026-12-25T09:04:17.385Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,111 @@
   ],
   "medium": [
     {
-      "title": "How to Alert When a Databricks Job Fails, Runs Long, or Never Runs",
-      "url": "https://medium.com/@nksnaveen13/how-to-alert-when-a-databricks-job-fails-runs-long-or-never-runs-63983b6c37c1",
-      "by": "Naveen Sorout",
-      "time": 1798171675000,
+      "title": "Lovable or Cursor App? 10 Checks Before Launch",
+      "url": "https://devaland.medium.com/lovable-or-cursor-app-10-checks-before-launch-da09533c6bdf",
+      "by": "Marius Andronie",
+      "time": 1798188826000,
       "tags": [
-        "site-reliability-engineer",
-        "data-engineering",
-        "observability"
+        "supabase",
+        "vibe-coding",
+        "cybersecurity"
       ]
     },
     {
-      "title": "A Solo Builder Won $500,000 at a Hackathon. Most of the Other 26,000 Got $0",
-      "url": "https://medium.com/@jashambaliya1/a-solo-builder-won-500-000-at-a-hackathon-most-of-the-other-26-000-got-0-9739c9440632",
-      "by": "Jash Ambaliya",
-      "time": 1798171262000,
+      "title": "Best MLM Software Company in Kakinada — Advanced MLM Software Development Solutions",
+      "url": "https://medium.com/@sp8_51679/best-mlm-software-company-in-kakinada-advanced-mlm-software-development-solutions-7d8f077d79de",
+      "by": "sheetal",
+      "time": 1798188797000,
       "tags": [
-        "programming",
-        "careers",
+        "software-engineering",
         "software-development"
       ]
     },
     {
-      "title": "Production AI Agent Architecture in 2027: A Practical Guide",
-      "url": "https://medium.com/@mobilionsnl/production-ai-agent-architecture-in-2027-a-practical-guide-f02e27a88d7b",
-      "by": "Mobilions",
-      "time": 1798171243000,
+      "title": "Your Smartphone Is Too Powerful to Be Just a Smartphone",
+      "url": "https://medium.com/@hovik_35268/your-smartphone-is-too-powerful-to-be-just-a-smartphone-5e4443e6ea8a",
+      "by": "Hovik Aghajanyan",
+      "time": 1798188779000,
       "tags": [
-        "artificial-intelligence",
-        "ai-agent",
+        "developer-tools",
+        "software-development",
+        "programming"
+      ]
+    },
+    {
+      "title": "After 10 Years in Software Engineering, I Designed My First Digital Circuit",
+      "url": "https://medium.com/@connectwidamit/after-10-years-in-software-engineering-i-designed-my-first-digital-circuit-6b46dac41528",
+      "by": "Amith KS",
+      "time": 1798188672000,
+      "tags": [
+        "programming",
+        "fpga",
+        "edge-computing"
+      ]
+    },
+    {
+      "title": "GraphQL vs REST, Explained",
+      "url": "https://blog.stackademic.com/graphql-vs-rest-explained-00a597a11317",
+      "by": "Anurag Goel",
+      "time": 1798188624000,
+      "tags": [
+        "software-engineering",
+        "graphql",
+        "programming"
+      ]
+    },
+    {
+      "title": "What If Your AI Assistant Could Actually Understand Your Infrastructure?",
+      "url": "https://awstip.com/what-if-your-ai-assistant-could-actually-understand-your-infrastructure-ca7c27853be5",
+      "by": "Harshal Jethwa",
+      "time": 1798188387000,
+      "tags": [
+        "devops",
+        "mcp-server",
+        "cloud"
+      ]
+    },
+    {
+      "title": "Best MLM Software Company in Tirupati — Smart, Secure & Scalable MLM Software Solutions",
+      "url": "https://medium.com/@sp7_41229/best-mlm-software-company-in-tirupati-smart-secure-scalable-mlm-software-solutions-629e5c73caa7",
+      "by": "sheetal",
+      "time": 1798188224000,
+      "tags": [
+        "software-engineering",
+        "software-development"
+      ]
+    },
+    {
+      "title": "Squash vs Rebase vs Merge: Which Git Strategy Should You Choose?",
+      "url": "https://medium.com/techieahead/squash-vs-rebase-vs-merge-which-git-strategy-should-you-choose-252e6d3c3878",
+      "by": "Aditi Saxena",
+      "time": 1798188210000,
+      "tags": [
+        "programming",
+        "software-development",
         "software-engineering"
       ]
     },
     {
-      "title": "In EU Law, a Robot Software Update Can Create a New Machine",
-      "url": "https://medium.com/@subham11/in-eu-law-a-robot-software-update-can-create-a-new-machine-89b5d303b4b5",
-      "by": "Satyyam Das",
-      "time": 1798171197000,
+      "title": "UI Framework Ultimate Test",
+      "url": "https://medium.com/@resti.guay/ui-framework-ultimate-test-6a92ce5839e6",
+      "by": "Resti Guay",
+      "time": 1798187961000,
       "tags": [
-        "robotics",
-        "automation",
-        "regulation"
-      ]
-    },
-    {
-      "title": "I’ve Built for 50 Days With Almost No Users. Here’s What It Taught Me.",
-      "url": "https://medium.com/@ghostchattech/ive-built-for-50-days-with-almost-no-users-here-s-what-it-taught-me-3f8cd5ed7c78",
-      "by": "Ghost Chat",
-      "time": 1798171189000,
-      "tags": [
+        "lynjsx",
         "programming",
-        "entrepreneurship",
-        "startup"
+        "react"
       ]
     },
     {
-      "title": "Your Kyverno ClusterPolicy Can Still Be There and Do Nothing",
-      "url": "https://medium.com/@subham11/your-kyverno-clusterpolicy-can-still-be-there-and-do-nothing-225a378c1729",
-      "by": "Satyyam Das",
-      "time": 1798171082000,
+      "title": "Before you buy more RAM, try compressing it",
+      "url": "https://medium.com/@aditimishra_541/before-you-buy-more-ram-try-compressing-it-fbbcf6aa5665",
+      "by": "Aditi Mishra",
+      "time": 1798187919000,
       "tags": [
-        "kubernetes",
-        "devops",
-        "platform-engineering"
-      ]
-    },
-    {
-      "title": "15 Frequently Asked Angular Interview Questions for Java Full Stack Developers",
-      "url": "https://medium.com/@pardeepgill82/15-frequently-asked-angular-interview-questions-for-java-full-stack-developers-f4d7566335d3",
-      "by": "Interview Playbook",
-      "time": 1798171012000,
-      "tags": [
-        "programming",
-        "interview",
-        "interview-questions"
-      ]
-    },
-    {
-      "title": "Codex CLI 0.180: Check 7 New Exec Controls",
-      "url": "https://medium.com/@kdjayakody/codex-cli-0-180-check-7-new-exec-controls-bee63751b801",
-      "by": "KD Jayakody",
-      "time": 1798170916000,
-      "tags": [
-        "artificial-intelligence",
-        "developer-tools",
-        "openai"
-      ]
-    },
-    {
-      "title": "Prompt Engineering for Android Developers: From Basic Instructions to AI-Native Engineering",
-      "url": "https://medium.com/@quaser143/prompt-engineering-for-android-developers-from-basic-instructions-to-ai-native-engineering-992c067caee0",
-      "by": "Subhankar Bag",
-      "time": 1798170605000,
-      "tags": [
-        "ai-agent",
         "software-engineering",
-        "context-engineering"
-      ]
-    },
-    {
-      "title": "Your Distributed Lock Expired. Now Two Servers Think They Own the Same Resource.",
-      "url": "https://medium.com/@theturtlecode/your-distributed-lock-expired-now-two-servers-think-they-own-the-same-resource-d104c5d62693",
-      "by": "The Turtle Code",
-      "time": 1798170361000,
-      "tags": [
-        "distributed-systems",
-        "concurrency",
-        "redis"
+        "cloud-computing",
+        "performance"
       ]
     }
   ]
