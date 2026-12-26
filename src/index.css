@@ -37,7 +37,7 @@
    from the Google Fonts link in index.html. */
 .own-type,
 .sg-root, .ob-root, .ex-root, .wl-root, .lg-root, .her-root, .ask-root, .cf-root,
-.iah-root, .am-root, .dbp-root, .tp-root, .sk-root {
+.iah-root, .am-root, .dbp-root, .tp-root {
   --font-sans: 'Sora', system-ui, sans-serif;
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -48,7 +48,7 @@
   --track-h3: -0.012em;
 }
 :where(.own-type, .sg-root, .ob-root, .ex-root, .wl-root, .lg-root, .her-root, .ask-root, .cf-root,
-  .iah-root, .am-root, .dbp-root, .tp-root, .sk-root) {
+  .iah-root, .am-root, .dbp-root, .tp-root) {
   font-family: var(--font-sans);
   letter-spacing: var(--track);
 }
@@ -196,6 +196,14 @@
   --k-gold-deep: oklch(47% 0.105 64);
   --k-gold-ink: oklch(62% 0.13 74);
 
+  /* Bitcoin's orange, for the blocks on #/bitcoin: the same five shades as the
+     gold, which that page hands to the gold page's parts. */
+  --k-btc: oklch(75.5% 0.165 61);
+  --k-btc-lit: oklch(93% 0.075 82);
+  --k-btc-edge: oklch(59% 0.148 49);
+  --k-btc-deep: oklch(40% 0.1 42);
+  --k-btc-ink: oklch(62% 0.155 53);
+
   /* good, careful, bad: readable on every surface */
   --k-ok: color-mix(in oklab, #1a9e62 72%, var(--color-foreground));
   --k-warn: color-mix(in oklab, #d08a1e 62%, var(--color-foreground));
@@ -218,6 +226,7 @@
     --k-hot-pen: var(--k-hot);
     --k-hot-pen-ink: var(--color-accent-foreground);
     --k-gold-ink: var(--k-gold);
+    --k-btc-ink: var(--k-btc);
   }
   html.matrix {
     --k-hot: var(--color-brand);
@@ -226,6 +235,10 @@
     --k-gold-lit: oklch(97% 0.1 112);
     --k-gold-edge: oklch(60% 0.13 112);
     --k-gold-deep: oklch(36% 0.08 128);
+    --k-btc: oklch(79% 0.17 72);
+    --k-btc-lit: oklch(95% 0.09 96);
+    --k-btc-edge: oklch(57% 0.135 66);
+    --k-btc-deep: oklch(35% 0.08 70);
   }
   /* The disco lights brighten whatever is under them, dark words included, so
      anything with dark words on it turns white rather than coloured. */

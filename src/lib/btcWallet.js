@@ -37,3 +37,13 @@ export async function fetchBtcWallet(addr) {
   }
   throw lastErr || new Error('all BTC sources failed')
 }
+
+// Every bc1 address ends in a checksum of itself (bech32, BIP 173 and 350), so
+// a mistyped letter shows. Money sent to a wrong address is gone for good.
+export function isAddress(address) {
+  const data = [...String(address).replace(/^bc1/, '')].map((c) => 'qpzry9x8gf2tvdw0s3jn54khce6mua7l'.indexOf(c))
+  if (!/^bc1/.test(address) || data.length < 11 || data.includes(-1)) return false
+  const sum = [3, 3, 0, 2, 3, ...data].reduce((acc, v) => [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3]
+    .reduce((n, g, i) => ((acc >>> (25 + i)) & 1 ? n ^ g : n), ((acc & 0x1ffffff) << 5) ^ v), 1)
+  return sum === (data[0] === 0 ? 1 : 0x2bc830a3)
+}
