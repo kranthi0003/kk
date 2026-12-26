@@ -289,7 +289,9 @@ body {
   .math-backdrop, .disco-lights, [data-chatbot-btn], .rail-btn,
   .kk-dots, .kk-progress, .kk-viewers, .kk-lite, .kk-chat, .kk-nudge, .kk-down, .kk-skip { display: none !important; }
   .kk-hero { min-height: 0 !important; }
-  .btn-primary { color: #111; }
+  .btn-primary, .kk-monogram { color: #111 !important; }
+  .kk-logo, .kk-year i::before, .kk-year-scale i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kk-sheet { break-inside: avoid; }
   body { background: #fff !important; color: #111 !important; }
   section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
 }
@@ -790,6 +792,8 @@ body.reading-mode section {
   padding-bottom: 2rem !important;
   border-bottom: 1px solid var(--color-border);
 }
+/* The panels in the sandbox are sections too, inside a sheet of their own. */
+body.reading-mode #sandbox section { border-bottom: 0; }
 
 /* Hide satellite backdrop, floating elements, scroll progress */
 body.reading-mode img[aria-hidden="true"] {
@@ -1855,7 +1859,7 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 
 /* ---------- projects ---------- */
 
-.kk-shipped { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kk-shipped { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(266px, 1fr); gap: 16px; }
 .kk-shipped .is-wide { grid-column: span 2; }
 .kk-research { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .kk-head-sub { margin-top: calc(var(--gap) * .72); }
@@ -1908,7 +1912,7 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 .kk-row + .kk-row { border-top: 1px solid var(--k-line); }
 .kk-row:hover { background: var(--k-raised); }
 .kk-row:focus-visible { outline-offset: -4px; border-radius: var(--r-l); }
-.kk-row-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 1.0625rem; color: var(--color-foreground); }
+.kk-row-title { display: block; text-wrap: pretty; font-weight: 500; font-size: 1.0625rem; color: var(--color-foreground); }
 .kk-row-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; font-size: 0.875rem; color: var(--k-text); }
 .kk-row-arrow { flex: none; width: 10px; height: 16px; color: var(--k-quiet); }
 :is(.kk-row, .kk-reach a):hover .kk-row-arrow { color: var(--color-brand); }
@@ -2061,10 +2065,12 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
 .kk-last .kk-dots { -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
 .kk-last .kk-h2 { font-size: clamp(2.25rem, 4.3vw, 3.875rem); line-height: 1.12; }
 .kk-last .kk-head > * { width: fit-content; margin-inline: auto; }
-.kk-reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.55fr); gap: 16px; }
+/* The last card holds the email address, which should never be cut short. */
+.kk-reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 1.55fr); gap: 16px; }
 .kk-reach a { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 22px 22px 22px 24px; line-height: 1.35; color: var(--color-foreground); }
 .kk-reach a > svg:first-child { flex: none; }
 .kk-reach h4 { font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.kk-reach .kk-row-sub { white-space: normal; overflow-wrap: anywhere; }
 .kk-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; margin-top: 16px; padding: 34px 36px; }
 .kk-cta h3 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
 .kk-cta p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.6; color: var(--k-text); }
@@ -2100,8 +2106,13 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
 
 .kk-resume { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 56rem; height: 85vh; overflow: hidden; border-color: var(--k-line-strong); }
 
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .kk-reach { gap: 12px; }
+  .kk-reach a { gap: 12px; padding-inline: 18px; }
+}
 @media (max-width: 1100px) {
-  .kk-slips, .kk-shipped, .kk-bento, .kk-reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kk-slips, .kk-shipped, .kk-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kk-reach { grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr); }
   .kk-slips > div:nth-child(3) { background-image: none; }
   .kk-slips > div:nth-child(n+3) { border-top: 1px solid var(--k-line); }
   .kk-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2135,6 +2146,7 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
   .kk-build { border-left: 0; border-top: 1px solid var(--k-line); }
   .kk-cta { flex-direction: column; align-items: flex-start; }
 }
+@media (max-width: 720px) { .kk-reach { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) {
   .kk-job { padding: 20px 20px 16px; }
   .kk-hero .kk-btns > * { flex: 1 1 auto; padding: 0 14px; }
@@ -2177,3 +2189,4 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
   .kk-foot-main { flex-direction: column; align-items: flex-start; padding: 36px 0 28px; }
   .kk-credit { flex-direction: column; }
 }
+@media (max-width: 374px) { .kk-reach a { padding-inline: 16px; gap: 10px; } }
