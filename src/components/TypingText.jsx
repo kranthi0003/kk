@@ -50,8 +50,8 @@ export default function TypingText({ phrases, typingSpeed = 100, deletingSpeed =
   }, [isDeleting, isPaused, text, phraseIndex, phrases, seen, reduced])
 
   return (
-    <span ref={ref} className={className}>
-      {text}
+    <span ref={ref} className={className} data-line={phrases[phraseIndex]}>
+      <span className="kk-typing">{text}</span>
       <span className="kk-caret" style={{ animation: cursorAnimation }} />
     </span>
   )

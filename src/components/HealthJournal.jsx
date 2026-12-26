@@ -73,6 +73,7 @@ html:has(.hj-tabs){scroll-padding-top:76px}
   body *:not(:has(.hj-print)):not(.hj-print):not(.hj-print *){display:none!important}
   .hj{min-height:0!important}
   .hj-print,.hj-print *{visibility:visible!important}
+  .hj-print header{display:block!important}
   .hj-noprint{display:none!important}
   .hj-print-shell{position:static!important;display:block!important;max-height:none!important;height:auto!important;overflow:visible!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
   .hj-print-shell .hj-sheet-body{overflow:visible!important;padding:0!important}
