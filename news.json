@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T07:20:51.991Z",
+  "generated": "2026-12-26T11:18:16.218Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,113 @@
   ],
   "medium": [
     {
-      "title": "A Programming Language Humans May Never Learn, Yet Used Everywhere",
-      "url": "https://medium.com/@alvinchristianto93/a-programming-language-humans-may-never-learn-yet-used-everywhere-790c342477b3",
-      "by": "alvin Christianto",
-      "time": 1798269061000,
+      "title": "30 DAYS OF TRANSFORMERS\nDay 03: What Is a Neural Network? by Toki",
+      "url": "https://medium.com/@veekshac18/30-days-of-transformers-day-03-what-is-a-neural-network-by-toki-a9173c6c535b",
+      "by": "Toki's Wonderland",
+      "time": 1798283787000,
       "tags": [
-        "ai-agent",
         "ai",
-        "software-development"
+        "transformers",
+        "python"
       ]
     },
     {
-      "title": "Auto Scaling",
-      "url": "https://medium.com/@piyalidas.it/auto-scaling-999df65fde67",
-      "by": "Piyali Das",
-      "time": 1798268984000,
+      "title": "The Next AI Coding Race Isn’t About Writing Code. It’s About Testing It.",
+      "url": "https://javascript.plainenglish.io/the-next-ai-coding-race-isnt-about-writing-code-it-s-about-testing-it-dd4a16bb5455",
+      "by": "Kunallunia",
+      "time": 1798283680000,
       "tags": [
-        "technology",
-        "programming",
-        "coding"
-      ]
-    },
-    {
-      "title": "When a Backup Gives a Bitcoin Approval a Second Life",
-      "url": "https://medium.com/@okydwiprass10/when-a-backup-gives-a-bitcoin-approval-a-second-life-a62dc66f3b0c",
-      "by": "Oky D. Prasetyo",
-      "time": 1798268929000,
-      "tags": [
-        "software-engineering",
-        "disaster-recovery",
-        "bitcoin"
-      ]
-    },
-    {
-      "title": "Blueprine Technologies Java Full Stack Developer Interview Experience — 2 Years of Experience | 2…",
-      "url": "https://medium.com/@preetjit82/blueprine-technologies-java-full-stack-developer-interview-experience-2-years-of-experience-2-785fe7db0c80",
-      "by": "Interview Simplified",
-      "time": 1798268920000,
-      "tags": [
-        "interview",
-        "interview-questions",
-        "jobs"
-      ]
-    },
-    {
-      "title": "Building a Cloud Resume with AWS Services and GitHub Actions",
-      "url": "https://awstip.com/building-a-cloud-resume-with-aws-services-and-github-actions-a2e51e8742d7",
-      "by": "Harshal Jethwa",
-      "time": 1798268903000,
-      "tags": [
-        "cloud-computing",
-        "aws",
-        "devops"
-      ]
-    },
-    {
-      "title": "The recipient was right. The change went somewhere else.",
-      "url": "https://medium.com/@okydwiprass10/the-recipient-was-right-the-change-went-somewhere-else-9385f40c6225",
-      "by": "Oky D. Prasetyo",
-      "time": 1798268737000,
-      "tags": [
-        "sqlite",
-        "software-engineering",
-        "bitcoin"
-      ]
-    },
-    {
-      "title": "✨ डेवलपमेंट ऐसा, जो पहली नज़र में ही प्रीमियम फील दे!",
-      "url": "https://medium.com/@yogeshnagar_83290/%E0%A4%A1%E0%A5%87%E0%A4%B5%E0%A4%B2%E0%A4%AA%E0%A4%AE%E0%A5%87%E0%A4%82%E0%A4%9F-%E0%A4%90%E0%A4%B8%E0%A4%BE-%E0%A4%9C%E0%A5%8B-%E0%A4%AA%E0%A4%B9%E0%A4%B2%E0%A5%80-%E0%A4%A8%E0%A4%9C%E0%A4%BC%E0%A4%B0-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%B9%E0%A5%80-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE-%E0%A4%AB%E0%A5%80%E0%A4%B2-%E0%A4%A6%E0%A5%87-1b48004f1925",
-      "by": "Yogesh Nagar",
-      "time": 1798268731000,
-      "tags": [
-        "programming",
-        "politics",
-        "business"
-      ]
-    },
-    {
-      "title": "Best MLM Software Company in Mysuru — Smart, Secure & Advanced MLM Software Development Solutions",
-      "url": "https://medium.com/@sp4_2551/best-mlm-software-company-in-mysuru-smart-secure-advanced-mlm-software-development-solutions-b7a8261679cd",
-      "by": "sheetal",
-      "time": 1798268722000,
-      "tags": [
-        "software-engineering",
-        "software-development"
-      ]
-    },
-    {
-      "title": "What Is DevOps in 2027? It Was Declared Dead in 2022. It Just Changed Its Job Title.",
-      "url": "https://medium.com/@shifttotech7/what-is-devops-in-2027-it-was-declared-dead-in-2022-it-just-changed-its-job-title-5e4e14b35255",
-      "by": "ShifttoTech",
-      "time": 1798268574000,
-      "tags": [
-        "devops",
-        "cloud-computing",
-        "career-advice"
-      ]
-    },
-    {
-      "title": "Google Pays Up to $6,600 for One Summer of Code. 6 More Ways Students Earn",
-      "url": "https://medium.com/@jashambaliya1/google-pays-up-to-6-600-for-one-summer-of-code-6-more-ways-students-earn-c1504bda7364",
-      "by": "Jash Ambaliya",
-      "time": 1798268462000,
-      "tags": [
-        "side-hustle",
-        "make-money-online",
+        "software-development",
+        "artificial-intelligence",
         "programming"
+      ]
+    },
+    {
+      "title": "The Debugging Round Showed 3,460 Queries per Second Dropping to Zero.",
+      "url": "https://medium.com/engineering-playbook/debugging-interview-postgres-lock-queue-1162a7e902b1",
+      "by": "Architecture Unfiltered",
+      "time": 1798283633000,
+      "tags": [
+        "debugging",
+        "technology",
+        "programming"
+      ]
+    },
+    {
+      "title": "Word Counter Online: Count Words, Characters and Reading Time with TextGenix",
+      "url": "https://medium.com/@sateesh3547/word-counter-online-count-words-characters-and-reading-time-with-textgenix-4fad95a1b2f5",
+      "by": "My Digital Tools",
+      "time": 1798283599000,
+      "tags": [
+        "software-development",
+        "web-development",
+        "technology"
+      ]
+    },
+    {
+      "title": "We Thought the Database Migration Would Take 5 Minutes. It Took Down Production",
+      "url": "https://medium.com/engineering-playbook/we-thought-the-database-migration-would-take-5-minutes-it-took-down-production-3456aa19d6a2",
+      "by": "Production Systems",
+      "time": 1798283397000,
+      "tags": [
+        "java",
+        "software-development",
+        "programming"
+      ]
+    },
+    {
+      "title": "I Built an AI Fashion Search Engine POC. Then I Uploaded a Company Logo.",
+      "url": "https://medium.com/@saifcis/i-built-an-ai-fashion-search-engine-poc-then-i-uploaded-a-company-logo-587ac13be872",
+      "by": "Muhammad Saifuddin",
+      "time": 1798283335000,
+      "tags": [
+        "semantic-search",
+        "engineering-leadership",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Your System Design Looked Perfect on Paper. Then Production Traffic Hit.",
+      "url": "https://medium.com/engineering-playbook/your-system-design-looked-perfect-on-paper-then-production-traffic-hit-a133227d7a9f",
+      "by": "The Systems & Architecture",
+      "time": 1798282976000,
+      "tags": [
+        "software-development",
+        "software-engineering",
+        "programming"
+      ]
+    },
+    {
+      "title": "Audit .cursorrules for Hidden Prompt Injection Before You Code",
+      "url": "https://medium.com/@promptmastershop/audit-cursorrules-for-hidden-prompt-injection-before-you-code-8a9b6a726ff2",
+      "by": "PromptMaster",
+      "time": 1798282904000,
+      "tags": [
+        "artificial-intelligence",
+        "cybersecurity",
+        "cursor"
+      ]
+    },
+    {
+      "title": "The Ticket Is the Prompt: Writing Specs a Coding Agent Can Finish",
+      "url": "https://medium.com/@jashambaliya1/the-ticket-is-the-prompt-writing-specs-a-coding-agent-can-finish-095117292135",
+      "by": "Jash Ambaliya",
+      "time": 1798282861000,
+      "tags": [
+        "software-engineering",
+        "llm",
+        "programming"
+      ]
+    },
+    {
+      "title": "AI Made Code Cheap. It Didn’t Make Expertise Cheap.",
+      "url": "https://medium.com/@highsongs2020/ai-made-code-cheap-it-didnt-make-expertise-cheap-13beee85fc2a",
+      "by": "SOVANNARO",
+      "time": 1798282861000,
+      "tags": [
+        "software-development",
+        "game-development",
+        "artificial-intelligence"
       ]
     }
   ]
