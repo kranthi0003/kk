@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T13:46:18.067Z",
+  "generated": "2026-12-26T04:21:12.946Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "What Really Happens When You Type ssh user@server",
-      "url": "https://medium.com/@soumitrosarkar78/what-really-happens-when-you-type-ssh-user-server-d5ad1f89b228",
-      "by": "Soumitro Sarkar",
-      "time": 1798205812000,
+      "title": "ไม้จิ้มฟันในน้ำเชี่ยว: ทำไมยิ่งแก้กฎถี่ ระบบยิ่งร้อนตัวเอง (ส่งท้ายปี 2026)…",
+      "url": "https://umarinzy1512531.medium.com/%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%A1%E0%B8%9F%E0%B8%B1%E0%B8%99%E0%B9%83%E0%B8%99%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%81%E0%B8%8E%E0%B8%96%E0%B8%B5%E0%B9%88-%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%80%E0%B8%AD%E0%B8%87-%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B5-2026-9254af2c476d",
+      "by": "Umarin Kingkaew",
+      "time": 1798257983000,
+      "tags": [
+        "relationships",
+        "health",
+        "programming"
+      ]
+    },
+    {
+      "title": "We Crashed Postgres 6 Times: What the Write-Ahead Log Saved and What It Lost",
+      "url": "https://medium.com/@jashambaliya1/we-crashed-postgres-6-times-what-the-write-ahead-log-saved-and-what-it-lost-9d963e6bce5c",
+      "by": "Jash Ambaliya",
+      "time": 1798257663000,
+      "tags": [
+        "software-engineering",
+        "distributed-systems",
+        "database"
+      ]
+    },
+    {
+      "title": "Give every developer their own RDS login through the SSM tunnel with IAM authentication and pgaudit",
+      "url": "https://medium.com/@iam-abdulmoiz/give-every-developer-their-own-rds-login-through-the-ssm-tunnel-with-iam-authentication-and-pgaudit-9338982889a7",
+      "by": "Abdul Moiz",
+      "time": 1798257662000,
       "tags": [
         "devops",
-        "linux",
-        "ssh"
+        "aws",
+        "postgresql"
       ]
     },
     {
-      "title": "Stop Paying for Agent Retry Loops: Set Four Hard Budgets First",
-      "url": "https://medium.com/@promptmastershop/stop-paying-for-agent-retry-loops-set-four-hard-budgets-first-af21bbbe664e",
-      "by": "PromptMaster",
-      "time": 1798205808000,
-      "tags": [
-        "llm",
-        "ai-agent",
-        "programming"
-      ]
-    },
-    {
-      "title": "First-Year Computer Science Roadmap: What I Wish I Knew",
-      "url": "https://vedantandhale.medium.com/first-year-computer-science-roadmap-what-i-wish-i-knew-ffc7d5047cad",
-      "by": "VedantAndhale",
-      "time": 1798205806000,
-      "tags": [
-        "computer-science",
-        "career-advice",
-        "programming"
-      ]
-    },
-    {
-      "title": "Elon Musk’s Advice on Learning Finally Made Sense to Me.",
-      "url": "https://medium.com/@mdtaqui.jhar/elon-musks-advice-on-learning-finally-made-sense-to-me-2f309f504251",
-      "by": "Taqui imam",
-      "time": 1798205724000,
+      "title": "5 Mac Cleaner Apps That Are Actually Free (2026)",
+      "url": "https://medium.com/@kitdarrow/5-mac-cleaner-apps-that-are-actually-free-2026-617ea46a37ad",
+      "by": "Kit Darrow",
+      "time": 1798257042000,
       "tags": [
         "productivity",
-        "elon-musk",
+        "mac",
         "programming"
       ]
     },
     {
-      "title": "Your AI-Generated Code Passed Every Test. Is It Safe to Merge?",
-      "url": "https://medium.com/skillstuff/your-ai-generated-code-passed-every-test-is-it-safe-to-merge-9785a73dab1f",
-      "by": "TechByRahmat",
-      "time": 1798205568000,
+      "title": "2026 — The Year AI Started Moving Faster Than We Could Think",
+      "url": "https://medium.com/paul-wood/2026-the-year-ai-started-moving-faster-than-we-could-think-ff1c30b76731",
+      "by": "iFew",
+      "time": 1798257040000,
       "tags": [
-        "cybersecurity",
-        "software-engineering",
-        "coding"
-      ]
-    },
-    {
-      "title": "Building CodeAegis AI: Exploring the Engineering Behind an AI-Powered Code Review Tool",
-      "url": "https://medium.com/@pranaystudy86/building-codeaegis-ai-exploring-the-engineering-behind-an-ai-powered-code-review-tool-c21b05b48ce2",
-      "by": "Pranay",
-      "time": 1798205521000,
-      "tags": [
-        "generative-ai-tools",
-        "ai",
+        "artificial-intelligence",
+        "technology",
         "software-engineering"
       ]
     },
     {
-      "title": "JavaScript: Callbacks, the Error-First Convention, and Callback Hell",
-      "url": "https://medium.com/@nisargratani/javascript-callbacks-the-error-first-convention-and-callback-hell-858e32526bb3",
-      "by": "Nisarg Ratani",
-      "time": 1798205462000,
+      "title": "I Kept Chasing the Smart Fix. The Ugly One Was Already Working.",
+      "url": "https://medium.com/@diya.sambharia/i-kept-chasing-the-smart-fix-the-ugly-one-was-already-working-dd95d44873c4",
+      "by": "Diya Sambharia",
+      "time": 1798257011000,
       "tags": [
-        "javascript",
-        "programming",
-        "backend-development"
-      ]
-    },
-    {
-      "title": "Nomad vs. Kubernetes vs. ECS: Simpler Orchestration Compared for 2027",
-      "url": "https://shiv-jani.medium.com/nomad-vs-kubernetes-vs-ecs-simpler-orchestration-compared-for-2027-d339bda9145f",
-      "by": "Shiv Jani",
-      "time": 1798205462000,
-      "tags": [
-        "devops",
-        "hashicorp",
-        "kubernetes"
-      ]
-    },
-    {
-      "title": "Claude Code vs Codex vs Cursor: One Has a New Name, Two Cost $20",
-      "url": "https://raghunitb.medium.com/claude-code-vs-codex-vs-cursor-one-has-a-new-name-two-cost-20-0355542ce4c4",
-      "by": "Raghunandan Gupta",
-      "time": 1798205461000,
-      "tags": [
-        "software-development",
-        "artificial-intelligence",
+        "software-engineering",
+        "productivity",
         "technology"
       ]
     },
     {
-      "title": "I Hid the Price Column. The Edit Form Still Showed It.",
-      "url": "https://medium.com/@dadmodecoding/i-hid-the-price-column-the-edit-form-still-showed-it-978e5a567a5b",
-      "by": "DadModeCoding",
-      "time": 1798205461000,
+      "title": "2026 — ปีที่ AI เดินได้เร็วกว่าความคิดของเรา",
+      "url": "https://ifew.medium.com/2026-%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88-ai-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B4%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B2-a2d7fb20278a",
+      "by": "iFew",
+      "time": 1798256786000,
       "tags": [
-        "programming",
-        "security",
+        "artificial-intelligence",
+        "future",
+        "technology"
+      ]
+    },
+    {
+      "title": "I’m an Engineer with 9+ Years of Experience, and I Can’t Keep Up with the Tech Stack Treadmill…",
+      "url": "https://medium.com/@karanchauhan1131/im-an-engineer-with-9-years-of-experience-and-i-can-t-keep-up-with-the-tech-stack-treadmill-2bdf055a0b3b",
+      "by": "Karan Chauhan",
+      "time": 1798256761000,
+      "tags": [
+        "careers",
+        "software-engineering",
         "web-development"
+      ]
+    },
+    {
+      "title": "LangChain: Answer 7 Questions Before Your Agent Ships",
+      "url": "https://medium.com/@kdjayakody/langchain-answer-7-questions-before-your-agent-ships-a50b8a3c9cfc",
+      "by": "KD Jayakody",
+      "time": 1798256759000,
+      "tags": [
+        "artificial-intelligence",
+        "productivity",
+        "ai-agent"
+      ]
+    },
+    {
+      "title": "The Code Was Never the Asset",
+      "url": "https://medium.com/@drew.robi/the-code-was-never-the-asset-f51953026a75",
+      "by": "Andrew Robinson",
+      "time": 1798256714000,
+      "tags": [
+        "software-development",
+        "documentation",
+        "artificial-intelligence"
       ]
     }
   ]
