@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T04:21:12.946Z",
+  "generated": "2026-12-26T04:31:14.933Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -73,6 +73,17 @@
     }
   ],
   "medium": [
+    {
+      "title": "Chapter 1: Humbling the users Table’s God Complex",
+      "url": "https://medium.com/taming-the-monolith/chapter-1-humbling-the-users-tables-god-complex-9dbc37583e83",
+      "by": "Vibhas",
+      "time": 1798258257000,
+      "tags": [
+        "design-systems",
+        "software-engineering",
+        "spring-boot"
+      ]
+    },
     {
       "title": "ไม้จิ้มฟันในน้ำเชี่ยว: ทำไมยิ่งแก้กฎถี่ ระบบยิ่งร้อนตัวเอง (ส่งท้ายปี 2026)…",
       "url": "https://umarinzy1512531.medium.com/%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%A1%E0%B8%9F%E0%B8%B1%E0%B8%99%E0%B9%83%E0%B8%99%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%81%E0%B8%8E%E0%B8%96%E0%B8%B5%E0%B9%88-%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%80%E0%B8%AD%E0%B8%87-%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B5-2026-9254af2c476d",
@@ -170,17 +181,6 @@
         "artificial-intelligence",
         "productivity",
         "ai-agent"
-      ]
-    },
-    {
-      "title": "The Code Was Never the Asset",
-      "url": "https://medium.com/@drew.robi/the-code-was-never-the-asset-f51953026a75",
-      "by": "Andrew Robinson",
-      "time": 1798256714000,
-      "tags": [
-        "software-development",
-        "documentation",
-        "artificial-intelligence"
       ]
     }
   ]
