@@ -1597,11 +1597,30 @@ html.matrix .kk-dots { display: none; }
 }
 .kk-top-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-m); background: var(--k-raised); color: var(--color-foreground); font-weight: 500; font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
 .kk-top-btn:hover, .kk-top-btn[aria-expanded="true"] { background: var(--k-raised-hover); }
-/* just enough room for everything, the status dot included */
-@media (min-width: 1024px) and (max-width: 1159px) {
+/* Bitcoin and Gold, as coins (CoinIcons.jsx) */
+.kk-coin { width: 28px; height: 28px; --rim: transparent; }
+html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edge) 70%, transparent); }
+.kk-coin.is-bitcoin { --face: #f7931a; --lit: #ffd59a; --edge: #b9610a; --mark: #fff; }
+.kk-coin.is-gold { --face: var(--k-gold); --lit: var(--k-gold-lit); --edge: var(--k-gold-edge); --mark: var(--k-gold-deep); }
+.kk-coin-shine { opacity: .34; }
+/* a pair, so closer to each other than to what's beside them */
+.kk-top-end > a + a { margin-left: -6px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover > .kk-coin { animation: kk-flip .5s ease-in; }
+  /* half a turn; the other side looks the same, so the symbol is never backwards */
+  @keyframes kk-flip {
+    from { transform: perspective(80px) rotateY(0); }
+    50% { transform: perspective(80px) rotateY(90deg) translateY(-3px); }
+    50.01% { transform: perspective(80px) rotateY(-90deg) translateY(-3px); animation-timing-function: ease-out; }
+    to { transform: perspective(80px) rotateY(0); }
+  }
+}
+/* the colour swatch, not the space around it, meets the edge of the page */
+.kk-top-end.is-wide > :last-child { margin-right: -11px; }
+.kk-top-end.is-wide > :last-child .kk-pop { right: 11px; }
+/* where the bar is tightest */
+@media (min-width: 1024px) and (max-width: 1139px) {
   .kk-top-links { gap: 18px; margin-left: 8px; }
-  .kk-top-end.is-wide { gap: 6px; }
-  .kk-top-end.is-wide .kk-top-btn { gap: 6px; padding: 0 11px; }
   /* code letters are wider */
   html.matrix :is(.kk-top-links, .kk-top-btn) { font-size: 0.8125rem; }
 }
@@ -1626,7 +1645,7 @@ html.matrix .kk-dots { display: none; }
 .tm-mini svg, .tm-icon svg { display: block; width: 100%; height: 100%; }
 .tm-count { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--k-press); color: var(--k-on-press); font: 500 0.75rem/1 var(--font-mono); }
 /* where the nav is tightest, smaller icons */
-@media (max-width: 400px), (min-width: 1024px) and (max-width: 1159px) { .tm-mini { width: 20px; height: 20px; border-radius: 6px; } }
+@media (max-width: 400px), (min-width: 1024px) and (max-width: 1139px) { .tm-mini { width: 20px; height: 20px; border-radius: 6px; } }
 @media (max-width: 345px) { .tm-mini:nth-child(3) { display: none; } }
 .tm-panel { position: fixed; top: calc(var(--top) + 6px); left: var(--gutter); right: var(--gutter); max-height: calc(100dvh - var(--top) - 24px); overflow-y: auto; padding: 20px 14px 14px; }
 @media (min-width: 1024px) { .tm-panel { position: absolute; top: calc(100% + 12px); left: auto; right: 0; width: 392px; } }
@@ -1656,6 +1675,7 @@ html.matrix .kk-dots { display: none; }
 
 .kk-drawer { max-height: calc(100dvh - var(--top)); overflow-y: auto; padding: 4px var(--gutter) 28px; background: var(--color-background); }
 .kk-drawer-links a { display: flex; align-items: center; min-height: 52px; color: var(--color-foreground); font-size: 1.0625rem; border-bottom: 1px solid var(--k-line); }
+.kk-drawer-links .kk-coin { margin-left: auto; }
 .kk-drawer-links a[data-active]::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--color-brand); }
 .kk-drawer-group { padding-top: 26px; }
 .kk-drawer-group .kk-label { margin-bottom: 8px; }

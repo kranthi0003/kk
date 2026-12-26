@@ -102,7 +102,7 @@ export default function SystemStatus() {
   }, [])
 
   const affected = GROUPS.filter(g => groupStatus[g.id] === 'down' || groupStatus[g.id] === 'degraded')
-  // Keep status discreet in the navbar dot and footer pill rather than shifting
+  // Keep status discreet in the footer pill rather than shifting
   // the header with a red top banner when a visitor's network blocks external APIs.
   const showBanner = false
   const bannerColor = overall === 'outage' ? '#ef4444' : '#f59e0b'
@@ -289,31 +289,6 @@ export function SystemStatusPill() {
       title="View system status">
       <span className={`kk-live ${isIncident(overall) ? 'is-on' : ''}`} style={{ '--dot': meta.dot }} aria-hidden="true" />
       <span className="kk-link !font-normal !text-sm !p-0" style={{ backgroundSize: '0 2px' }}>{meta.label}</span>
-    </button>
-  )
-}
-
-// A subtle navbar indicator that appears ONLY during an active incident
-// (degraded = amber, outage = red). Clicking opens the status panel.
-export function SystemStatusDot() {
-  const [overall, setOverall] = useState('checking')
-  useEffect(() => {
-    const onChange = (e) => setOverall(e.detail?.overall || 'checking')
-    window.addEventListener('system-status-change', onChange)
-    window.dispatchEvent(new CustomEvent('system-status-request'))
-    return () => window.removeEventListener('system-status-change', onChange)
-  }, [])
-  if (!isIncident(overall)) return null
-  const color = overall === 'outage' ? '#ef4444' : '#f59e0b'
-  return (
-    <button onClick={() => window.dispatchEvent(new CustomEvent('system-status-open'))}
-      title={overall === 'outage' ? 'Service incident — view status' : 'Degraded performance — view status'}
-      aria-label="Service status incident"
-      className="relative inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-muted transition-colors">
-      <span className="relative flex h-2.5 w-2.5">
-        <span className="absolute inline-flex h-full w-full rounded-full animate-ping" style={{ background: color, opacity: 0.6 }} />
-        <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ background: color }} />
-      </span>
     </button>
   )
 }

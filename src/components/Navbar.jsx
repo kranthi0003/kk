@@ -8,7 +8,7 @@ import MatrixToggle from './MatrixToggle'
 import StockTicker from './StockTicker'
 import TokenLink from './TokenLink'
 import AmbientPlayer from './AmbientPlayer'
-import { SystemStatusDot } from './SystemStatus'
+import { BitcoinCoin, GoldCoin } from './CoinIcons'
 
 // Matches the guard inside railGravity: with reduced motion the balls
 // never enter the physics field at all.
@@ -83,8 +83,6 @@ function buildExploreGroups() {
         { icon: <UsersIcon />, label: 'Stranger Chat', action: go('#/stranger') },
         { icon: <PanelIcon />, label: 'The Sidecar', action: emit('toggle-sidecar'), full: true },
         { icon: <TrendIcon />, label: 'Stocks', action: go('#/stocks') },
-        { icon: <CoinIcon />, label: 'Bitcoin Plan', action: go('#/bitcoin') },
-        { icon: <GoldIcon />, label: 'Gold Coins', action: go('#/gold') },
         { icon: <RocketIcon />, label: 'Space Explorer', action: go('#/space') },
         { icon: <QRIcon />, label: 'QR vCard', action: emit('toggle-qr-vcard'), full: true },
         { icon: <SparkIcon />, label: 'Meme Generator', action: emit('toggle-meme-gen'), full: true },
@@ -98,26 +96,21 @@ function buildExploreGroups() {
   })).filter(g => g.items.length > 0)
 }
 
-function NavBitcoin() {
+// Bitcoin and Gold: two coins beside Explore on the bar, and named rows with
+// the main links in the phone menu.
+function CoinLinks({ named = false, onGo }) {
+  const look = named ? undefined : 'kk-icon-btn'
   return (
-    <a
-      href="#/bitcoin"
-      className="kk-icon-btn"
-      aria-label="Bitcoin plan and wallet"
-      title="Bitcoin plan and wallet"
-    >
-      <svg className="w-[18px] h-[18px]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M5.5 13v1.25c0 .138.112.25.25.25h1a.25.25 0 0 0 .25-.25V13h.5v1.25c0 .138.112.25.25.25h1a.25.25 0 0 0 .25-.25V13h.084c1.992 0 3.416-1.033 3.416-2.82 0-1.502-1.007-2.323-2.186-2.44v-.088c.97-.242 1.683-.974 1.683-2.19C11.997 3.93 10.847 3 9.092 3H9V1.75a.25.25 0 0 0-.25-.25h-1a.25.25 0 0 0-.25.25V3h-.573V1.75a.25.25 0 0 0-.25-.25h-1a.25.25 0 0 0-.25.25V3l-1.998.011a.25.25 0 0 0-.25.25v.989c0 .137.11.25.248.25l.755.005a.75.75 0 0 1 .745.75v5.505a.75.75 0 0 1-.75.75l-.755.005a.25.25 0 0 0-.248.25v.977c0 .137.11.25.248.25L5.5 13zm1.427-8.513h1.719c.906 0 1.438.498 1.438 1.312 0 .871-.575 1.362-1.877 1.362h-1.3V4.487zm0 4.051h1.985c1.03 0 1.62.354 1.62 1.318 0 .922-.605 1.36-1.612 1.36H6.927V8.538z"/>
-      </svg>
-    </a>
-  )
-}
-
-function NavGold() {
-  return (
-    <a href="#/gold" className="kk-icon-btn" aria-label="Gold coins" title="Gold coins">
-      <GoldIcon size={18} />
-    </a>
+    <>
+      <a href="#/bitcoin" onClick={onGo} className={look} aria-label="Bitcoin plan and wallet" title="Bitcoin plan and wallet">
+        {named && 'Bitcoin'}
+        <BitcoinCoin />
+      </a>
+      <a href="#/gold" onClick={onGo} className={look} aria-label="Gold coins" title="Gold coins">
+        {named && 'Gold'}
+        <GoldCoin />
+      </a>
+    </>
   )
 }
 
@@ -317,8 +310,6 @@ function ExploreDropdown() {
               <TokenLink />
             </div>
             <div className="flex items-center gap-1">
-              <NavBitcoin />
-              <NavGold />
               <NavStatus />
               <MatrixToggle />
             </div>
@@ -395,9 +386,8 @@ export default function Navbar({ onResumeClick }) {
           <div className="kk-top-end is-wide">
             <ToolsMenu />
             <ExploreDropdown />
-            <SystemStatusDot />
+            <CoinLinks />
             <ThemeToggle />
-            <button type="button" onClick={onResumeClick} className="kk-top-btn">Resume</button>
           </div>
 
           <div className="kk-top-end is-narrow">
@@ -436,6 +426,7 @@ export default function Navbar({ onResumeClick }) {
                   {link.label}
                 </a>
               ))}
+              <CoinLinks named onGo={() => setMobileOpen(false)} />
             </div>
             <button
               type="button"
@@ -460,11 +451,7 @@ export default function Navbar({ onResumeClick }) {
             ))}
             <div className="mt-7 pt-5 border-t border-border flex items-center justify-between gap-2 flex-wrap">
               <TokenLink />
-              <div className="flex items-center gap-1">
-                <NavBitcoin />
-                <NavGold />
-                <NavStatus />
-              </div>
+              <NavStatus />
             </div>
           </div>
         )}
@@ -483,8 +470,8 @@ const Chevron = () => (
 )
 
 /* Uniform 1.8px stroke icons */
-const Icon = ({ children, size = 16 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const Icon = ({ children }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {children}
   </svg>
 )
@@ -521,8 +508,6 @@ const SwordsIcon = () => <Icon><path d="M14.5 17.5 21 11l-1-4-4-1-6.5 6.5" /><pa
 const UsersIcon = () => <Icon><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></Icon>
 const PanelIcon = () => <Icon><rect x="3" y="4" width="18" height="16" rx="2" /><line x1="15" y1="4" x2="15" y2="20" /></Icon>
 const TrendIcon = () => <Icon><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></Icon>
-const CoinIcon = () => <Icon><circle cx="12" cy="12" r="9" /><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1 5 4a2.5 2.5 0 0 1-5 0M12 6v12" /></Icon>
-const GoldIcon = ({ size }) => <Icon size={size}><circle cx="9" cy="14.5" r="6.5" /><path d="M10.6 4.6a6.5 6.5 0 1 1 8.1 9.9M8 12.6l1.4-.9v5.6" /></Icon>
 const RocketIcon = () => <Icon><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /></Icon>
 const QRIcon = () => <Icon><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM20 14h1M14 20h7" /></Icon>
 const SparkIcon = () => <Icon><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z" /></Icon>

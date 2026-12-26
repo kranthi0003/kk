@@ -161,7 +161,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 | `#/ask` | 🎙️ Voice agent over the F1 and cricket data |
 | `#/models` | Compare OpenRouter catalog ranks and prices, with changes from previous checks in this browser |
 | `#/bitcoin` | ₿ 13-year Bitcoin plan, cold-storage wallet and ledger (also `#/stack`); the navbar's Bitcoin icon opens it |
-| `#/gold` | 🪙 Gold coin album: 1 gram coins, a hundred to an album, and what they're worth today, saved only in the visitor's browser |
+| `#/gold` | 🪙 Gold coin album: 1 gram coins, a hundred to an album, and what they're worth today, saved only in the visitor's browser; the navbar's gold coin opens it |
 | `#/me` | 🗣️ Talk to my AI twin out loud: a 3D me in a chair once `public/twin/me.glb` exists, a voice call until then (`#/me?preview` tries an avatar file) |
 | `#/vegas` | 🔒 Private, password-protected trip plan |
 | `#/europe` | 🔒 Private, password-protected winter-trip plan |
