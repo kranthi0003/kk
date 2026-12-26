@@ -4,6 +4,12 @@ ask: What is Meeteor?
 link: https://meeteor.dev
 Meeting notes that turn into tasks. It's the app I'm building now: it hears the meeting, writes it down, then drafts the tickets, updates and messages. You approve each one before it's sent. Recordings and transcripts stay on your own computer. Three things can go out, and you decide each one: drafts you approve go to your tools, an online AI sees the meeting text if you pick one, and lookups send a few words if you allow them. It's coming soon, so there's nothing to download yet.
 
+## Say No More
+tags: saynomore, subscriptions, bank statements, price hikes, self-hosted, app, privacy, ai, ollama, open source, mit, project
+ask: What is Say No More?
+link: https://saynomore.app
+An app I built that finds the subscriptions you forgot. It reads your bank and card statements, spots price hikes and double charges, and gives you the steps to cancel. It never cancels anything by itself or emails anyone: you do that yourself with each provider. It runs on your own Mac or server, with no bank login. The transactions are saved in a database there. The statement files aren't saved. AI is optional and off unless you set it up. Ollama on your own computer runs locally. OpenAI or Anthropic runs online, and can see charge descriptions, amounts and dates, plus your name and email if you saved them and ask it to rewrite an email. The app shows you each AI request first and sends it only if you say yes. The statement file itself is never sent. It's open source under MIT. You can download it for Mac, run it with Docker or Node.js, or try a demo with sample statements at saynomore.app. The docs are at https://saynomore.app/docs/.
+
 ## SketchGate
 tags: rate limiter, go, golang, distributed, throttling
 ask: What is SketchGate?
