@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T12:15:21.892Z",
+  "generated": "2026-12-26T13:40:49.844Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Building a Production PostgreSQL HA Cluster: The Ultimate Automation Guide with Vagrant, Patroni…",
-      "url": "https://medium.com/@ouassimx3/building-a-production-postgresql-ha-cluster-the-ultimate-automation-guide-with-vagrant-patroni-c7fa0bd540b6",
-      "by": "AKEBLI Ouassim",
-      "time": 1798287140000,
+      "title": "Fixing a Number Problem in pgQuant",
+      "url": "https://medium.com/@angadirachit/fixing-a-number-problem-in-pgquant-82cf3814fbf3",
+      "by": "Rachit Angadi",
+      "time": 1798291900000,
       "tags": [
-        "postgres",
-        "database",
-        "postgresql"
+        "programming",
+        "rust",
+        "quantitative-finance"
       ]
     },
     {
-      "title": "I Used to Freeze When They Asked Me to Design a System. Then I Started Following This Framework",
-      "url": "https://medium.com/engineering-playbook/i-used-to-freeze-when-they-asked-me-to-design-a-system-then-i-started-following-this-framework-f7abe805b6f6",
-      "by": "Devrim Ozcay",
-      "time": 1798287036000,
+      "title": "Control Flow Statements in Java: Decision Making, Looping and Branching Explained",
+      "url": "https://medium.com/@backendarchitecturehindi/control-flow-statements-in-java-decision-making-looping-and-branching-explained-261101b72422",
+      "by": "Backend Architecture Hindi",
+      "time": 1798291884000,
       "tags": [
-        "software-engineering",
-        "distributed-systems",
-        "software-architecture"
+        "java",
+        "programming",
+        "interview-preparation"
       ]
     },
     {
-      "title": "AI 幫我部署好了，接下來要驗證什麼？",
-      "url": "https://medium.com/@haha1811/ai-%E5%B9%AB%E6%88%91%E9%83%A8%E7%BD%B2%E5%A5%BD%E4%BA%86-%E6%8E%A5%E4%B8%8B%E4%BE%86%E8%A6%81%E9%A9%97%E8%AD%89%E4%BB%80%E9%BA%BC-ccbbe2a71c2d",
-      "by": "haha1811",
-      "time": 1798286761000,
-      "tags": [
-        "devops",
-        "artificial-intelligence",
-        "software-testing"
-      ]
-    },
-    {
-      "title": "Making a Web App Work Offline: What a PWA Really Caches",
-      "url": "https://chalidade.medium.com/making-a-web-app-work-offline-what-a-pwa-really-caches-db13463ff46d",
-      "by": "Chalid Ade Rahman",
-      "time": 1798286462000,
+      "title": "JavaScript: async/await — Sequencing, Parallelism, and Pitfalls",
+      "url": "https://medium.com/@nisargratani/javascript-async-await-sequencing-parallelism-and-pitfalls-10af0064c69d",
+      "by": "Nisarg Ratani",
+      "time": 1798291861000,
       "tags": [
         "javascript",
         "web-development",
-        "progressive-web-app"
+        "backend-development"
       ]
     },
     {
-      "title": "Context Engineering for AI Agents: What to Keep, Trim and Retrieve in Production",
-      "url": "https://pub.towardsai.net/context-engineering-for-ai-agents-what-to-keep-trim-and-retrieve-in-production-2e2e8d6a37db",
-      "by": "Zenkoders",
-      "time": 1798286462000,
-      "tags": [
-        "generative-ai",
-        "software-engineering",
-        "ai-agent"
-      ]
-    },
-    {
-      "title": "He Co-Created Unix and Taught Us Not to Trust Code. Now AI Writes Our Code.",
-      "url": "https://peoplebehind.net/he-co-created-unix-and-taught-us-not-to-trust-code-now-ai-writes-our-code-c5928afa38ea",
-      "by": "Can Artuc",
-      "time": 1798286461000,
-      "tags": [
-        "software-development",
-        "programming",
-        "technology"
-      ]
-    },
-    {
-      "title": "Your AI Agent Passed 99% of Tests. One Changed Setting Cut It to 48%.",
-      "url": "https://medium.com/@ravi.bhojani_11989/your-ai-agent-passed-99-of-tests-one-changed-setting-cut-it-to-48-60001d8e0ef5",
-      "by": "Ravi Bhojani",
-      "time": 1798286351000,
-      "tags": [
-        "programming",
-        "artificial-intelligence",
-        "devops"
-      ]
-    },
-    {
-      "title": "Run a WhatsApp Bot Free on Your Android Phone",
-      "url": "https://medium.com/@sarukhmazari1/run-a-whatsapp-bot-free-on-your-android-phone-a7db7b2826b7",
-      "by": "Sarukh Mureed",
-      "time": 1798286326000,
+      "title": "Software Engineers Have Always Chosen the Tools They Build With. AI Could Be About to Change That.",
+      "url": "https://medium.com/@noahblogwriter2025/software-engineers-have-always-chosen-the-tools-they-build-with-ai-could-be-about-to-change-that-41ccdc25a3c6",
+      "by": "Noah Byteforge",
+      "time": 1798291861000,
       "tags": [
         "technology",
         "programming",
-        "android"
-      ]
-    },
-    {
-      "title": "Anthropic’s Opus 5.6 and Sonnet 5.6: The Smarter AI Trap",
-      "url": "https://cloudwithazeem.medium.com/anthropics-opus-5-6-and-sonnet-5-6-the-smarter-ai-trap-b7093139b597",
-      "by": "Cloud With Azeem",
-      "time": 1798286226000,
-      "tags": [
-        "ai",
-        "artificial-intelligence",
         "software-engineering"
       ]
     },
     {
-      "title": "GRC and Engineering Teams: Making Compliance Part of How Software Gets Built",
-      "url": "https://aliyevismayil.medium.com/grc-and-engineering-teams-making-compliance-part-of-how-software-gets-built-c784cf439f00",
-      "by": "Ismayil Aliyev",
-      "time": 1798286197000,
+      "title": "Claude Code’s Background Runs vs Codex’s New Persistent Mode: Which One Finishes the Job Overnight",
+      "url": "https://medium.com/@anishcp663/claude-codes-background-runs-vs-codex-s-new-persistent-mode-which-one-finishes-the-job-overnight-3a1a5ad6c75f",
+      "by": "Anish Patil",
+      "time": 1798291861000,
       "tags": [
-        "risk-management",
-        "grc",
-        "devops"
+        "artificial-intelligence",
+        "productivity",
+        "programming"
+      ]
+    },
+    {
+      "title": "My Admin Panel Took 22 Tab Presses to Reach the Content",
+      "url": "https://medium.com/@dadmodecoding/my-admin-panel-took-22-tab-presses-to-reach-the-content-4599298ae032",
+      "by": "DadModeCoding",
+      "time": 1798291861000,
+      "tags": [
+        "accessibility",
+        "programming",
+        "web-development"
+      ]
+    },
+    {
+      "title": "What Did That AI Call Cost You?",
+      "url": "https://medium.com/@mrigankad/what-did-that-ai-call-cost-you-b16b612c8999",
+      "by": "Mriganka Dey",
+      "time": 1798291861000,
+      "tags": [
+        "programming",
+        "llm",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Five Checks Before You Merge What the Agent Wrote",
+      "url": "https://dantorbz.medium.com/five-checks-before-you-merge-what-the-agent-wrote-4ab764bb8e3c",
+      "by": "Roldan Toribio",
+      "time": 1798291843000,
+      "tags": [
+        "technology",
+        "sre",
+        "programming"
+      ]
+    },
+    {
+      "title": "Python’s SQLModel Library Connects Python Applications to Databases",
+      "url": "https://medium.com/@arfaali/pythons-sqlmodel-library-connects-python-applications-to-databases-62a11b07ea74",
+      "by": "Arfa",
+      "time": 1798291839000,
+      "tags": [
+        "python",
+        "programming",
+        "coding"
+      ]
+    },
+    {
+      "title": "10 Essential Java Array Coding Problems to Practise for DSA Interviews",
+      "url": "https://medium.com/@preetjit82/10-essential-java-array-coding-problems-to-practise-for-dsa-interviews-9663f017fbbc",
+      "by": "Interview Simplified",
+      "time": 1798291811000,
+      "tags": [
+        "interview",
+        "jobs",
+        "interview-questions"
       ]
     }
   ]
