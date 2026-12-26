@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T11:47:12.362Z",
+  "generated": "2026-12-26T12:15:21.892Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "How I Accidentally Learned Video Streaming by Trying to Download a Video from Twitter",
-      "url": "https://medium.com/@prajapatiabhay2003/how-i-accidentally-learned-video-streaming-by-trying-to-download-a-video-from-twitter-f6298219a3c2",
-      "by": "Abhay Prajapati",
-      "time": 1798285036000,
+      "title": "Building a Production PostgreSQL HA Cluster: The Ultimate Automation Guide with Vagrant, Patroni…",
+      "url": "https://medium.com/@ouassimx3/building-a-production-postgresql-ha-cluster-the-ultimate-automation-guide-with-vagrant-patroni-c7fa0bd540b6",
+      "by": "AKEBLI Ouassim",
+      "time": 1798287140000,
       "tags": [
-        "web-development",
-        "javascript",
-        "video-streaming-service"
+        "postgres",
+        "database",
+        "postgresql"
       ]
     },
     {
-      "title": "We Split the Monolith Into Microservices. Then One Failed Payment Broke Everything.",
-      "url": "https://medium.com/engineering-playbook/we-split-the-monolith-into-microservices-then-one-failed-payment-broke-everything-5b3456a8a175",
-      "by": "Systems at Scale",
-      "time": 1798284942000,
+      "title": "I Used to Freeze When They Asked Me to Design a System. Then I Started Following This Framework",
+      "url": "https://medium.com/engineering-playbook/i-used-to-freeze-when-they-asked-me-to-design-a-system-then-i-started-following-this-framework-f7abe805b6f6",
+      "by": "Devrim Ozcay",
+      "time": 1798287036000,
       "tags": [
-        "microservices",
         "software-engineering",
-        "software-development"
+        "distributed-systems",
+        "software-architecture"
       ]
     },
     {
-      "title": "Up 40 seconds (healthy), 0 restarts, 15 processes killed: the OOM that docker ps does not show",
-      "url": "https://medium.com/@razmik.xachikyan.00/up-40-seconds-healthy-0-restarts-15-processes-killed-the-oom-that-docker-ps-does-not-show-e2b291ca9b12",
-      "by": "Buran.host",
-      "time": 1798284745000,
+      "title": "AI 幫我部署好了，接下來要驗證什麼？",
+      "url": "https://medium.com/@haha1811/ai-%E5%B9%AB%E6%88%91%E9%83%A8%E7%BD%B2%E5%A5%BD%E4%BA%86-%E6%8E%A5%E4%B8%8B%E4%BE%86%E8%A6%81%E9%A9%97%E8%AD%89%E4%BB%80%E9%BA%BC-ccbbe2a71c2d",
+      "by": "haha1811",
+      "time": 1798286761000,
       "tags": [
-        "docker",
         "devops",
-        "linux"
+        "artificial-intelligence",
+        "software-testing"
       ]
     },
     {
-      "title": "What an LLM Actually Is — Tokens, Weights, and Training Without the Magic",
-      "url": "https://medium.com/@morkovkinnikita15/what-an-llm-actually-is-tokens-weights-and-training-without-the-magic-8ab9d0318924",
-      "by": "Nikita Morkovkin",
-      "time": 1798284676000,
+      "title": "Making a Web App Work Offline: What a PWA Really Caches",
+      "url": "https://chalidade.medium.com/making-a-web-app-work-offline-what-a-pwa-really-caches-db13463ff46d",
+      "by": "Chalid Ade Rahman",
+      "time": 1798286462000,
       "tags": [
+        "javascript",
+        "web-development",
+        "progressive-web-app"
+      ]
+    },
+    {
+      "title": "Context Engineering for AI Agents: What to Keep, Trim and Retrieve in Production",
+      "url": "https://pub.towardsai.net/context-engineering-for-ai-agents-what-to-keep-trim-and-retrieve-in-production-2e2e8d6a37db",
+      "by": "Zenkoders",
+      "time": 1798286462000,
+      "tags": [
+        "generative-ai",
         "software-engineering",
-        "ai",
-        "machine-learning"
+        "ai-agent"
       ]
     },
     {
-      "title": "Your AI app didn’t refuse because the model got cautious. Something else did.",
-      "url": "https://medium.com/provenance-note/your-ai-app-didnt-refuse-because-the-model-got-cautious-something-else-did-57cb7bbd5572",
-      "by": "Yangw",
-      "time": 1798284667000,
+      "title": "He Co-Created Unix and Taught Us Not to Trust Code. Now AI Writes Our Code.",
+      "url": "https://peoplebehind.net/he-co-created-unix-and-taught-us-not-to-trust-code-now-ai-writes-our-code-c5928afa38ea",
+      "by": "Can Artuc",
+      "time": 1798286461000,
       "tags": [
-        "security",
-        "technology",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "Security Engineering: Application Security",
-      "url": "https://medium.com/@rhutu.takle/security-engineering-application-security-4a6565ce555a",
-      "by": "Rhuturaj Takle",
-      "time": 1798284662000,
-      "tags": [
+        "software-development",
         "programming",
-        "learning",
-        "security"
+        "technology"
       ]
     },
     {
-      "title": "7 AI Tools That Make Java Developers More Productive",
-      "url": "https://medium.com/@sokheng7777/7-ai-tools-that-make-java-developers-more-productive-3a34f3aae53f",
-      "by": "DevMind",
-      "time": 1798284661000,
+      "title": "Your AI Agent Passed 99% of Tests. One Changed Setting Cut It to 48%.",
+      "url": "https://medium.com/@ravi.bhojani_11989/your-ai-agent-passed-99-of-tests-one-changed-setting-cut-it-to-48-60001d8e0ef5",
+      "by": "Ravi Bhojani",
+      "time": 1798286351000,
       "tags": [
         "programming",
         "artificial-intelligence",
-        "java"
+        "devops"
       ]
     },
     {
-      "title": "10 Things I Wish I Knew Before Becoming a Java Developer",
-      "url": "https://medium.com/@sokheng7777/10-things-i-wish-i-knew-before-becoming-a-java-developer-cca057edfad0",
-      "by": "DevMind",
-      "time": 1798284661000,
+      "title": "Run a WhatsApp Bot Free on Your Android Phone",
+      "url": "https://medium.com/@sarukhmazari1/run-a-whatsapp-bot-free-on-your-android-phone-a7db7b2826b7",
+      "by": "Sarukh Mureed",
+      "time": 1798286326000,
       "tags": [
-        "software-engineering",
-        "software-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "AIOps Isn’t a Tool You Buy, It’s a 4-Phase Program",
-      "url": "https://medium.com/@seoxthetechio/aiops-isnt-a-tool-you-buy-it-s-a-4-phase-program-ff4be40111d6",
-      "by": "Sherdil Cloud",
-      "time": 1798284050000,
-      "tags": [
-        "devops",
-        "it-operations",
-        "cloud-computing"
-      ]
-    },
-    {
-      "title": "Too Early, or Exactly on Time?",
-      "url": "https://medium.com/@umeramindurrani/too-early-or-exactly-on-time-0f62ece5f946",
-      "by": "Umer Amin Durrani",
-      "time": 1798283900000,
-      "tags": [
-        "software-engineering",
+        "technology",
         "programming",
-        "artificial-intelligence"
+        "android"
+      ]
+    },
+    {
+      "title": "Anthropic’s Opus 5.6 and Sonnet 5.6: The Smarter AI Trap",
+      "url": "https://cloudwithazeem.medium.com/anthropics-opus-5-6-and-sonnet-5-6-the-smarter-ai-trap-b7093139b597",
+      "by": "Cloud With Azeem",
+      "time": 1798286226000,
+      "tags": [
+        "ai",
+        "artificial-intelligence",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "GRC and Engineering Teams: Making Compliance Part of How Software Gets Built",
+      "url": "https://aliyevismayil.medium.com/grc-and-engineering-teams-making-compliance-part-of-how-software-gets-built-c784cf439f00",
+      "by": "Ismayil Aliyev",
+      "time": 1798286197000,
+      "tags": [
+        "risk-management",
+        "grc",
+        "devops"
       ]
     }
   ]
