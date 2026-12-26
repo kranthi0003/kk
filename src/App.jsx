@@ -57,6 +57,7 @@ const SparkPrep = lazy(() => import('./components/SparkPrep'))
 const TamPrep = lazy(() => import('./components/TamPrep'))
 const PlanTracker = lazy(() => import('./components/PlanTracker'))
 const BitcoinPlan = lazy(() => import('./components/BitcoinPlan'))
+const GoldCoins = lazy(() => import('./components/GoldCoins'))
 const TwinFace = lazy(() => import('./components/TwinFace'))
 const TransformationPlan = lazy(() => import('./components/TransformationPlan'))
 const HealthJournal = lazy(() => import('./components/HealthJournal'))
@@ -342,6 +343,16 @@ function AppPages({ route, intro }) {
     return (
       <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center" style={{ background: '#07080b' }}><div className="text-xs font-mono" style={{ color: '#ffb35c' }}>loading…</div></div>}>
         <BitcoinPlan onBack={() => { window.location.hash = '' }} />
+      </Suspense>
+    )
+  }
+
+  // Gold coins: an album of a hundred 1 gram coins, kept in the visitor's own
+  // browser, and what they're worth at today's rate.
+  if (route.toLowerCase().replace(/\/+$/, '') === '#/gold') {
+    return (
+      <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+        <GoldCoins />
       </Suspense>
     )
   }
