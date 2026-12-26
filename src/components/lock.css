@@ -20,6 +20,7 @@
 /* the ripple when it opens is the colour of the coin */
 .kk-lock:has(.is-gold) canvas { color: var(--k-gold); }
 .kk-lock:has(.is-bitcoin) canvas { color: #f7931a; }
+.kk-lock:has(.is-rose) canvas { color: oklch(66% 0.19 358); }
 /* a phone on its side */
 @media (max-height: 430px) {
   .kk-lock-coin .kk-coin { width: 56px; }

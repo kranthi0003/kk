@@ -13,7 +13,8 @@ import Footer from './components/Footer'
 import ResumeViewer from './components/ResumeViewer'
 import AIChatbot from './components/AIChatbot'
 import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
-import { GoldCoin } from './components/CoinIcons'
+import { GiveCoin, GoldCoin } from './components/CoinIcons'
+import { NAME as TRUST, NOTE as TRUST_NOTE } from './latha/name'
 import { startFlow } from './lib/flow'
 
 
@@ -354,6 +355,16 @@ function AppPages({ route, intro }) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
         <Lock name="Gold coins" icon={<GoldCoin />} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
+      </Suspense>
+    )
+  }
+
+  // LATHA Trust, private for now. #/latha/<part> opens the page at that part.
+  // Everything about it is in src/latha.
+  if (/^#\/latha(\/[\w-]*)?\/?$/i.test(route)) {
+    return (
+      <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+        <Lock name={TRUST} note={TRUST_NOTE} icon={<GiveCoin />} payload={() => import('./latha/payload')} page={() => import('./latha/LathaPage')} part={route.split('/')[2]} />
       </Suspense>
     )
   }

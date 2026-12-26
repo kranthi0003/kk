@@ -49,7 +49,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | ₿ **Bitcoin plan** | 13-year Bitcoin plan behind the navbar's Bitcoin icon (`#/bitcoin`): live price and buying rules, projections, the cold-storage wallet read from the chain, a ledger kept in the browser, and a coin tracker (biggest moves, most-searched coins, busiest trading, and who holds and is adding Bitcoin) |
 | 📝 **Guestbook** | Realtime via Supabase |
 | 📰 **Content** | Blog, Now, Uses, Timeline, Knowledge Base, Music and Meal Plan pages |
-| 🔒 **Private pages** | Password-protected trip plans, a goal page, study guides (nested diagrams, guided traces and keyboard-accessible component inspection; drills and flashcards), a planner with encrypted on-device progress tracking, and an album for 1 gram gold coins; content is encrypted with `scripts/private-payload.mjs` |
+| 🔒 **Private pages** | Password-protected trip plans, a goal page, study guides (nested diagrams, guided traces and keyboard-accessible component inspection; drills and flashcards), a planner with encrypted on-device progress tracking, an album for 1 gram gold coins, and LATHA Trust; content is encrypted with `scripts/private-payload.mjs` |
 | 🥚 **Easter eggs** | Konami/matrix effect, dopamine teaser, hidden `#/skota` & `#/allthebest` notes |
 
 Private study diagrams use scene-local coordinates, parent-group IDs and stable edge IDs for walkthrough highlighting. Keep course copy, labels, explanations, examples and sources in the encrypted payload; the renderer contains only layout and interaction logic.
@@ -61,6 +61,8 @@ The Bitcoin plan (`src/components/BitcoinPlan.jsx`) is public; its words and num
 The lock in `src/components/Lock.jsx` is for any page that should be private. It takes the page's name, icon and encrypted payload, and loads the page's own code only once the password is right. Every page behind it has the same password, and opening one opens the others in that tab. The password is only held in memory (`src/lib/lock.js`), so a reload asks again, but the browser's password manager can save it. Capitals and spaces don't count: encrypt with the password in lower case and without spaces.
 
 The gold album (`src/components/GoldCoins.jsx`, with its parts in `src/components/gold/`) is behind that lock. Nothing in its code is private, so its payload (`src/lib/goldPayload.js`) is empty. Coins stay in the browser they were entered in (`localStorage` `kk_gold_v1`) and in backup files; the lock never reads or changes them, and `src/lib/goldStore.mjs` is the only file that knows where they're kept. The price is the international one from gold-api.com, or from currency-api when that can't be reached, plus a percentage the visitor can change. It starts at 15%, India's import duty since 13 May 2026 (CBIC notifications 15/2026 and 16/2026-Customs), so the page calls it an estimate, before GST. 22K coins count at 91.6% of the 24K rate. A visitor can type in a shop's rate instead, which holds until midnight, and a price from an earlier day is always shown with its date. Coins without a price count towards the value but not towards profit or loss. The maths is in `src/lib/goldCoins.mjs` (tests: `node --test src/lib/goldCoins.test.mjs`), the ten pictures and the coin painter in `src/lib/goldArt.js`, and everything that moves in `src/lib/goldStage.js`.
+
+LATHA Trust (`#/latha`) is behind the same lock for now. The page is all in `src/latha/`, so it can move to a site of its own one day. Everything it says and shows is in `payload.js` there, encrypted, with notes for whoever edits it. Decrypt it outside the repository, and keep what's in it out of the code, commits and `src/brain/`: the other files are only layout and movement. The name is in `name.js`, which the navbar and the lock read too. The vine is drawn by `vine.js`: it climbs through the title (`vineWay.js`), then follows the `data-vine` markers down the page, so moving a marker moves the vine. A visit that starts on this page doesn't load YouTube until another page opens (`src/components/AmbientContext.jsx`).
 
 The routine page (`src/components/TransformationPlan.jsx`) is public and always dark. Its daily diet, the per-100 g food data (IFCT 2017 for Indian foods, USDA FoodData Central for the rest), the ICMR-NIN 2020 targets, the fish swaps and the weekly shopping list live in `src/lib/routineNutrition.mjs`, and every chart and table on the page is worked out from them. Its tests (`node --test src/lib/routineNutrition.test.mjs`) check that the day stays inside the macro targets and under 1,800 kcal, that each vitamin and mineral meets its target except zinc and vitamin D (which food alone can't reach on 1,800 kcal, as the page explains), and that every fish swap keeps the day on target.
 
@@ -88,9 +90,9 @@ The AI twin (the floating chat in `src/components/AIChatbot.jsx`, and `#/me` in 
 The home page is set in Geist and Geist Mono, on flat panels with one line around them, with small mono labels in brackets and pictures made of dots. It all lives in `src/index.css`:
 
 - **Fonts:** `--font-sans`, `--font-display`, `--font-serif` and `--font-mono`, which Tailwind's `font-*` classes read. The files and their licences are in `public/fonts`. A page with its own look keeps Newsreader, Sora and JetBrains Mono by being in the `.own-type` list.
-- **Colour:** every `--k-*` token is mixed from the palette, so it follows the visitor's hue and the light, dark, Matrix and disco modes. `--k-hot` is the one warm accent, for a cursor, a map pin or a single highlight. Live dots are green. `--k-gold` and its shades are for the coins on `#/gold`: a metal, so they keep their own hue whatever colour the visitor picks.
+- **Colour:** every `--k-*` token is mixed from the palette, so it follows the visitor's hue and the light, dark, Matrix and disco modes. `--k-hot` is the one warm accent, for a cursor, a map pin or a single highlight. Live dots are green. `--k-gold` and its shades are for the coins on `#/gold`: a metal, so they keep their own hue whatever colour the visitor picks. The LATHA Trust page has two of its own that work the same way, `--lt-leaf` and `--lt-rose`, in `src/latha/latha.css`.
 - **Parts:** `kk-sheet` (panel), `kk-head` and `kk-label` (section headings), `kk-link`, `kk-chip`, `kk-ctl`, `btn-primary` and `btn-secondary`.
-- **Dots:** `src/lib/dotField.js` moves the grids behind the first and last screens, `#/gold` and the lock, and stops when they are off screen or motion is reduced. `src/components/Dots.jsx` draws icons from rows of characters.
+- **Dots:** `src/lib/dotField.js` moves the grids behind the first and last screens, `#/gold`, `#/latha` and the lock, and stops when they are off screen or motion is reduced. `src/components/Dots.jsx` draws icons from rows of characters.
 
 ---
 
@@ -169,6 +171,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 | `#/tam` | 🔒 Private, password-protected study guide |
 | `#/meta` | 🔒 Private, password-protected planner and progress tracker |
 | `#/gold` | 🔒 Private, password-protected album of 1 gram gold coins; the navbar's gold coin opens it |
+| `#/latha` | 🔒 LATHA Trust, private for now and password-protected; the navbar's coin with a hand and a heart opens it. `#/latha/<part>` goes to a part of the page |
 | `#/allthebest`, `#/skota` | Private unlisted notes (shared by link) |
 
 ---
