@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T13:40:49.844Z",
+  "generated": "2026-12-26T16:38:44.124Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Fixing a Number Problem in pgQuant",
-      "url": "https://medium.com/@angadirachit/fixing-a-number-problem-in-pgquant-82cf3814fbf3",
-      "by": "Rachit Angadi",
-      "time": 1798291900000,
+      "title": "Coding Agents Tried to Rebuild 37 Real Apps Without Source Code: What It Means for Developers",
+      "url": "https://dkwebsolutions.medium.com/coding-agents-tried-to-rebuild-37-real-apps-without-source-code-what-it-means-for-developers-4ddc0ef600c3",
+      "by": "dk.websolutions",
+      "time": 1798302421000,
       "tags": [
-        "programming",
-        "rust",
-        "quantitative-finance"
+        "software-engineering",
+        "artificial-intelligence",
+        "ai-agent"
       ]
     },
     {
-      "title": "Control Flow Statements in Java: Decision Making, Looping and Branching Explained",
-      "url": "https://medium.com/@backendarchitecturehindi/control-flow-statements-in-java-decision-making-looping-and-branching-explained-261101b72422",
-      "by": "Backend Architecture Hindi",
-      "time": 1798291884000,
+      "title": "Fix risky AWS settings automatically with Cloud Custodian, Lambda and EventBridge",
+      "url": "https://medium.com/@bhanu08502/fix-risky-aws-settings-automatically-with-cloud-custodian-lambda-and-eventbridge-fc108d29150e",
+      "by": "BhanuPrakash Reddy",
+      "time": 1798301953000,
       "tags": [
-        "java",
-        "programming",
-        "interview-preparation"
+        "devops",
+        "serverless",
+        "cloud-computing"
       ]
     },
     {
-      "title": "JavaScript: async/await — Sequencing, Parallelism, and Pitfalls",
-      "url": "https://medium.com/@nisargratani/javascript-async-await-sequencing-parallelism-and-pitfalls-10af0064c69d",
-      "by": "Nisarg Ratani",
-      "time": 1798291861000,
+      "title": "The Settings Endpoint Merged Every Key in the Request. One of Them Changed Who Was an Admin.",
+      "url": "https://medium.com/penetration-testing-hub/the-settings-endpoint-merged-every-key-in-the-request-one-of-them-changed-who-was-an-admin-2a9c44a5ab3f",
+      "by": "Kara Whitlow",
+      "time": 1798301805000,
       "tags": [
         "javascript",
-        "web-development",
-        "backend-development"
+        "application-security",
+        "programming"
       ]
     },
     {
-      "title": "Software Engineers Have Always Chosen the Tools They Build With. AI Could Be About to Change That.",
-      "url": "https://medium.com/@noahblogwriter2025/software-engineers-have-always-chosen-the-tools-they-build-with-ai-could-be-about-to-change-that-41ccdc25a3c6",
-      "by": "Noah Byteforge",
-      "time": 1798291861000,
+      "title": "Linux Shell Scripting Basics: A Beginner’s Guide to Automating Tasks with Bash",
+      "url": "https://medium.com/@kadapa.sandeep/linux-shell-scripting-basics-a-beginners-guide-to-automating-tasks-with-bash-1c06e2b92c03",
+      "by": "Sandeep Kadapa",
+      "time": 1798301804000,
       "tags": [
-        "technology",
-        "programming",
+        "devops",
+        "automation",
+        "linux"
+      ]
+    },
+    {
+      "title": "The last line said “3 tests failed”. Claude never saw it.",
+      "url": "https://medium.com/@poornimaav/the-last-line-said-3-tests-failed-claude-never-saw-it-403c6f6b5d00",
+      "by": "Poornima A V",
+      "time": 1798301788000,
+      "tags": [
+        "software-testing",
+        "claude-code",
+        "debugging"
+      ]
+    },
+    {
+      "title": "Audit Every SSH Server You Own in 10 Minutes With sshd -T and ssh-audit",
+      "url": "https://medium.com/@thinqtank/audit-every-ssh-server-you-own-in-10-minutes-with-sshd-t-and-ssh-audit-ed66de0ebe69",
+      "by": "thinQtank Learning",
+      "time": 1798301761000,
+      "tags": [
+        "ssh",
+        "networking",
+        "cybersecurity"
+      ]
+    },
+    {
+      "title": "BIMI & VMC Guide: Display Your Brand Logo Next to Emails in Gmail",
+      "url": "https://medium.com/@vovavova00728/bimi-vmc-guide-display-your-brand-logo-next-to-emails-in-gmail-a036a4cce898",
+      "by": "Vovavova",
+      "time": 1798301749000,
+      "tags": [
+        "devops",
+        "security",
+        "dns"
+      ]
+    },
+    {
+      "title": "Functional vs. Non-Functional Requirements in System Design",
+      "url": "https://medium.com/@gopalsays108/functional-vs-non-functional-requirements-in-system-design-8766f453be9e",
+      "by": "Gopal",
+      "time": 1798301748000,
+      "tags": [
+        "backend-development",
+        "distributed-systems",
         "software-engineering"
       ]
     },
     {
-      "title": "Claude Code’s Background Runs vs Codex’s New Persistent Mode: Which One Finishes the Job Overnight",
-      "url": "https://medium.com/@anishcp663/claude-codes-background-runs-vs-codex-s-new-persistent-mode-which-one-finishes-the-job-overnight-3a1a5ad6c75f",
-      "by": "Anish Patil",
-      "time": 1798291861000,
+      "title": "Five ATS Resume Tools, One Job Posting: What Each One Is Built to Do",
+      "url": "https://medium.com/@ergasiala/five-ats-resume-tools-one-job-posting-what-each-one-is-built-to-do-28627d871295",
+      "by": "Ergasiala",
+      "time": 1798301349000,
       "tags": [
         "artificial-intelligence",
-        "productivity",
-        "programming"
+        "software-development",
+        "self-improvement"
       ]
     },
     {
-      "title": "My Admin Panel Took 22 Tab Presses to Reach the Content",
-      "url": "https://medium.com/@dadmodecoding/my-admin-panel-took-22-tab-presses-to-reach-the-content-4599298ae032",
-      "by": "DadModeCoding",
-      "time": 1798291861000,
+      "title": "[EP.5] ปิดซีรีส์: CI/CD Pipeline แบบเต็มรูปแบบ และบทเรียนทั้งหมดจากการสร้างระบบนี้",
+      "url": "https://medium.com/@promos.jump/ep-5-%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%8B%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B9%8C-ci-cd-pipeline-%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B9%81%E0%B8%9A%E0%B8%9A-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9A%E0%B8%97%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%94%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89-33afb3cef167",
+      "by": "Jumpsus",
+      "time": 1798301229000,
       "tags": [
-        "accessibility",
-        "programming",
-        "web-development"
-      ]
-    },
-    {
-      "title": "What Did That AI Call Cost You?",
-      "url": "https://medium.com/@mrigankad/what-did-that-ai-call-cost-you-b16b612c8999",
-      "by": "Mriganka Dey",
-      "time": 1798291861000,
-      "tags": [
-        "programming",
-        "llm",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "Five Checks Before You Merge What the Agent Wrote",
-      "url": "https://dantorbz.medium.com/five-checks-before-you-merge-what-the-agent-wrote-4ab764bb8e3c",
-      "by": "Roldan Toribio",
-      "time": 1798291843000,
-      "tags": [
-        "technology",
-        "sre",
-        "programming"
-      ]
-    },
-    {
-      "title": "Python’s SQLModel Library Connects Python Applications to Databases",
-      "url": "https://medium.com/@arfaali/pythons-sqlmodel-library-connects-python-applications-to-databases-62a11b07ea74",
-      "by": "Arfa",
-      "time": 1798291839000,
-      "tags": [
-        "python",
-        "programming",
-        "coding"
-      ]
-    },
-    {
-      "title": "10 Essential Java Array Coding Problems to Practise for DSA Interviews",
-      "url": "https://medium.com/@preetjit82/10-essential-java-array-coding-problems-to-practise-for-dsa-interviews-9663f017fbbc",
-      "by": "Interview Simplified",
-      "time": 1798291811000,
-      "tags": [
-        "interview",
-        "jobs",
-        "interview-questions"
+        "ci-cd-pipeline",
+        "devops",
+        "cicd-pipeline"
       ]
     }
   ]
