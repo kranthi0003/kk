@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T11:18:16.218Z",
+  "generated": "2026-12-26T11:47:12.362Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,112 @@
   ],
   "medium": [
     {
-      "title": "30 DAYS OF TRANSFORMERS\nDay 03: What Is a Neural Network? by Toki",
-      "url": "https://medium.com/@veekshac18/30-days-of-transformers-day-03-what-is-a-neural-network-by-toki-a9173c6c535b",
-      "by": "Toki's Wonderland",
-      "time": 1798283787000,
+      "title": "How I Accidentally Learned Video Streaming by Trying to Download a Video from Twitter",
+      "url": "https://medium.com/@prajapatiabhay2003/how-i-accidentally-learned-video-streaming-by-trying-to-download-a-video-from-twitter-f6298219a3c2",
+      "by": "Abhay Prajapati",
+      "time": 1798285036000,
       "tags": [
-        "ai",
-        "transformers",
-        "python"
-      ]
-    },
-    {
-      "title": "The Next AI Coding Race Isn’t About Writing Code. It’s About Testing It.",
-      "url": "https://javascript.plainenglish.io/the-next-ai-coding-race-isnt-about-writing-code-it-s-about-testing-it-dd4a16bb5455",
-      "by": "Kunallunia",
-      "time": 1798283680000,
-      "tags": [
-        "software-development",
-        "artificial-intelligence",
-        "programming"
-      ]
-    },
-    {
-      "title": "The Debugging Round Showed 3,460 Queries per Second Dropping to Zero.",
-      "url": "https://medium.com/engineering-playbook/debugging-interview-postgres-lock-queue-1162a7e902b1",
-      "by": "Architecture Unfiltered",
-      "time": 1798283633000,
-      "tags": [
-        "debugging",
-        "technology",
-        "programming"
-      ]
-    },
-    {
-      "title": "Word Counter Online: Count Words, Characters and Reading Time with TextGenix",
-      "url": "https://medium.com/@sateesh3547/word-counter-online-count-words-characters-and-reading-time-with-textgenix-4fad95a1b2f5",
-      "by": "My Digital Tools",
-      "time": 1798283599000,
-      "tags": [
-        "software-development",
         "web-development",
-        "technology"
+        "javascript",
+        "video-streaming-service"
       ]
     },
     {
-      "title": "We Thought the Database Migration Would Take 5 Minutes. It Took Down Production",
-      "url": "https://medium.com/engineering-playbook/we-thought-the-database-migration-would-take-5-minutes-it-took-down-production-3456aa19d6a2",
-      "by": "Production Systems",
-      "time": 1798283397000,
+      "title": "We Split the Monolith Into Microservices. Then One Failed Payment Broke Everything.",
+      "url": "https://medium.com/engineering-playbook/we-split-the-monolith-into-microservices-then-one-failed-payment-broke-everything-5b3456a8a175",
+      "by": "Systems at Scale",
+      "time": 1798284942000,
       "tags": [
-        "java",
-        "software-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "I Built an AI Fashion Search Engine POC. Then I Uploaded a Company Logo.",
-      "url": "https://medium.com/@saifcis/i-built-an-ai-fashion-search-engine-poc-then-i-uploaded-a-company-logo-587ac13be872",
-      "by": "Muhammad Saifuddin",
-      "time": 1798283335000,
-      "tags": [
-        "semantic-search",
-        "engineering-leadership",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Your System Design Looked Perfect on Paper. Then Production Traffic Hit.",
-      "url": "https://medium.com/engineering-playbook/your-system-design-looked-perfect-on-paper-then-production-traffic-hit-a133227d7a9f",
-      "by": "The Systems & Architecture",
-      "time": 1798282976000,
-      "tags": [
-        "software-development",
+        "microservices",
         "software-engineering",
-        "programming"
+        "software-development"
       ]
     },
     {
-      "title": "Audit .cursorrules for Hidden Prompt Injection Before You Code",
-      "url": "https://medium.com/@promptmastershop/audit-cursorrules-for-hidden-prompt-injection-before-you-code-8a9b6a726ff2",
-      "by": "PromptMaster",
-      "time": 1798282904000,
+      "title": "Up 40 seconds (healthy), 0 restarts, 15 processes killed: the OOM that docker ps does not show",
+      "url": "https://medium.com/@razmik.xachikyan.00/up-40-seconds-healthy-0-restarts-15-processes-killed-the-oom-that-docker-ps-does-not-show-e2b291ca9b12",
+      "by": "Buran.host",
+      "time": 1798284745000,
       "tags": [
+        "docker",
+        "devops",
+        "linux"
+      ]
+    },
+    {
+      "title": "What an LLM Actually Is — Tokens, Weights, and Training Without the Magic",
+      "url": "https://medium.com/@morkovkinnikita15/what-an-llm-actually-is-tokens-weights-and-training-without-the-magic-8ab9d0318924",
+      "by": "Nikita Morkovkin",
+      "time": 1798284676000,
+      "tags": [
+        "software-engineering",
+        "ai",
+        "machine-learning"
+      ]
+    },
+    {
+      "title": "Your AI app didn’t refuse because the model got cautious. Something else did.",
+      "url": "https://medium.com/provenance-note/your-ai-app-didnt-refuse-because-the-model-got-cautious-something-else-did-57cb7bbd5572",
+      "by": "Yangw",
+      "time": 1798284667000,
+      "tags": [
+        "security",
+        "technology",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Security Engineering: Application Security",
+      "url": "https://medium.com/@rhutu.takle/security-engineering-application-security-4a6565ce555a",
+      "by": "Rhuturaj Takle",
+      "time": 1798284662000,
+      "tags": [
+        "programming",
+        "learning",
+        "security"
+      ]
+    },
+    {
+      "title": "7 AI Tools That Make Java Developers More Productive",
+      "url": "https://medium.com/@sokheng7777/7-ai-tools-that-make-java-developers-more-productive-3a34f3aae53f",
+      "by": "DevMind",
+      "time": 1798284661000,
+      "tags": [
+        "programming",
         "artificial-intelligence",
-        "cybersecurity",
-        "cursor"
+        "java"
       ]
     },
     {
-      "title": "The Ticket Is the Prompt: Writing Specs a Coding Agent Can Finish",
-      "url": "https://medium.com/@jashambaliya1/the-ticket-is-the-prompt-writing-specs-a-coding-agent-can-finish-095117292135",
-      "by": "Jash Ambaliya",
-      "time": 1798282861000,
+      "title": "10 Things I Wish I Knew Before Becoming a Java Developer",
+      "url": "https://medium.com/@sokheng7777/10-things-i-wish-i-knew-before-becoming-a-java-developer-cca057edfad0",
+      "by": "DevMind",
+      "time": 1798284661000,
       "tags": [
         "software-engineering",
-        "llm",
+        "software-development",
         "programming"
       ]
     },
     {
-      "title": "AI Made Code Cheap. It Didn’t Make Expertise Cheap.",
-      "url": "https://medium.com/@highsongs2020/ai-made-code-cheap-it-didnt-make-expertise-cheap-13beee85fc2a",
-      "by": "SOVANNARO",
-      "time": 1798282861000,
+      "title": "AIOps Isn’t a Tool You Buy, It’s a 4-Phase Program",
+      "url": "https://medium.com/@seoxthetechio/aiops-isnt-a-tool-you-buy-it-s-a-4-phase-program-ff4be40111d6",
+      "by": "Sherdil Cloud",
+      "time": 1798284050000,
       "tags": [
-        "software-development",
-        "game-development",
+        "devops",
+        "it-operations",
+        "cloud-computing"
+      ]
+    },
+    {
+      "title": "Too Early, or Exactly on Time?",
+      "url": "https://medium.com/@umeramindurrani/too-early-or-exactly-on-time-0f62ece5f946",
+      "by": "Umer Amin Durrani",
+      "time": 1798283900000,
+      "tags": [
+        "software-engineering",
+        "programming",
         "artificial-intelligence"
       ]
     }
