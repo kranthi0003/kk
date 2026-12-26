@@ -16,6 +16,26 @@ function MeeteorIcon() {
   )
 }
 
+// Say No More's own mark, on the tile its Mac app icon uses.
+function SayNoMoreIcon() {
+  const id = `tool-snm-${useId().replace(/:/g, '')}`
+  return (
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#544070" />
+          <stop offset="1" stopColor="#1c172b" />
+        </linearGradient>
+      </defs>
+      <rect width="44" height="44" rx="10" fill={`url(#${id})`} />
+      <g transform="translate(6 6)">
+        <path fill="#f1efe9" d="M2 9a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H14l-8 6v-6.35A6 6 0 0 1 2 19Z" />
+        <path stroke="#10100f" strokeWidth="3.5" strokeLinecap="round" d="M9 14h14" />
+      </g>
+    </svg>
+  )
+}
+
 function RanksIcon() {
   return (
     <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -47,7 +67,7 @@ function PlainIcon({ tool }) {
   )
 }
 
-const ICONS = { meeteor: MeeteorIcon, ranks: RanksIcon }
+const ICONS = { meeteor: MeeteorIcon, saynomore: SayNoMoreIcon, ranks: RanksIcon }
 
 export function ToolIcon({ tool }) {
   const Icon = ICONS[tool.cover]

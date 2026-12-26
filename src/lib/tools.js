@@ -12,6 +12,14 @@ export const tools = [
     cover: 'meeteor',
   },
   {
+    id: 'saynomore',
+    name: 'Say No More',
+    tagline: 'Find the subscriptions you forgot',
+    status: 'Live',
+    href: 'https://saynomore.app',
+    cover: 'saynomore',
+  },
+  {
     id: 'model-tracker',
     name: 'Model Tracker',
     tagline: 'AI model ranks and prices',
