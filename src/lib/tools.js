@@ -1,15 +1,15 @@
 // Add a tool by adding one entry; it appears in the navbar Tools menu.
-// `tagline` is its one line. `href` is optional: leave it empty until the tool
-// is published and the row shows only its status.
+// `tagline` is its one line. `href` is optional: leave it empty until there is a
+// page to open and the row shows only its status. Other sites open in a new tab.
 // `cover` picks built-in icon artwork (src/components/ToolIcon.jsx); without it the icon uses `hue`.
 export const tools = [
   {
-    id: 'meeting-actions',
-    name: 'Meeting Actions',
+    id: 'meeteor',
+    name: 'Meeteor',
     tagline: 'Meeting notes that turn into tasks',
-    status: 'In development',
-    href: '',
-    cover: 'meeting',
+    status: 'Coming soon',
+    href: 'https://meeteor.dev',
+    cover: 'meeteor',
   },
   {
     id: 'model-tracker',

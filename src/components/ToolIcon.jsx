@@ -3,22 +3,15 @@ import React, { useId } from 'react'
 // App-icon artwork for entries in src/lib/tools.js. `cover` picks built-in
 // artwork; tools without one get their initial on a `hue` gradient.
 
-function MeetingIcon() {
-  const id = `tool-meet-${useId().replace(/:/g, '')}`
+// The logo from meeteor.dev, in its own colours.
+function MeeteorIcon() {
   return (
-    <svg viewBox="0 0 52 52" aria-hidden="true">
-      <defs>
-        <radialGradient id={id} cx="85%" cy="10%" r="100%">
-          <stop offset="0" stopColor="#1e2748" />
-          <stop offset="0.65" stopColor="#0b0e19" />
-        </radialGradient>
-      </defs>
-      <rect width="52" height="52" rx="13" fill={`url(#${id})`} />
-      {[[9, 8], [14, 16], [19, 22], [24, 12]].map(([x, h]) => (
-        <rect key={x} x={x - 1.5} y={26 - h / 2} width="3" height={h} rx="1.5" fill="#6df0b2" />
-      ))}
-      <path d="M30 26.5 L35 31.5 L44 19.5" fill="none" stroke="#f6ee3d" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="8" y="38" width="36" height="3" rx="1.5" fill="#f6ee3d" opacity="0.28" />
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <rect x=".5" y=".5" width="99" height="99" rx="24" fill="#131728" stroke="#2a3250" />
+      <g transform="translate(11.85 17.54) scale(1.14)">
+        <path fill="#f4f6fd" d="M14.5 16H31.17A13.5 13.5 0 0 0 32.19 28.87L22.56 39.95L17.75 35.47A3.7 3.7 0 0 0 12.7 40.89L20.31 47.98A3.7 3.7 0 0 0 25.63 47.7L37.77 33.73A13.5 13.5 0 0 0 53.69 30.36L54.5 29.42V41.5A13 13 0 0 1 41.5 54.5H19.52L3.35 62.13A1.3 1.3 0 0 1 1.5 60.95V29A13 13 0 0 1 14.5 16Z" />
+        <path fill="#f6ee3d" stroke="#f6ee3d" strokeWidth=".9" strokeLinejoin="round" fillRule="evenodd" d="M35.95 14.94C42.38 7.54 47.85 1.26 52.78 -2.89C51.89 0.87 51.24 4.21 52.19 6.33C55.6 1.18 59.04 -1.56 64.93 -5.59C61.76 0.8 58.44 6.14 57.29 11.43C59.53 10.99 61.77 10.55 64.9 10.29C61.97 15.49 56.95 21.27 51.05 28.06A10 10 0 0 1 35.95 14.94Z" />
+      </g>
     </svg>
   )
 }
@@ -54,7 +47,7 @@ function PlainIcon({ tool }) {
   )
 }
 
-const ICONS = { meeting: MeetingIcon, ranks: RanksIcon }
+const ICONS = { meeteor: MeeteorIcon, ranks: RanksIcon }
 
 export function ToolIcon({ tool }) {
   const Icon = ICONS[tool.cover]

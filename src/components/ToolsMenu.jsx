@@ -68,6 +68,7 @@ export default function ToolsMenu({ compact = false, onOpen }) {
           <ul className="tm-list">
             {tools.map((t) => {
               const live = /^live$/i.test(t.status)
+              const away = /^https?:/.test(t.href)
               const body = (
                 <>
                   <span className="tm-icon"><ToolIcon tool={t} /></span>
@@ -80,7 +81,7 @@ export default function ToolsMenu({ compact = false, onOpen }) {
                   </span>
                   {t.href && (
                     <svg className="tm-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
+                      <path d={away ? 'M7 17L17 7M8 7h9v9' : 'M5 12h14M13 6l6 6-6 6'} />
                     </svg>
                   )}
                 </>
@@ -88,7 +89,7 @@ export default function ToolsMenu({ compact = false, onOpen }) {
               return (
                 <li key={t.id}>
                   {t.href
-                    ? <a className="tm-row is-link" href={t.href} onClick={() => setOpen(false)}>{body}</a>
+                    ? <a className="tm-row is-link" href={t.href} {...(away && { target: '_blank', rel: 'noopener noreferrer' })} onClick={() => setOpen(false)}>{body}</a>
                     : <div className="tm-row">{body}</div>}
                 </li>
               )
