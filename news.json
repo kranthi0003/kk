@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T04:31:14.933Z",
+  "generated": "2026-12-26T05:56:47.265Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Chapter 1: Humbling the users Table’s God Complex",
-      "url": "https://medium.com/taming-the-monolith/chapter-1-humbling-the-users-tables-god-complex-9dbc37583e83",
-      "by": "Vibhas",
-      "time": 1798258257000,
+      "title": "JIGGERY-POKERY",
+      "url": "https://medium.com/@ezehe121/jiggery-pokery-76cd299b2dfe",
+      "by": "Emeka Ezeh",
+      "time": 1798263610000,
       "tags": [
-        "design-systems",
-        "software-engineering",
-        "spring-boot"
+        "mental-health",
+        "science",
+        "leadership"
       ]
     },
     {
-      "title": "ไม้จิ้มฟันในน้ำเชี่ยว: ทำไมยิ่งแก้กฎถี่ ระบบยิ่งร้อนตัวเอง (ส่งท้ายปี 2026)…",
-      "url": "https://umarinzy1512531.medium.com/%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%A1%E0%B8%9F%E0%B8%B1%E0%B8%99%E0%B9%83%E0%B8%99%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%81%E0%B8%8E%E0%B8%96%E0%B8%B5%E0%B9%88-%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%A2%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%80%E0%B8%AD%E0%B8%87-%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B5-2026-9254af2c476d",
-      "by": "Umarin Kingkaew",
-      "time": 1798257983000,
+      "title": "7 Prompting Habits You Need to Unlearn for Claude Opus 5.6",
+      "url": "https://medium.com/ai-engineering-simplified/7-claude-prompting-habits-you-need-to-unlearn-for-opus-5-6-b17d17416e26",
+      "by": "Divy Yadav",
+      "time": 1798263584000,
       "tags": [
-        "relationships",
-        "health",
-        "programming"
+        "software-development",
+        "claude-code",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "We Crashed Postgres 6 Times: What the Write-Ahead Log Saved and What It Lost",
-      "url": "https://medium.com/@jashambaliya1/we-crashed-postgres-6-times-what-the-write-ahead-log-saved-and-what-it-lost-9d963e6bce5c",
-      "by": "Jash Ambaliya",
-      "time": 1798257663000,
+      "title": "The JWT Signature Was Valid. The User Still Got Access.",
+      "url": "https://meetcyber.net/the-jwt-signature-was-valid-the-user-still-got-access-4198a8d48a30",
+      "by": "Fateyaly",
+      "time": 1798263468000,
       "tags": [
-        "software-engineering",
-        "distributed-systems",
-        "database"
-      ]
-    },
-    {
-      "title": "Give every developer their own RDS login through the SSM tunnel with IAM authentication and pgaudit",
-      "url": "https://medium.com/@iam-abdulmoiz/give-every-developer-their-own-rds-login-through-the-ssm-tunnel-with-iam-authentication-and-pgaudit-9338982889a7",
-      "by": "Abdul Moiz",
-      "time": 1798257662000,
-      "tags": [
-        "devops",
-        "aws",
-        "postgresql"
-      ]
-    },
-    {
-      "title": "5 Mac Cleaner Apps That Are Actually Free (2026)",
-      "url": "https://medium.com/@kitdarrow/5-mac-cleaner-apps-that-are-actually-free-2026-617ea46a37ad",
-      "by": "Kit Darrow",
-      "time": 1798257042000,
-      "tags": [
-        "productivity",
-        "mac",
-        "programming"
-      ]
-    },
-    {
-      "title": "2026 — The Year AI Started Moving Faster Than We Could Think",
-      "url": "https://medium.com/paul-wood/2026-the-year-ai-started-moving-faster-than-we-could-think-ff1c30b76731",
-      "by": "iFew",
-      "time": 1798257040000,
-      "tags": [
-        "artificial-intelligence",
+        "ethical-hacking",
         "technology",
+        "cybersecurity"
+      ]
+    },
+    {
+      "title": "I Gave My AI One Pressure Cooker, Twice",
+      "url": "https://medium.com/@challasaivenkat06/i-gave-my-ai-one-pressure-cooker-twice-8b147d4c680f",
+      "by": "Sai Venkat Challa",
+      "time": 1798263192000,
+      "tags": [
+        "technology",
+        "programming",
+        "hackathons"
+      ]
+    },
+    {
+      "title": "The Connection Pool Was Full and the Database Was Bored. Most Engineers Raise the Pool Size",
+      "url": "https://medium.com/engineering-playbook/connection-pool-exhausted-transaction-scope-cad88999463b",
+      "by": "Devrim Ozcay",
+      "time": 1798263185000,
+      "tags": [
+        "backend-development",
+        "java",
         "software-engineering"
       ]
     },
     {
-      "title": "I Kept Chasing the Smart Fix. The Ugly One Was Already Working.",
-      "url": "https://medium.com/@diya.sambharia/i-kept-chasing-the-smart-fix-the-ugly-one-was-already-working-dd95d44873c4",
-      "by": "Diya Sambharia",
-      "time": 1798257011000,
+      "title": "Java Spring Boot Interview Question: Why Do We Use @PostConstruct When We Already Have a…",
+      "url": "https://medium.com/@preetjit82/java-spring-boot-interview-question-why-do-we-use-postconstruct-when-we-already-have-a-4882c0fa4de0",
+      "by": "Interview Simplified",
+      "time": 1798263166000,
       "tags": [
-        "software-engineering",
+        "interview",
+        "programming",
+        "spring-boot"
+      ]
+    },
+    {
+      "title": "Two Design Docs Proposed the Same Thing. One Was Ignored. The Other Became the Company Standard",
+      "url": "https://medium.com/engineering-playbook/design-doc-approved-staff-engineer-29a216db482d",
+      "by": "Devrim Ozcay",
+      "time": 1798263115000,
+      "tags": [
+        "software-architecture",
+        "technical-writing",
+        "leadership"
+      ]
+    },
+    {
+      "title": "How My AI Coding Workflow Evolved in 2026",
+      "url": "https://medium.com/@pradeep00271/how-my-ai-coding-workflow-evolved-in-2026-2bca9767dafd",
+      "by": "Pradeepan Mohan",
+      "time": 1798263061000,
+      "tags": [
+        "developer-productivity",
+        "ai-agent",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Microsoft’s Warning: AI Can Find Software Vulnerabilities Faster Than We Can Fix Them",
+      "url": "https://medium.com/@yash140498/microsofts-warning-ai-can-find-software-vulnerabilities-faster-than-we-can-fix-them-e3f9cdd7e4c3",
+      "by": "Yash",
+      "time": 1798262802000,
+      "tags": [
+        "programming",
+        "technology",
+        "software-development"
+      ]
+    },
+    {
+      "title": "The 30 Seconds Between Steps",
+      "url": "https://medium.com/@work.codocly/the-30-seconds-between-steps-2e2f85a9a4dd",
+      "by": "Codocly",
+      "time": 1798262708000,
+      "tags": [
+        "software-development",
         "productivity",
-        "technology"
-      ]
-    },
-    {
-      "title": "2026 — ปีที่ AI เดินได้เร็วกว่าความคิดของเรา",
-      "url": "https://ifew.medium.com/2026-%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88-ai-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B4%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B2-a2d7fb20278a",
-      "by": "iFew",
-      "time": 1798256786000,
-      "tags": [
-        "artificial-intelligence",
-        "future",
-        "technology"
-      ]
-    },
-    {
-      "title": "I’m an Engineer with 9+ Years of Experience, and I Can’t Keep Up with the Tech Stack Treadmill…",
-      "url": "https://medium.com/@karanchauhan1131/im-an-engineer-with-9-years-of-experience-and-i-can-t-keep-up-with-the-tech-stack-treadmill-2bdf055a0b3b",
-      "by": "Karan Chauhan",
-      "time": 1798256761000,
-      "tags": [
-        "careers",
-        "software-engineering",
-        "web-development"
-      ]
-    },
-    {
-      "title": "LangChain: Answer 7 Questions Before Your Agent Ships",
-      "url": "https://medium.com/@kdjayakody/langchain-answer-7-questions-before-your-agent-ships-a50b8a3c9cfc",
-      "by": "KD Jayakody",
-      "time": 1798256759000,
-      "tags": [
-        "artificial-intelligence",
-        "productivity",
-        "ai-agent"
+        "developer-tools"
       ]
     }
   ]
