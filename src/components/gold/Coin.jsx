@@ -3,14 +3,16 @@ import { drawCoin, toneOf } from '../../lib/goldArt'
 import { prefersStill } from '../../lib/useOnScreen'
 
 const TURN = Math.PI * 2
+const COIN = { tone: toneOf, draw: drawCoin, side: Math.PI, label: 'Turn the coin over' }
 
 // One coin to look at. It spins in, then sways or lies still; press it to turn
-// it over, or drag it round and let go.
-export default function Coin({ set, karat, size, sway = false, press = true, coinRef }) {
+// it over, or drag it round and let go. The Bitcoin page passes a block instead:
+// `piece` paints it and says how far apart its sides are, `look` says which.
+export default function Coin({ set, karat, look = { set, karat }, piece = COIN, size, sway = false, press = true, coinRef }) {
   const canvas = useRef(null)
-  const face = useRef({ set, karat })
+  const face = useRef(look)
   const act = useRef(null)
-  face.current = { set, karat }
+  face.current = look
 
   useEffect(() => {
     const el = canvas.current
@@ -18,7 +20,7 @@ export default function Coin({ set, karat, size, sway = false, press = true, coi
     const still = prefersStill()
     const k = Math.min(window.devicePixelRatio || 1, 3)
     el.width = el.height = Math.round(size * k)
-    let tone = toneOf(el.parentElement)
+    let tone = piece.tone(el.parentElement)
     let raf = 0
     let last = 0
     let t = 0
@@ -30,7 +32,7 @@ export default function Coin({ set, karat, size, sway = false, press = true, coi
     const paint = (at) => {
       ctx.setTransform(k, 0, 0, k, 0, 0)
       ctx.clearRect(0, 0, size, size)
-      drawCoin(ctx, tone, { x: size / 2, y: size / 2, r: size * 0.47, turn: at, scale: k, ...face.current })
+      piece.draw(ctx, tone, { x: size / 2, y: size / 2, r: size * 0.47, turn: at, scale: k, ...face.current })
     }
     const frame = (now) => {
       raf = 0
@@ -49,12 +51,12 @@ export default function Coin({ set, karat, size, sway = false, press = true, coi
       else last = 0
     }
     const run = () => { if (!raf) raf = requestAnimationFrame(frame) }
-    const redraw = () => { tone = toneOf(el.parentElement); if (still) paint(goal); else run() }
+    const redraw = () => { tone = piece.tone(el.parentElement); if (still) paint(goal); else run() }
 
     act.current = {
       redraw,
       flip() {
-        goal += Math.PI
+        goal += piece.side
         if (still) { turn = goal; paint(goal) } else run()
       },
       grab(x) { if (!still) { hold = { x, moved: 0 }; run() } },
@@ -70,7 +72,7 @@ export default function Coin({ set, karat, size, sway = false, press = true, coi
         const moved = hold ? hold.moved : 0
         hold = null
         if (moved < 6) return false
-        goal = Math.round((turn + speed * 260) / Math.PI) * Math.PI
+        goal = Math.round((turn + speed * 260) / piece.side) * piece.side
         return true
       },
     }
@@ -79,10 +81,10 @@ export default function Coin({ set, karat, size, sway = false, press = true, coi
     const themed = new MutationObserver(redraw)
     themed.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] })
     return () => { cancelAnimationFrame(raf); themed.disconnect(); act.current = null }
-  }, [size, sway])
+  }, [size, sway, piece])
 
   // A different coin: a full turn, changing as it passes edge on.
-  useEffect(() => { act.current?.redraw() }, [set, karat])
+  useEffect(() => { act.current?.redraw() }, [JSON.stringify(look)]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const picture = <canvas ref={canvas} style={{ width: size, height: size }} aria-hidden="true" />
   if (!press) return <span ref={coinRef} className="gc-coin">{picture}</span>
@@ -92,7 +94,7 @@ export default function Coin({ set, karat, size, sway = false, press = true, coi
       ref={coinRef}
       type="button"
       className="gc-coin is-press"
-      aria-label="Turn the coin over"
+      aria-label={piece.label}
       onPointerDown={(e) => { dragged = false; e.currentTarget.setPointerCapture(e.pointerId); act.current?.grab(e.clientX) }}
       onPointerMove={(e) => act.current?.move(e.clientX)}
       onPointerUp={() => { dragged = !!act.current?.drop() }}

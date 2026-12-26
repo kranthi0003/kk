@@ -13,7 +13,7 @@ import Footer from './components/Footer'
 import ResumeViewer from './components/ResumeViewer'
 import AIChatbot from './components/AIChatbot'
 import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
-import { GiveCoin, GoldCoin } from './components/CoinIcons'
+import { BitcoinCoin, GiveCoin, GoldCoin } from './components/CoinIcons'
 import { NAME as TRUST, NOTE as TRUST_NOTE } from './latha/name'
 import { startFlow } from './lib/flow'
 
@@ -58,7 +58,6 @@ const SevenAM = lazy(() => import('./components/SevenAM'))
 const SparkPrep = lazy(() => import('./components/SparkPrep'))
 const TamPrep = lazy(() => import('./components/TamPrep'))
 const PlanTracker = lazy(() => import('./components/PlanTracker'))
-const BitcoinPlan = lazy(() => import('./components/BitcoinPlan'))
 const Lock = lazy(() => import('./components/Lock'))
 const TwinFace = lazy(() => import('./components/TwinFace'))
 const TransformationPlan = lazy(() => import('./components/TransformationPlan'))
@@ -339,12 +338,11 @@ function AppPages({ route, intro }) {
     )
   }
 
-  // Bitcoin plan and ledger, opened from the navbar's Bitcoin icon. #/stack is
-  // its old address from when it was private.
+  // Bitcoin, private: a plan and its ledger. #/stack is its older address.
   if (['#/bitcoin', '#/stack'].includes(route.toLowerCase().replace(/\/+$/, ''))) {
     return (
-      <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center" style={{ background: '#07080b' }}><div className="text-xs font-mono" style={{ color: '#ffb35c' }}>loading…</div></div>}>
-        <BitcoinPlan onBack={() => { window.location.hash = '' }} />
+      <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+        <Lock name="Bitcoin" icon={<BitcoinCoin />} payload={() => import('./lib/bitcoinPayload')} page={() => import('./components/BitcoinPlan')} />
       </Suspense>
     )
   }

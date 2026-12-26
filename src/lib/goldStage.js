@@ -42,11 +42,18 @@ const HOME = 5000 // when the coins start back to the album
 // Bursts of dots around it: when, and where in the window.
 const ROCKETS = [[1500, 0.2, 0.2], [1850, 0.82, 0.24], [2250, 0.12, 0.62], [2600, 0.9, 0.6], [3050, 0.36, 0.12], [3450, 0.68, 0.14], [3900, 0.18, 0.36], [4250, 0.84, 0.42]]
 
-export function startStage({ board, sky, slots }) {
+// What it moves. The Bitcoin page (#/bitcoin) passes blocks instead: how to
+// read the colours and paint one, what makes two of them the same, which slot
+// the finale's first one is in, how many are in a row, and what they spell.
+const COIN = { tone: toneOf, draw: drawCoin, look: ({ set, karat }) => ({ set, karat }), first: 0, row: 10, spell: HUNDRED, tall: 0.56 }
+
+export function startStage({ board, sky, slots, piece = COIN }) {
+  const wide = Math.max(...piece.spell.map((p) => p.x))
+  const high = Math.max(...piece.spell.map((p) => p.y))
   const flat = board.getContext('2d')
   const air = sky.getContext('2d')
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-  let tone = toneOf(board.parentElement)
+  let tone = piece.tone(board.parentElement)
   let scale = 1
   let W = 0
   let H = 0
@@ -86,19 +93,20 @@ export function startStage({ board, sky, slots }) {
     paintBoard()
   }
 
-  const blank = (c) => ({ set: c.set, karat: c.karat, heat: 0 })
-  const same = (a, b) => a && b && a.set === b.set && a.karat === b.karat
+  const blank = (c) => ({ ...piece.look(c), heat: 0 })
+  const same = (a, b) => a && b && Object.entries(piece.look(a)).every(([k, v]) => b[k] === v)
+  const leave = (c) => (c && !still.matches ? { ...c, gone: c.gone || T } : undefined)
 
   // The coins in the album right now, with no ceremony: new ones come up one
-  // after another, and ones that are gone shrink away.
+  // after another, and ones that are gone shrink away. A slot can be empty.
   function show(list) {
     const before = coins
     let n = 0
-    coins = list.map((c, i) => {
-      if (same(before[i], c) && !before[i].gone) return before[i]
-      return { ...blank(c), fade: still.matches ? 0 : T + n++ * 11 }
+    coins = Array.from({ length: Math.max(list.length, before.length) }, (_, i) => {
+      if (!list[i]) return leave(before[i])
+      if (same(before[i], list[i]) && !before[i].gone) return before[i]
+      return { ...blank(list[i]), fade: still.matches ? 0 : T + n++ * 11 }
     })
-    for (let i = list.length; i < before.length; i++) if (before[i]) coins[i] = still.matches ? undefined : { ...before[i], gone: before[i].gone || T }
     touch()
   }
 
@@ -150,10 +158,10 @@ export function startStage({ board, sky, slots }) {
       if (c.gleam) {
         // the light leaves the coin on one side and comes back on the other
         const t = (T - c.gleam) / 620
-        if (t < 1) { light = t < 0.66 ? (t / 0.66) * 2 : (t - 1) * 3; moving = true } else c.gleam = 0
+        if (t < 1) { if (t > 0) light = t < 0.66 ? (t / 0.66) * 2 : (t - 1) * 3; moving = true } else c.gleam = 0
       }
       grow *= 1 + c.heat * 0.09
-      drawCoin(flat, tone, { x: at.x, y: at.y + dy, r: at.r, grow, turn, light, set: c.set, karat: c.karat, scale })
+      piece.draw(flat, tone, { ...piece.look(c), x: at.x, y: at.y + dy, r: at.r, grow, turn, light, scale })
     })
     flat.globalAlpha = 1
 
@@ -214,7 +222,7 @@ export function startStage({ board, sky, slots }) {
   function land(f) {
     f.down = true
     stale = true
-    coins[f.slot] = { ...blank(f), land: T, gleam: T }
+    coins[f.slot] = { ...blank(f.then || f), land: T, gleam: T }
     const box = board.getBoundingClientRect()
     const at = cells[f.slot]
     const x = box.left + at.x
@@ -229,9 +237,9 @@ export function startStage({ board, sky, slots }) {
   // All hundred leave the album, spell it out, turn over in a wave, and go home.
   function paintParty(box, vw, vh, k) {
     const t = T - party.at
-    const pitch = Math.min((vw - 28) / 18, (vh * 0.56) / 8, 60)
-    const left = vw / 2 - pitch * 8.5
-    const top = vh * 0.4 - pitch * 3.5
+    const pitch = Math.min((vw - 28) / (wide + 1), (vh * piece.tall) / (high + 1), 60)
+    const left = vw / 2 - (pitch * wide) / 2
+    const top = vh * 0.4 - (pitch * high) / 2
     const wave = (from, p) => inOut(clamp((t - from - p.x * 55 - p.y * 30) / 760, 0, 1))
     if (!party.shown && t > 1500) { party.shown = true; job.onShow?.() }
     if (!party.left && t > HOME - 150) { party.left = true; veiled = false; job.onLeave?.() }
@@ -242,9 +250,9 @@ export function startStage({ board, sky, slots }) {
       burst(x * vw, y * vh, { from: 4, to: far * 0.6, n: 16, size: 3, ms: 1000, tilt: TAU / 32 })
     }
     let up = false
-    HUNDRED.forEach((p, i) => {
-      const c = coins[i]
-      const at = cells[i]
+    piece.spell.forEach((p, i) => {
+      const c = coins[piece.first + i]
+      const at = cells[piece.first + i]
       if (!c?.away || !at) return
       const go = clamp((t - i * 9) / 1050, 0, 1)
       const back = clamp((t - HOME - i * 6) / 900, 0, 1)
@@ -261,12 +269,13 @@ export function startStage({ board, sky, slots }) {
       const sy = box.top + at.y
       const hx = left + p.x * pitch
       const hy = top + p.y * pitch
-      drawCoin(air, tone, {
+      piece.draw(air, tone, {
+        ...piece.look(c),
         x: bend(sx, mix(sx, hx, 0.5), hx, e),
         y: bend(sy, Math.min(sy, hy) - vh * 0.12, hy, e),
         r: mix(at.r, pitch * 0.47, e),
         turn: go < 1 ? (inOut(go) - 1) * TAU * 2 : (wave(2500, p) + wave(3700, p) + back) * TAU,
-        set: c.set, karat: c.karat, scale: k, loose: true,
+        scale: k, loose: true,
       })
     })
     if (!up) party = null
@@ -343,7 +352,7 @@ export function startStage({ board, sky, slots }) {
         r = at.r * (0.4 + Math.sin(Math.min(1, p * 1.05) * Math.PI) * 1.1 + p * 0.6)
         turn = (1 - e) * TAU * 2
       }
-      drawCoin(air, tone, { x, y, r, turn, light, set: f.set, karat: f.karat, scale: k, loose: true })
+      piece.draw(air, tone, { ...piece.look(f), x, y, r, turn, light, scale: k, loose: true })
     }
 
     for (const [lit, colour] of [[0, tone.face], [1, tone.lit]]) {
@@ -427,10 +436,11 @@ export function startStage({ board, sky, slots }) {
 
   // Brings coins in. `list` is [{ slot, set, karat }]; `from` is where they
   // start, in the window. A few get the full welcome, many come in a stream.
+  // `then` is what one becomes when it lands, if that's not what flew.
   function fly(list, { from, onShow, onLeave, onLand, onDone } = {}) {
     if (!list.length) { onDone?.(); return }
     if (still.matches || document.hidden) {
-      for (const c of list) { coins[c.slot] = { ...blank(c), fade: T }; onLand?.(c.slot) }
+      for (const c of list) { coins[c.slot] = { ...blank(c.then || c), fade: T }; onLand?.(c.slot) }
       onDone?.()
       touch()
       return
@@ -458,10 +468,11 @@ export function startStage({ board, sky, slots }) {
   }
 
   function finale({ onShow, onLeave, onDone } = {}) {
-    if (still.matches || document.hidden || !HUNDRED.every((_, i) => coins[i])) { onDone?.(); return }
+    const all = piece.spell.map((_, i) => coins[piece.first + i]).filter(Boolean)
+    if (still.matches || document.hidden || !all.length) { onDone?.(); return }
     job = { onShow, onLeave, onDone }
     party = { at: T, rockets: [...ROCKETS] }
-    coins.forEach((c) => { c.away = true })
+    all.forEach((c) => { c.away = true })
     veiled = true
     touch()
   }
@@ -469,10 +480,17 @@ export function startStage({ board, sky, slots }) {
   // Each coin of a set turns over once, left to right.
   function cheer(set, delay = 0) {
     if (still.matches) return
-    for (let i = 0; i < 10; i++) {
-      const c = coins[set * 10 + i]
+    for (let i = 0; i < piece.row; i++) {
+      const c = coins[piece.first + set * piece.row + i]
       if (c) c.spin = T + delay + i * 70
     }
+    touch()
+  }
+
+  // Light runs along some of them, one after another.
+  function trace(list, gap = 30) {
+    if (still.matches) return
+    list.forEach((i, n) => { if (coins[i]) coins[i].gleam = T + n * gap })
     touch()
   }
 
@@ -493,7 +511,7 @@ export function startStage({ board, sky, slots }) {
   })
   seen.observe(board)
   const themed = new MutationObserver(() => {
-    const next = toneOf(board.parentElement)
+    const next = piece.tone(board.parentElement)
     if (next.id === tone.id) return
     tone = next
     touch()
@@ -504,7 +522,7 @@ export function startStage({ board, sky, slots }) {
   layout()
 
   return {
-    show, fly, cheer, finale, point, hurry,
+    show, fly, cheer, finale, trace, point, hurry, layout,
     get busy() { return !!job },
     stop() {
       cancelAnimationFrame(raf)

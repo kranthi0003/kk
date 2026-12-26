@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { fetchBtcWallet } from '../lib/btcWallet'
 
 const BTC_ADDR = 'bc1quaunu4xa0jgeh446jlx2mchlv4gda9tj0dqz9e'
 const HALVING_BLOCK = 1050000 // next halving target (after 840k in 2024)
@@ -96,9 +95,7 @@ export default function CryptoDashboard() {
   const [fees, setFees] = useState(null)
   const [mempool, setMempool] = useState(null)
   const [hashrate, setHashrate] = useState(null)
-  // Wallet
-  const [wallet, setWallet] = useState(null)
-  const [btcPrice, setBtcPrice] = useState(null)
+  // Tip
   const [copied, setCopied] = useState(false)
   // HODL removed
 
@@ -121,7 +118,6 @@ export default function CryptoDashboard() {
     if (tab === 'markets' && markets.length === 0) loadMarkets()
     if (tab === 'sentiment' && !fng) loadFng()
     if (tab === 'network' && tipHeight == null) loadNetwork()
-    if (tab === 'wallet' && !wallet) loadWallet()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, tab])
 
@@ -157,15 +153,6 @@ export default function CryptoDashboard() {
       if (hr?.currentHashrate) setHashrate(hr.currentHashrate)
     } catch (e) { /* ignore */ }
   }
-  const loadWallet = async () => {
-    try {
-      const [w, p] = await Promise.all([
-        fetchBtcWallet(BTC_ADDR),
-        fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd').then(r => r.json()).catch(() => null),
-      ])
-      setWallet(w); if (p?.bitcoin?.usd) setBtcPrice(p.bitcoin.usd)
-    } catch (e) { /* both sources down — keep prior state, don't overwrite with zeros */ }
-  }
 
   // HODL removed
 
@@ -187,7 +174,6 @@ export default function CryptoDashboard() {
     { id: 'markets', label: 'Markets', icon: '📊' },
     { id: 'sentiment', label: 'Sentiment', icon: '🌡️' },
     { id: 'network', label: 'Network', icon: '⛓️' },
-    { id: 'wallet', label: 'Wallet', icon: '₿' },
     { id: 'tip', label: 'Tip Me', icon: '⚡' },
   ]
 
@@ -352,46 +338,6 @@ export default function CryptoDashboard() {
                     </div>
                   )}
                   <p className="text-[9px] text-muted-foreground/60 text-center font-mono">data · mempool.space</p>
-                </>
-              )}
-            </div>
-          )}
-
-          {tab === 'wallet' && (
-            <div className="space-y-4">
-              {!wallet && <div className="text-center py-12 text-sm text-muted-foreground">loading wallet…</div>}
-              {wallet && (
-                <>
-                  <div className="p-5 rounded-xl bg-gradient-to-br from-accent/10 to-primary/10 border border-accent/20 text-center">
-                    <p className="text-[10px] text-accent font-mono uppercase tracking-widest mb-1">my wallet</p>
-                    <p className="text-3xl font-bold font-mono">${((wallet.final_balance / 1e8) * (btcPrice || 0)).toFixed(2)}</p>
-                    <p className="text-xs text-muted-foreground font-mono mt-1">{(wallet.final_balance / 1e8).toFixed(8)} BTC</p>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
-                      <p className="text-[9px] text-muted-foreground uppercase tracking-widest mb-1">txns</p>
-                      <p className="text-sm font-bold font-mono">{wallet.n_tx || 0}</p>
-                    </div>
-                    <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
-                      <p className="text-[9px] text-muted-foreground uppercase tracking-widest mb-1">total in</p>
-                      <p className="text-sm font-bold font-mono">{((wallet.total_received || 0) / 1e8).toFixed(4)}</p>
-                    </div>
-                    <div className="p-3 rounded-xl bg-muted/20 border border-border/30">
-                      <p className="text-[9px] text-muted-foreground uppercase tracking-widest mb-1">total out</p>
-                      <p className="text-sm font-bold font-mono">{((wallet.total_sent || 0) / 1e8).toFixed(4)}</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => { navigator.clipboard.writeText(BTC_ADDR); setCopied(true); setTimeout(() => setCopied(false), 1500) }}
-                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-muted/30 border border-border/30 text-xs font-mono hover:bg-muted/50 transition-all"
-                  >
-                    <span className="truncate text-muted-foreground">{BTC_ADDR}</span>
-                    <span className="text-accent ml-2 flex-shrink-0">{copied ? '✓ copied' : 'copy'}</span>
-                  </button>
-                  <div className="flex gap-2">
-                    <a href={`https://mempool.space/address/${BTC_ADDR}`} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-lg bg-muted/30 border border-border/30 text-xs font-mono hover:bg-muted/50 transition-all">mempool ↗</a>
-                    <a href={`https://platform.arkhamintelligence.com/explorer/address/${BTC_ADDR}`} target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-2 rounded-lg bg-accent text-accent-foreground text-xs font-mono hover:opacity-90 transition-all">arkham ↗</a>
-                  </div>
                 </>
               )}
             </div>

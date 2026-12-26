@@ -181,7 +181,10 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
     run()
   }
 
-  const resized = new ResizeObserver(() => { fit(); rest() })
+  // No size means the page is hidden, or closing: while the next one loads,
+  // React hides this one and clears the refs that `calm` and `solid` read.
+  const refit = () => { if (canvas.clientWidth) { fit(); rest() } }
+  const resized = new ResizeObserver(refit)
   resized.observe(canvas)
   const seen = new IntersectionObserver(([e]) => {
     onScreen = e.isIntersecting
@@ -195,7 +198,7 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
   // A finished or still picture has to be redrawn when the theme changes.
   const themed = new MutationObserver(() => { if (!raf) { draw(); run() } })
   themed.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] })
-  document.fonts?.ready.then(() => { fit(); rest() })
+  document.fonts?.ready.then(refit)
 
   return {
     pulse(el) {

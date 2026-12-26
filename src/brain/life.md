@@ -20,9 +20,12 @@ tags: f1, formula 1, cricket, movies, cinema, telugu, news, music, radio
 Formula 1 (the next race and the standings are in my site's Sidecar), cricket, upcoming Indian cinema, and tech news from Hacker News, DEV and Reddit. My site has an ambient radio that plays while you browse.
 
 ## Bitcoin and money
-tags: bitcoin, btc, crypto, invest, investing, trading, zerodha, finance, halving
-ask: Do you invest in crypto?
-I'm stacking Bitcoin on a 13-year plan with set rules for crashes, cold storage and Indian tax. The whole plan is public at kranthikiran.com/#/bitcoin. I've also played with algorithmic trading through the Zerodha Kite API. None of it is financial advice.
+tags: bitcoin, btc, crypto, invest, investing, finance, halving, wallet, plan
+I like Bitcoin. What I hold, what I buy and my plan for it stay private, like the rest of my money. The Bitcoin page on my site is private too, so I don't say what's on it.
+
+## Trading with code
+tags: trading, algo, algorithmic, zerodha, kite, stocks
+I've played with algorithmic trading through the Zerodha Kite API. It's not financial advice.
 
 ## Where I'm headed
 tags: goals, future, dreams, plans, five years, retire, youtube
