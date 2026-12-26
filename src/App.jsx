@@ -13,6 +13,7 @@ import Footer from './components/Footer'
 import ResumeViewer from './components/ResumeViewer'
 import AIChatbot from './components/AIChatbot'
 import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
+import { GoldCoin } from './components/CoinIcons'
 import { startFlow } from './lib/flow'
 
 
@@ -57,7 +58,7 @@ const SparkPrep = lazy(() => import('./components/SparkPrep'))
 const TamPrep = lazy(() => import('./components/TamPrep'))
 const PlanTracker = lazy(() => import('./components/PlanTracker'))
 const BitcoinPlan = lazy(() => import('./components/BitcoinPlan'))
-const GoldCoins = lazy(() => import('./components/GoldCoins'))
+const Lock = lazy(() => import('./components/Lock'))
 const TwinFace = lazy(() => import('./components/TwinFace'))
 const TransformationPlan = lazy(() => import('./components/TransformationPlan'))
 const HealthJournal = lazy(() => import('./components/HealthJournal'))
@@ -347,12 +348,12 @@ function AppPages({ route, intro }) {
     )
   }
 
-  // Gold coins: an album of a hundred 1 gram coins, kept in the visitor's own
+  // Gold coins, private: an album of a hundred 1 gram coins, kept in this
   // browser, and what they're worth at today's rate.
   if (route.toLowerCase().replace(/\/+$/, '') === '#/gold') {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
-        <GoldCoins />
+        <Lock name="Gold coins" icon={<GoldCoin />} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
       </Suspense>
     )
   }

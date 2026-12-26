@@ -102,11 +102,11 @@ function CoinLinks({ named = false, onGo }) {
   const look = named ? undefined : 'kk-icon-btn'
   return (
     <>
-      <a href="#/bitcoin" onClick={onGo} className={look} aria-label="Bitcoin plan and wallet" title="Bitcoin plan and wallet">
+      <a href="#/bitcoin" onClick={onGo} className={look} aria-label="Bitcoin, private" title="Bitcoin, private">
         {named && 'Bitcoin'}
         <BitcoinCoin />
       </a>
-      <a href="#/gold" onClick={onGo} className={look} aria-label="Gold coins" title="Gold coins">
+      <a href="#/gold" onClick={onGo} className={look} aria-label="Gold coins, private" title="Gold coins, private">
         {named && 'Gold'}
         <GoldCoin />
       </a>
