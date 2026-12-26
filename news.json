@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T17:49:19.817Z",
+  "generated": "2026-12-26T18:04:46.015Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,6 +74,105 @@
   ],
   "medium": [
     {
+      "title": "I Talked Out a Beast Games 3 Fan Site. About an Hour Later It Was Built.",
+      "url": "https://shrix1.medium.com/i-talked-out-a-beast-games-3-fan-site-about-an-hour-later-it-was-built-431c1a4a6984",
+      "by": "Shri",
+      "time": 1798308227000,
+      "tags": [
+        "programming",
+        "web-development",
+        "claude"
+      ]
+    },
+    {
+      "title": "Parallel Claude Code Sessions with Git Worktrees",
+      "url": "https://pub.towardsai.net/parallel-claude-code-sessions-with-git-worktrees-ce98d0df8732",
+      "by": "Angela Shi",
+      "time": 1798308061000,
+      "tags": [
+        "programming",
+        "claude-code",
+        "software-development"
+      ]
+    },
+    {
+      "title": "AI Freelance Work in 2027: Clients Pay for Finished Results, Not Prompts",
+      "url": "https://medium.com/@ancientwisdomstories/ai-freelance-work-in-2027-clients-pay-for-finished-results-not-prompts-5cced88f8b71",
+      "by": "Arslan Altaf",
+      "time": 1798308061000,
+      "tags": [
+        "artificial-intelligence",
+        "programming",
+        "careers"
+      ]
+    },
+    {
+      "title": "C# Finds the Shortest Warehouse Pick Route in About 20 Microseconds",
+      "url": "https://medium.com/@michaelmaurice410/c-finds-the-shortest-warehouse-pick-route-in-about-20-microseconds-955a0b01bc0f",
+      "by": "Michael Maurice",
+      "time": 1798308061000,
+      "tags": [
+        "programming",
+        "csharp",
+        "software-development"
+      ]
+    },
+    {
+      "title": "He Memorized 40 System Design Interview Questions. The Interviewer Destroyed His First Answer in 90",
+      "url": "https://medium.com/lets-code-future/he-memorized-40-system-design-interview-questions-the-interviewer-destroyed-his-first-answer-in-90-f798d4492e0a",
+      "by": "Staff Engineer Mindset",
+      "time": 1798307897000,
+      "tags": [
+        "system-design-interview",
+        "software-development",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Anthropic Rattle: The Language That Refuses to Trust AI-Written Code Until It Comes With a Proof",
+      "url": "https://medium.com/@gsaidheeraj/anthropic-rattle-the-language-that-refuses-to-trust-ai-written-code-until-it-comes-with-a-proof-5e2ff9738fbe",
+      "by": "Sai Dheeraj Gummadi",
+      "time": 1798307762000,
+      "tags": [
+        "programming",
+        "technology",
+        "anthropic-claude"
+      ]
+    },
+    {
+      "title": "Grafana + Loki vs ELK: Which Monitoring Stack Should You Use, and When?",
+      "url": "https://aa-nadim.medium.com/grafana-loki-vs-elk-which-monitoring-stack-should-you-use-and-when-a3b4c0700653",
+      "by": "Abdul Awal Nadim",
+      "time": 1798307727000,
+      "tags": [
+        "devops",
+        "grafana",
+        "monitoring"
+      ]
+    },
+    {
+      "title": "The Senior Engineer Passed Every Technical Round. One Question Cost Him the Staff Engineer Offer",
+      "url": "https://medium.com/engineering-playbook/the-senior-engineer-passed-every-technical-round-one-question-cost-him-the-staff-engineer-offer-1ea27de0116d",
+      "by": "ProdRescue By Devrim",
+      "time": 1798307675000,
+      "tags": [
+        "software-engineering",
+        "software-architecture",
+        "system-design-interview"
+      ]
+    },
+    {
+      "title": "Your Azure Resources Will Survive Blueprints. Your Locks Won’t.",
+      "url": "https://manishwarang.medium.com/your-azure-resources-will-survive-blueprints-your-locks-wont-595c2cbaa7f7",
+      "by": "Manish Warang",
+      "time": 1798307502000,
+      "tags": [
+        "cloud-migration",
+        "azure",
+        "infrastructure-as-code"
+      ]
+    },
+    {
       "title": "The Modern Programming Language Called Lube",
       "url": "https://medium.com/@resti.guay/the-modern-programming-language-called-lube-08ad8cfc9278",
       "by": "Resti Guay",
@@ -82,105 +181,6 @@
         "rust",
         "lube",
         "rust-programming-language"
-      ]
-    },
-    {
-      "title": "Your First Team Project on GitHub: Branches, Pull Requests and One Merge Conflict",
-      "url": "https://medium.com/@sumagodm/your-first-team-project-on-github-branches-pull-requests-and-one-merge-conflict-581fb9f56d2d",
-      "by": "Sumagodm",
-      "time": 1798306920000,
-      "tags": [
-        "software-development",
-        "github",
-        "full-stack-development"
-      ]
-    },
-    {
-      "title": "BREATHLESS",
-      "url": "https://medium.com/@ezehe121/breathless-e815ec65b777",
-      "by": "Emeka Ezeh",
-      "time": 1798306601000,
-      "tags": [
-        "science",
-        "programming",
-        "relationships"
-      ]
-    },
-    {
-      "title": "7 Signs You’ve Repeated Your First Year as a Developer Five Times",
-      "url": "https://medium.com/@abiby/7-signs-youve-repeated-your-first-year-as-a-developer-five-times-5b3f8e294751",
-      "by": "Abby",
-      "time": 1798306575000,
-      "tags": [
-        "programming",
-        "personal-growth",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Your queue is your agentic SDLC",
-      "url": "https://tacoda.medium.com/your-queue-is-your-agentic-sdlc-2a89b2aa5332",
-      "by": "Ian Johnson",
-      "time": 1798306484000,
-      "tags": [
-        "software-development",
-        "sdlc",
-        "agentic-engineering"
-      ]
-    },
-    {
-      "title": "AI Agents need SRE Discipline Before They Touch Infrastructure",
-      "url": "https://pub.towardsai.net/ai-agents-need-sre-discipline-before-they-touch-infrastructure-25b2cf14c08b",
-      "by": "Vamshi Yemula",
-      "time": 1798306412000,
-      "tags": [
-        "devops",
-        "site-reliability-engineer",
-        "ai"
-      ]
-    },
-    {
-      "title": "Claude Code Built Me a CRM in 8 Minutes. Here Are 7 Things I Should Have Asked For",
-      "url": "https://medium.com/@shubhwadekar/claude-code-built-me-a-crm-in-8-minutes-here-are-7-things-i-should-have-asked-for-5ca79c66b1be",
-      "by": "Shubh Wadekar",
-      "time": 1798306261000,
-      "tags": [
-        "web-development",
-        "programming",
-        "claude-code"
-      ]
-    },
-    {
-      "title": "Docker Basics. Build, Run, Check, Clean Up",
-      "url": "https://ramgopalio.medium.com/docker-basics-build-run-check-clean-up-726b99bcd622",
-      "by": "ram",
-      "time": 1798306194000,
-      "tags": [
-        "devops",
-        "programming",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Someone Is Reading Your ChatGPT Chats (And You Clicked Yes)",
-      "url": "https://medium.com/the-tech-notes/someone-is-reading-your-chatgpt-chats-and-you-clicked-yes-352803be1e9e",
-      "by": "Oz",
-      "time": 1798306173000,
-      "tags": [
-        "technology",
-        "software-engineering",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Your GitLab Pipeline Is Slow. Check the Runner Before the YAML",
-      "url": "https://medium.com/@maziz00/your-gitlab-pipeline-is-slow-check-the-runner-before-the-yaml-756355f672e5",
-      "by": "Mohamed AbdelAziz",
-      "time": 1798306059000,
-      "tags": [
-        "gitlab",
-        "cicd",
-        "devops"
       ]
     }
   ]
