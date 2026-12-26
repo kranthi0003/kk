@@ -49,50 +49,27 @@ function imgProbe(url) {
   })
 }
 
-// Imported rather than repeated: a probe testing a different model from
-// the one the site actually uses is worse than no probe at all.
-import { PRIMARY as GROQ_MODEL } from './groq'
+import { groqTools } from './groq'
+import { aiState, noteAi } from './aiHealth.mjs'
 import { SUPABASE_URL as SB, SUPABASE_KEY as SB_KEY } from './supabase'
 const GH_USER = 'kranthi0003'
 
-// The chatbot backend.
-//
-// This used to send an empty-messages POST: Groq rejects it with a
-// validation error, which proved the proxy→Groq path was live without
-// spending a token. Cheap, and wrong — Groq validates `messages` before
-// `model`, so the probe returned the same error whether the model existed
-// or not. When Groq decommissioned llama-3.1-8b-instant, six features
-// stopped working and this check went on reporting "up" the whole time.
-//
-// So it asks for one real token now, which is the only thing that
-// actually exercises the model. That costs something, so the result is
-// held for the session rather than re-run on every page load.
-async function groqProbe() {
-  const CACHE = 'health_groq'
-  try {
-    const c = JSON.parse(sessionStorage.getItem(CACHE) || 'null')
-    if (c) return c
-  } catch {}
-
-  const t = performance.now()
-  const res = await withTimeout(fetch(`${SB}/functions/v1/groq-proxy`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${SB_KEY}` },
-    body: JSON.stringify({ model: GROQ_MODEL, messages: [{ role: 'user', content: 'ping' }], max_tokens: 1 }),
-  }))
-  const ms = Math.round(performance.now() - t)
-
-  // The proxy answers 200 even when Groq refuses, so the body is the only
-  // place the truth is written down.
-  let err = null
-  try { err = (await res.clone().json())?.error || null } catch {}
-
-  const out = err
-    ? { ok: false, ms, slow: false, detail: /model/i.test(err.code || err.message || '') ? 'model unavailable' : 'error' }
-    : { ok: res.status > 0, ms, slow: ms > SLOW_MS, detail: `reached · ${ms}ms` }
-
-  try { sessionStorage.setItem(CACHE, JSON.stringify(out)) } catch {}
-  return out
+// Asks the AI one small question, through the same models and in the same
+// order as the chat. That costs a request from a small daily allowance (two if
+// the main model can't answer), so it's only for someone who has opened the
+// status panel, and only when no recent call has shown the answer already.
+// Returns null when there's nothing to ask.
+let testing = null
+export function testAi() {
+  if (aiState()) return null
+  if (!testing) {
+    const stop = new AbortController()
+    const timer = setTimeout(() => stop.abort(), 15000)
+    testing = groqTools([{ role: 'user', content: 'Reply with the word ok.' }], { max_tokens: 100, signal: stop.signal })
+      .catch((e) => { if (e?.name === 'AbortError') noteAi({ ok: false, why: 'timed out' }) }) // groqTools notes the rest
+      .finally(() => { clearTimeout(timer); testing = null })
+  }
+  return testing
 }
 
 // The resume is a hashed Vite asset; import it so we probe the real URL.
@@ -119,7 +96,7 @@ export const GROUPS = [
     id: 'chatbot', label: 'AI chatbot', critical: true,
     blurb: 'The "Ask Kranthi" assistant backend',
     checks: [
-      { id: 'groq', label: 'Groq proxy', run: groqProbe },
+      { id: 'ai', label: 'AI model' }, // nothing to run: see aiHealth.mjs
       { id: 'supabase', label: 'Supabase edge', run: () => httpProbe(`${SB}/auth/v1/health`, { headers: { apikey: SB_KEY } }) },
     ],
   },
@@ -158,7 +135,7 @@ export const GROUPS = [
   },
 ]
 
-// Roll a group up to 'ok' | 'degraded' | 'down', respecting fallbacks.
+// Roll a group up to 'ok' | 'unknown' | 'degraded' | 'down', respecting fallbacks.
 export function rollupGroup(results, group) {
   const rs = group.checks.map(c => results[c.id]).filter(Boolean)
   if (!rs.length || rs.some(r => r.status === 'checking')) return 'checking'
@@ -178,6 +155,7 @@ export function rollupGroup(results, group) {
     if (downCount > 0) return 'degraded'
   }
   if (rs.some(r => r.status === 'slow')) return 'degraded'
+  if (rs.some(r => r.status === 'unknown')) return 'unknown'
   return 'ok'
 }
 
@@ -190,6 +168,8 @@ export function overallStatus(groupStatuses) {
   const anyDegraded = vals.some(([, s]) => s === 'degraded')
   if (criticalDown) return 'outage'
   if (anyDown || anyDegraded) return 'degraded'
+  // Everything checked is fine, but not everything has been checked.
+  if (vals.some(([, s]) => s === 'unknown')) return 'clear'
   return 'operational'
 }
 
@@ -210,6 +190,7 @@ export async function runAllChecks(onUpdate) {
   const all = []
   for (const g of GROUPS) {
     for (const c of g.checks) {
+      if (!c.run) continue
       results[c.id] = { status: 'checking', ms: null, detail: '' }
       all.push(
         runOne(c).then(res => { results[c.id] = res; onUpdate && onUpdate({ ...results }) })
@@ -223,6 +204,7 @@ export async function runAllChecks(onUpdate) {
 
 export const STATUS_META = {
   operational: { label: 'All systems operational', color: '#22c55e', dot: '#22c55e' },
+  clear: { label: 'No problems found', color: '#22c55e', dot: '#22c55e' },
   degraded: { label: 'Some feeds unreachable', color: '#f59e0b', dot: '#f59e0b' },
   outage: { label: 'Core site issue', color: '#ef4444', dot: '#ef4444' },
   checking: { label: 'Running checks…', color: '#94a3b8', dot: '#94a3b8' },
