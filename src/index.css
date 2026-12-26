@@ -91,50 +91,55 @@
   --chart-3: oklch(68% calc(0.18 * var(--site-chroma)) calc(var(--site-hue) + 145));
 }
 
-/* GitHub Dark (dark-dimmed inspired) */
-.dark {
-  /* Deep nocturnal ink — near-black depths, moonlit grays, a muted accent.
-     The +10 offset on the deepest surfaces is the original cool cast; it is
-     kept relative to the hue so it travels with whatever colour is chosen. */
-  --color-background: oklch(15% calc(0.011 * var(--site-chroma)) calc(var(--site-hue) + 10));
-  --color-foreground: oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
-  --color-card: oklch(19% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
-  --color-card-foreground: oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
-  --color-muted: oklch(23% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
-  --color-muted-foreground: oklch(58% calc(0.011 * var(--site-chroma)) var(--site-hue));
-  --color-accent: oklch(72% calc(0.055 * var(--site-chroma)) var(--site-hue));
-  --color-brand: oklch(70% calc(0.15 * var(--site-chroma)) var(--site-hue));
-  --color-accent-foreground: oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
-  --color-border: oklch(27% calc(0.010 * var(--site-chroma)) calc(var(--site-hue) + 10));
-  --color-primary: oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
-  --color-primary-foreground: oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
-  --chart-1: oklch(72% calc(0.055 * var(--site-chroma)) var(--site-hue));
-  --chart-2: oklch(68% calc(0.060 * var(--site-chroma)) calc(var(--site-hue) - 85));
-  --chart-3: oklch(74% calc(0.060 * var(--site-chroma)) calc(var(--site-hue) + 170));
-}
+/* Themes are for the screen. Any rule of theirs that would show on paper sits
+   in a "not print" block like this, so a printout always gets the light
+   colours above. */
+@media not print {
+  /* GitHub Dark (dark-dimmed inspired) */
+  .dark {
+    /* Deep nocturnal ink — near-black depths, moonlit grays, a muted accent.
+       The +10 offset on the deepest surfaces is the original cool cast; it is
+       kept relative to the hue so it travels with whatever colour is chosen. */
+    --color-background: oklch(15% calc(0.011 * var(--site-chroma)) calc(var(--site-hue) + 10));
+    --color-foreground: oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
+    --color-card: oklch(19% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+    --color-card-foreground: oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
+    --color-muted: oklch(23% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+    --color-muted-foreground: oklch(58% calc(0.011 * var(--site-chroma)) var(--site-hue));
+    --color-accent: oklch(72% calc(0.055 * var(--site-chroma)) var(--site-hue));
+    --color-brand: oklch(70% calc(0.15 * var(--site-chroma)) var(--site-hue));
+    --color-accent-foreground: oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+    --color-border: oklch(27% calc(0.010 * var(--site-chroma)) calc(var(--site-hue) + 10));
+    --color-primary: oklch(84% calc(0.010 * var(--site-chroma)) var(--site-hue));
+    --color-primary-foreground: oklch(15% calc(0.012 * var(--site-chroma)) calc(var(--site-hue) + 10));
+    --chart-1: oklch(72% calc(0.055 * var(--site-chroma)) var(--site-hue));
+    --chart-2: oklch(68% calc(0.060 * var(--site-chroma)) calc(var(--site-hue) - 85));
+    --chart-3: oklch(74% calc(0.060 * var(--site-chroma)) calc(var(--site-hue) + 170));
+  }
 
-/* ============================================================
-   MATRIX MODE — a reversible green-on-black phosphor theme.
-   `html.matrix` (specificity beats :root and .dark) repaints every
-   token. Toggled by src/lib/matrix.js; digital rain by MatrixRain.jsx.
-   ============================================================ */
-html.matrix {
-  --color-background: oklch(14% 0.028 155);   /* near-black, faint green */
-  --color-foreground: oklch(87% 0.19 150);    /* phosphor green */
-  --color-card: oklch(18% 0.035 155);
-  --color-card-foreground: oklch(88% 0.18 150);
-  --color-muted: oklch(23% 0.045 155);
-  --color-muted-foreground: oklch(70% 0.15 150);
-  --color-accent: oklch(84% 0.25 148);        /* bright matrix green */
-  --color-brand: oklch(84% 0.25 148);
-  --color-accent-foreground: oklch(14% 0.03 155); /* dark ink on green */
-  --color-border: oklch(42% 0.11 150);        /* green-tinted rules */
-  --color-primary: oklch(87% 0.19 150);
-  --color-primary-foreground: oklch(12% 0.03 155);
-  --chart-1: oklch(84% 0.25 148);
-  --chart-2: oklch(78% 0.19 165);
-  --chart-3: oklch(82% 0.17 130);
-  color-scheme: dark;
+  /* ============================================================
+     MATRIX MODE — a reversible green-on-black phosphor theme.
+     `html.matrix` (specificity beats :root and .dark) repaints every
+     token. Toggled by src/lib/matrix.js; digital rain by MatrixRain.jsx.
+     ============================================================ */
+  html.matrix {
+    --color-background: oklch(14% 0.028 155);   /* near-black, faint green */
+    --color-foreground: oklch(87% 0.19 150);    /* phosphor green */
+    --color-card: oklch(18% 0.035 155);
+    --color-card-foreground: oklch(88% 0.18 150);
+    --color-muted: oklch(23% 0.045 155);
+    --color-muted-foreground: oklch(70% 0.15 150);
+    --color-accent: oklch(84% 0.25 148);        /* bright matrix green */
+    --color-brand: oklch(84% 0.25 148);
+    --color-accent-foreground: oklch(14% 0.03 155); /* dark ink on green */
+    --color-border: oklch(42% 0.11 150);        /* green-tinted rules */
+    --color-primary: oklch(87% 0.19 150);
+    --color-primary-foreground: oklch(12% 0.03 155);
+    --chart-1: oklch(84% 0.25 148);
+    --chart-2: oklch(78% 0.19 165);
+    --chart-3: oklch(82% 0.17 130);
+    color-scheme: dark;
+  }
 }
 
 /* ============================================================
@@ -200,54 +205,58 @@ html.matrix {
   --gap: clamp(76px, 9.4vw, 136px);
   --top: 68px;
 }
-.dark, html.matrix, html.disco {
-  --k-raised: color-mix(in oklab, var(--color-foreground) 5%, var(--color-muted));
-  --k-raised-hover: color-mix(in oklab, var(--color-foreground) 12%, var(--color-muted));
-  --k-accent: var(--color-accent);
-  --k-tint-ink: 64%;
-  --k-press: var(--color-brand);
-  --k-pen: var(--color-brand);
-  --k-pen-ink: var(--color-accent-foreground);
-  --k-hot: oklch(71% 0.19 var(--k-hot-h));
-  --k-hot-pen: var(--k-hot);
-  --k-hot-pen-ink: var(--color-accent-foreground);
-  --k-gold-ink: var(--k-gold);
-}
-html.matrix {
-  --k-hot: var(--color-brand);
-  /* gold seen through the phosphor */
-  --k-gold: oklch(86% 0.17 100);
-  --k-gold-lit: oklch(97% 0.1 112);
-  --k-gold-edge: oklch(60% 0.13 112);
-  --k-gold-deep: oklch(36% 0.08 128);
-}
-/* The disco lights brighten whatever is under them, dark words included, so
-   anything with dark words on it turns white rather than coloured. */
-html.disco {
-  --k-hot: var(--chart-3);
-  --k-press: var(--color-foreground);
-  --k-press-hover: color-mix(in oklab, var(--color-foreground) 84%, var(--color-background));
-  --k-on-press: var(--color-background);
-  --k-pen: var(--color-foreground);
-  --k-pen-ink: var(--color-background);
-  --k-hot-pen: var(--color-foreground);
-  --k-hot-pen-ink: var(--color-background);
+@media not print {
+  .dark, html.matrix, html.disco {
+    --k-raised: color-mix(in oklab, var(--color-foreground) 5%, var(--color-muted));
+    --k-raised-hover: color-mix(in oklab, var(--color-foreground) 12%, var(--color-muted));
+    --k-accent: var(--color-accent);
+    --k-tint-ink: 64%;
+    --k-press: var(--color-brand);
+    --k-pen: var(--color-brand);
+    --k-pen-ink: var(--color-accent-foreground);
+    --k-hot: oklch(71% 0.19 var(--k-hot-h));
+    --k-hot-pen: var(--k-hot);
+    --k-hot-pen-ink: var(--color-accent-foreground);
+    --k-gold-ink: var(--k-gold);
+  }
+  html.matrix {
+    --k-hot: var(--color-brand);
+    /* gold seen through the phosphor */
+    --k-gold: oklch(86% 0.17 100);
+    --k-gold-lit: oklch(97% 0.1 112);
+    --k-gold-edge: oklch(60% 0.13 112);
+    --k-gold-deep: oklch(36% 0.08 128);
+  }
+  /* The disco lights brighten whatever is under them, dark words included, so
+     anything with dark words on it turns white rather than coloured. */
+  html.disco {
+    --k-hot: var(--chart-3);
+    --k-press: var(--color-foreground);
+    --k-press-hover: color-mix(in oklab, var(--color-foreground) 84%, var(--color-background));
+    --k-on-press: var(--color-background);
+    --k-pen: var(--color-foreground);
+    --k-pen-ink: var(--color-background);
+    --k-hot-pen: var(--color-foreground);
+    --k-hot-pen-ink: var(--color-background);
+  }
 }
 @media (max-width: 1023px) { :root { --top: 60px; } }
 
-/* Everything is code — monospace across the board. */
-html.matrix body,
-html.matrix .font-heading,
-html.matrix h1, html.matrix h2, html.matrix h3,
-html.matrix h4, html.matrix h5, html.matrix h6 {
-  font-family: var(--font-mono) !important;
-  letter-spacing: -0.02em;
-}
+@media not print {
+  /* Everything is code — monospace across the board. */
+  html.matrix body,
+  html.matrix .font-heading,
+  html.matrix h1, html.matrix h2, html.matrix h3,
+  html.matrix h4, html.matrix h5, html.matrix h6 {
+    font-family: var(--font-mono) !important;
+    letter-spacing: -0.02em;
+  }
 
-/* Phosphor glow on display text + accents. */
-html.matrix h1, html.matrix h2, html.matrix h3,
-html.matrix .text-accent { text-shadow: 0 0 6px rgba(0, 255, 110, 0.35); }
-html.matrix body { text-shadow: 0 0 1px rgba(0, 255, 110, 0.12); }
+  /* Phosphor glow on display text + accents. */
+  html.matrix h1, html.matrix h2, html.matrix h3,
+  html.matrix .text-accent { text-shadow: 0 0 6px rgba(0, 255, 110, 0.35); }
+  html.matrix body { text-shadow: 0 0 1px rgba(0, 255, 110, 0.12); }
+}
 
 /* Green selection + terminal scrollbar. */
 html.matrix ::selection { background: rgba(0, 255, 110, 0.28); color: #d6ffe4; }
@@ -285,13 +294,28 @@ body {
 }
 
 @media print {
+  /* The line that types itself is printed whole. */
+  .kk-typing { display: none; }
+  .kk-typed [data-line]::before { content: attr(data-line); }
   nav, header, footer .fixed, .pr-backdrop-base, .pr-backdrop-glow, .pr-backdrop-noise,
-  .math-backdrop, .disco-lights, [data-chatbot-btn], .rail-btn,
+  .math-backdrop, .disco-lights, .matrix-rain, .matrix-scanlines, [data-chatbot-btn], .rail-btn,
   .kk-dots, .kk-progress, .kk-viewers, .kk-lite, .kk-chat, .kk-nudge, .kk-down, .kk-skip { display: none !important; }
   .kk-hero { min-height: 0 !important; }
-  .btn-primary, .kk-monogram { color: #111 !important; }
+  /* Fills aren't printed, so words written for one are inked instead. */
+  :root { --color-accent-foreground: #111; --color-primary-foreground: #111; }
+  .text-background { color: #111 !important; }
   .kk-logo, .kk-year i::before, .kk-year-scale i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .kk-sheet { break-inside: avoid; }
+  /* A card stays in one piece, and a heading with what it introduces. */
+  .kk-sheet, .kk-head { break-inside: avoid; }
+  .kk-head, .kk-label, .kk-tabs { break-after: avoid; }
+  /* Paper doesn't scroll, so what does on screen is laid out in full. */
+  .kk-tab { padding: 0 11px !important; }
+  .kk-term { height: auto !important; }
+  .kk-term-body { flex: none !important; overflow: visible !important; }
+  .kk-term-body .whitespace-pre { white-space: pre-wrap; }
+  .kk-year > div { grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)) !important; }
+  /* it changes every few seconds, fading out and in */
+  .kk-quote { opacity: 1 !important; }
   body { background: #fff !important; color: #111 !important; }
   section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
 }
@@ -626,55 +650,59 @@ html.rail-falling .rail-btn:not(.rail-loose) { opacity: 0; }
 :root { --flow-rise: 80px; }
 @media (max-width: 767px) { :root { --flow-rise: 48px; } }
 
-/* Rising in from below. */
-.flowing .flow-pending {
-  translate: 0 calc((1 - var(--flow-in)) * var(--flow-rise));
-  scale: calc(0.95 + var(--flow-in) * 0.05);
-  opacity: calc(0.28 + var(--flow-in) * 0.72);
-}
-/* Only things near the screen get their own layer while they move. */
-.flowing .flow-near.flow-pending { will-change: translate, scale, opacity; }
-/* Whatever a card's own transition is, its position and fade follow the
-   scroll directly; transitioning them as well would make them lag. */
-.flowing .reveal {
-  transition-property: color, background-color, border-color, box-shadow, transform;
-}
+/* On screen only: on paper every block is in its place, fully inked, wherever
+   the page was scrolled to when it was printed. */
+@media not print {
+  /* Rising in from below. */
+  .flowing .flow-pending {
+    translate: 0 calc((1 - var(--flow-in)) * var(--flow-rise));
+    scale: calc(0.95 + var(--flow-in) * 0.05);
+    opacity: calc(0.28 + var(--flow-in) * 0.72);
+  }
+  /* Only things near the screen get their own layer while they move. */
+  .flowing .flow-near.flow-pending { will-change: translate, scale, opacity; }
+  /* Whatever a card's own transition is, its position and fade follow the
+     scroll directly; transitioning them as well would make them lag. */
+  .flowing .reveal {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+  }
 
-/* Receding past the top, anchored at the bottom edge: the part still on
-   screen. */
-.flowing .section-animate.flow-leaving {
-  transform-origin: 50% 100%;
-  scale: calc(1 - var(--flow-out) * 0.06);
-  opacity: calc(1 - var(--flow-out) * 0.6);
-}
-.flowing .section-animate.flow-near.flow-leaving { will-change: scale, opacity; }
-/* A section still rising while it already leaves (a short one on a tall
-   screen) multiplies the two fades. */
-.flowing .section-animate.flow-pending.flow-leaving {
-  opacity: calc((0.28 + var(--flow-in) * 0.72) * (1 - var(--flow-out) * 0.55));
-}
+  /* Receding past the top, anchored at the bottom edge: the part still on
+     screen. */
+  .flowing .section-animate.flow-leaving {
+    transform-origin: 50% 100%;
+    scale: calc(1 - var(--flow-out) * 0.06);
+    opacity: calc(1 - var(--flow-out) * 0.6);
+  }
+  .flowing .section-animate.flow-near.flow-leaving { will-change: scale, opacity; }
+  /* A section still rising while it already leaves (a short one on a tall
+     screen) multiplies the two fades. */
+  .flowing .section-animate.flow-pending.flow-leaving {
+    opacity: calc((0.28 + var(--flow-in) * 0.72) * (1 - var(--flow-out) * 0.55));
+  }
 
-/* Words light up in order, keeping unread words comfortably legible. */
-.flowing [data-flow='words'] .fw {
-  opacity: calc(0.5 + 0.5 * clamp(0, var(--flow-words, 1) * (var(--n) + 2) - var(--i) - 1, 1));
-}
+  /* Words light up in order, keeping unread words comfortably legible. */
+  .flowing [data-flow='words'] .fw {
+    opacity: calc(0.5 + 0.5 * clamp(0, var(--flow-words, 1) * (var(--n) + 2) - var(--i) - 1, 1));
+  }
 
-/* The hero sinks back and drifts down, slower than the page, as you
-   scroll away from it, and its own bottom edge clips it like a curtain. */
-.flowing [data-flow='hero'].flow-leaving > div {
-  translate: 0 calc(var(--flow-hero) * 24vh);
-  scale: calc(1 - var(--flow-hero) * 0.1);
-  opacity: calc(1.15 - var(--flow-hero) * 1.3);
-}
-.flowing [data-flow='hero'].flow-near.flow-leaving > div { will-change: translate, scale, opacity; }
+  /* The hero sinks back and drifts down, slower than the page, as you
+     scroll away from it, and its own bottom edge clips it like a curtain. */
+  .flowing [data-flow='hero'].flow-leaving > div {
+    translate: 0 calc(var(--flow-hero) * 24vh);
+    scale: calc(1 - var(--flow-hero) * 0.1);
+    opacity: calc(1.15 - var(--flow-hero) * 1.3);
+  }
+  .flowing [data-flow='hero'].flow-near.flow-leaving > div { will-change: translate, scale, opacity; }
 
-/* Fade only, for anything that measures itself on screen, like the 3D
-   scene: react-three-fiber sizes its canvas from getBoundingClientRect,
-   which a scale or offset would throw off. */
-.flowing [data-flow-soft].flow-pending,
-.flowing .section-animate[data-flow-soft].flow-leaving {
-  translate: none;
-  scale: none;
+  /* Fade only, for anything that measures itself on screen, like the 3D
+     scene: react-three-fiber sizes its canvas from getBoundingClientRect,
+     which a scale or offset would throw off. */
+  .flowing [data-flow-soft].flow-pending,
+  .flowing .section-animate[data-flow-soft].flow-leaving {
+    translate: none;
+    scale: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -836,10 +864,12 @@ body.reading-mode::before {
     0 1px 0 0 color-mix(in oklab, var(--color-foreground) 4%, transparent) inset,
     0 12px 36px -16px rgba(0,0,0,0.3);
 }
-.dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl {
-  box-shadow:
-    0 1px 0 0 rgba(255,255,255,0.04) inset,
-    0 14px 40px -20px rgba(0,0,0,0.6);
+@media not print {
+  .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl {
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.04) inset,
+      0 14px 40px -20px rgba(0,0,0,0.6);
+  }
 }
 
 /* Backdrop layers — cosmic universe theme */
@@ -1029,25 +1059,29 @@ section h2.font-heading { font-weight: 500; }
   background-clip: text;
   color: transparent;
 }
-.dark .text-gradient-violet {
-  background-image: linear-gradient(90deg,
-    oklch(65% calc(0.16 * var(--site-chroma)) var(--site-hue)),
-    oklch(68% calc(0.16 * var(--site-chroma)) calc(var(--site-hue) - 50)),
-    oklch(63% calc(0.20 * var(--site-chroma)) calc(var(--site-hue) - 105)));
+@media not print {
+  .dark .text-gradient-violet {
+    background-image: linear-gradient(90deg,
+      oklch(65% calc(0.16 * var(--site-chroma)) var(--site-hue)),
+      oklch(68% calc(0.16 * var(--site-chroma)) calc(var(--site-hue) - 50)),
+      oklch(63% calc(0.20 * var(--site-chroma)) calc(var(--site-hue) - 105)));
+  }
 }
 
 /* === Neutralize hardcoded white/black borders in dark mode so cards
        inherit the provisionr subtle border, not glaring white === */
-.dark .border-white\/5,
-.dark .border-white\/10,
-.dark .border-white\/20,
-.dark .border-white\/15,
-.dark .border-white\/25,
-.dark .border-zinc-800,
-.dark .border-zinc-700,
-.dark .border-gray-800,
-.dark .border-gray-700 {
-  border-color: var(--color-border) !important;
+@media not print {
+  .dark .border-white\/5,
+  .dark .border-white\/10,
+  .dark .border-white\/20,
+  .dark .border-white\/15,
+  .dark .border-white\/25,
+  .dark .border-zinc-800,
+  .dark .border-zinc-700,
+  .dark .border-gray-800,
+  .dark .border-gray-700 {
+    border-color: var(--color-border) !important;
+  }
 }
 
 /* Same for white/black backgrounds used as glass-cards — handled by .bg-card rule above */
@@ -1105,43 +1139,45 @@ section h2.font-heading { font-weight: 500; }
   50%      { --site-chroma: 1.8; }
 }
 
-html.disco {
-  animation: disco-hue 3.6s linear infinite, disco-pump 0.9s ease-in-out infinite;
-}
+@media not print {
+  html.disco {
+    animation: disco-hue 3.6s linear infinite, disco-pump 0.9s ease-in-out infinite;
+  }
 
-/* LIGHTS OUT.
-   A light show needs a dark room — beams are invisible in a lit one — so
-   pressing YOLO kills the house lights whatever theme the visitor was in.
-   Every token is overridden here rather than by toggling the .dark class,
-   so React's theme state is never fought with and the visitor's own
-   light/dark choice is still sitting underneath, untouched, for when the
-   music stops. html.disco is (0,1,1), which outranks both :root and .dark.
-   Foreground stays high-lightness so the screen-blended lights below can
-   only ever wash *towards* it, never away from it. */
-html.disco {
-  --color-background: oklch(7% calc(0.03 * var(--site-chroma)) var(--site-hue));
-  --color-foreground: oklch(96% calc(0.02 * var(--site-chroma)) var(--site-hue));
-  --color-card: oklch(11% calc(0.04 * var(--site-chroma)) var(--site-hue));
-  --color-card-foreground: oklch(96% calc(0.02 * var(--site-chroma)) var(--site-hue));
-  --color-muted: oklch(15% calc(0.04 * var(--site-chroma)) var(--site-hue));
-  --color-muted-foreground: oklch(78% calc(0.04 * var(--site-chroma)) var(--site-hue));
-  --color-accent: oklch(82% calc(0.20 * var(--site-chroma)) var(--site-hue));
-  --color-brand: oklch(76% calc(0.26 * var(--site-chroma)) var(--site-hue));
-  --color-accent-foreground: oklch(9% calc(0.03 * var(--site-chroma)) var(--site-hue));
-  --color-border: oklch(26% calc(0.07 * var(--site-chroma)) var(--site-hue));
-  --color-primary: oklch(96% calc(0.02 * var(--site-chroma)) var(--site-hue));
-  --color-primary-foreground: oklch(9% calc(0.03 * var(--site-chroma)) var(--site-hue));
-  --chart-1: oklch(80% calc(0.22 * var(--site-chroma)) var(--site-hue));
-  --chart-2: oklch(78% calc(0.22 * var(--site-chroma)) calc(var(--site-hue) - 110));
-  --chart-3: oklch(82% calc(0.22 * var(--site-chroma)) calc(var(--site-hue) + 150));
-  color-scheme: dark;
-  background-color: var(--color-background);
-}
+  /* LIGHTS OUT.
+     A light show needs a dark room — beams are invisible in a lit one — so
+     pressing YOLO kills the house lights whatever theme the visitor was in.
+     Every token is overridden here rather than by toggling the .dark class,
+     so React's theme state is never fought with and the visitor's own
+     light/dark choice is still sitting underneath, untouched, for when the
+     music stops. html.disco is (0,1,1), which outranks both :root and .dark.
+     Foreground stays high-lightness so the screen-blended lights below can
+     only ever wash *towards* it, never away from it. */
+  html.disco {
+    --color-background: oklch(7% calc(0.03 * var(--site-chroma)) var(--site-hue));
+    --color-foreground: oklch(96% calc(0.02 * var(--site-chroma)) var(--site-hue));
+    --color-card: oklch(11% calc(0.04 * var(--site-chroma)) var(--site-hue));
+    --color-card-foreground: oklch(96% calc(0.02 * var(--site-chroma)) var(--site-hue));
+    --color-muted: oklch(15% calc(0.04 * var(--site-chroma)) var(--site-hue));
+    --color-muted-foreground: oklch(78% calc(0.04 * var(--site-chroma)) var(--site-hue));
+    --color-accent: oklch(82% calc(0.20 * var(--site-chroma)) var(--site-hue));
+    --color-brand: oklch(76% calc(0.26 * var(--site-chroma)) var(--site-hue));
+    --color-accent-foreground: oklch(9% calc(0.03 * var(--site-chroma)) var(--site-hue));
+    --color-border: oklch(26% calc(0.07 * var(--site-chroma)) var(--site-hue));
+    --color-primary: oklch(96% calc(0.02 * var(--site-chroma)) var(--site-hue));
+    --color-primary-foreground: oklch(9% calc(0.03 * var(--site-chroma)) var(--site-hue));
+    --chart-1: oklch(80% calc(0.22 * var(--site-chroma)) var(--site-hue));
+    --chart-2: oklch(78% calc(0.22 * var(--site-chroma)) calc(var(--site-hue) - 110));
+    --chart-3: oklch(82% calc(0.22 * var(--site-chroma)) calc(var(--site-hue) + 150));
+    color-scheme: dark;
+    background-color: var(--color-background);
+  }
 
-/* The user pressed the button on purpose, so don't kill it outright —
-   slow it to a drift. */
-@media (prefers-reduced-motion: reduce) {
-  html.disco { animation-duration: 40s, 11s; }
+  /* The user pressed the button on purpose, so don't kill it outright —
+     slow it to a drift. */
+  @media (prefers-reduced-motion: reduce) {
+    html.disco { animation-duration: 40s, 11s; }
+  }
 }
 
 /* THE RIG.
@@ -1723,8 +1759,10 @@ html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edg
   /* one sentence a line, about as wide as the heading */
   .kk-lead { max-width: 21em; line-height: 1.5; }
   /* code letters are wider */
-  html.matrix .kk-hero h1 { font-size: calc(var(--size) * .92); }
-  html.matrix .kk-lead { max-width: 28em; }
+  @media not print {
+    html.matrix .kk-hero h1 { font-size: calc(var(--size) * .92); }
+    html.matrix .kk-lead { max-width: 28em; }
+  }
   .kk-hero .kk-btns { margin-top: calc(var(--size) * .4); }
   .kk-hero .kk-btns > * { min-height: clamp(48px, var(--size) * .54, 56px); padding: 0 clamp(24px, var(--size) * .27, 28px); font-size: clamp(.9375rem, var(--size) * .17, 1.0625rem); }
   .kk-pic-bar { gap: 6px; padding-left: 8px; font-size: clamp(.8125rem, var(--size) * .15, .9375rem); text-wrap: balance; }
@@ -1744,7 +1782,7 @@ html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edg
 .kk-hello { --fs: 1; position: relative; display: inline-block; margin-right: .1em; white-space: nowrap;
   font-family: var(--hello, 'Geist'), 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Kohinoor Telugu', 'Noto Sans Telugu', 'Hiragino Sans', 'Yu Gothic UI', 'PingFang SC', 'Microsoft YaHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nirmala UI', 'Noto Sans CJK JP', system-ui, sans-serif; }
 /* Geist Mono has no Cyrillic */
-html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'Geist'; }
+@media not print { html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'Geist'; } }
 .kk-hello > span, .kk-hello > i::before { font-size: calc(var(--fs) * 1em); }
 .kk-hello:is(:lang(ja), :lang(zh), :lang(ko)) { --fs: .84; letter-spacing: -.01em; }
 .kk-hello:lang(hi) { --fs: .84; letter-spacing: 0; }
@@ -1825,7 +1863,7 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 .kk-job { display: flex; flex-direction: column; padding: 26px 28px 20px; }
 .kk-job-top { display: flex; align-items: flex-start; justify-content: space-between; }
 .kk-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-m); background: #12161f; }
-.dark .kk-logo, html.matrix .kk-logo, html.disco .kk-logo { background: var(--k-raised); }
+@media not print { .dark .kk-logo, html.matrix .kk-logo, html.disco .kk-logo { background: var(--k-raised); } }
 .kk-logo img { width: 32px; height: 32px; object-fit: contain; }
 .kk-job h3 { margin-top: 24px; }
 .kk-job-role { margin-top: 3px; font-weight: 500; font-size: 0.9375rem; color: var(--k-accent); }
@@ -1946,10 +1984,12 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 :is(.kk-year, .kk-year-scale) i[data-level="2"]::before { width: 54%; background: #40c463; }
 :is(.kk-year, .kk-year-scale) i[data-level="3"]::before { width: 68%; background: #30a14e; }
 :is(.kk-year, .kk-year-scale) i[data-level="4"]::before { width: 84%; background: #216e39; }
-:is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="1"]::before { background: #0e6b35; }
-:is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="2"]::before { background: #12873c; }
-:is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="3"]::before { background: #26a641; }
-:is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="4"]::before { background: #39d353; }
+@media not print {
+  :is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="1"]::before { background: #0e6b35; }
+  :is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="2"]::before { background: #12873c; }
+  :is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="3"]::before { background: #26a641; }
+  :is(.dark, html.disco, html.matrix) :is(.kk-year, .kk-year-scale) i[data-level="4"]::before { background: #39d353; }
+}
 .kk-year-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; font-size: 0.9375rem; color: var(--k-text); }
 .kk-year-scale { display: flex; align-items: center; gap: 3px; font-size: 0.875rem; }
 .kk-year-scale i { display: grid; place-items: center; width: 18px; height: 18px; }

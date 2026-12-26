@@ -103,7 +103,7 @@ export default function MatrixRain() {
   if (!on) return null
   return (
     <>
-      <canvas ref={canvasRef} aria-hidden="true"
+      <canvas ref={canvasRef} className="matrix-rain" aria-hidden="true"
         style={{ position: 'fixed', inset: 0, zIndex: -2, pointerEvents: 'none' }} />
       <div className="matrix-scanlines" aria-hidden="true" />
     </>
