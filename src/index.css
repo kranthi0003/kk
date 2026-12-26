@@ -270,7 +270,7 @@ body {
   nav, header, footer .fixed, .pr-backdrop-base, .pr-backdrop-glow, .pr-backdrop-noise,
   .math-backdrop, .disco-lights, [data-chatbot-btn], .rail-btn,
   .kk-dots, .kk-progress, .kk-viewers, .kk-lite, .kk-chat, .kk-nudge, .kk-down, .kk-skip { display: none !important; }
-  .kk-hero { min-height: 0; }
+  .kk-hero { min-height: 0 !important; }
   .btn-primary { color: #111; }
   body { background: #fff !important; color: #111 !important; }
   section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
@@ -754,10 +754,15 @@ body.reading-mode main :is(.kk-hero-grid, .kk-jobs, .kk-slips, .kk-certs, .kk-sh
 body.reading-mode main :is(.is-wide, .is-full, .kk-lab > *) { grid-area: auto; }
 body.reading-mode main .kk-slips > div { background-image: none; }
 body.reading-mode main .kk-tabs { justify-content: flex-start; }
-body.reading-mode main .kk-hero { min-height: 0; }
+body.reading-mode main .kk-hero { --size: 4.375rem; min-height: 0; padding-top: var(--top) !important; overflow: visible; }
+body.reading-mode main .kk-pic { height: 460px; }
+body.reading-mode main .kk-photo img { transform: none; }
 body.reading-mode main .kk-dotlink { height: 60px; }
 body.reading-mode main .kk-dotlink svg { transform: rotate(90deg); }
+body.reading-mode main .kk-lab-head { padding-bottom: 26px; }
+body.reading-mode main .kk-lab-stage { border-left: 0; border-top: 1px solid var(--k-line); }
 body.reading-mode main .kk-term { height: 400px; }
+body.reading-mode main .kk-term-body { font-size: 0.8125rem; }
 body.reading-mode main > div {
   opacity: 1 !important;
   transform: none !important;
@@ -1574,6 +1579,8 @@ html.matrix .kk-dots { display: none; }
 }
 .kk-top-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-m); background: var(--k-raised); color: var(--color-foreground); font-weight: 500; font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
 .kk-top-btn:hover, .kk-top-btn[aria-expanded="true"] { background: var(--k-raised-hover); }
+/* code letters are wider: this keeps the last button on the screen */
+@media (min-width: 1024px) and (max-width: 1139px) { html.matrix :is(.kk-top-links, .kk-top-btn) { font-size: 0.8125rem; } }
 @media (max-width: 380px) { .kk-top-row, .kk-top-end { gap: 4px; } }
 @media (max-width: 345px) {
   .kk-top-btn { padding: 0 10px; }
@@ -1638,23 +1645,44 @@ html.matrix .kk-dots { display: none; }
 
 /* ---------- first screen ---------- */
 
-.kk-hero { position: relative; isolation: isolate; display: grid; min-height: 100vh; min-height: 100svh; padding-top: calc(var(--top) + 16px); overflow: clip; }
+/* Everything here grows from the size of the heading, which follows the window. */
+.kk-hero { --size: clamp(3.5rem, min(6.85vw, 11.8vh), 6.5rem); position: relative; isolation: isolate; display: grid; min-height: 100vh; min-height: 100svh; padding-top: calc(var(--top) + 16px); overflow: clip; }
 .kk-hero .kk-dots { -webkit-mask-image: linear-gradient(#000 62%, transparent 99%); mask-image: linear-gradient(#000 62%, transparent 99%); }
 .kk-hero-body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.kk-hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: clamp(32px, 4.6vw, 68px); align-items: center; }
+/* The photo card is exactly as tall as the words beside it. */
+.kk-hero-grid { display: grid; grid-template-columns: max(340px, var(--size) * 4.5) minmax(0, 1fr); gap: 40px clamp(48px, 17.5vw - 100px, 160px); align-content: center; }
 .kk-hero .kk-label { width: fit-content; }
-.kk-hero h1 { width: fit-content; min-width: 4.7em; margin-top: 20px; font-size: clamp(2.5rem, 4.9vw, 4.375rem); line-height: 1.1; letter-spacing: -.035em; }
+.kk-hero h1 { width: fit-content; min-width: 4.7em; margin-top: calc(var(--size) * .27); font-size: var(--size); line-height: 1.1; letter-spacing: -.035em; }
 .kk-hero h1 > span { display: block; }
-.kk-typed { width: fit-content; min-width: min(100%, 12.8em); margin-top: 22px; min-height: 1.4em; font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.4; letter-spacing: -.015em; font-weight: 400; color: var(--k-accent); }
+.kk-typed { width: fit-content; min-width: min(100%, 12.8em); margin-top: calc(var(--size) * .26); min-height: 1.4em; font-size: calc(var(--size) * .35); line-height: 1.4; letter-spacing: -.015em; font-weight: 400; color: var(--k-accent); }
 .kk-caret { display: inline-block; width: 3px; height: 1.05em; margin-left: 4px; border-radius: 2px; background: var(--k-hot); vertical-align: -.16em; }
-.kk-lead { max-width: 31em; margin-top: 14px; font-size: 1.125rem; line-height: 1.6; color: var(--k-text); text-wrap: pretty; }
+.kk-lead { max-width: 31em; margin-top: calc(var(--size) * .17); font-size: clamp(1.125rem, var(--size) * .225, 1.4375rem); line-height: 1.6; color: var(--k-text); text-wrap: pretty; }
 .kk-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
-.kk-pic { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(400px, min(41vw, 100svh - 176px), 600px); padding: 10px 10px 0; }
-.kk-pic img { display: block; width: 100%; height: 100%; min-height: 0; border-radius: 11px; object-fit: cover; object-position: 28% 24%; }
+.kk-pic { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 10px 10px 0; }
+.kk-photo { min-height: 0; overflow: hidden; border-radius: 11px; }
+/* fills the card without ever making it taller */
+.kk-photo img { display: block; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 28% 24%; }
 .kk-pic-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 58px; padding: 0 0 0 12px; font-size: 0.9375rem; line-height: 1.3; color: var(--k-text); }
 .kk-pic-bar p { display: flex; align-items: center; gap: 11px; }
 .kk-social { display: flex; margin-right: -2px; }
 .kk-social svg { width: 19px; height: 19px; }
+@media (min-width: 861px) {
+  /* the label's letters, not its line box, meet the top of the card */
+  .kk-hero .kk-label { margin-top: -.25em; font-size: clamp(.8125rem, var(--size) * .145, .9375rem); }
+  /* one sentence a line, about as wide as the heading */
+  .kk-lead { max-width: 21em; line-height: 1.5; }
+  /* code letters are wider */
+  html.matrix .kk-hero h1 { font-size: calc(var(--size) * .92); }
+  html.matrix .kk-lead { max-width: 28em; }
+  .kk-hero .kk-btns { margin-top: calc(var(--size) * .4); }
+  .kk-hero .kk-btns > * { min-height: clamp(48px, var(--size) * .54, 56px); padding: 0 clamp(24px, var(--size) * .27, 28px); font-size: clamp(.9375rem, var(--size) * .17, 1.0625rem); }
+  .kk-pic-bar { gap: 6px; padding-left: 8px; font-size: clamp(.8125rem, var(--size) * .15, .9375rem); text-wrap: balance; }
+  .kk-pic-bar p { gap: 10px; }
+  .kk-social .kk-icon-btn { width: clamp(34px, var(--size) * .39, 40px); }
+  .kk-social svg { width: clamp(18px, var(--size) * .2, 20px); height: auto; }
+}
+/* a little closer in on his face */
+@media (min-width: 1024px) { .kk-photo img { transform: scale(1.14); transform-origin: 15% 6%; } }
 .kk-down { display: grid; place-items: center; width: 44px; height: 44px; margin: 10px auto 18px; border-radius: var(--r-m); color: var(--k-quiet); }
 .kk-down:hover { color: var(--color-foreground); }
 .kk-down svg { width: 31px; height: auto; }
@@ -1664,7 +1692,8 @@ html.matrix .kk-dots { display: none; }
    same visual size inside a highlight that never changes height. */
 .kk-hello { --fs: 1; position: relative; display: inline-block; margin-right: .1em; white-space: nowrap;
   font-family: var(--hello, 'Geist'), 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Kohinoor Telugu', 'Noto Sans Telugu', 'Hiragino Sans', 'Yu Gothic UI', 'PingFang SC', 'Microsoft YaHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nirmala UI', 'Noto Sans CJK JP', system-ui, sans-serif; }
-html.matrix .kk-hello { --hello: 'Geist Mono'; }
+/* Geist Mono has no Cyrillic */
+html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'Geist'; }
 .kk-hello > span, .kk-hello > i::before { font-size: calc(var(--fs) * 1em); }
 .kk-hello:is(:lang(ja), :lang(zh), :lang(ko)) { --fs: .84; letter-spacing: -.01em; }
 .kk-hello:lang(hi) { --fs: .84; letter-spacing: 0; }
@@ -1695,6 +1724,8 @@ html.matrix .kk-hello { --hello: 'Geist Mono'; }
 .kk-chat-btn[aria-expanded="true"] { background: var(--k-raised-hover); color: var(--color-foreground); }
 .kk-chat-on { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border: 3px solid var(--color-background); border-radius: 50%; background: #1fa36b; }
 .kk-nudge { position: fixed; right: 24px; bottom: 90px; z-index: 50; max-width: 250px; padding: 13px 38px 13px 16px; border-radius: 15px 15px 4px 15px; background: var(--color-foreground); color: var(--color-background); font-size: 0.875rem; line-height: 1.45; }
+/* beside its button, where it can't cover the first screen's */
+@media (min-width: 861px) and (max-width: 1279px) { .kk-nudge { right: 88px; bottom: 24px; } }
 .kk-nudge button { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; border-radius: 9px; font-size: 0.75rem; }
 .kk-nudge button:hover { background: color-mix(in oklab, var(--color-background) 18%, transparent); }
 .kk-nudge :focus-visible { outline-color: var(--color-background); outline-offset: -3px; }
@@ -2010,14 +2041,12 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
   .kk-certs li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 1023px) {
-  .kk-hero h1 { font-size: clamp(2.375rem, 6.4vw, 4rem); }
   .kk-research { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kk-research > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
-  .kk-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
-  /* the photo comes first on a phone, as it always has */
-  .kk-pic { order: -1; height: clamp(236px, min(79vw, 100svh - 494px), 460px); }
+  .kk-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: stretch; align-items: start; }
+  .kk-pic { height: clamp(236px, min(79vw, 100svh - 494px), 460px); }
   .kk-hero h1 { margin-top: 12px; font-size: clamp(2.375rem, 10.4vw, 3.75rem); }
   .kk-typed { margin-top: 12px; font-size: 1.25rem; }
   .kk-lead { margin-top: 8px; font-size: 1.0625rem; }
