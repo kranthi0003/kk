@@ -6,6 +6,8 @@
  *           pulse() sends a ripple out from a point (each new greeting).
  *   build   the last screen. Columns of dots stack up once, left to
  *           right, and stay.
+ *   rest    the gold page. Still, until a pulse() sends a ripple through it
+ *           (each coin that lands).
  *
  * Dots step aside for the elements in `calm`, so words are always easy to
  * read, and dots under `solid` are skipped. Nothing runs while the canvas
@@ -91,15 +93,17 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
     }
   }
 
-  const signal = (c) => {
-    const n = c.x / 118 - t / 1700
-    const reach = (0.42 + 0.34 * Math.sin(n) + 0.2 * Math.sin(n * 2.3 + 1)) * (0.4 + 0.6 * voice(c.x / 34 - t / 460))
-    let level = reach > c.off ? (1 - c.off / reach) ** 0.8 * (0.35 + 0.65 * reach) : 0
+  const ripple = (c, level = 0) => {
     for (const r of ripples) {
       const near = 1 - Math.abs(Math.hypot(c.x - r.x, c.y - r.y) - r.d) / 74
       if (near > 0) level = Math.max(level, near * r.power)
     }
     return level * c.soft
+  }
+  const signal = (c) => {
+    const n = c.x / 118 - t / 1700
+    const reach = (0.42 + 0.34 * Math.sin(n) + 0.2 * Math.sin(n * 2.3 + 1)) * (0.4 + 0.6 * voice(c.x / 34 - t / 460))
+    return ripple(c, reach > c.off ? (1 - c.off / reach) ** 0.8 * (0.35 + 0.65 * reach) : 0)
   }
 
   const rows = () => Math.max(5, Math.min(9, Math.round(height / PITCH / 5)))
@@ -119,7 +123,7 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
       ctx.globalAlpha = g.alpha
       ctx.fill(g.path)
     }
-    const level = scene === 'build' ? build : signal
+    const level = { signal, build, rest: (c) => ripple(c) }[scene]
     for (const c of cells) {
       const step = Math.round(level(c) * STEPS)
       if (step > 0) groups[Math.min(step, STEPS)].push(c)
@@ -154,6 +158,8 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
     }
     draw()
     if (scene === 'build' && built >= 1) return // finished: nothing left to move
+    // disco keeps changing the colours, so there it never rests
+    if (scene === 'rest' && !ripples.length && !document.documentElement.classList.contains('disco')) { last = 0; return }
     run()
   }
 
@@ -187,7 +193,7 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
   document.addEventListener('visibilitychange', onVisible)
   still.addEventListener('change', rest)
   // A finished or still picture has to be redrawn when the theme changes.
-  const themed = new MutationObserver(() => { if (!raf) draw() })
+  const themed = new MutationObserver(() => { if (!raf) { draw(); run() } })
   themed.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] })
   document.fonts?.ready.then(() => { fit(); rest() })
 

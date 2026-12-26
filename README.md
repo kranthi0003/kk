@@ -47,6 +47,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 🧮 **Calculators** | Dev calc, carbon calc, salary calc |
 | 📈 **Dashboards** | Crypto dashboard, DevNet, service/system status, weather |
 | ₿ **Bitcoin plan** | 13-year Bitcoin plan behind the navbar's Bitcoin icon (`#/bitcoin`): live price and buying rules, projections, the cold-storage wallet read from the chain, a ledger kept in the browser, and a coin tracker (biggest moves, most-searched coins, busiest trading, and who holds and is adding Bitcoin) |
+| 🪙 **Gold coins** | An album for 1 gram gold coins, a hundred of them in ten sets of ten (`#/gold`): coins spin in and land in their slots, each set lights up its own dot picture, and the page adds up what they're all worth at today's rate. Anyone can keep one, in their own browser |
 | 📝 **Guestbook** | Realtime via Supabase |
 | 📰 **Content** | Blog, Now, Uses, Timeline, Knowledge Base, Music and Meal Plan pages |
 | 🔒 **Private pages** | Password-protected trip plans, a goal page, study guides (nested diagrams, guided traces and keyboard-accessible component inspection; drills and flashcards) and a planner with encrypted on-device progress tracking; content is encrypted with `scripts/private-payload.mjs` |
@@ -57,6 +58,8 @@ Private study diagrams use scene-local coordinates, parent-group IDs and stable 
 The private planner (`src/components/PlanTracker.jsx`, payload `src/lib/planPayload.js`) saves progress only in the browser's `localStorage` (`pt_state_v1`), AES-GCM-encrypted with the payload's random `stateKey`; nothing is sent to a server. Backup files use the same key. When editing the payload, decrypt and re-encrypt it without changing `stateKey`, or saved progress and backups become unreadable. Changing the passphrase alone is safe.
 
 The Bitcoin plan (`src/components/BitcoinPlan.jsx`) is public; its words and numbers live in `src/lib/bitcoinPlan.js`. The starting stack there (`plan.openLots`) is the cold-storage wallet's transactions, each costed at Bitcoin's price in the hour it arrived; entering the amount actually paid in Settings scales those costs. Ledger entries stay in the visitor's browser (`localStorage` `btc_ledger_v1`) and in backup files they download; nothing is sent to a server. The page reads the public price feed and the cold-storage wallet's balance (mempool.space, then blockstream.info). The Coin tracker tab reads CoinGecko’s public market, trending and treasury feeds only while it is open, one at a time. It keeps a copy in `localStorage` (`btc_market_v1`), refreshing prices and trends every five minutes and holder lists every six hours, retries a feed that CoinGecko rate-limits, and saves one holders snapshot a day for a month (`btc_holders_v1`) to show who added Bitcoin since. It was the password-protected `#/stack` until 24 Nov 2026; `src/lib/stackPayload.js` stays only so records saved then can be brought over once with the old password.
+
+The gold album (`src/components/GoldCoins.jsx`, with its parts in `src/components/gold/`) is a tool for any visitor and starts empty. Coins stay in the visitor's browser (`localStorage` `kk_gold_v1`) and in backup files they download; `src/lib/goldStore.mjs` is the only file that knows where they're kept. The price is the international one from gold-api.com, or from currency-api when that can't be reached, plus a percentage the visitor can change. It starts at 15%, India's import duty since 13 May 2026 (CBIC notifications 15/2026 and 16/2026-Customs), so the page calls it an estimate, before GST. 22K coins count at 91.6% of the 24K rate. A visitor can type in a shop's rate instead, which holds until midnight, and a price from an earlier day is always shown with its date. Coins without a price count towards the value but not towards profit or loss. The maths is in `src/lib/goldCoins.mjs` (tests: `node --test src/lib/goldCoins.test.mjs`), the ten pictures and the coin painter in `src/lib/goldArt.js`, and everything that moves in `src/lib/goldStage.js`.
 
 The routine page (`src/components/TransformationPlan.jsx`) is public and always dark. Its daily diet, the per-100 g food data (IFCT 2017 for Indian foods, USDA FoodData Central for the rest), the ICMR-NIN 2020 targets, the fish swaps and the weekly shopping list live in `src/lib/routineNutrition.mjs`, and every chart and table on the page is worked out from them. Its tests (`node --test src/lib/routineNutrition.test.mjs`) check that the day stays inside the macro targets and under 1,800 kcal, that each vitamin and mineral meets its target except zinc and vitamin D (which food alone can't reach on 1,800 kcal, as the page explains), and that every fish swap keeps the day on target.
 
@@ -82,9 +85,9 @@ The AI twin (the floating chat in `src/components/AIChatbot.jsx`, and `#/me` in 
 The home page is set in Geist and Geist Mono, on flat panels with one line around them, with small mono labels in brackets and pictures made of dots. It all lives in `src/index.css`:
 
 - **Fonts:** `--font-sans`, `--font-display`, `--font-serif` and `--font-mono`, which Tailwind's `font-*` classes read. The files and their licences are in `public/fonts`. A page with its own look keeps Newsreader, Sora and JetBrains Mono by being in the `.own-type` list.
-- **Colour:** every `--k-*` token is mixed from the palette, so it follows the visitor's hue and the light, dark, Matrix and disco modes. `--k-hot` is the one warm accent, for a cursor, a map pin or a single highlight. Live dots are green.
+- **Colour:** every `--k-*` token is mixed from the palette, so it follows the visitor's hue and the light, dark, Matrix and disco modes. `--k-hot` is the one warm accent, for a cursor, a map pin or a single highlight. Live dots are green. `--k-gold` and its shades are for the coins on `#/gold`: a metal, so they keep their own hue whatever colour the visitor picks.
 - **Parts:** `kk-sheet` (panel), `kk-head` and `kk-label` (section headings), `kk-link`, `kk-chip`, `kk-ctl`, `btn-primary` and `btn-secondary`.
-- **Dots:** `src/lib/dotField.js` moves the grids behind the first and last screens, and stops when they are off screen or motion is reduced. `src/components/Dots.jsx` draws icons from rows of characters.
+- **Dots:** `src/lib/dotField.js` moves the grids behind the first and last screens and `#/gold`, and stops when they are off screen or motion is reduced. `src/components/Dots.jsx` draws icons from rows of characters.
 
 ---
 
@@ -156,6 +159,7 @@ Routing is hash-based (SPA, reload-free). Most sub-pages are lazy-loaded.
 | `#/ask` | 🎙️ Voice agent over the F1 and cricket data |
 | `#/models` | Compare OpenRouter catalog ranks and prices, with changes from previous checks in this browser |
 | `#/bitcoin` | ₿ 13-year Bitcoin plan, cold-storage wallet and ledger (also `#/stack`); the navbar's Bitcoin icon opens it |
+| `#/gold` | 🪙 Gold coin album: 1 gram coins, a hundred to an album, and what they're worth today, saved only in the visitor's browser |
 | `#/me` | 🗣️ Talk to my AI twin out loud: a 3D me in a chair once `public/twin/me.glb` exists, a voice call until then (`#/me?preview` tries an avatar file) |
 | `#/vegas` | 🔒 Private, password-protected trip plan |
 | `#/europe` | 🔒 Private, password-protected winter-trip plan |

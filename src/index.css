@@ -181,6 +181,16 @@ html.matrix {
   --k-hot-pen: color-mix(in oklab, oklch(70% 0.19 var(--k-hot-h)) 46%, var(--color-background));
   --k-hot-pen-ink: var(--color-foreground);
 
+  /* Gold, for the coins on #/gold and little else. It's a metal, so it keeps
+     its own hue whatever colour the visitor picks: the face, the light on it,
+     the rim in shade, and the dark of an engraved dot. `-ink` is for dots and
+     lines in gold on the page itself. */
+  --k-gold: oklch(81% 0.148 85);
+  --k-gold-lit: oklch(95% 0.08 98);
+  --k-gold-edge: oklch(64% 0.125 74);
+  --k-gold-deep: oklch(47% 0.105 64);
+  --k-gold-ink: oklch(62% 0.13 74);
+
   /* good, careful, bad: readable on every surface */
   --k-ok: color-mix(in oklab, #1a9e62 72%, var(--color-foreground));
   --k-warn: color-mix(in oklab, #d08a1e 62%, var(--color-foreground));
@@ -201,8 +211,16 @@ html.matrix {
   --k-hot: oklch(71% 0.19 var(--k-hot-h));
   --k-hot-pen: var(--k-hot);
   --k-hot-pen-ink: var(--color-accent-foreground);
+  --k-gold-ink: var(--k-gold);
 }
-html.matrix { --k-hot: var(--color-brand); }
+html.matrix {
+  --k-hot: var(--color-brand);
+  /* gold seen through the phosphor */
+  --k-gold: oklch(86% 0.17 100);
+  --k-gold-lit: oklch(97% 0.1 112);
+  --k-gold-edge: oklch(60% 0.13 112);
+  --k-gold-deep: oklch(36% 0.08 128);
+}
 /* The disco lights brighten whatever is under them, dark words included, so
    anything with dark words on it turns white rather than coloured. */
 html.disco {
