@@ -43,6 +43,20 @@ export default function Hero({ onResumeClick }) {
       <div className="kk-wrap kk-hero-body">
         <div className="kk-hero-grid">
 
+          <div ref={picture} className="kk-pic kk-sheet animate-fade-in-up">
+            <div className="kk-photo"><img src={profile} alt="Kranthi Kiran Akkumahanthi" /></div>
+            <div className="kk-pic-bar">
+              <p><span className="kk-live is-on" aria-hidden="true" />Currently at GitHub · Microsoft</p>
+              <div className="kk-social">
+                {SOCIALS.map((s) => (
+                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="kk-icon-btn">
+                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <div ref={words}>
             <p className="kk-label animate-fade-in-up">Kranthi Kiran Akkumahanthi</p>
             <h1 className="font-heading animate-fade-in-up" style={{ animationDelay: '0.08s' }}>
@@ -59,20 +73,6 @@ export default function Hero({ onResumeClick }) {
               <a href="#connect" className="btn-primary">Work Together</a>
               <a href="#projects" className="btn-secondary">Projects</a>
               <button type="button" onClick={onResumeClick} data-resume-btn className="btn-outline">Resume</button>
-            </div>
-          </div>
-
-          <div ref={picture} className="kk-pic kk-sheet animate-fade-in-up" style={{ animationDelay: '0.12s' }}>
-            <img src={profile} alt="Kranthi Kiran Akkumahanthi" />
-            <div className="kk-pic-bar">
-              <p><span className="kk-live is-on" aria-hidden="true" />Currently at GitHub · Microsoft</p>
-              <div className="kk-social">
-                {SOCIALS.map((s) => (
-                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="kk-icon-btn">
-                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg>
-                  </a>
-                ))}
-              </div>
             </div>
           </div>
         </div>
