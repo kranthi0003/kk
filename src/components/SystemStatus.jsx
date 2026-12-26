@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { GROUPS, runAllChecks, rollupGroup, overallStatus, STATUS_META } from '../lib/healthChecks'
+import { GROUPS, runAllChecks, rollupGroup, overallStatus, testAi, STATUS_META } from '../lib/healthChecks'
+import { aiCheck, onAiNote } from '../lib/aiHealth.mjs'
 
-const DOT = { ok: '#22c55e', slow: '#f59e0b', down: '#ef4444', checking: '#94a3b8', degraded: '#f59e0b' }
+const DOT = { ok: '#22c55e', slow: '#f59e0b', down: '#ef4444', checking: '#94a3b8', unknown: '#94a3b8', degraded: '#f59e0b' }
+const GROUP_LABEL = { ok: 'Operational', degraded: 'Degraded', down: 'Down', unknown: 'Not tested' }
+const isIncident = (overall) => overall === 'degraded' || overall === 'outage'
 const CHECK_LABEL = { ok: 'Operational', slow: 'Slow', down: 'Down', checking: 'Checking…' }
 
 // ============================================================
@@ -11,7 +14,8 @@ const CHECK_LABEL = { ok: 'Operational', slow: 'Slow', down: 'Down', checking: '
 // The footer pill talks to this via window events (no double-run).
 // ============================================================
 export default function SystemStatus() {
-  const [results, setResults] = useState({})
+  const [probed, setResults] = useState({})
+  const [ai, setAi] = useState(aiCheck) // what the site's own AI calls have shown
   const [open, setOpen] = useState(false)
   const [dismissed, setDismissed] = useState(() => {
     try { return sessionStorage.getItem('status_banner_dismissed') === '1' } catch { return false }
@@ -24,6 +28,7 @@ export default function SystemStatus() {
   const lastRunAt = useRef(0)
   const bannerRef = useRef(null)
 
+  const results = { ...probed, ai }
   const groupStatus = {}
   for (const g of GROUPS) groupStatus[g.id] = rollupGroup(results, g)
   const overall = overallStatus(groupStatus)
@@ -32,11 +37,13 @@ export default function SystemStatus() {
     if (runningRef.current) return // don't overlap an in-flight run
     runningRef.current = true
     setRunning(true)
+    setAi(now => (now.status === 'checking' ? now : aiCheck())) // what it showed may be too old by now
     const final = await runAllChecks(partial => setResults({ ...partial }))
     // append this run's latency to each check's rolling history (null = down)
     setHistory(prev => {
       const next = { ...prev }
       for (const g of GROUPS) for (const c of g.checks) {
+        if (!c.run) continue
         const ms = final[c.id]?.status === 'down' ? null : (final[c.id]?.ms ?? null)
         next[c.id] = (next[c.id] || []).concat(ms).slice(-24)
       }
@@ -62,11 +69,23 @@ export default function SystemStatus() {
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', onVis) }
   }, [run])
 
+  // Every AI call the site makes updates its row. Opening the panel is the one
+  // time a question is sent just to find out.
+  useEffect(() => onAiNote(() => setAi(aiCheck())), [])
+  const checkAi = useCallback(async () => {
+    const test = testAi()
+    if (!test) return
+    setAi({ status: 'checking' })
+    await test
+    setAi(aiCheck())
+  }, [])
+  useEffect(() => { if (open) checkAi() }, [open, checkAi])
+
   // Broadcast overall status for the footer pill; re-show banner if it worsens.
   useEffect(() => {
     if (overall === 'checking') return
     window.dispatchEvent(new CustomEvent('system-status-change', { detail: { overall } }))
-    if (prevOverall.current && prevOverall.current !== overall && overall !== 'operational') {
+    if (prevOverall.current && prevOverall.current !== overall && isIncident(overall)) {
       setDismissed(false) // status changed for the worse → surface it again
       try { sessionStorage.removeItem('status_banner_dismissed') } catch {}
     }
@@ -140,7 +159,7 @@ export default function SystemStatus() {
         <StatusPanel
           onClose={() => setOpen(false)}
           results={results} groupStatus={groupStatus} overall={overall} history={history}
-          lastRun={lastRun} running={running} onRerun={run}
+          lastRun={lastRun} running={running} onRerun={() => { run(); checkAi() }}
         />
       )}
     </>
@@ -160,7 +179,7 @@ function StatusPanel({ onClose, results, groupStatus, overall, history, lastRun,
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-3 w-3">
-                {overall !== 'operational' && <span className="absolute inline-flex h-full w-full rounded-full animate-ping" style={{ background: meta.dot, opacity: 0.6 }} />}
+                {isIncident(overall) && <span className="absolute inline-flex h-full w-full rounded-full animate-ping" style={{ background: meta.dot, opacity: 0.6 }} />}
                 <span className="relative inline-flex rounded-full h-3 w-3" style={{ background: meta.dot }} />
               </span>
               <h2 className="text-[15px] font-semibold text-foreground">{meta.label}</h2>
@@ -183,7 +202,7 @@ function StatusPanel({ onClose, results, groupStatus, overall, history, lastRun,
                     {g.critical && <span className="text-[9px] font-mono uppercase tracking-wide text-muted-foreground/70 border rounded px-1" style={{ borderColor: 'var(--color-border)' }}>core</span>}
                   </div>
                   <span className="text-[11px] font-medium capitalize" style={{ color: DOT[gs] || DOT.checking }}>
-                    {gs === 'ok' ? 'Operational' : gs === 'degraded' ? 'Degraded' : gs === 'down' ? 'Down' : '…'}
+                    {GROUP_LABEL[gs] || '…'}
                   </span>
                 </div>
                 <div className="mt-2 ml-4 space-y-1">
@@ -268,7 +287,7 @@ export function SystemStatusPill() {
       type="button"
       className="inline-flex items-center gap-2.5"
       title="View system status">
-      <span className={`kk-live ${overall !== 'operational' && overall !== 'checking' ? 'is-on' : ''}`} style={{ '--dot': meta.dot }} aria-hidden="true" />
+      <span className={`kk-live ${isIncident(overall) ? 'is-on' : ''}`} style={{ '--dot': meta.dot }} aria-hidden="true" />
       <span className="kk-link !font-normal !text-sm !p-0" style={{ backgroundSize: '0 2px' }}>{meta.label}</span>
     </button>
   )
@@ -284,7 +303,7 @@ export function SystemStatusDot() {
     window.dispatchEvent(new CustomEvent('system-status-request'))
     return () => window.removeEventListener('system-status-change', onChange)
   }, [])
-  if (overall !== 'degraded' && overall !== 'outage') return null
+  if (!isIncident(overall)) return null
   const color = overall === 'outage' ? '#ef4444' : '#f59e0b'
   return (
     <button onClick={() => window.dispatchEvent(new CustomEvent('system-status-open'))}

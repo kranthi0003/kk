@@ -32,8 +32,9 @@
 // one, and whichever works is remembered for the rest of the session.
 
 import { SUPABASE_URL, SUPABASE_KEY as SUPABASE_ANON_KEY } from './supabase'
+import { noteAi } from './aiHealth.mjs'
 
-export const PRIMARY = 'openai/gpt-oss-20b'
+const PRIMARY = 'openai/gpt-oss-20b'
 const FALLBACK = 'groq/compound-mini'
 
 // Only the gpt-oss family accepts this, and the others reject the whole
@@ -64,6 +65,11 @@ async function call(model, messages, max_tokens, temperature, extra = {}, signal
   return res.json()
 }
 
+// The status page is about the chat, which asks the main model first, so an
+// answer from that one here proves the chat works too. Anything else doesn't
+// say: the chat has a different backup.
+const provesChat = (model) => { if (model === PRIMARY) noteAi({ ok: true }) }
+
 // A reply with no text in it is a failure however cheerfully it's returned.
 const isEmpty = (data) =>
   !data?.error && !(data?.choices?.[0]?.message?.content || '').trim()
@@ -76,6 +82,7 @@ export async function groqChat(messages, { max_tokens = 150, temperature = 0.7, 
   const switchable = err && SWITCHABLE.test(`${err.code || ''} ${err.message || ''}`)
   if (!switchable && !isEmpty(data)) {
     if (!err && !model) active = first
+    if (!err) provesChat(first)
     return data
   }
 
@@ -87,6 +94,7 @@ export async function groqChat(messages, { max_tokens = 150, temperature = 0.7, 
   const retry = await call(spare, messages, max_tokens, temperature)
   if (!retry?.error && !isEmpty(retry)) {
     active = spare
+    provesChat(spare)
     return retry
   }
   // Both are unhappy — hand back whichever said something more useful.
@@ -137,6 +145,7 @@ export async function groqTools(messages, { tools, tool_choice = 'auto', max_tok
         continue
       }
       // A malformed request fails the same way on any model.
+      noteAi({ ok: false, why: reason })
       const e = new Error(err.message || 'The model rejected the request')
       e.skipped = skipped
       throw e
@@ -149,9 +158,11 @@ export async function groqTools(messages, { tools, tool_choice = 'auto', max_tok
     }
 
     activeTool = model
+    noteAi({ ok: true, backup: model !== PRIMARY })
     return { data, message, model, ms, skipped }
   }
 
+  noteAi({ ok: false, why: skipped.map((s) => s.reason).join('; ') })
   const e = new Error(skipped.map((s) => `${s.model}: ${s.reason}`).join('; ') || 'No model available')
   e.skipped = skipped
   throw e
