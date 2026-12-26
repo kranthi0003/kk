@@ -25,6 +25,9 @@ const BUBBLE = [
   '..o......',
 ]
 
+// Up to this width the first screen's three buttons fill the row.
+const FULL_ROW = '(max-width: 620px)'
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
 let nextId = 1
@@ -62,6 +65,7 @@ export default function AIChatbot() {
   const [typing, setTyping] = useState(false)
   const [face, setFace] = useState(false)
   const [nudge, setNudge] = useState(false)
+  const [aside, setAside] = useState(() => window.matchMedia(FULL_ROW).matches)
   const [suggestions, setSuggestions] = useState(START.slice(0, 3))
   const pool = useRef({ list: START, pos: 3, asked: new Set() })
   const run = useRef(0)
@@ -101,14 +105,42 @@ export default function AIChatbot() {
 
   useEffect(() => () => { run.current++; ctl.current?.abort() }, [])
 
+  // The greeting shows once a visit, for six seconds. A phone's first screen has
+  // no free spot for it, so there it waits until that has scrolled out of its
+  // way, and leaves if the visitor scrolls back up.
   useEffect(() => {
     if (sessionStorage.getItem('chat_nudged')) return undefined
-    const t = setTimeout(() => {
-      setNudge(true)
+    let hide
+    let watch
+    const show = () => {
+      if (sessionStorage.getItem('chat_nudged')) return
       sessionStorage.setItem('chat_nudged', '1')
-      setTimeout(() => setNudge(false), 6000)
+      setNudge(true)
+      hide = setTimeout(() => setNudge(false), 6000)
+    }
+    const t = setTimeout(() => {
+      const first = window.matchMedia('(max-width: 860px)').matches && document.querySelector('.kk-hero')
+      if (!first) { show(); return }
+      watch = new IntersectionObserver((seen) => { if (seen[seen.length - 1].isIntersecting) setNudge(false); else show() }, { rootMargin: `${186 - window.innerHeight}px 0px 0px` })
+      watch.observe(first)
     }, 5000)
-    return () => clearTimeout(t)
+    return () => { clearTimeout(t); clearTimeout(hide); watch?.disconnect() }
+  }, [])
+
+  // On a phone the chat button steps aside while the first screen's buttons
+  // pass under it.
+  useEffect(() => {
+    let watch
+    const start = () => {
+      watch?.disconnect()
+      const row = window.matchMedia(FULL_ROW).matches && document.querySelector('.kk-hero .kk-btns')
+      if (!row) { setAside(false); return }
+      watch = new IntersectionObserver((seen) => setAside(seen[seen.length - 1].isIntersecting), { rootMargin: `${104 - window.innerHeight}px 0px -50px` })
+      watch.observe(row)
+    }
+    start()
+    window.addEventListener('resize', start)
+    return () => { window.removeEventListener('resize', start); watch?.disconnect() }
   }, [])
 
   const say = (text, extra = {}) => setMessages((m) => [...m, { id: nextId++, role: 'assistant', text, turn: turn.current, ...extra }])
@@ -179,11 +211,11 @@ export default function AIChatbot() {
 
       <button
         type="button"
-        onClick={() => { setOpen((o) => !o); setNudge(false) }}
+        onClick={() => { setOpen((o) => !o); setNudge(false); sessionStorage.setItem('chat_nudged', '1') }}
         data-chatbot-btn
         aria-label={open ? 'Close chat' : 'Chat with my AI twin'}
         aria-expanded={open}
-        className="kk-chat-btn"
+        className={`kk-chat-btn ${aside && !open ? 'is-aside' : ''}`}
       >
         {!open && !nudge && <span className="kk-chat-on" aria-hidden="true" />}
         {open ? (

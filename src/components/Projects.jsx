@@ -28,12 +28,96 @@ const ART = {
     'o...........o',
     'ooooooooooooo',
   ],
+  // rocks on their way down, the nearest one first
+  meteors: [
+    [
+      '.....................o.....',
+      '.........................o.',
+      '...........................',
+      '..................o....#...',
+      '......................-....',
+      '................o....#....o',
+      '....................-......',
+      '..............#....#.......',
+      '.............-....-....o...',
+      '........o...#....#.........',
+      '...........-....-....o.....',
+      '..........#....#...........',
+      '.....o...-....-....#.......',
+      '........#....#....-........',
+      '...o...-....-....#.........',
+      '......#....#....-..........',
+      '..........-....#...........',
+      '.........#....-............',
+      '..ooooo......#...o.........',
+      '.o.....o....-..............',
+      'o..###..o..#...............',
+      'o.#####.o.....o............',
+      'o.#####.o..................',
+      'o.#####.o...o..............',
+      'o..###..o..................',
+      '.o.....o...................',
+      '..ooooo....................',
+    ],
+    [
+      '....................o',
+      '.....................',
+      '.....................',
+      '.................o...',
+      '.....................',
+      '...............o.....',
+      '.....................',
+      '.............#.......',
+      '........o...-........',
+      '...........#.........',
+      '..........-..........',
+      '.....o...#...........',
+      '........-...o........',
+      '...o...#.............',
+      '......-..............',
+      '.....#...o...........',
+      '.ooo.................',
+      'o...o..o.............',
+      'o.#.o................',
+      'o...o................',
+      '.ooo.................',
+    ],
+    [
+      '.............o',
+      '..............',
+      '...........o..',
+      '..............',
+      '.....o...#....',
+      '........-.....',
+      '...o...#......',
+      '......-.......',
+      '.....#...o....',
+      '.ooo..........',
+      'o...o..o......',
+      'o.#.o.........',
+      'o...o.........',
+      '.ooo..........',
+    ],
+  ],
 }
 
-/* Things that exist, run, and can be clicked. */
+/* Things that exist and can be clicked. The status says how far along each is,
+   and `size` how much of the row it takes. */
 const shipped = [
   {
+    name: 'meeteor.dev',
+    size: 'is-full',
+    art: ART.meteors,
+    title: 'Meeteor',
+    desc: 'Private meeting notes that turn into tasks. It listens on your own computer and drafts the tickets, updates and messages. Nothing is sent until you approve it.',
+    tech: ['local-first', 'privacy', 'mcp'],
+    status: 'soon',
+    url: 'https://meeteor.dev',
+    github: null,
+  },
+  {
     name: 'sketchgate',
+    size: 'is-wide',
     title: 'Distributed Rate Limiter',
     desc: 'High-availability rate limiter in Go with penalty queues, sliding window counters, and adaptive throttling for cloud-native setups.',
     flow: ['Req', 'Window', 'Penalty', 'Limit'],
@@ -44,7 +128,7 @@ const shipped = [
   },
   {
     name: 'streak',
-    art: ART.streak,
+    art: [ART.streak],
     title: 'Focus & Habit Extension',
     desc: 'Open-source, privacy-first browser extension for digital wellbeing. Blocks distracting sites with no account, tracking, or server.',
     tech: ['browser-ext', 'privacy', 'mit'],
@@ -54,7 +138,7 @@ const shipped = [
   },
   {
     name: 'kranthikiran.com',
-    art: ART.page,
+    art: [ART.page],
     title: 'This Portfolio Site',
     desc: 'React + Tailwind + Vite deployed via GitHub Actions. Writing, lab tools, AI twin, 3D workspace, and personal trackers.',
     tech: ['react', 'tailwind', 'vite'],
@@ -144,15 +228,19 @@ const research = [
 
 const STATUS = {
   active: { label: 'Active', dot: '#1fa36b' },
+  soon: { label: 'Coming soon', dot: '#e0a43a' },
   wip: { label: 'WIP', dot: '#e0862f' },
   research: { label: 'Proposed', dot: 'var(--color-brand)' },
   archived: { label: 'Archived', dot: 'var(--color-muted-foreground)' },
 }
 
-function Card({ p, wide = false }) {
+// The same size of dot in every drawing, however many it has across.
+const dotWidth = (rows) => Math.round((rows[0].length * 4 + 3) * 1.745)
+
+function Card({ p }) {
   const s = STATUS[p.status] ?? STATUS.archived
   return (
-    <article className={`kk-sheet kk-card reveal ${wide ? 'is-wide' : ''}`}>
+    <article className={`kk-sheet kk-card reveal ${p.size ?? ''}`}>
       {/* Meta row: the name identifies the card, the chip says how real it is. */}
       <div className="kk-card-meta">
         <span>{p.name}</span>
@@ -166,7 +254,11 @@ function Card({ p, wide = false }) {
           </ol>
         </div>
       )}
-      {p.art && <div className="kk-card-art"><DotArt rows={p.art} style={{ width: 96 }} /></div>}
+      {p.art && (
+        <div className="kk-card-art">
+          {p.art.map((rows, i) => <DotArt key={i} rows={rows} style={{ width: dotWidth(rows) }} />)}
+        </div>
+      )}
 
       <h3 className="kk-h3">{p.title}</h3>
       {p.question && <p className="kk-question">{p.question}</p>}
@@ -209,7 +301,7 @@ export default function Projects() {
         </div>
 
         <div className="kk-shipped">
-          {shipped.map((p, i) => <Card key={p.name} p={p} wide={i === 0} />)}
+          {shipped.map(p => <Card key={p.name} p={p} />)}
         </div>
 
         {/* Research directions — featured 3 by default so shipped work leads */}

@@ -1,3 +1,9 @@
+## Meeteor
+tags: meteor, meeting, meetings, notes, tasks, tickets, app, privacy, local-first, mcp, project, building now
+ask: What is Meeteor?
+link: https://meeteor.dev
+Meeting notes that turn into tasks. It's the app I'm building now: it hears the meeting, writes it down, then drafts the tickets, updates and messages. You approve each one before it's sent. Recordings and transcripts stay on your own computer. Three things can go out, and you decide each one: drafts you approve go to your tools, an online AI sees the meeting text if you pick one, and lookups send a few words if you allow them. It's coming soon, so there's nothing to download yet.
+
 ## SketchGate
 tags: rate limiter, go, golang, distributed, throttling
 ask: What is SketchGate?

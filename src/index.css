@@ -1722,6 +1722,8 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 .kk-chat-btn { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--color-foreground); color: var(--color-background); }
 .kk-chat-btn:hover { background: color-mix(in oklab, var(--color-foreground) 86%, var(--color-brand)); }
 .kk-chat-btn[aria-expanded="true"] { background: var(--k-raised-hover); color: var(--color-foreground); }
+.kk-chat-btn.is-aside { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .kk-chat-btn { transition: opacity .16s, visibility .16s; } }
 .kk-chat-on { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border: 3px solid var(--color-background); border-radius: 50%; background: #1fa36b; }
 .kk-nudge { position: fixed; right: 24px; bottom: 90px; z-index: 50; max-width: 250px; padding: 13px 38px 13px 16px; border-radius: 15px 15px 4px 15px; background: var(--color-foreground); color: var(--color-background); font-size: 0.875rem; line-height: 1.45; }
 /* beside its button, where it can't cover the first screen's */
@@ -1806,9 +1808,9 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 
 /* ---------- projects ---------- */
 
-/* the first one is twice as wide */
 .kk-shipped { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .kk-shipped .is-wide { grid-column: span 2; }
+.kk-shipped .is-full { grid-column: 1 / -1; }
 .kk-research { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .kk-head-sub { margin-top: calc(var(--gap) * .72); }
 .kk-card { display: flex; flex-direction: column; padding: 22px 26px 22px; }
@@ -1820,6 +1822,19 @@ html.matrix .kk-hello { --hello: 'Geist Mono', ui-monospace, Menlo, Consolas, 'G
 .kk-question + .kk-card-text { margin-top: 12px; font-size: 0.9375rem; }
 .kk-card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 24px; }
 .kk-card-foot .kk-chip { font-weight: 400; }
+/* a whole row to itself: a bigger name, and the picture beside the words */
+.kk-card.is-full .kk-h3 { font-size: clamp(1.625rem, 2.5vw, 2.125rem); line-height: 1.16; letter-spacing: -.03em; }
+.kk-card.is-full .kk-card-text { text-wrap: balance; }
+/* as many of its drawings as fit whole: the rest wrap out of sight */
+.kk-card.is-full .kk-card-art { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 40px 24px; height: 194px; overflow: hidden; }
+@media (min-width: 768px) {
+  .kk-card.is-full { display: grid; grid-template: "meta meta" auto "name art" 1fr "text art" auto "foot foot" auto / minmax(0, 1fr) minmax(0, .92fr); column-gap: 40px; }
+  .kk-card.is-full .kk-card-meta { grid-area: meta; margin-bottom: 8px; }
+  .kk-card.is-full .kk-card-art { grid-area: art; margin: 0; }
+  .kk-card.is-full .kk-h3 { grid-area: name; align-self: end; }
+  .kk-card.is-full .kk-card-text { grid-area: text; }
+  .kk-card.is-full .kk-card-foot { grid-area: foot; }
+}
 
 .kk-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 0; }
 .kk-flow li { position: relative; margin-right: 38px; padding: 13px 18px; border-radius: var(--r-m); background: color-mix(in oklab, var(--color-brand) 15%, var(--color-card)); color: color-mix(in oklab, var(--color-brand) var(--k-tint-ink), var(--color-foreground)); font-weight: 500; line-height: 1.1; }

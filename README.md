@@ -35,7 +35,7 @@ A single React + Vite site that packs several distinct experiences behind hash r
 | 🎨 **AstroDither** | Dithered astro/generative visual experience (`#/astro`) |
 | 🤖 **AI twin** | Floating chat that answers as me, in the first person, from my own words; `#/me` talks out loud |
 | 🎙️ **Site agent** | Ask by voice; gpt-oss calls tools over the F1 and cricket data and every step is shown live (`#/ask`) |
-| 🧰 **Featured tools** | A **Tools** button in the navbar (`src/components/ToolsMenu.jsx`, compact on phones) opens a panel listing each tool with its icon and status: Meeting Actions (in development) and the Model Tracker (`#/models`). Add a tool with one entry in `src/lib/tools.js` (`name`, `tagline`, `status`); leave `href` empty until it is published. Icon artwork lives in `src/components/ToolIcon.jsx`. |
+| 🧰 **Featured tools** | A **Tools** button in the navbar (`src/components/ToolsMenu.jsx`, compact on phones) opens a panel listing each tool with its icon and status: Meeteor (coming soon, [meeteor.dev](https://meeteor.dev)) and the Model Tracker (`#/models`). Add a tool with one entry in `src/lib/tools.js` (`name`, `tagline`, `status`); leave `href` empty until there is a page to open. Icon artwork lives in `src/components/ToolIcon.jsx`. |
 | ⚔️ **Battle & Collab** | Battle minigame (`#/battle`) + multiplayer Monaco editor (`#/collab`) |
 | 💬 **Stranger Chat** | Anonymous realtime chat (`#/stranger`) |
 | 🃏 **Truth or Dare** | Party game (`#/tod`) |
