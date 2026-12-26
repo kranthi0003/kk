@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T16:38:44.124Z",
+  "generated": "2026-12-26T17:49:19.817Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Coding Agents Tried to Rebuild 37 Real Apps Without Source Code: What It Means for Developers",
-      "url": "https://dkwebsolutions.medium.com/coding-agents-tried-to-rebuild-37-real-apps-without-source-code-what-it-means-for-developers-4ddc0ef600c3",
-      "by": "dk.websolutions",
-      "time": 1798302421000,
+      "title": "The Modern Programming Language Called Lube",
+      "url": "https://medium.com/@resti.guay/the-modern-programming-language-called-lube-08ad8cfc9278",
+      "by": "Resti Guay",
+      "time": 1798307163000,
       "tags": [
-        "software-engineering",
-        "artificial-intelligence",
-        "ai-agent"
+        "rust",
+        "lube",
+        "rust-programming-language"
       ]
     },
     {
-      "title": "Fix risky AWS settings automatically with Cloud Custodian, Lambda and EventBridge",
-      "url": "https://medium.com/@bhanu08502/fix-risky-aws-settings-automatically-with-cloud-custodian-lambda-and-eventbridge-fc108d29150e",
-      "by": "BhanuPrakash Reddy",
-      "time": 1798301953000,
+      "title": "Your First Team Project on GitHub: Branches, Pull Requests and One Merge Conflict",
+      "url": "https://medium.com/@sumagodm/your-first-team-project-on-github-branches-pull-requests-and-one-merge-conflict-581fb9f56d2d",
+      "by": "Sumagodm",
+      "time": 1798306920000,
       "tags": [
-        "devops",
-        "serverless",
-        "cloud-computing"
+        "software-development",
+        "github",
+        "full-stack-development"
       ]
     },
     {
-      "title": "The Settings Endpoint Merged Every Key in the Request. One of Them Changed Who Was an Admin.",
-      "url": "https://medium.com/penetration-testing-hub/the-settings-endpoint-merged-every-key-in-the-request-one-of-them-changed-who-was-an-admin-2a9c44a5ab3f",
-      "by": "Kara Whitlow",
-      "time": 1798301805000,
+      "title": "BREATHLESS",
+      "url": "https://medium.com/@ezehe121/breathless-e815ec65b777",
+      "by": "Emeka Ezeh",
+      "time": 1798306601000,
       "tags": [
-        "javascript",
-        "application-security",
-        "programming"
+        "science",
+        "programming",
+        "relationships"
       ]
     },
     {
-      "title": "Linux Shell Scripting Basics: A Beginner’s Guide to Automating Tasks with Bash",
-      "url": "https://medium.com/@kadapa.sandeep/linux-shell-scripting-basics-a-beginners-guide-to-automating-tasks-with-bash-1c06e2b92c03",
-      "by": "Sandeep Kadapa",
-      "time": 1798301804000,
+      "title": "7 Signs You’ve Repeated Your First Year as a Developer Five Times",
+      "url": "https://medium.com/@abiby/7-signs-youve-repeated-your-first-year-as-a-developer-five-times-5b3f8e294751",
+      "by": "Abby",
+      "time": 1798306575000,
       "tags": [
-        "devops",
-        "automation",
-        "linux"
-      ]
-    },
-    {
-      "title": "The last line said “3 tests failed”. Claude never saw it.",
-      "url": "https://medium.com/@poornimaav/the-last-line-said-3-tests-failed-claude-never-saw-it-403c6f6b5d00",
-      "by": "Poornima A V",
-      "time": 1798301788000,
-      "tags": [
-        "software-testing",
-        "claude-code",
-        "debugging"
-      ]
-    },
-    {
-      "title": "Audit Every SSH Server You Own in 10 Minutes With sshd -T and ssh-audit",
-      "url": "https://medium.com/@thinqtank/audit-every-ssh-server-you-own-in-10-minutes-with-sshd-t-and-ssh-audit-ed66de0ebe69",
-      "by": "thinQtank Learning",
-      "time": 1798301761000,
-      "tags": [
-        "ssh",
-        "networking",
-        "cybersecurity"
-      ]
-    },
-    {
-      "title": "BIMI & VMC Guide: Display Your Brand Logo Next to Emails in Gmail",
-      "url": "https://medium.com/@vovavova00728/bimi-vmc-guide-display-your-brand-logo-next-to-emails-in-gmail-a036a4cce898",
-      "by": "Vovavova",
-      "time": 1798301749000,
-      "tags": [
-        "devops",
-        "security",
-        "dns"
-      ]
-    },
-    {
-      "title": "Functional vs. Non-Functional Requirements in System Design",
-      "url": "https://medium.com/@gopalsays108/functional-vs-non-functional-requirements-in-system-design-8766f453be9e",
-      "by": "Gopal",
-      "time": 1798301748000,
-      "tags": [
-        "backend-development",
-        "distributed-systems",
+        "programming",
+        "personal-growth",
         "software-engineering"
       ]
     },
     {
-      "title": "Five ATS Resume Tools, One Job Posting: What Each One Is Built to Do",
-      "url": "https://medium.com/@ergasiala/five-ats-resume-tools-one-job-posting-what-each-one-is-built-to-do-28627d871295",
-      "by": "Ergasiala",
-      "time": 1798301349000,
+      "title": "Your queue is your agentic SDLC",
+      "url": "https://tacoda.medium.com/your-queue-is-your-agentic-sdlc-2a89b2aa5332",
+      "by": "Ian Johnson",
+      "time": 1798306484000,
       "tags": [
-        "artificial-intelligence",
         "software-development",
-        "self-improvement"
+        "sdlc",
+        "agentic-engineering"
       ]
     },
     {
-      "title": "[EP.5] ปิดซีรีส์: CI/CD Pipeline แบบเต็มรูปแบบ และบทเรียนทั้งหมดจากการสร้างระบบนี้",
-      "url": "https://medium.com/@promos.jump/ep-5-%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%8B%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B9%8C-ci-cd-pipeline-%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B9%81%E0%B8%9A%E0%B8%9A-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9A%E0%B8%97%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%94%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%99%E0%B8%B5%E0%B9%89-33afb3cef167",
-      "by": "Jumpsus",
-      "time": 1798301229000,
+      "title": "AI Agents need SRE Discipline Before They Touch Infrastructure",
+      "url": "https://pub.towardsai.net/ai-agents-need-sre-discipline-before-they-touch-infrastructure-25b2cf14c08b",
+      "by": "Vamshi Yemula",
+      "time": 1798306412000,
       "tags": [
-        "ci-cd-pipeline",
         "devops",
-        "cicd-pipeline"
+        "site-reliability-engineer",
+        "ai"
+      ]
+    },
+    {
+      "title": "Claude Code Built Me a CRM in 8 Minutes. Here Are 7 Things I Should Have Asked For",
+      "url": "https://medium.com/@shubhwadekar/claude-code-built-me-a-crm-in-8-minutes-here-are-7-things-i-should-have-asked-for-5ca79c66b1be",
+      "by": "Shubh Wadekar",
+      "time": 1798306261000,
+      "tags": [
+        "web-development",
+        "programming",
+        "claude-code"
+      ]
+    },
+    {
+      "title": "Docker Basics. Build, Run, Check, Clean Up",
+      "url": "https://ramgopalio.medium.com/docker-basics-build-run-check-clean-up-726b99bcd622",
+      "by": "ram",
+      "time": 1798306194000,
+      "tags": [
+        "devops",
+        "programming",
+        "software-development"
+      ]
+    },
+    {
+      "title": "Someone Is Reading Your ChatGPT Chats (And You Clicked Yes)",
+      "url": "https://medium.com/the-tech-notes/someone-is-reading-your-chatgpt-chats-and-you-clicked-yes-352803be1e9e",
+      "by": "Oz",
+      "time": 1798306173000,
+      "tags": [
+        "technology",
+        "software-engineering",
+        "software-development"
+      ]
+    },
+    {
+      "title": "Your GitLab Pipeline Is Slow. Check the Runner Before the YAML",
+      "url": "https://medium.com/@maziz00/your-gitlab-pipeline-is-slow-check-the-runner-before-the-yaml-756355f672e5",
+      "by": "Mohamed AbdelAziz",
+      "time": 1798306059000,
+      "tags": [
+        "gitlab",
+        "cicd",
+        "devops"
       ]
     }
   ]
