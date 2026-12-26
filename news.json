@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T05:56:47.265Z",
+  "generated": "2026-12-26T07:20:51.991Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,112 @@
   ],
   "medium": [
     {
-      "title": "JIGGERY-POKERY",
-      "url": "https://medium.com/@ezehe121/jiggery-pokery-76cd299b2dfe",
-      "by": "Emeka Ezeh",
-      "time": 1798263610000,
+      "title": "A Programming Language Humans May Never Learn, Yet Used Everywhere",
+      "url": "https://medium.com/@alvinchristianto93/a-programming-language-humans-may-never-learn-yet-used-everywhere-790c342477b3",
+      "by": "alvin Christianto",
+      "time": 1798269061000,
       "tags": [
-        "mental-health",
-        "science",
-        "leadership"
-      ]
-    },
-    {
-      "title": "7 Prompting Habits You Need to Unlearn for Claude Opus 5.6",
-      "url": "https://medium.com/ai-engineering-simplified/7-claude-prompting-habits-you-need-to-unlearn-for-opus-5-6-b17d17416e26",
-      "by": "Divy Yadav",
-      "time": 1798263584000,
-      "tags": [
-        "software-development",
-        "claude-code",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "The JWT Signature Was Valid. The User Still Got Access.",
-      "url": "https://meetcyber.net/the-jwt-signature-was-valid-the-user-still-got-access-4198a8d48a30",
-      "by": "Fateyaly",
-      "time": 1798263468000,
-      "tags": [
-        "ethical-hacking",
-        "technology",
-        "cybersecurity"
-      ]
-    },
-    {
-      "title": "I Gave My AI One Pressure Cooker, Twice",
-      "url": "https://medium.com/@challasaivenkat06/i-gave-my-ai-one-pressure-cooker-twice-8b147d4c680f",
-      "by": "Sai Venkat Challa",
-      "time": 1798263192000,
-      "tags": [
-        "technology",
-        "programming",
-        "hackathons"
-      ]
-    },
-    {
-      "title": "The Connection Pool Was Full and the Database Was Bored. Most Engineers Raise the Pool Size",
-      "url": "https://medium.com/engineering-playbook/connection-pool-exhausted-transaction-scope-cad88999463b",
-      "by": "Devrim Ozcay",
-      "time": 1798263185000,
-      "tags": [
-        "backend-development",
-        "java",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Java Spring Boot Interview Question: Why Do We Use @PostConstruct When We Already Have a…",
-      "url": "https://medium.com/@preetjit82/java-spring-boot-interview-question-why-do-we-use-postconstruct-when-we-already-have-a-4882c0fa4de0",
-      "by": "Interview Simplified",
-      "time": 1798263166000,
-      "tags": [
-        "interview",
-        "programming",
-        "spring-boot"
-      ]
-    },
-    {
-      "title": "Two Design Docs Proposed the Same Thing. One Was Ignored. The Other Became the Company Standard",
-      "url": "https://medium.com/engineering-playbook/design-doc-approved-staff-engineer-29a216db482d",
-      "by": "Devrim Ozcay",
-      "time": 1798263115000,
-      "tags": [
-        "software-architecture",
-        "technical-writing",
-        "leadership"
-      ]
-    },
-    {
-      "title": "How My AI Coding Workflow Evolved in 2026",
-      "url": "https://medium.com/@pradeep00271/how-my-ai-coding-workflow-evolved-in-2026-2bca9767dafd",
-      "by": "Pradeepan Mohan",
-      "time": 1798263061000,
-      "tags": [
-        "developer-productivity",
         "ai-agent",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Microsoft’s Warning: AI Can Find Software Vulnerabilities Faster Than We Can Fix Them",
-      "url": "https://medium.com/@yash140498/microsofts-warning-ai-can-find-software-vulnerabilities-faster-than-we-can-fix-them-e3f9cdd7e4c3",
-      "by": "Yash",
-      "time": 1798262802000,
-      "tags": [
-        "programming",
-        "technology",
+        "ai",
         "software-development"
       ]
     },
     {
-      "title": "The 30 Seconds Between Steps",
-      "url": "https://medium.com/@work.codocly/the-30-seconds-between-steps-2e2f85a9a4dd",
-      "by": "Codocly",
-      "time": 1798262708000,
+      "title": "Auto Scaling",
+      "url": "https://medium.com/@piyalidas.it/auto-scaling-999df65fde67",
+      "by": "Piyali Das",
+      "time": 1798268984000,
       "tags": [
-        "software-development",
-        "productivity",
-        "developer-tools"
+        "technology",
+        "programming",
+        "coding"
+      ]
+    },
+    {
+      "title": "When a Backup Gives a Bitcoin Approval a Second Life",
+      "url": "https://medium.com/@okydwiprass10/when-a-backup-gives-a-bitcoin-approval-a-second-life-a62dc66f3b0c",
+      "by": "Oky D. Prasetyo",
+      "time": 1798268929000,
+      "tags": [
+        "software-engineering",
+        "disaster-recovery",
+        "bitcoin"
+      ]
+    },
+    {
+      "title": "Blueprine Technologies Java Full Stack Developer Interview Experience — 2 Years of Experience | 2…",
+      "url": "https://medium.com/@preetjit82/blueprine-technologies-java-full-stack-developer-interview-experience-2-years-of-experience-2-785fe7db0c80",
+      "by": "Interview Simplified",
+      "time": 1798268920000,
+      "tags": [
+        "interview",
+        "interview-questions",
+        "jobs"
+      ]
+    },
+    {
+      "title": "Building a Cloud Resume with AWS Services and GitHub Actions",
+      "url": "https://awstip.com/building-a-cloud-resume-with-aws-services-and-github-actions-a2e51e8742d7",
+      "by": "Harshal Jethwa",
+      "time": 1798268903000,
+      "tags": [
+        "cloud-computing",
+        "aws",
+        "devops"
+      ]
+    },
+    {
+      "title": "The recipient was right. The change went somewhere else.",
+      "url": "https://medium.com/@okydwiprass10/the-recipient-was-right-the-change-went-somewhere-else-9385f40c6225",
+      "by": "Oky D. Prasetyo",
+      "time": 1798268737000,
+      "tags": [
+        "sqlite",
+        "software-engineering",
+        "bitcoin"
+      ]
+    },
+    {
+      "title": "✨ डेवलपमेंट ऐसा, जो पहली नज़र में ही प्रीमियम फील दे!",
+      "url": "https://medium.com/@yogeshnagar_83290/%E0%A4%A1%E0%A5%87%E0%A4%B5%E0%A4%B2%E0%A4%AA%E0%A4%AE%E0%A5%87%E0%A4%82%E0%A4%9F-%E0%A4%90%E0%A4%B8%E0%A4%BE-%E0%A4%9C%E0%A5%8B-%E0%A4%AA%E0%A4%B9%E0%A4%B2%E0%A5%80-%E0%A4%A8%E0%A4%9C%E0%A4%BC%E0%A4%B0-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%B9%E0%A5%80-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BF%E0%A4%AF%E0%A4%AE-%E0%A4%AB%E0%A5%80%E0%A4%B2-%E0%A4%A6%E0%A5%87-1b48004f1925",
+      "by": "Yogesh Nagar",
+      "time": 1798268731000,
+      "tags": [
+        "programming",
+        "politics",
+        "business"
+      ]
+    },
+    {
+      "title": "Best MLM Software Company in Mysuru — Smart, Secure & Advanced MLM Software Development Solutions",
+      "url": "https://medium.com/@sp4_2551/best-mlm-software-company-in-mysuru-smart-secure-advanced-mlm-software-development-solutions-b7a8261679cd",
+      "by": "sheetal",
+      "time": 1798268722000,
+      "tags": [
+        "software-engineering",
+        "software-development"
+      ]
+    },
+    {
+      "title": "What Is DevOps in 2027? It Was Declared Dead in 2022. It Just Changed Its Job Title.",
+      "url": "https://medium.com/@shifttotech7/what-is-devops-in-2027-it-was-declared-dead-in-2022-it-just-changed-its-job-title-5e4e14b35255",
+      "by": "ShifttoTech",
+      "time": 1798268574000,
+      "tags": [
+        "devops",
+        "cloud-computing",
+        "career-advice"
+      ]
+    },
+    {
+      "title": "Google Pays Up to $6,600 for One Summer of Code. 6 More Ways Students Earn",
+      "url": "https://medium.com/@jashambaliya1/google-pays-up-to-6-600-for-one-summer-of-code-6-more-ways-students-earn-c1504bda7364",
+      "by": "Jash Ambaliya",
+      "time": 1798268462000,
+      "tags": [
+        "side-hustle",
+        "make-money-online",
+        "programming"
       ]
     }
   ]
