@@ -43,7 +43,7 @@ const socials = [
   {
     name: 'Email',
     url: 'mailto:kranthikiranakkumahanthi@gmail.com',
-    handle: 'kranthikiranakkumahanthi@gmail.com',
+    handle: <>kranthikiranakkumahanthi@<wbr />gmail.com</>,
     icon: <MailIcon />,
   },
 ]
