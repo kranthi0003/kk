@@ -8,7 +8,8 @@ import MatrixToggle from './MatrixToggle'
 import StockTicker from './StockTicker'
 import TokenLink from './TokenLink'
 import AmbientPlayer from './AmbientPlayer'
-import { BitcoinCoin, GoldCoin } from './CoinIcons'
+import { BitcoinCoin, GiveCoin, GoldCoin } from './CoinIcons'
+import { HOME as TRUST_HOME, NAME as TRUST, NOTE as TRUST_NOTE } from '../latha/name'
 
 // Matches the guard inside railGravity: with reduced motion the balls
 // never enter the physics field at all.
@@ -96,19 +97,23 @@ function buildExploreGroups() {
   })).filter(g => g.items.length > 0)
 }
 
-// Bitcoin and Gold: two coins beside Explore on the bar, and named rows with
-// the main links in the phone menu.
+// Bitcoin, Gold and the trust: three coins beside Explore on the bar, and named
+// rows with the main links in the phone menu.
 function CoinLinks({ named = false, onGo }) {
   const look = named ? undefined : 'kk-icon-btn'
   return (
     <>
-      <a href="#/bitcoin" onClick={onGo} className={look} aria-label="Bitcoin plan and wallet" title="Bitcoin plan and wallet">
+      <a href="#/bitcoin" onClick={onGo} className={look} aria-label="Bitcoin, private" title="Bitcoin, private">
         {named && 'Bitcoin'}
         <BitcoinCoin />
       </a>
-      <a href="#/gold" onClick={onGo} className={look} aria-label="Gold coins" title="Gold coins">
+      <a href="#/gold" onClick={onGo} className={look} aria-label="Gold coins, private" title="Gold coins, private">
         {named && 'Gold'}
         <GoldCoin />
+      </a>
+      <a href={TRUST_HOME} onClick={onGo} className={look} aria-label={`${TRUST}, ${TRUST_NOTE}`} title={`${TRUST}, ${TRUST_NOTE}`}>
+        {named && TRUST}
+        <GiveCoin />
       </a>
     </>
   )

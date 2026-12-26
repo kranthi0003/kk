@@ -1,6 +1,6 @@
 import React, { useId } from 'react'
 
-// Two small coins for the nav, lit like the ones on #/gold: a bright rim, two
+// Three small coins for the nav, lit like the ones on #/gold: a bright rim, two
 // bands of light, and a symbol simple enough to read at this size.
 function Coin({ metal, children }) {
   const id = `coin-${useId().replace(/:/g, '')}`
@@ -26,6 +26,7 @@ function Coin({ metal, children }) {
 
 const BITCOIN = 'M5.5 13v1.25c0 .138.112.25.25.25h1a.25.25 0 0 0 .25-.25V13h.5v1.25c0 .138.112.25.25.25h1a.25.25 0 0 0 .25-.25V13h.084c1.992 0 3.416-1.033 3.416-2.82 0-1.502-1.007-2.323-2.186-2.44v-.088c.97-.242 1.683-.974 1.683-2.19C11.997 3.93 10.847 3 9.092 3H9V1.75a.25.25 0 0 0-.25-.25h-1a.25.25 0 0 0-.25.25V3h-.573V1.75a.25.25 0 0 0-.25-.25h-1a.25.25 0 0 0-.25.25V3l-1.998.011a.25.25 0 0 0-.25.25v.989c0 .137.11.25.248.25l.755.005a.75.75 0 0 1 .745.75v5.505a.75.75 0 0 1-.75.75l-.755.005a.25.25 0 0 0-.248.25v.977c0 .137.11.25.248.25L5.5 13zm1.427-8.513h1.719c.906 0 1.438.498 1.438 1.312 0 .871-.575 1.362-1.877 1.362h-1.3V4.487zm0 4.051h1.985c1.03 0 1.62.354 1.62 1.318 0 .922-.605 1.36-1.612 1.36H6.927V8.538z'
 const DIYA = 'M16 5.2c2.7 2.9 4 5 4 7a4 4 0 0 1-8 0c0-2 1.3-4.1 4-7zM16 9.6c-1.2 1.4-1.7 2.3-1.7 3.1a1.7 1.7 0 0 0 3.4 0c0-.8-.5-1.7-1.7-3.1zM7.2 17.2c1.1 1 2.2 1.3 3.7 1.3h10.2c1.5 0 2.6-.3 3.7-1.3-.3 3.7-2.5 6.2-5.6 6.9v1.3h-6.4v-1.3c-3.1-.7-5.3-3.2-5.6-6.9z'
+const GIVE = 'M16 17.2c-4.3-3.1-6.7-5.5-6.7-8.4 0-2 1.55-3.5 3.45-3.5 1.35 0 2.5.75 3.25 1.9.75-1.15 1.9-1.9 3.25-1.9 1.9 0 3.45 1.5 3.45 3.5 0 2.9-2.4 5.3-6.7 8.4zM6.2 18.9c2.3-.5 4 .1 5.6 1.3h4.6c1.7 0 1.7 2.4 0 2.4h-2.6c2 .3 3.5 0 5-1.1l3.4-2.4c1.6-1.1 3.2.9 1.8 2.3-2.6 2.7-5 4.3-8 4.3-2.1 0-3.6-.5-5.3-1.3-1.5 0-2.8-.4-3.3-2.2z'
 
 export function BitcoinCoin() {
   return (
@@ -44,6 +45,16 @@ export function GoldCoin() {
     <Coin metal="gold">
       <path d={DIYA} transform="translate(.45 .55)" fill="var(--lit)" fillRule="evenodd" />
       <path d={DIYA} fill="var(--mark)" fillRule="evenodd" />
+    </Coin>
+  )
+}
+
+// A hand holding a heart: LATHA Trust.
+export function GiveCoin() {
+  return (
+    <Coin metal="rose">
+      <path d={GIVE} transform="translate(.45 .5)" fill="var(--edge)" />
+      <path d={GIVE} fill="var(--mark)" />
     </Coin>
   )
 }

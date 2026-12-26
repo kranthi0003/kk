@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react'
 import { IS_LITE } from '../lib/lite'
+import { HOME as TRUST } from '../latha/name'
 
 // The ambient-audio ENGINE, provided ABOVE the router so it survives route
 // changes and keeps playing in the background no matter which page the visitor
@@ -47,6 +48,8 @@ export const TRACKS = [
 
 const DEFAULT_VOL = 28
 
+const onTrust = () => window.location.hash.toLowerCase().startsWith(TRUST)
+
 const AmbientContext = createContext(null)
 export const useAmbient = () => useContext(AmbientContext)
 
@@ -82,9 +85,16 @@ function useYouTubeAPI(armed) {
 export function AmbientProvider({ children }) {
   // The full site arms on mount; a lite one arms the first time anything
   // asks to play, so a phone that never touches music never touches
-  // YouTube either.
-  const [armed, setArmed] = useState(!IS_LITE)
+  // YouTube either. A visit that starts on the LATHA Trust page waits too, until
+  // another page opens: that page says so.
+  const [armed, setArmed] = useState(() => !IS_LITE && !onTrust())
   const arm = useCallback(() => setArmed(true), [])
+  useEffect(() => {
+    if (IS_LITE || armed) return undefined
+    const onHash = () => { if (!onTrust()) arm() }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [armed, arm])
   const apiReady = useYouTubeAPI(armed)
   const playerRef = useRef(null)
   const hostRef = useRef(null)
