@@ -50,6 +50,8 @@ const COIN = { tone: toneOf, draw: drawCoin, look: ({ set, karat }) => ({ set, k
 export function startStage({ board, sky, slots, piece = COIN }) {
   const wide = Math.max(...piece.spell.map((p) => p.x))
   const high = Math.max(...piece.spell.map((p) => p.y))
+  // a big set moves closer together, so it's no slower than a small one
+  const pace = Math.min(1, 160 / piece.spell.length)
   const flat = board.getContext('2d')
   const air = sky.getContext('2d')
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -105,7 +107,7 @@ export function startStage({ board, sky, slots, piece = COIN }) {
     coins = Array.from({ length: Math.max(list.length, before.length) }, (_, i) => {
       if (!list[i]) return leave(before[i])
       if (same(before[i], list[i]) && !before[i].gone) return before[i]
-      return { ...blank(list[i]), fade: still.matches ? 0 : T + n++ * 11 }
+      return { ...blank(list[i]), fade: still.matches ? 0 : T + n++ * 11 * pace }
     })
     touch()
   }
@@ -254,8 +256,8 @@ export function startStage({ board, sky, slots, piece = COIN }) {
       const c = coins[piece.first + i]
       const at = cells[piece.first + i]
       if (!c?.away || !at) return
-      const go = clamp((t - i * 9) / 1050, 0, 1)
-      const back = clamp((t - HOME - i * 6) / 900, 0, 1)
+      const go = clamp((t - i * 9 * pace) / 1050, 0, 1)
+      const back = clamp((t - HOME - i * 6 * pace) / 900, 0, 1)
       if (back >= 1) {
         c.away = false
         c.land = T

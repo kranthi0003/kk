@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { HALF, YEARS } from '../lib/btcArt'
+import { HALF, SPELL } from '../lib/btcArt'
 import {
-  EPS, book, dueItems, earlierOf, fmtDate, fmtYm, list, localIso, money, monthIndex, monthsLeft, monthsOf, num, pct, planOf, qty, quoteOf, signed, toCsv,
-  yearsOf, ymIndex, ymOf, zoneOf,
+  EPS, book, dueItems, earlierOf, fmtDate, fmtYm, list, localIso, money, monthIndex, monthlyAt, monthsLeft, monthsOf, num, pct, planOf, qty, quoteOf, signed,
+  toCsv, yearsOf, ymIndex, ymOf, zoneOf,
 } from '../lib/btcLedger.mjs'
 import {
-  backupFile, hasOld, keepPrevious, loadState, mergeStates, newest, oldKeyRemembered, onStateChange, openOld, readBackup, retireOld, saveState, takePrevious,
+  backupFile, forPlan, hasOld, keepPrevious, loadState, mergeStates, newest, oldKeyRemembered, onStateChange, openOld, readBackup, retireOld, saveState,
+  takePrevious,
 } from '../lib/btcStore.mjs'
 import { chime, ting } from '../lib/goldSound'
 import { startDotField } from '../lib/dotField'
@@ -15,7 +16,7 @@ import ThemeToggle from './ThemeToggle'
 import SetArt from './gold/SetArt'
 import Sheet from './gold/Sheet'
 import { CloseIcon, LockIcon, SoundIcon } from './gold/kit'
-import Board from './bitcoin/Board'
+import Board, { STRIP } from './bitcoin/Board'
 import BlockCard from './bitcoin/BlockCard'
 import EntryForm from './bitcoin/EntryForm'
 import Grow from './bitcoin/Grow'
@@ -27,7 +28,7 @@ import Tracker from './bitcoin/Tracker'
 import Wallet from './bitcoin/Wallet'
 import Years from './bitcoin/Years'
 import { useQuote, useToday, useWallet, useYear } from './bitcoin/feeds'
-import { Book, Count, KIND, MenuIcon, download, fmtWhen, monthLook, plural, sourceOf, startLook, yearName } from './bitcoin/kit'
+import { Book, Count, KIND, MenuIcon, download, fmtWhen, monthLook, plural, sourceOf, startLook, startMonth, yearArt, yearName } from './bitcoin/kit'
 import './gold/gold.css'
 import './bitcoin/bitcoin.css'
 
@@ -61,15 +62,19 @@ const DUE = {
   deploy: (d, B) => ({ text: `Buy with about ${B(d.amount)} from the reserve.`, go: 'Log it' }),
   cold: (d, B) => ({ text: `Move ${B(d.amount)} from the exchange to your own wallet.`, go: 'Log it' }),
   problems: (d) => ({ text: `The ledger has ${plural(d.n, 'entry', 'entries')} to fix.`, go: 'See' }),
-  review: (d) => ({ text: `Do the yearly review for year ${d.y}.`, go: 'Open' }),
+  review: (d) => ({ text: `Do the yearly review for ${d.year}.`, go: 'Open' }),
   backup: (d) => ({ text: d.first ? 'Download your first backup.' : 'Download a fresh backup. The last one is over 30 days old.', go: 'Download' }),
 }
+// How many blocks the finale's sign is across and down, for the words under it.
+const SIGN_SIZE = { '--across': Math.max(...SPELL.map((s) => s.x)) + 1, '--down': Math.max(...SPELL.map((s) => s.y)) + 1 }
 const anyIn = (m) => m.fill.btc + m.fill.cash + m.fill.dep > 0
 const without = (entry) => (all) => all.filter((e) => e.id !== entry.id)
 
-// The records, saved the moment they change and shared with other tabs.
-function useRecords() {
-  const [boot] = useState(() => loadState())
+// The records, saved the moment they change and shared with other tabs. All of
+// them go through `fit`, which makes them ones for this plan.
+function useRecords(data) {
+  const fit = useCallback((s) => forPlan(s, data), [data])
+  const [boot] = useState(() => { const { st, trouble } = loadState(); return { st: fit(st), trouble } })
   const [st, setSt] = useState(boot.st)
   const [trouble, setTrouble] = useState(boot.trouble)
   const latest = useRef(st)
@@ -80,10 +85,11 @@ function useRecords() {
     setTrouble((was) => (saved ? (was === 'blocked' ? '' : was) : 'blocked'))
     return saved
   }, [])
-  // `fn` gets the newest records there are, this tab's or another's.
-  const update = useCallback((fn) => put({ ...fn(newest(latest.current)), changedAt: Date.now() }), [put])
-  useEffect(() => onStateChange((other) => { latest.current = other; setSt(other) }), [])
-  return { st, latest, put, update, trouble, setTrouble }
+  // The newest records there are, this tab's or another's.
+  const newestNow = useCallback(() => fit(newest(latest.current)), [fit])
+  const update = useCallback((fn) => put({ ...fn(newestNow()), changedAt: Date.now() }), [put, newestNow])
+  useEffect(() => onStateChange((other) => { latest.current = fit(other); setSt(latest.current) }), [fit])
+  return { st, latest, newestNow, fit, put, update, trouble, setTrouble }
 }
 
 export default function BitcoinPlan({ content: data }) {
@@ -91,7 +97,7 @@ export default function BitcoinPlan({ content: data }) {
   const { B, L } = useMemo(() => ({ B: (n, o) => money(n, base, o), L: (n, o) => money(n, local, o) }), [base, local])
   const halvings = useMemo(() => new Set(list(data.plan.events).filter((e) => /halving/i.test(e.label)).map((e) => ymOf(e.d))), [data])
   const today = useToday()
-  const { st, latest, put, update, trouble, setTrouble } = useRecords()
+  const { st, latest, newestNow, fit, put, update, trouble, setTrouble } = useRecords(data)
   const [flying, setFlying] = useState('') // an entry that's logged but still in the air
   const [busy, setBusy] = useState(false)
   const [sheet, setSheet] = useState(null)
@@ -130,12 +136,12 @@ export default function BitcoinPlan({ content: data }) {
   // cycle, which re-arms the reserve.
   useEffect(() => {
     if (live.status !== 'live') return
-    const was = newest(latest.current)
+    const was = newestNow()
     let next = was
     if (!was.quote || live.at - num(was.quote.at) >= 30 * 60000) next = { ...next, quote: { price: live.price, local: live.local, fx: live.fx, high: live.high, highAt: live.highAt, at: live.at } }
     if (live.high > 0 && !(was.cycle && live.high <= num(was.cycle.high) + EPS)) next = { ...next, cycle: { high: live.high, at: live.highAt || localIso(), used: {} } }
     if (next !== was) put(next)
-  }, [live, latest, put])
+  }, [live, newestNow, put])
 
   const zone = zoneOf(data.plan.ladder, qt.dd)
   const k = monthIndex(p, today)
@@ -199,10 +205,10 @@ export default function BitcoinPlan({ content: data }) {
     const earlier = await openOld(key)
     setOld(false)
     if (!earlier) return
-    if (put({ ...mergeStates(newest(latest.current), earlier), oldKey: key, changedAt: Date.now() })) retireOld()
+    if (put({ ...mergeStates(newestNow(), fit(earlier)), oldKey: key, changedAt: Date.now() })) retireOld()
     setSheet(null)
     setToast({ text: `Brought over ${plural(earlier.entries.length, 'earlier entry', 'earlier entries')}.` })
-  }, [latest, put])
+  }, [newestNow, fit, put])
   useEffect(() => {
     if (!old) return undefined
     let alive = true
@@ -250,7 +256,7 @@ export default function BitcoinPlan({ content: data }) {
     if (at === last && newly(last)) await celebrate()
     else if (full.length && latest.current.sound) chime()
     const y = full[full.length - 1]
-    if (y) setToast({ art: [YEARS[y.y - 1].rows], text: `${yearName(y.y - 1)} is complete. That's year ${y.y} of ${p.years}.` })
+    if (y) setToast({ art: [yearArt(y.y - 1)], text: `${yearName(y.y - 1)} is complete. That's year ${y.y} of ${p.years}.` })
     else if (newly(at) && halvings.has(after.months[at].ym)) setToast({ art: [HALF], text: 'The halving block is in.' })
   }
 
@@ -274,9 +280,9 @@ export default function BitcoinPlan({ content: data }) {
     let slot = -1
     let piece = null
     let then
-    if (entry.k === 'buy' && at < 0) {
+    if (at < 0) {
       slot = start.findIndex((b) => b.id === entry.id)
-      piece = startLook(slot)
+      piece = startLook(slot, start[slot]?.part)
     } else if (m && (entry.k === 'buy' || entry.k === 'res')) {
       then = monthLook(m, halvings)
       const added = (key) => Math.max(0, m.fill[key] - before.months[at].fill[key])
@@ -341,21 +347,21 @@ export default function BitcoinPlan({ content: data }) {
 
   const backup = () => {
     const at = Date.now()
-    const file = backupFile(newest(latest.current), data.meta.csv, at)
+    const file = backupFile(newestNow(), data.meta.csv, at)
     download(file.name, file.text, 'application/json')
     update((s) => ({ ...s, backupAt: at }))
     setToast({ text: 'Backup downloaded. Keep it somewhere safe.' })
   }
   const restore = async (file) => {
-    const was = newest(latest.current)
+    const was = newestNow()
     const { st: next, at, error } = await readBackup(await file.text(), was.oldKey)
     if (error) { setToast({ text: NO_RESTORE[error] }); return }
     keepPrevious(was)
-    put({ ...next, oldKey: was.oldKey, changedAt: Date.now() })
+    put({ ...fit(next), oldKey: was.oldKey, changedAt: Date.now() })
     setTrouble((t) => (t === 'unreadable' ? '' : t))
     setToast({
       text: `Restored ${plural(next.entries.length, 'entry', 'entries')}${at ? ` from ${fmtWhen(at)}` : ''}.`,
-      undo: () => { put({ ...(takePrevious() || was), changedAt: Date.now() }); setToast(null) },
+      undo: () => { put({ ...fit(takePrevious() || was), changedAt: Date.now() }); setToast(null) },
     })
   }
   const csv = () => download(`${data.meta.csv}-${localIso()}.csv`, `\ufeff${toCsv(st.entries, bk, data)}`, 'text/csv;charset=utf-8')
@@ -392,7 +398,7 @@ export default function BitcoinPlan({ content: data }) {
         </nav>
 
         <main id="bp-main" tabIndex={-1}>
-          <section className="gc-first">
+          <section className="gc-first" style={{ '--rows': years.length + Math.ceil(early.length / STRIP) * (12 / STRIP) }}>
             <span className="kk-dots" aria-hidden="true"><canvas ref={dots} /></span>
             <div className="kk-wrap gc-first-grid">
               <div ref={words} className="gc-words bp-words">
@@ -424,6 +430,7 @@ export default function BitcoinPlan({ content: data }) {
                 <div ref={buttons} className="kk-btns">
                   <button type="button" className="btn-primary" onClick={() => log()}>Log a buy</button>
                   {month && <p className="gc-quiet">{month.done ? `${monthName} is in.` : `${B(Math.max(0, month.due - month.got))} due for ${monthName}`}</p>}
+                  {k < 0 && <p className="gc-quiet">Starts in {startMonth(p, today)} with {B(monthlyAt(p, 0))}</p>}
                 </div>
                 <p className="gc-private"><LockIcon /><span>{TROUBLE[trouble] || 'Saved in this browser only.'}{trouble === 'unreadable' && <> <button type="button" className="kk-link" onClick={() => go('bp-backup')}>Restore one</button></>}</span></p>
                 {old && <p className="gc-private"><span>What you logged before 24 Nov 2026 is still sealed here, with the password this page had then. <button type="button" className="kk-link" onClick={() => setSheet({ kind: 'old' })}>Bring it over</button></span></p>}
@@ -458,7 +465,7 @@ export default function BitcoinPlan({ content: data }) {
           </div>
         </footer>
 
-        {cap && <div className={`gc-cap ${cap.finale ? 'bp-cap-finale' : ''}`} aria-hidden="true"><p>{cap.title}</p><p>{cap.line}</p></div>}
+        {cap && <div className={`gc-cap ${cap.finale ? 'bp-cap-finale' : ''}`} style={cap.finale ? SIGN_SIZE : undefined} aria-hidden="true"><p>{cap.title}</p><p>{cap.line}</p></div>}
         <p className="sr-only" role="status">{said}</p>
         {toast && (
           <div className="kk-sheet gc-toast" role="status">

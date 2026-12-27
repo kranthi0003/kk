@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { fill, fmtDate, fmtYm, money, pct, plannedTo, qty, ymOf } from '../../lib/btcLedger.mjs'
 import EntryRow from './EntryRow'
-import { Head, Table, fmtWhen, plural, useBook } from './kit'
+import { Head, Table, fmtWhen, plural, startMonth, useBook } from './kit'
 
 const FEW = 4 // months shown before "show all"
 const WRONG = {
@@ -23,7 +23,7 @@ function Tile({ label, value, children }) {
 // Everything logged, newest first, with the starting stack underneath, what it
 // adds up to, and the backup that keeps it safe.
 export default function Ledger({ onBackup, onRestore, onCsv, onSettings }) {
-  const { st, p, bk, qt, k, base, B, L, log, edit, remove } = useBook()
+  const { st, p, bk, qt, k, today, base, B, L, log, edit, remove } = useBook()
   const [all, setAll] = useState(false)
   const file = useRef(null)
   const groups = useMemo(() => {
@@ -38,7 +38,7 @@ export default function Ledger({ onBackup, onRestore, onCsv, onSettings }) {
       <div className="kk-wrap">
         <Head id="bp-ledger-h" label="Ledger" title="What went in" />
         <div className="gc-figures">
-          <Tile label="Put in" value={B(bk.putIn)}>The plan has {B(plannedTo(p, k, bk))} in by now.</Tile>
+          <Tile label="Put in" value={B(bk.putIn)}>{k < 0 ? `Before the plan starts in ${startMonth(p, today)}.` : `The plan has ${B(plannedTo(p, k, bk))} in by now.`}</Tile>
           <Tile label="Average cost" value={bk.units > 0 ? B(bk.basisB / bk.units) : '\u2014'}>{bk.units > 0 ? `${L(bk.basisL / bk.units)} for one Bitcoin.` : 'For one Bitcoin.'}</Tile>
           <Tile label="Of the target" value={pct(p.target > 0 ? value / p.target : 0, 2)}>Of {money(p.target, base, { compact: true })}.</Tile>
         </div>

@@ -4,7 +4,7 @@
 //
 // The format is the one the page has always used, so older records and older
 // backups open here, and a backup made here opens in an older copy of the page.
-import { cleanEntry, list, localIso, num } from './btcLedger.mjs'
+import { cleanEntry, isIso, list, localIso, num, reviewOf, reviewYear, tickKey } from './btcLedger.mjs'
 
 const STORE = 'btc_ledger_v1'
 const PREV = 'btc_ledger_v1_prev'
@@ -28,6 +28,29 @@ function normalise(raw) {
     manual: raw.manual && num(raw.manual.price) > 0 ? raw.manual : null,
     feedOff: !!raw.feedOff,
     oldKey: typeof raw.oldKey === 'string' ? raw.oldKey : undefined,
+  }
+}
+
+// What's typed in Settings and Projections belongs to the plan it was typed
+// under. A new one (plan.version in the payload) starts without it, or it would
+// be hidden by numbers meant for the last. These stay, as they're as true as
+// before: what the starting stack cost and whether it counts, the tax band, and
+// when to move coins or stop saving up. Entries are never touched.
+const STAYS = ['openLocal', 'openOff', 'openUnits', 'openWhere', 'surcharge', 'threshold', 'capMonths']
+export function forPlan(st, data) {
+  const version = num(data.plan.version, 1)
+  if (num(st.planFor, 1) === version) return st
+  // Reviews used to be ticked off by the plan's year. The day of a tick says
+  // which calendar year it was for.
+  const review = reviewOf(data)
+  const ticks = Object.entries(st.ticks).map(([key, day]) => {
+    const [id, year, ...item] = key.split(':')
+    return [review && id === review.id && year?.length < 4 && isIso(day) ? tickKey(review, item.join(':'), reviewYear(review.month, day)) : key, day]
+  })
+  return {
+    ...st, planFor: version, ticks: Object.fromEntries(ticks),
+    plan: Object.fromEntries(Object.entries(st.plan).filter(([k]) => STAYS.includes(k))),
+    proj: st.proj.log ? { log: st.proj.log } : {},
   }
 }
 

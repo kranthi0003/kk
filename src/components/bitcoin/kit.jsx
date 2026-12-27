@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
-import { SPELL, YEARS, blockTone, drawBlock } from '../../lib/btcArt'
-import { clamp, fmtDate, list, localIso, num } from '../../lib/btcLedger.mjs'
+import { SIGN, SPELL, YEARS, blockTone, drawBlock } from '../../lib/btcArt'
+import { clamp, fmtDate, fmtYm, list, localIso, monthIndex, num } from '../../lib/btcLedger.mjs'
 import { prefersStill } from '../../lib/useOnScreen'
 import Coin from '../gold/Coin'
 
@@ -24,12 +24,18 @@ export const Block = (props) => <Coin piece={BLOCK} {...props} />
 export const isFull = ({ btc, cash, dep }) => btc + cash + dep > 0.985
 // How a month's block looks. `halvings` is the months one is expected in.
 export const monthLook = (m, halvings) => ({ face: halvings.has(m.ym) ? 'half' : Math.floor(m.k / 12), no: m.k + 1, ...m.fill })
-export const startLook = (i) => ({ face: 'sign', no: 201 + i, btc: 1, cash: 0, dep: 0 })
+// One from before the plan, by its place in that row and what it's made of.
+export const startLook = (i, part = 'btc') => ({ face: 'sign', no: 1001 + i, btc: 0, cash: 0, dep: 0, [part]: 1 })
 export const yearName = (i) => YEARS[i]?.name || `Year ${i + 1}`
+export const yearArt = (i) => YEARS[i]?.rows || SIGN
 
 // ── Words ──────────────────────────────────────────────────────────────────
 export const KIND = { buy: 'Buy', sell: 'Sell', out: 'To my wallet', in: 'Back to exchange', res: 'Reserve cash' }
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+// Twelve months: the calendar year they make, or their first and last.
+export const spanOf = (from, to) => (from.endsWith('-01') ? from.slice(0, 4) : `${fmtYm(from)} to ${fmtYm(to)}`)
+// The month the plan starts in, with its year when that isn't obvious.
+export const startMonth = (p, today) => { const ym = fmtYm(p.start, 'long'); return monthIndex(p, today) > -12 ? ym.split(' ')[0] : ym }
 export const fmtTime = (at) => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 export const fmtWhen = (at) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 // Where the price on the page came from.

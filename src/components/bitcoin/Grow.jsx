@@ -3,7 +3,7 @@ import { clamp, crossYear, endYear, money, num, pct, rateNeeded, simulate } from
 import LineChart from './LineChart'
 import { Head, NumField, Seg, Table, useBook } from './kit'
 
-const NUMBERS = ['open', 'monthly', 'step', 'every', 'years']
+const NUMBERS = ['open', 'monthly', 'step', 'every', 'cap', 'years']
 
 // Where the plan could end up at three rates of growth, with numbers to try.
 // What's typed here changes only this section.
@@ -13,7 +13,7 @@ export default function Grow() {
   const val = (k, d) => (pr[k] !== undefined && pr[k] !== null && Number.isFinite(Number(pr[k])) ? Number(pr[k]) : d)
   const a = {
     open: Math.max(0, val('open', p.openBase)), monthly: Math.max(0, val('monthly', p.monthly)), step: val('step', p.step),
-    every: clamp(Math.round(val('every', p.every)), 1, 120), cap: p.cap, years: clamp(Math.round(val('years', p.years)), 1, 40), extra: 0,
+    every: clamp(Math.round(val('every', p.every)), 1, 120), cap: Math.max(0, val('cap', p.cap)), years: clamp(Math.round(val('years', p.years)), 1, 40), extra: 0,
   }
   const set = (k) => (v) => update((s) => {
     const proj = { ...(s.proj || {}) }
@@ -47,6 +47,7 @@ export default function Grow() {
             <NumField label="Monthly amount" value={a.monthly} onCommit={set('monthly')} prefix={base.sym} min={0} />
             <NumField label="Step-up" value={a.step} onCommit={set('step')} suffix="%" scale={100} min={-50} max={200} />
             <NumField label="Every (months)" value={a.every} onCommit={set('every')} min={1} max={120} />
+            <NumField label="Monthly limit" value={a.cap || ''} onCommit={set('cap')} prefix={base.sym} min={0} placeholder="None" />
             <NumField label="Years" value={a.years} onCommit={set('years')} min={1} max={40} />
           </div>
           <div className="bp-grow-end">

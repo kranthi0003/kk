@@ -35,11 +35,13 @@ export default function BlockCard({ i, onGo, onLog, onEdit, onRemove, onClose })
       </div>
       <div className="gc-card-coin">
         <button type="button" className="kk-icon-btn" onClick={() => onGo(i - 1)} disabled={i <= 0} aria-label="Previous block"><BackIcon /></button>
-        <Block look={lot ? startLook(i) : monthLook(m, halvings)} size={size} />
+        <Block look={lot ? startLook(i, lot.part) : monthLook(m, halvings)} size={size} />
         <button type="button" className="kk-icon-btn" onClick={() => onGo(i + 1)} disabled={i >= total - 1} aria-label="Next block"><NextIcon /></button>
       </div>
       <h2 className="gc-card-no" aria-live="polite">{lot ? fmtDate(lot.d) : fmtYm(m.ym, 'long')}</h2>
-      {lot ? (
+      {lot?.part === 'cash' ? (
+        <dl className="gc-facts"><Fact name="Set aside">{B(lot.b)}, {L(lot.l)}</Fact></dl>
+      ) : lot ? (
         <dl className="gc-facts">
           <Fact name={lot.src === 'entry' ? 'Bought' : 'Received'}>{qty(lot.u)} BTC</Fact>
           <Fact name="Price then">{B(p.costSet || !lot.p ? lot.b / lot.u : lot.p)}</Fact>

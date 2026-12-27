@@ -1,16 +1,17 @@
 import React, { memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { SIGN, YEARS } from '../../lib/btcArt'
+import { SIGN } from '../../lib/btcArt'
 import { fmtDate, fmtYm, money, qty } from '../../lib/btcLedger.mjs'
 import { startStage } from '../../lib/goldStage'
 import SetArt from '../gold/SetArt'
-import { BLOCK, isFull, monthLook, startLook, yearName } from './kit'
+import { BLOCK, isFull, monthLook, spanOf, startLook, yearArt, yearName } from './kit'
 
-const STRIP = 14 // blocks across the row that comes before the plan
+export const STRIP = 14 // blocks across a row from before the plan
 const YEAR = 12
 
-const Slot = memo(function Slot({ i, state, mark, label, tab }) {
+// `year` is for the first slot of a row, which says it on a phone.
+const Slot = memo(function Slot({ i, state, mark, label, tab, year }) {
   return (
-    <button type="button" data-i={i} tabIndex={tab ? 0 : -1} className={`bp-slot ${state}`} aria-label={label}>
+    <button type="button" data-i={i} data-year={year} tabIndex={tab ? 0 : -1} className={`bp-slot ${state}`} aria-label={label}>
       {!state.includes('is-in') && (
         <>
           <svg viewBox="0 0 40 40" fill="none" strokeLinecap="round" aria-hidden="true">
@@ -23,8 +24,12 @@ const Slot = memo(function Slot({ i, state, mark, label, tab }) {
   )
 })
 
-// What a slot looks like and what it says.
-function slotOf(m, halvings, base) {
+// The calendar year a row belongs to.
+const YearNo = ({ no, now }) => <span className={`bp-year-no ${now ? 'is-now' : ''}`} aria-hidden="true">{no}</span>
+
+// What a slot looks like and what it says. `first` is the plan's first month,
+// while it hasn't come yet.
+function slotOf(m, halvings, base, first) {
   const day = fmtYm(m.ym, 'long')
   const any = m.fill.btc + m.fill.cash + m.fill.dep > 0
   const half = halvings.has(m.ym) ? ' Halving expected.' : ''
@@ -32,14 +37,15 @@ function slotOf(m, halvings, base) {
     const full = isFull(m.fill)
     return { state: full ? 'is-in' : `is-part ${m.when === 'now' ? 'is-next' : ''}`, mark: '', label: `${day}, ${money(m.got, base)} of ${money(m.due, base)} in.${half}` }
   }
-  if (m.when === 'now') return { state: 'is-next', mark: '+', label: `${day}, nothing in yet. ${money(m.due, base)} due. Log a buy.` }
+  if (m.when === 'now') return { state: 'is-next', mark: '+', label: `${day}, nothing in yet. ${money(m.due, base)} due.${half} Log a buy.` }
   if (m.when === 'past') return { state: 'is-missed', mark: '', label: `${day}, nothing went in.${half}` }
+  if (first) return { state: 'is-first', mark: 1, label: `${day}, month 1. ${money(m.due, base)} planned. The plan starts here.` }
   return { state: halvings.has(m.ym) ? 'is-ahead is-half' : 'is-ahead', mark: halvings.has(m.ym) ? '\u00bd' : m.k + 1, label: `${day}, month ${m.k + 1}. ${money(m.due, base)} planned.${half}` }
 }
 
-// The chain: a row for what came before the plan, then a row of twelve blocks
-// for every year. It works like the gold album: one tab stop, then the arrow
-// keys. `early` are the blocks before the plan, and one still in the air is
+// The chain: what came before the plan, then a row of twelve blocks for every
+// year. It works like the gold album: one tab stop, then the arrow keys.
+// `early` are the blocks before the plan, and one still in the air is
 // `pending`. The stage draws what's here; blocks in the air come from `fly`.
 export default function Board({ early, months, years, phases, halvings, base, onOpen, stageRef }) {
   const grid = useRef(null)
@@ -53,7 +59,7 @@ export default function Board({ early, months, years, phases, halvings, base, on
   const total = early.length + months.length
 
   const looks = useMemo(() => [
-    ...early.map((b, i) => (b.pending ? null : startLook(i))),
+    ...early.map((b, i) => (b.pending ? null : startLook(i, b.part))),
     ...months.map((m) => (m.fill.btc + m.fill.cash + m.fill.dep > 0 ? monthLook(m, halvings) : null)),
   ], [early, months, halvings])
 
@@ -119,6 +125,7 @@ export default function Board({ early, months, years, phases, halvings, base, on
   }
   const tab = Math.min(at, total - 1)
   const done = months.filter((m) => m.done).length
+  const before = new Set(early.map((b) => b.d.slice(0, 4))) // the years those are from
 
   return (
     <div
@@ -131,11 +138,12 @@ export default function Board({ early, months, years, phases, halvings, base, on
         <div role="row" className="gc-row bp-early">
           <span role="rowheader" className="gc-row-art" title={`Before the plan, ${n} in`}>
             <SetArt rows={SIGN} />
+            {before.size === 1 && <YearNo no={[...before][0]} />}
             <span className="sr-only">Before the plan, {n} in</span>
           </span>
           {early.map((b, i) => (
             <span key={b.id} role="gridcell">
-              <Slot i={i} state={b.pending ? 'is-ahead' : 'is-in'} mark="" tab={i === tab} label={`${fmtDate(b.d)}, ${qty(b.u)} BTC, before the plan`} />
+              <Slot i={i} state={b.pending ? 'is-ahead' : 'is-in'} mark="" tab={i === tab} label={`${fmtDate(b.d)}, ${b.part === 'cash' ? `${money(b.b, base)} set aside` : `${qty(b.u)} BTC`}, before the plan`} />
             </span>
           ))}
         </div>
@@ -144,12 +152,13 @@ export default function Board({ early, months, years, phases, halvings, base, on
         <div key={ph.id} role="rowgroup" className="bp-phase" aria-label={ph.name}>
           {years.slice(ph.from - 1, ph.to).map((y) => (
             <div key={y.y} role="row" className="gc-row">
-              <span role="rowheader" className="gc-row-art" title={`${yearName(y.y - 1)}, year ${y.y}: ${fmtYm(y.from)} to ${fmtYm(y.to)}`}>
-                <SetArt rows={YEARS[y.y - 1]?.rows || SIGN} part={y.share} />
-                <span className="sr-only">{yearName(y.y - 1)}, year {y.y}, {fmtYm(y.from)} to {fmtYm(y.to)}</span>
+              <span role="rowheader" className="gc-row-art" title={`${yearName(y.y - 1)}, year ${y.y}: ${spanOf(y.from, y.to)}`}>
+                <SetArt rows={yearArt(y.y - 1)} part={y.share} />
+                <YearNo no={y.from.slice(0, 4)} now={now >= 0 && Math.floor(now / YEAR) === y.y - 1} />
+                <span className="sr-only">{yearName(y.y - 1)}, year {y.y}, {spanOf(y.from, y.to)}</span>
               </span>
               {months.slice((y.y - 1) * YEAR, y.y * YEAR).map((m) => (
-                <span key={m.k} role="gridcell"><Slot i={n + m.k} tab={n + m.k === tab} {...slotOf(m, halvings, base)} /></span>
+                <span key={m.k} role="gridcell"><Slot i={n + m.k} tab={n + m.k === tab} year={m.k % YEAR ? undefined : `\u2019${m.ym.slice(2, 4)}`} {...slotOf(m, halvings, base, now < 0 && m.k === 0)} /></span>
               ))}
             </div>
           ))}

@@ -1,6 +1,6 @@
 import React, { useId } from 'react'
-import { before, clamp, fmtYm, isYm, list, localIso, monthlyAt, num, pct, planArgs, plannedThrough, qty, rateNeeded, ymAdd } from '../../lib/btcLedger.mjs'
-import { Check, Four, Head, NumField, Seg, Table, Tabs, useBook } from './kit'
+import { before, fmtYm, isYm, limitAt, list, localIso, monthlyAt, num, pct, planArgs, plannedThrough, qty, rateNeeded, reviewNow, tickKey, ymAdd } from '../../lib/btcLedger.mjs'
+import { Check, Four, Head, NumField, Seg, Table, Tabs, spanOf, useBook } from './kit'
 
 const TABS = [
   { id: 'years', label: 'Year by year' },
@@ -13,18 +13,27 @@ const TABS = [
 // The whole plan: what goes in and when, the rules for buying, holding and
 // selling, two checklists, and every number that can be changed.
 export default function Plan({ tab, onTab }) {
-  const { data, p, bk, k, B } = useBook()
+  const { data, p, bk, B } = useBook()
   const K = p.years * 12
+  const start = before(bk)
+  const all = plannedThrough(p, K - 1)
   const need = rateNeeded(planArgs(p), p.target)
   const block = (type, id) => list(data.sections?.plan).find((b) => b.type === type && (!id || b.id === id))
-  const year = clamp(Math.floor(Math.max(0, k) / 12) + 1, 1, p.years)
+  // what a month asks for, how that moves, and where it stops
+  const [first, last] = [monthlyAt(p, 0), monthlyAt(p, K - 1)]
+  const moves = Math.abs(last - first) > 0.005
+  const limit = limitAt(p)
+  const by = `${pct(Math.abs(p.step))} every ${p.every === 1 ? 'month' : `${p.every} months`}`
   return (
     <section className="kk-section" id="bp-plan" aria-labelledby="bp-plan-h">
       <div className="kk-wrap">
-        <Head id="bp-plan-h" label="The plan" title={`${B(p.monthly)} a month${p.step ? `, ${p.step > 0 ? 'up' : 'down'} ${pct(Math.abs(p.step))} every ${p.every === 1 ? 'month' : `${p.every} months`}` : ''}`} />
+        <Head id="bp-plan-h" label="The plan" title={`${B(first)} a month${moves ? `, ${last > first ? 'up' : 'down'} ${by}` : ''}${limit ? ` until it's ${B(p.cap)}` : ''}`} />
         <Four items={[
-          { label: 'A month', value: `${B(monthlyAt(p, 0))} to ${B(monthlyAt(p, K - 1))}`, note: `${p.step < 0 ? '\u2212' : '+'}${pct(Math.abs(p.step), 0)} every ${p.every} months` },
-          { label: `In by ${fmtYm(ymAdd(p.start, K - 1))}`, value: B(before(bk) + plannedThrough(p, K - 1)), note: `over ${p.years} years` },
+          {
+            label: 'A month', value: moves ? `${B(first)} to ${B(last)}` : B(first),
+            note: moves ? `${last > first ? '+' : '\u2212'}${by}${limit ? `, until ${fmtYm(ymAdd(p.start, limit))}` : ''}` : 'every month',
+          },
+          { label: `In by ${fmtYm(ymAdd(p.start, K - 1))}`, value: B(start + all), note: `${start > 0.5 ? `${B(all)} of it ` : ''}over ${p.years} years` },
           { label: `To reach ${B(p.target, { compact: true })}`, value: Number.isNaN(need) ? 'Out of reach' : need === 0 ? 'No growth' : pct(need), note: need > 0 ? 'growth needed a year' : need === 0 ? 'needed' : '' },
           { label: 'To start with', value: bk.open ? `${qty(bk.open.u, 4)} BTC` : '\u2014', note: bk.open ? `cost ${B(bk.open.b)}` : '' },
         ]} />
@@ -32,7 +41,7 @@ export default function Plan({ tab, onTab }) {
           {tab === 'years' && <Schedule />}
           {tab === 'buying' && <Buying />}
           {tab === 'rules' && <Rules rules={block('list')} tax={block('text')} />}
-          {tab === 'checks' && <div className="bp-two is-plain"><Checklist b={block('checklist', 'custody')} /><Checklist b={block('checklist', 'yearly')} year={year} /></div>}
+          {tab === 'checks' && <div className="bp-two is-plain"><Checklist b={block('checklist', 'custody')} /><Checklist b={block('checklist', 'yearly')} /></div>}
           {tab === 'settings' && <Settings />}
         </Tabs>
       </div>
@@ -51,11 +60,11 @@ function Schedule() {
     return { y: i + 1, from: ymAdd(p.start, i * 12), to: ymAdd(p.start, i * 12 + 11), lo: due[0], hi: due[11], total, sum }
   })
   return (
-    <Table label="Year by year" head={['Year', 'Months', 'Monthly', 'In that year', 'Put in so far']}>
+    <Table label="Year by year" head={['Year', 'When', 'Monthly', 'In that year', 'Put in so far']}>
       {rows.map((r) => (
         <tr key={r.y} className={r.y === now ? 'is-now' : undefined} aria-current={r.y === now ? 'true' : undefined}>
           <th scope="row">{r.y}</th>
-          <td>{fmtYm(r.from)} to {fmtYm(r.to)}</td>
+          <td>{spanOf(r.from, r.to)}</td>
           <td>{Math.abs(r.hi - r.lo) < 0.5 ? B(r.lo) : `${B(r.lo)} to ${B(r.hi)}`}</td>
           <td>{B(r.total)}</td>
           <td>{B(r.sum)}</td>
@@ -101,10 +110,11 @@ function Rules({ rules, tax }) {
   )
 }
 
-function Checklist({ b, year }) {
-  const { st, update } = useBook()
+function Checklist({ b }) {
+  const { st, update, p, today } = useBook()
   if (!b) return null
-  const key = (id) => (b.per === 'year' ? `${b.id}:${year}:${id}` : `${b.id}:${id}`)
+  const year = b.per === 'year' ? reviewNow(b, p, today).year : 0
+  const key = (id) => tickKey(b, id, year)
   const done = b.items.filter((it) => st.ticks[key(it.id)]).length
   const toggle = (id, on) => update((s) => {
     const ticks = { ...s.ticks }
@@ -115,7 +125,7 @@ function Checklist({ b, year }) {
   return (
     <div className="bp-checks">
       <div className="bp-card-top">
-        <p className="kk-h3">{b.title}{b.per === 'year' && <span className="gc-quiet"> year {year}</span>}</p>
+        <p className="kk-h3">{b.title}{year > 0 && <span className="gc-quiet"> {year}</span>}</p>
         <p className="gc-mono">{done}/{b.items.length}</p>
       </div>
       <ul>{b.items.map((it) => <li key={it.id}><Check on={!!st.ticks[key(it.id)]} onChange={(on) => toggle(it.id, on)}>{it.text}</Check></li>)}</ul>
@@ -146,7 +156,7 @@ function Settings() {
         <NumField label="Monthly amount" value={p.monthly} onCommit={setPlan('monthly')} prefix={base.sym} min={0} />
         <NumField label="Step-up" value={p.step} onCommit={setPlan('step')} suffix="%" scale={100} min={-50} max={200} />
         <NumField label="Every (months)" value={p.every} onCommit={setPlan('every')} min={1} max={120} />
-        <NumField label="Monthly ceiling" value={p.cap || ''} onCommit={setPlan('cap')} prefix={base.sym} min={0} placeholder="None" />
+        <NumField label="Monthly limit" value={p.cap || ''} onCommit={setPlan('cap')} prefix={base.sym} min={0} placeholder="None" hint="Step-ups stop here. Type 0 for no limit." />
         <NumField label="Target" value={p.target} onCommit={setPlan('target')} prefix={base.sym} min={0} />
         <NumField label="Move to own wallet above" value={p.threshold} onCommit={setPlan('threshold')} prefix={base.sym} min={0} />
         <NumField label="Reserve full at (months)" value={p.capMonths} onCommit={setPlan('capMonths')} min={0} max={60} />
