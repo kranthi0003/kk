@@ -1,17 +1,17 @@
 import React from 'react'
-import { DIGITS, SIGN, YEARS } from '../../lib/btcArt'
+import { SIGN, digitsOf } from '../../lib/btcArt'
 import { fmtYm, list, ymIndex, ymOf } from '../../lib/btcLedger.mjs'
 import SetArt from '../gold/SetArt'
-import { Head, plural, useBook, yearName } from './kit'
+import { Head, plural, useBook, yearArt, yearName } from './kit'
 
 // The plan's years as pictures, each filling with orange as its twelve blocks
-// come in, and the four dates worth waiting for, which fill the same way.
+// come in, and the dates worth waiting for, which fill the same way.
 export default function Years({ onReplay }) {
   const { data, p, months, years, early, phases, k } = useBook()
   const now = Math.floor(k / 12)
   const inUpTo = (n) => months.slice(0, n).filter((m) => m.done).length
-  const halvings = list(data.plan.events).map((e) => ({ ...e, i: ymIndex(ymOf(e.d)) - ymIndex(p.start), name: e.label.split(/[,(]/)[0].trim(), digits: DIGITS[e.d.slice(2, 4)] }))
-    .filter((e) => e.i >= 0 && e.i < months.length && e.digits)
+  const halvings = list(data.plan.events).map((e) => ({ ...e, i: ymIndex(ymOf(e.d)) - ymIndex(p.start), name: e.label.split(/[,(]/)[0].trim(), digits: digitsOf(e.d.slice(2, 4)) }))
+    .filter((e) => e.i >= 0 && e.i < months.length)
   const last = months[months.length - 1]
   return (
     <section className="kk-section" id="bp-years" aria-labelledby="bp-years-h">
@@ -31,14 +31,14 @@ export default function Years({ onReplay }) {
             return (
               <li key={y.y} className={y.done ? 'is-full' : ''}>
                 {phase && <span className="bp-phase-tag">{phase.name}</span>}
-                <SetArt rows={YEARS[i]?.rows || SIGN} part={y.share} />
+                <SetArt rows={yearArt(i)} part={y.share} />
                 <p className="kk-h3">{yearName(i)}</p>
                 <p className="gc-mono">{y.done ? 'Complete' : i === now ? `${left} to go` : i < now ? `${12 - left} of 12` : `by ${fmtYm(y.to)}`}</p>
               </li>
             )
           })}
         </ul>
-        <ul className="kk-sheet gc-steps">
+        <ul className="kk-sheet gc-steps bp-marks">
           {halvings.map((e) => (
             <li key={e.d}>
               <SetArt rows={e.digits} part={inUpTo(e.i + 1) / (e.i + 1)} />
@@ -49,7 +49,7 @@ export default function Years({ onReplay }) {
             </li>
           ))}
           <li>
-            <SetArt rows={DIGITS[last.ym.slice(2, 4)] || DIGITS[39]} part={inUpTo(months.length) / months.length} />
+            <SetArt rows={digitsOf(last.ym.slice(2, 4))} part={inUpTo(months.length) / months.length} />
             <div>
               <p className="kk-h3">The last block</p>
               {last.done ? <button type="button" className="kk-link" onClick={onReplay}>Play it again</button> : <p className="gc-mono">{fmtYm(last.ym)}</p>}

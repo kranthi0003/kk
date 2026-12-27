@@ -52,7 +52,7 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
   const m = f.k === 'buy' || f.k === 'res' ? months[k] : null
   const adds = usd > 0 && Number.isFinite(usd) ? inBase({ c: f.c, x }, a + (f.k === 'buy' && fee > 0 ? fee : 0)) : 0
   const part = f.k === 'res' ? 'cash' : f.r ? 'dep' : 'btc'
-  const look = m ? monthLook(m, halvings) : startLook(0)
+  const look = m ? monthLook(m, halvings) : startLook(0, part)
   if (m && adds) look[part] += m.due > 0 ? adds / m.due : 1
 
   // what's still to go in, to fill in with one tap
@@ -102,7 +102,7 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
   }
 
   const where = move ? (f.k === 'out' ? bk.exch : bk.cold) : bk.exch
-  const heading = m ? fmtYm(m.ym, 'long') : f.k === 'buy' ? (k < 0 ? 'Before the plan' : 'After the plan') : KIND[f.k]
+  const heading = m ? fmtYm(m.ym, 'long') : f.k === 'buy' || f.k === 'res' ? (k < 0 ? 'Before the plan' : 'After the plan') : KIND[f.k]
   const under = m ? (f.k === 'buy' && f.r ? `${B(m.dep + adds)} from the reserve` : `${B(m.got + adds)} of ${B(m.due)}`)
     : f.k === 'buy' ? (isIso(f.d) ? fmtDate(f.d) : '')
       : f.k === 'res' ? `${B(bk.reserve)} set aside so far`

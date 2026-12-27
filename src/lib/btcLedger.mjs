@@ -117,6 +117,18 @@ export function plannedThrough(p, k) {
   for (let i = 0; i <= Math.min(k, p.years * 12 - 1); i++) s += monthlyAt(p, i)
   return s
 }
+// The next step-up after month k: when, to how much, and whether it's the last.
+// Null once there are none to come, because of the limit or the plan's end.
+export function nextStep(p, k) {
+  const up = (i) => i < p.years * 12 && monthlyAt(p, i) > monthlyAt(p, i - 1) + 0.005
+  const at = (Math.floor(Math.max(0, k) / p.every) + 1) * p.every
+  return up(at) ? { ym: ymAdd(p.start, at), amount: monthlyAt(p, at), last: !up(at + p.every) } : null
+}
+// The month (0 = the first) the step-ups reach the limit, or null if they never do.
+export function limitAt(p) {
+  for (let k = 0; p.cap > 0 && k < p.years * 12; k += p.every) if (monthlyAt(p, k) >= p.cap) return k
+  return null
+}
 
 // Grows `open` and the contributions at the monthly rate equivalent to `rate`
 // a year. Money lands at each month's end and `extra` at each year's end.
@@ -330,7 +342,25 @@ export function quoteOf(live, st, seed = {}) {
   return { ...q, high: high.v, highAt: high.at || '', dd: high.v > 0 ? clamp(1 - q.price / high.v, 0, 1) : 0, failed: live.status === 'error' }
 }
 
-const reviewOf = (data) => Object.values(data.sections || {}).flat().find((b) => b && b.type === 'checklist' && b.per === 'year')
+// ── The yearly review ────────────────────────────────────────────────────
+// A checklist for one month of every year, ticked off by calendar year. A day
+// belongs to the review coming up or, for a month afterwards, the one just gone.
+export const reviewOf = (data) => Object.values(data.sections || {}).flat().find((b) => b && b.type === 'checklist' && b.per === 'year')
+export const tickKey = (b, item, year) => (b.per === 'year' ? `${b.id}:${year}:${item}` : `${b.id}:${item}`)
+export function reviewYear(month, day) {
+  const i = ymIndex(ymOf(day)) - 1
+  return Math.floor((i + (month + 11 - (i % 12)) % 12) / 12)
+}
+// Which year's review to show today, and whether it's due. One from before the
+// plan never is.
+export function reviewNow(b, p, today) {
+  const now = monthIndex(p, today)
+  const year = reviewYear(b.month, today)
+  const at = year * 12 + b.month - 1 - ymIndex(p.start)
+  if (at <= 0) return { year: now > at ? year + 1 : year, due: false }
+  const last = Math.floor((ymIndex(p.start) + p.years * 12 - b.month) / 12)
+  return { year: Math.min(year, last), due: now >= at && year <= last }
+}
 
 // ── Where the plan is up to ──────────────────────────────────────────────
 export const monthIndex = (p, today) => ymIndex(ymOf(today)) - ymIndex(p.start)
@@ -398,9 +428,9 @@ export function dueItems({ data, st, p, bk, qt, zone, today }) {
   if (p.threshold > 0 && exchV >= p.threshold) out.push({ id: 'cold', amount: exchV })
   if (bk.problems.length) out.push({ id: 'problems', n: bk.problems.length })
   const review = reviewOf(data)
-  if (review && k >= 12 && k < K + 2 && k % 12 <= 1) {
-    const y = Math.min(p.years, Math.floor(k / 12) + 1)
-    if (list(review.items).some((it) => !st.ticks[`${review.id}:${y}:${it.id}`])) out.push({ id: 'review', y })
+  if (review) {
+    const { year, due } = reviewNow(review, p, today)
+    if (due && list(review.items).some((it) => !st.ticks[tickKey(review, it.id, year)])) out.push({ id: 'review', year })
   }
   if (bk.count && (!st.backupAt || Date.now() - st.backupAt > 30 * DAY_MS)) out.push({ id: 'backup', first: !st.backupAt })
   return out
@@ -440,13 +470,14 @@ export function yearsOf(p, months) {
   })
 }
 
-// What came before the plan: the starting stack's transactions, then any buys
-// logged with an earlier date, oldest first.
+// What came before the plan: the starting stack's transactions, then anything
+// put in with an earlier date, oldest first. `part` is what it's made of, as in
+// a month's `fill`: Bitcoin, cash set aside, or Bitcoin bought from that.
 export function earlierOf(p, bk, entries) {
-  const lots = list(bk.open?.lots).map((x) => ({ id: x.tx || `open-${x.d}-${x.u}`, d: x.d, u: x.u, b: x.b, l: x.l, p: x.p, tx: x.tx, src: x.src }))
-  const buys = entries.filter((e) => e.k === 'buy' && ymIndex(ymOf(e.d)) < ymIndex(p.start))
-    .map((e) => ({ id: e.id, d: e.d, u: e.u, b: inBase(e, e.a + e.f), l: inLocal(e, e.a + e.f), p: 0, tx: '', src: 'entry' }))
-  return [...lots, ...buys].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0))
+  const lots = list(bk.open?.lots).map((x) => ({ id: x.tx || `open-${x.d}-${x.u}`, d: x.d, u: x.u, b: x.b, l: x.l, p: x.p, tx: x.tx, src: x.src, part: 'btc' }))
+  const mine = entries.filter((e) => (e.k === 'buy' || (e.k === 'res' && e.a > 0)) && ymIndex(ymOf(e.d)) < ymIndex(p.start))
+    .map((e) => ({ id: e.id, d: e.d, u: e.u, b: inBase(e, e.a + e.f), l: inLocal(e, e.a + e.f), p: 0, tx: '', src: 'entry', part: e.k === 'res' ? 'cash' : e.r ? 'dep' : 'btc' }))
+  return [...lots, ...mine].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0))
 }
 
 // Months of the plan not finished yet, counting this one until it's logged.

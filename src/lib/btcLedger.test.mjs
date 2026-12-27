@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { book, cleanEntry, earlierOf, monthsLeft, monthsOf, planOf, readAmount, yearsOf } from './btcLedger.mjs'
-import { backupFile, blank, hasOld, loadState, mergeStates, newest, openOld, readBackup, retireOld, saveState } from './btcStore.mjs'
+import { book, cleanEntry, dueItems, earlierOf, limitAt, monthlyAt, monthsLeft, monthsOf, nextStep, planOf, readAmount, yearsOf } from './btcLedger.mjs'
+import { backupFile, blank, forPlan, hasOld, loadState, mergeStates, newest, openOld, readBackup, retireOld, saveState } from './btcStore.mjs'
 import { snapshots } from './btcMarket.mjs'
 import { isAddress } from './btcWallet.js'
 
@@ -57,11 +57,23 @@ test("this month counts as one to go until it's in", () => {
   assert.equal(chain([], on(40)).left, 0)
 })
 
-test('buys dated before the plan join the starting stack, oldest first', () => {
+test('step-ups stop at the limit, and none is promised after it', () => {
+  const q = planOf({ ...data, plan: { ...data.plan, cap: 130 } }, {})
+  assert.deepEqual([0, 5, 10, 23].map((k) => monthlyAt(q, k)), [100, 120, 130, 130])
+  assert.equal(limitAt(q), 10)
+  assert.deepEqual([-1, 5, 10].map((k) => nextStep(q, k)), [{ ym: '2030-08', amount: 120, last: false }, { ym: '2031-01', amount: 130, last: true }, null])
+  assert.equal(limitAt(p), null)
+  assert.equal(nextStep(p, 19).last, true) // the plan ends before another
+  assert.equal(nextStep(p, 20), null)
+})
+
+test('what goes in before the plan joins the starting stack, oldest first, cash as well', () => {
   const q = planOf({ ...data, plan: { ...data.plan, openLots: [{ d: on(-8), u: 0.01, p: 20000, b: 200, l: 18000, tx: 'aa' }, { d: on(-3), u: 0.02, p: 30000, b: 600, l: 54000, tx: 'bb' }] } }, {})
-  const entries = [e('buy', on(-6), 50), e('buy', on(0), 100), e('sell', on(-2), 5)]
+  const entries = [e('buy', on(-6), 50), e('buy', on(0), 100), e('sell', on(-2), 5), e('res', on(-2), 30), e('res', on(-1), -10), e('buy', on(-1), 20, { r: true })]
   const bk = book(entries, { tax: q.tax, start: q.start, fyStart: 4, opening: { lots: q.openLots, where: q.openWhere } })
-  assert.deepEqual(earlierOf(q, bk, entries).map((b) => [b.d, b.src]), [[on(-8), 'estimate'], [on(-6), 'entry'], [on(-3), 'estimate']])
+  assert.deepEqual(earlierOf(q, bk, entries).map((b) => [b.d, b.src, b.part]), [
+    [on(-8), 'estimate', 'btc'], [on(-6), 'entry', 'btc'], [on(-3), 'estimate', 'btc'], [on(-2), 'entry', 'cash'], [on(-1), 'entry', 'dep'],
+  ])
 })
 
 test("a sale uses up the oldest Bitcoin first, and only what's on the exchange", () => {
@@ -99,6 +111,31 @@ test("records survive storage, and ones that can't be read are set aside once", 
   const shut = { getItem() { throw new Error('no') }, setItem() { throw new Error('no') } }
   assert.equal(loadState(shut).trouble, 'blocked')
   assert.equal(saveState(blank(), shut), false)
+})
+
+// A review every June, in a plan that starts in March.
+const june = { ...data, plan: { ...data.plan, version: 2 }, sections: { plan: [{ type: 'checklist', id: 'look', per: 'year', month: 6, items: [{ id: 'tax' }] }] } }
+const reviews = (today, ticks = {}) => dueItems({ data: june, st: { ...blank(), ticks }, p, bk: chain([]).bk, qt: { price: 1 }, zone: 0, today }).filter((d) => d.id === 'review').map((d) => d.year)
+
+test('the yearly review is due in its month and the next, once the plan has begun', () => {
+  assert.deepEqual(['2029-06-10', '2030-05-31', '2030-06-01', '2030-07-31', '2030-08-01', '2032-06-01'].map((d) => reviews(d)), [[], [], [2030], [2030], [], []])
+  assert.deepEqual(reviews('2031-06-01', { 'look:2030:tax': '2030-06-03' }), [2031])
+  assert.deepEqual(reviews('2031-06-01', { 'look:2031:tax': '2031-06-01' }), [])
+})
+
+test("a new plan isn't hidden by numbers typed under the last one, and the records stay", () => {
+  const was = {
+    ...blank(), entries: [e('buy', on(-1), 40)], plan: { monthly: 650, start: '2030-01', cap: 90, target: 1, openBase: 5, openLocal: 2500, surcharge: 0.1, threshold: 700 },
+    proj: { monthly: 9, years: 3, log: 1 }, ticks: { 'set:key': '2030-02-01', 'look:1:tax': '2030-02-01', 'look:2:tax': '2031-07-02' }, sound: true,
+  }
+  const now = forPlan(was, june)
+  assert.deepEqual([now.entries, now.sound, now.proj], [was.entries, true, { log: 1 }])
+  assert.deepEqual(now.plan, { openLocal: 2500, surcharge: 0.1, threshold: 700 })
+  assert.deepEqual(now.ticks, { 'set:key': '2030-02-01', 'look:2030:tax': '2030-02-01', 'look:2031:tax': '2031-07-02' })
+  // what's typed under this one counts, and comes back from its backup
+  const own = { ...now, plan: { ...now.plan, monthly: 120 } }
+  assert.equal(forPlan(own, june), own)
+  assert.equal(planOf(june, own).monthly, 120)
 })
 
 test("another tab's newer records win, and older ones don't", () => {

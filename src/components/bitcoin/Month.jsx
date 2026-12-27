@@ -1,5 +1,5 @@
 import React from 'react'
-import { clamp, deployPlan, fmtDate, fmtYm, monthlyAt, num, pct, splitFor, ymAdd } from '../../lib/btcLedger.mjs'
+import { clamp, deployPlan, fmtDate, fmtYm, monthlyAt, nextStep, num, pct, splitFor, ymAdd } from '../../lib/btcLedger.mjs'
 import { Block, DotBar, Head, monthLook, sourceOf, useBook } from './kit'
 import PriceChart from './PriceChart'
 
@@ -14,16 +14,15 @@ export default function Month({ due, onDue }) {
   const name = fmtYm(m.ym, 'long')
   const y = Math.floor(m.k / 12) + 1
   const phase = phases.find((ph) => y >= ph.from && y <= ph.to)
-  const stepAt = k < 0 ? p.every : (Math.floor(k / p.every) + 1) * p.every
-  const step = stepAt < K && monthlyAt(p, stepAt) > m.due + 0.005 ? `${B(monthlyAt(p, stepAt))} a month from ${fmtYm(ymAdd(p.start, stepAt), 'long')}` : ''
+  const step = nextStep(p, k)
   const title = k < 0 ? `It starts in ${fmtYm(p.start, 'long')}` : k >= K ? `It finished in ${fmtYm(ymAdd(p.start, K - 1), 'long')}` : `Month ${k + 1} of ${K}`
-  const state = k < 0 ? 'The first month.' : m.done ? `${name.split(' ')[0]} is in.` : m.got > 0 ? `${B(m.got)} in, ${B(m.due - m.got)} to go.` : 'Nothing in yet.'
+  const state = k < 0 ? 'Nothing to put in before then.' : m.done ? `${name.split(' ')[0]} is in.` : m.got > 0 ? `${B(m.got)} in, ${B(m.due - m.got)} to go.` : 'Nothing in yet.'
   const weekly = `${B((split.core * 12) / 52)} a week`
 
   return (
     <section className="kk-section" id="bp-month" aria-labelledby="bp-month-h">
       <div className="kk-wrap">
-        <Head id="bp-month-h" label="This month" title={title}>{k >= 0 && k < K && `Year ${y} of ${p.years}${phase ? `, ${phase.name}` : ''}.`}</Head>
+        <Head id="bp-month-h" label={k < 0 ? 'The first month' : 'This month'} title={title}>{k >= 0 && k < K && `Year ${y} of ${p.years}${phase ? `, ${phase.name}` : ''}.`}</Head>
         <div className="bp-two">
           {k < K && (
             <div className="kk-sheet bp-card">
@@ -51,11 +50,13 @@ export default function Month({ due, onDue }) {
                   {due.map((d) => <li key={d.id}><span>{d.text}</span><button type="button" className="kk-ctl" onClick={() => onDue(d)}>{d.go}</button></li>)}
                 </ul>
               )}
-              <div className="kk-btns">
-                <button type="button" className="btn-primary" onClick={() => log()}>Log a buy</button>
-                {split.res > 0 && <button type="button" className="btn-secondary" onClick={() => log({ k: 'res' })}>Set cash aside</button>}
-              </div>
-              {step && <p className="gc-quiet bp-step">Next step-up: {step}.</p>}
+              {k >= 0 && (
+                <div className="kk-btns">
+                  <button type="button" className="btn-primary" onClick={() => log()}>Log a buy</button>
+                  {split.res > 0 && <button type="button" className="btn-secondary" onClick={() => log({ k: 'res' })}>Set cash aside</button>}
+                </div>
+              )}
+              {step && <p className="gc-quiet bp-step">{step.last ? 'Last' : 'Next'} step-up: {B(step.amount)} a month from {fmtYm(step.ym, 'long')}.</p>}
             </div>
           )}
           <Price />

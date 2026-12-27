@@ -15,9 +15,10 @@
 
 /* ---------- first screen ---------- */
 
-/* a row for each year, the row before them, and a little air between phases */
-.bp-page .gc-first { --air: clamp(3px, .36vw, 5px); --side: 20px; --cell: clamp(25px, min(2.95vw, (100svh - 282px) / 13.9 - var(--air)), 48px); }
-.bp-words { container-type: inline-size; justify-self: stretch; }
+/* as big as lets every row (--rows, set by the page) fit on one screen, but
+   never too close to tap, or so wide that the number beside them has no room */
+.bp-page .gc-first { --air: clamp(3px, .29vw, 4.5px); --side: 20px; --cell: clamp(24px - var(--air), min(2.95vw, (100svh - 212px) / var(--rows) - var(--air)), 36px); }
+.bp-words { --size: clamp(2.75rem, min(6.4vw, 10.6vh), 6.25rem); container-type: inline-size; justify-self: stretch; }
 /* as big as fits, whatever the typeface and however many digits */
 .bp-have { --fit: calc(100cqi / (var(--chars) * .537 + 1)); }
 @media not print { html.matrix .bp-have { --fit: calc(100cqi / (var(--chars) * .585 + 1.4)); } }
@@ -30,11 +31,15 @@
 
 /* ---------- the chain ---------- */
 
-.bp-chain .gc-row { grid-template-columns: var(--art, 34px) repeat(12, var(--cell)); }
+.bp-chain { --art: 64px; }
+.bp-chain .gc-row { grid-template-columns: var(--art) repeat(12, var(--cell)); }
 /* a few more across, in the same width as the twelve below */
-.bp-chain .bp-early { grid-template-columns: var(--art, 34px) repeat(14, calc((12 * var(--cell) - 2 * var(--air)) / 14)); margin-bottom: 7px; }
+.bp-chain .bp-early { grid-template-columns: var(--art) repeat(14, calc((12 * var(--cell) - 2 * var(--air)) / 14)); margin-bottom: 7px; }
 .bp-early > :nth-child(14n + 16) { grid-column-start: 2; }
-.bp-chain .gc-row-art { width: 24px; }
+.bp-chain .gc-row-art { display: flex; align-items: center; gap: 9px; width: auto; }
+.bp-chain .gc-row-art .gc-art { flex: none; width: min(23px, var(--cell)); }
+.bp-year-no { font: 400 0.6875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--k-quiet); }
+.bp-year-no.is-now { color: var(--color-foreground); }
 .bp-phase { position: relative; display: grid; gap: var(--air); padding-right: var(--side); }
 .bp-phase + .bp-phase { margin-top: 6px; }
 .bp-phase-name { position: absolute; inset: 0 -4px 0 auto; display: flex; align-items: center; gap: 9px; width: 16px; writing-mode: vertical-rl; font: 400 0.6875rem/16px var(--font-mono); text-transform: uppercase; color: var(--k-quiet); }
@@ -43,23 +48,26 @@
 .bp-slot { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 6px; color: var(--k-quiet); font: 400 clamp(0.5625rem, calc(var(--cell) * .26), 0.75rem)/1 var(--font-mono); font-variant-numeric: tabular-nums; cursor: pointer; }
 /* a tap between two blocks still counts */
 .bp-slot::before { content: ""; position: absolute; inset: calc(var(--air) / -2); }
+.bp-slot > span { grid-area: 1 / 1; }
 .bp-slot svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--k-line-strong); stroke-width: 2.1; stroke-dasharray: 0 1; }
 .bp-slot:hover { color: var(--color-foreground); }
 .bp-slot:hover svg { stroke: var(--color-foreground); }
 /* a month that came and went: an empty box, not a place still to fill */
 .bp-slot.is-missed svg { stroke: var(--k-line-strong); stroke-width: 1.2; stroke-dasharray: none; }
 .bp-slot.is-half { color: var(--bp-word); font-size: clamp(0.75rem, calc(var(--cell) * .4), 1.0625rem); }
-.bp-slot.is-next { color: var(--color-foreground); font-size: 1.0625rem; }
-.bp-slot.is-next svg { stroke: var(--k-gold-ink); }
+.bp-slot:is(.is-next, .is-first) { color: var(--color-foreground); }
+.bp-slot.is-next { font-size: 1.0625rem; }
+.bp-slot:is(.is-next, .is-first) svg { stroke: var(--k-gold-ink); }
 .bp-slot:focus-visible { outline-offset: 1px; z-index: 3; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bp-slot svg { transition: stroke .16s; }
-  .bp-slot.is-next svg { animation: bp-march 14s linear infinite; }
+  .bp-slot:is(.is-next, .is-first) svg { animation: bp-march 14s linear infinite; }
   @keyframes bp-march { to { stroke-dashoffset: -28; } }
 }
 
-.bp-cap-finale { top: calc(40vh + 8.5 * min((100vw - 28px) / 16, 3.7vh, 60px) + 22px); }
+/* under the sign, as the stage (goldStage.js) sizes it */
+.bp-cap-finale { top: calc(40vh + var(--down) / 2 * min((100vw - 28px) / var(--across), 66vh / var(--down), 60px) + 22px); }
 
 /* ---------- logging ---------- */
 
@@ -113,6 +121,8 @@
 .bp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 30px; }
 .bp-big { font-weight: 500; font-size: clamp(2rem, 3.1vw, 2.625rem); line-height: 1.12; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
 .bp-page :is(.bp-card, .bp-wallet, .bp-pad, .bp-reserve, .bp-start, .bp-under, .bp-end) .kk-link { padding: 2px 1px 3px; font-size: 0.875rem; background-size: 100% 1.5px; }
+/* the thinner line above still fills in behind the words */
+.bp-page .kk-link:hover { background-size: 100% 100%; }
 .bp-page .kk-link:disabled { opacity: .55; cursor: default; }
 .bp-none { padding: 6px 0; color: var(--k-text); }
 
@@ -190,11 +200,18 @@
 
 /* ---------- years ---------- */
 
-.bp-years { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.bp-years li { position: relative; padding: 38px 10px 24px; }
+.bp-years { grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--color-card); }
+/* each draws its own lines, so a short last row ends in plain panel */
+.bp-years li { position: relative; padding: 38px 10px 24px; box-shadow: 1px 0 var(--k-line), 0 1px var(--k-line); }
 .bp-page .bp-years .gc-art { width: min(100px, 60%); }
 .bp-page .bp-years .kk-h3 { margin-top: 22px; font-size: 1.125rem; }
 .bp-phase-tag { position: absolute; top: 12px; left: 14px; font: 400 0.6875rem/1.3 var(--font-mono); text-transform: uppercase; color: var(--k-text); }
+@media (min-width: 1101px) {
+  .bp-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bp-page .bp-marks li:nth-child(3n + 1) { background: none; }
+  .bp-page .bp-marks li:nth-child(n + 4) { border-top: 1px solid var(--k-line); }
+  .bp-grow .bp-fields { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 
 /* ---------- ledger ---------- */
 
@@ -301,7 +318,7 @@
 .bp-off { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 28px; }
 
 @media (max-width: 1100px) {
-  .bp-years { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .bp-page .bp-marks li:nth-child(odd) { background: none; }
   .bp-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bp-wallet { grid-template-columns: auto minmax(0, 1fr); padding-right: 28px; }
   .bp-wallet-at { grid-column: 1 / -1; }
@@ -309,7 +326,8 @@
 }
 
 @media (max-width: 860px) {
-  .bp-page .gc-first { --cell: clamp(20px, (min(100vw - 2 * var(--gutter), 620px) - 98px) / 12 - var(--air), 44px); }
+  .bp-page .gc-first { --cell: clamp(20px, (min(100vw - 2 * var(--gutter), 620px) - 128px) / 12 - var(--air), 44px); }
+  .bp-years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bp-two, .bp-rules { grid-template-columns: minmax(0, 1fr); }
   .bp-reserve-top { grid-template-columns: minmax(0, 1fr); }
   .bp-coins.is-split { columns: 1; }
@@ -326,6 +344,8 @@
   .bp-slot { border-radius: 4px; font-size: 0; }
   .bp-slot svg { stroke-width: 2.6; }
   .bp-slot.is-next { font-size: 0.9375rem; }
+  .bp-slot.is-first { font-size: 0.75rem; }
+  .bp-slot.is-ahead[data-year]:not(.is-half)::after { content: attr(data-year); grid-area: 1 / 1; font-size: 0.625rem; }
   .bp-slot.is-half { font-size: 0.75rem; }
 
   .bp-card { padding: 20px 18px 22px; }
@@ -337,10 +357,12 @@
   .bp-page .bp-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bp-page .bp-four li { padding: 18px 14px 18px 16px; }
   .bp-four .kk-label { font-size: 0.75rem; }
-  .bp-years { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bp-years li { padding: 30px 10px 16px; }
-  .bp-page .bp-years .gc-art { width: 76px; }
-  .bp-page .bp-years .kk-h3 { margin-top: 14px; }
+  .bp-years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bp-years li { padding: 30px 4px 16px; }
+  .bp-page .bp-years .gc-art { width: 66px; }
+  .bp-page .bp-years .kk-h3 { margin-top: 14px; font-size: 1rem; }
+  .bp-years .gc-mono { font-size: 0.75rem; }
+  .bp-phase-tag { top: 9px; left: 10px; font-size: 0.625rem; }
   .bp-about { display: none; }
   .bp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
   .bp-entries-top, .bp-group, .bp-start > summary { padding-inline: 18px; }
