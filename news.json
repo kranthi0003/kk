@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T18:04:46.015Z",
+  "generated": "2026-12-27T04:21:13.991Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "I Talked Out a Beast Games 3 Fan Site. About an Hour Later It Was Built.",
-      "url": "https://shrix1.medium.com/i-talked-out-a-beast-games-3-fan-site-about-an-hour-later-it-was-built-431c1a4a6984",
-      "by": "Shri",
-      "time": 1798308227000,
+      "title": "My bug charged a customer $10,000 for a $100 payment",
+      "url": "https://mingteoh.medium.com/my-bug-charged-a-customer-10-000-for-a-100-payment-58abf34da79a",
+      "by": "Ming Teoh",
+      "time": 1798344848000,
       "tags": [
-        "programming",
-        "web-development",
-        "claude"
-      ]
-    },
-    {
-      "title": "Parallel Claude Code Sessions with Git Worktrees",
-      "url": "https://pub.towardsai.net/parallel-claude-code-sessions-with-git-worktrees-ce98d0df8732",
-      "by": "Angela Shi",
-      "time": 1798308061000,
-      "tags": [
-        "programming",
-        "claude-code",
-        "software-development"
-      ]
-    },
-    {
-      "title": "AI Freelance Work in 2027: Clients Pay for Finished Results, Not Prompts",
-      "url": "https://medium.com/@ancientwisdomstories/ai-freelance-work-in-2027-clients-pay-for-finished-results-not-prompts-5cced88f8b71",
-      "by": "Arslan Altaf",
-      "time": 1798308061000,
-      "tags": [
-        "artificial-intelligence",
-        "programming",
-        "careers"
-      ]
-    },
-    {
-      "title": "C# Finds the Shortest Warehouse Pick Route in About 20 Microseconds",
-      "url": "https://medium.com/@michaelmaurice410/c-finds-the-shortest-warehouse-pick-route-in-about-20-microseconds-955a0b01bc0f",
-      "by": "Michael Maurice",
-      "time": 1798308061000,
-      "tags": [
-        "programming",
-        "csharp",
-        "software-development"
-      ]
-    },
-    {
-      "title": "He Memorized 40 System Design Interview Questions. The Interviewer Destroyed His First Answer in 90",
-      "url": "https://medium.com/lets-code-future/he-memorized-40-system-design-interview-questions-the-interviewer-destroyed-his-first-answer-in-90-f798d4492e0a",
-      "by": "Staff Engineer Mindset",
-      "time": 1798307897000,
-      "tags": [
-        "system-design-interview",
-        "software-development",
+        "engineering-management",
+        "lessons-learned",
         "software-engineering"
       ]
     },
     {
-      "title": "Anthropic Rattle: The Language That Refuses to Trust AI-Written Code Until It Comes With a Proof",
-      "url": "https://medium.com/@gsaidheeraj/anthropic-rattle-the-language-that-refuses-to-trust-ai-written-code-until-it-comes-with-a-proof-5e2ff9738fbe",
-      "by": "Sai Dheeraj Gummadi",
-      "time": 1798307762000,
+      "title": "Image Storage using BLOB (Binary Large Object) in a Database",
+      "url": "https://medium.com/@piyalidas.it/image-storage-using-blob-binary-large-object-in-a-database-dab308cd9a6e",
+      "by": "Piyali Das",
+      "time": 1798344751000,
       "tags": [
+        "coding",
+        "software-development",
+        "programming"
+      ]
+    },
+    {
+      "title": "Sidekiq Makes Millions With One Maintainer. The Open-Core Playbook Behind It",
+      "url": "https://medium.com/@jashambaliya1/sidekiq-makes-millions-with-one-maintainer-the-open-core-playbook-behind-it-6ca7bdbf6e1e",
+      "by": "Jash Ambaliya",
+      "time": 1798344061000,
+      "tags": [
+        "entrepreneurship",
         "programming",
-        "technology",
-        "anthropic-claude"
+        "side-hustle"
       ]
     },
     {
-      "title": "Grafana + Loki vs ELK: Which Monitoring Stack Should You Use, and When?",
-      "url": "https://aa-nadim.medium.com/grafana-loki-vs-elk-which-monitoring-stack-should-you-use-and-when-a3b4c0700653",
-      "by": "Abdul Awal Nadim",
-      "time": 1798307727000,
+      "title": "Why we chose VictoriaMetrics",
+      "url": "https://agarwalvivek29.medium.com/why-we-chose-victoriametrics-f87035d13a00",
+      "by": "Vivek Agarwal",
+      "time": 1798344061000,
       "tags": [
-        "devops",
-        "grafana",
-        "monitoring"
+        "kubernetes",
+        "observability",
+        "prometheus"
       ]
     },
     {
-      "title": "The Senior Engineer Passed Every Technical Round. One Question Cost Him the Staff Engineer Offer",
-      "url": "https://medium.com/engineering-playbook/the-senior-engineer-passed-every-technical-round-one-question-cost-him-the-staff-engineer-offer-1ea27de0116d",
-      "by": "ProdRescue By Devrim",
-      "time": 1798307675000,
+      "title": "Building FuelRoute: Finding the Cheapest Way to Travel, Not Just the Shortest",
+      "url": "https://medium.com/@nedunooria/building-fuelroute-finding-the-cheapest-way-to-travel-not-just-the-shortest-6102fe48c030",
+      "by": "Aneesh Nedunoori",
+      "time": 1798344061000,
       "tags": [
-        "software-engineering",
-        "software-architecture",
-        "system-design-interview"
+        "design-systems",
+        "django",
+        "algorithms"
       ]
     },
     {
-      "title": "Your Azure Resources Will Survive Blueprints. Your Locks Won’t.",
-      "url": "https://manishwarang.medium.com/your-azure-resources-will-survive-blueprints-your-locks-wont-595c2cbaa7f7",
-      "by": "Manish Warang",
-      "time": 1798307502000,
+      "title": "66% of Developers Use AI Coding Tools. So Why Don’t They Trust Them?",
+      "url": "https://medium.com/codetodeploy/66-of-developers-use-ai-coding-tools-so-why-dont-they-trust-them-47ee1dab4d9b",
+      "by": "A1Tech",
+      "time": 1798343850000,
       "tags": [
-        "cloud-migration",
-        "azure",
-        "infrastructure-as-code"
+        "software-development",
+        "developer-productivity",
+        "programming"
       ]
     },
     {
-      "title": "The Modern Programming Language Called Lube",
-      "url": "https://medium.com/@resti.guay/the-modern-programming-language-called-lube-08ad8cfc9278",
-      "by": "Resti Guay",
-      "time": 1798307163000,
+      "title": "15 Uncensored AI Image and Video Tools You Can Use",
+      "url": "https://medium.com/@shubhodey/15-uncensored-ai-image-and-video-tools-you-can-use-e9c238d708c0",
+      "by": "Shubho Dey",
+      "time": 1798343761000,
       "tags": [
-        "rust",
-        "lube",
-        "rust-programming-language"
+        "ai",
+        "artificial-intelligence",
+        "technology"
+      ]
+    },
+    {
+      "title": "OpenCode’s Makers Release Blood, a Programming Language Shaped by AI Agents",
+      "url": "https://medium.com/@yash140498/opencodes-makers-release-blood-a-programming-language-shaped-by-ai-agents-31c6407a8bcb",
+      "by": "Yash",
+      "time": 1798343558000,
+      "tags": [
+        "software-development",
+        "programming",
+        "coding"
+      ]
+    },
+    {
+      "title": "I Built Sydra Themes: 50 VS Code Themes in One Extension",
+      "url": "https://medium.com/@researchersajid/i-built-sydra-themes-50-vs-code-themes-in-one-extension-62f1ce520402",
+      "by": "Md. Sajedur Rahman",
+      "time": 1798343323000,
+      "tags": [
+        "open-source",
+        "developer-tools",
+        "javascript"
+      ]
+    },
+    {
+      "title": "Java Virtual Threads in Spring Boot: When They Help, When They Hurt, and How to Enable Them",
+      "url": "https://medium.com/@s.saru7072/java-virtual-threads-in-spring-boot-when-they-help-when-they-hurt-and-how-to-enable-them-69033308b864",
+      "by": "Sarukhan Muthuraman",
+      "time": 1798342998000,
+      "tags": [
+        "backend-development",
+        "software-development",
+        "programming"
       ]
     }
   ]
