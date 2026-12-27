@@ -35,6 +35,8 @@
 .gc-rate .gc-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
 .gc-rate .kk-link, .gc-hint .kk-link { padding: 3px 1px 4px; font-size: 0.875rem; background-size: 100% 1.5px; }
 .gc-hint .kk-link { font-size: 0.8125rem; }
+/* the thinner line on small links still fills in behind the words */
+.gc-page .kk-link:hover { background-size: 100% 100%; }
 .gc-private { display: flex; align-items: center; gap: 8px; max-width: 32em; margin-top: 24px; font-size: 0.875rem; line-height: 1.45; color: var(--k-text); }
 .gc-private svg { flex: none; width: 16px; height: 16px; }
 .gc-words .kk-btns { margin-top: 26px; }
