@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T04:23:13.468Z",
+  "generated": "2026-12-27T12:16:46.520Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "My bug charged a customer $10,000 for a $100 payment",
-      "url": "https://mingteoh.medium.com/my-bug-charged-a-customer-10-000-for-a-100-payment-58abf34da79a",
-      "by": "Ming Teoh",
-      "time": 1798344848000,
+      "title": "GitHub Secret Scanning Now Catches Claude Code OAuth Tokens. Your Local Scanner Might Not",
+      "url": "https://sahilkhaire.medium.com/github-secret-scanning-now-catches-claude-code-oauth-tokens-your-local-scanner-might-not-b1ac374e9628",
+      "by": "Sahil Khaire",
+      "time": 1798373768000,
       "tags": [
-        "engineering-management",
-        "lessons-learned",
-        "software-engineering"
+        "security",
+        "github",
+        "claude-code"
       ]
     },
     {
-      "title": "Image Storage using BLOB (Binary Large Object) in a Database",
-      "url": "https://medium.com/@piyalidas.it/image-storage-using-blob-binary-large-object-in-a-database-dab308cd9a6e",
-      "by": "Piyali Das",
-      "time": 1798344751000,
+      "title": "Getting syslog into Elasticsearch with Logstash, with a buffer in the middle",
+      "url": "https://medium.com/@loginvignesh.web/getting-syslog-into-elasticsearch-with-logstash-with-a-buffer-in-the-middle-8d215efae0b4",
+      "by": "Vignesh Kumar S",
+      "time": 1798373618000,
+      "tags": [
+        "apache-kafka",
+        "elasticsearch",
+        "logging"
+      ]
+    },
+    {
+      "title": "Morse Code for Beginners: Learn, Translate, and Decode Morse Code",
+      "url": "https://medium.com/@kalanawanniarachchi2002/morse-code-for-beginners-learn-translate-and-decode-morse-code-5ba710c51889",
+      "by": "Kalanawanniarachchi",
+      "time": 1798373455000,
+      "tags": [
+        "technology",
+        "morse-code",
+        "education"
+      ]
+    },
+    {
+      "title": "How to Use Python to Connect Different Applications and Automate Workflows",
+      "url": "https://medium.com/codetodeploy/how-to-use-python-to-connect-different-applications-and-automate-workflows-adb4f991ca3e",
+      "by": "learn with her",
+      "time": 1798373409000,
       "tags": [
         "coding",
-        "software-development",
+        "automation",
         "programming"
       ]
     },
     {
-      "title": "Sidekiq Makes Millions With One Maintainer. The Open-Core Playbook Behind It",
-      "url": "https://medium.com/@jashambaliya1/sidekiq-makes-millions-with-one-maintainer-the-open-core-playbook-behind-it-6ca7bdbf6e1e",
-      "by": "Jash Ambaliya",
-      "time": 1798344061000,
+      "title": "I Think That Sometimes We’re Making Simple Code Too Complicated",
+      "url": "https://medium.com/data-and-beyond/i-think-that-sometimes-were-making-simple-code-too-complicated-beb98edf6972",
+      "by": "Dima from Mithridata",
+      "time": 1798373142000,
       "tags": [
-        "entrepreneurship",
         "programming",
-        "side-hustle"
-      ]
-    },
-    {
-      "title": "Why we chose VictoriaMetrics",
-      "url": "https://agarwalvivek29.medium.com/why-we-chose-victoriametrics-f87035d13a00",
-      "by": "Vivek Agarwal",
-      "time": 1798344061000,
-      "tags": [
-        "kubernetes",
-        "observability",
-        "prometheus"
-      ]
-    },
-    {
-      "title": "Building FuelRoute: Finding the Cheapest Way to Travel, Not Just the Shortest",
-      "url": "https://medium.com/@nedunooria/building-fuelroute-finding-the-cheapest-way-to-travel-not-just-the-shortest-6102fe48c030",
-      "by": "Aneesh Nedunoori",
-      "time": 1798344061000,
-      "tags": [
-        "design-systems",
-        "django",
-        "algorithms"
-      ]
-    },
-    {
-      "title": "66% of Developers Use AI Coding Tools. So Why Don’t They Trust Them?",
-      "url": "https://medium.com/codetodeploy/66-of-developers-use-ai-coding-tools-so-why-dont-they-trust-them-47ee1dab4d9b",
-      "by": "A1Tech",
-      "time": 1798343850000,
-      "tags": [
-        "software-development",
-        "developer-productivity",
-        "programming"
-      ]
-    },
-    {
-      "title": "15 Uncensored AI Image and Video Tools You Can Use",
-      "url": "https://medium.com/@shubhodey/15-uncensored-ai-image-and-video-tools-you-can-use-e9c238d708c0",
-      "by": "Shubho Dey",
-      "time": 1798343761000,
-      "tags": [
-        "ai",
-        "artificial-intelligence",
+        "coding",
         "technology"
       ]
     },
     {
-      "title": "OpenCode’s Makers Release Blood, a Programming Language Shaped by AI Agents",
-      "url": "https://medium.com/@yash140498/opencodes-makers-release-blood-a-programming-language-shaped-by-ai-agents-31c6407a8bcb",
-      "by": "Yash",
-      "time": 1798343558000,
+      "title": "Microsoft Azure — Top 20 Scenario-Based Interview Questions and Answers (41–60)",
+      "url": "https://maliwaddevops.medium.com/microsoft-azure-top-20-scenario-based-interview-questions-and-answers-41-60-882475a79d0a",
+      "by": "Jagdish Maliwad",
+      "time": 1798373101000,
       "tags": [
-        "software-development",
-        "programming",
-        "coding"
+        "devops",
+        "microsoft-azure",
+        "azure-devops"
       ]
     },
     {
-      "title": "I Built Sydra Themes: 50 VS Code Themes in One Extension",
-      "url": "https://medium.com/@researchersajid/i-built-sydra-themes-50-vs-code-themes-in-one-extension-62f1ce520402",
-      "by": "Md. Sajedur Rahman",
-      "time": 1798343323000,
+      "title": "Cleaning Up Ollama: Find the Models You No Longer Use",
+      "url": "https://medium.com/@rothyyorn999/cleaning-up-ollama-find-the-models-you-no-longer-use-1061cbe3d3c2",
+      "by": "RXTHY",
+      "time": 1798372861000,
       "tags": [
-        "open-source",
-        "developer-tools",
-        "javascript"
+        "python",
+        "productivity",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Java Virtual Threads in Spring Boot: When They Help, When They Hurt, and How to Enable Them",
-      "url": "https://medium.com/@s.saru7072/java-virtual-threads-in-spring-boot-when-they-help-when-they-hurt-and-how-to-enable-them-69033308b864",
-      "by": "Sarukhan Muthuraman",
-      "time": 1798342998000,
+      "title": "Your AI Platform’s Customers Share One KV Cache by Default",
+      "url": "https://pub.towardsai.net/your-ai-platforms-customers-share-one-kv-cache-by-default-523120ded953",
+      "by": "Satsawat Natakarnkitkul (Net)",
+      "time": 1798372861000,
+      "tags": [
+        "artificial-intelligence",
+        "llm",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "The New Era of Java Development: From Spring Boot to AI Agents and Cloud Engineering",
+      "url": "https://sahilwrites.medium.com/the-new-era-of-java-development-from-spring-boot-to-ai-agents-and-cloud-engineering-5f7a891dc2c4",
+      "by": "Sahil Alam",
+      "time": 1798372802000,
       "tags": [
         "backend-development",
-        "software-development",
-        "programming"
+        "java",
+        "spring-ai"
+      ]
+    },
+    {
+      "title": "DAILY SPRING DEVOTIONAL.",
+      "url": "https://medium.com/@DailySpringDevotional/daily-spring-devotional-6088273a5e4a",
+      "by": "DEBORAH CHINEDU",
+      "time": 1798372714000,
+      "tags": [
+        "data-science",
+        "programming",
+        "money"
       ]
     }
   ]
