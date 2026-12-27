@@ -242,6 +242,6 @@ MIT — fork it, build your own portfolio. Just don't claim my face.
 
 **Built with ☕ + 🧠 + ❤️ by [@kranthi0003](https://github.com/kranthi0003)**
 
-[Website](https://kranthikiran.com) · [Twitter](https://twitter.com/kranthikiran03) · [LinkedIn](https://linkedin.com/in/akkiran003) · [Instagram](https://instagram.com/kranthi.kiran)
+[Website](https://kranthikiran.com) · [Twitter](https://twitter.com/kranthikiran03) · [LinkedIn](https://www.linkedin.com/in/kkiran003/) · [Instagram](https://instagram.com/kranthi.kiran)
 
 </div>

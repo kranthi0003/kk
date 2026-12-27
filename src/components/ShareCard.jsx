@@ -111,7 +111,7 @@ export default function ShareCard() {
     ctx.font = '16px system-ui, sans-serif'
     ctx.fillText('kranthikiran.com', LX, 510)
     ctx.fillStyle = t.accent + '80'
-    ctx.fillText('github.com/kranthi0003  ·  linkedin.com/in/akkiran003', LX, 540)
+    ctx.fillText('github.com/kranthi0003  ·  linkedin.com/in/kkiran003', LX, 540)
 
     // Bottom accent line
     ctx.fillStyle = t.accent

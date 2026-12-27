@@ -8,7 +8,7 @@ TITLE:SE-III at GitHub | Microsoft
 EMAIL:kranthikiranakkumahanthi@gmail.com
 URL:https://kranthikiran.com
 URL:https://github.com/kranthi0003
-URL:https://linkedin.com/in/akkiran003
+URL:https://www.linkedin.com/in/kkiran003/
 END:VCARD`
 
 // Simple QR code generator using canvas (no dependencies)

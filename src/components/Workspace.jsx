@@ -423,7 +423,7 @@ export default function Workspace({ onBack, embedded = false }) {
                   { label: '📖 Read my About', go: () => { setChatOpen(false); sessionStorage.setItem('scrollTo', 'about'); window.location.hash = '' } },
                   { label: '💼 Experience',    go: () => { setChatOpen(false); sessionStorage.setItem('scrollTo', 'experience'); window.location.hash = '' } },
                   { label: '✉️  Send email',   go: () => window.open('mailto:kranthikiranakkumahanthi@gmail.com', '_blank') },
-                  { label: '🔍 Show LinkedIn', go: () => window.open('https://linkedin.com/in/kranthikiran3', '_blank') },
+                  { label: '🔍 Show LinkedIn', go: () => window.open('https://www.linkedin.com/in/kkiran003/', '_blank') },
                 ].map((c, i) => (
                   <button key={i} onClick={c.go}
                     className="px-3 py-2 rounded-md text-[12px] font-medium text-foreground text-left transition-all"
@@ -673,7 +673,7 @@ function Scene({ onHover, onClick, hovered, isDay, gameMode, onNear }) {
 function Window({ position, isDay }) {
   const PANELS = [
     { label: 'GitHub', color: '#6e40c9', emoji: '🐙', url: 'https://github.com/kranthi0003', sub: '@kranthi0003' },
-    { label: 'LinkedIn', color: '#0a66c2', emoji: '💼', url: 'https://linkedin.com/in/akkiran003', sub: '/in/akkiran003' },
+    { label: 'LinkedIn', color: '#0a66c2', emoji: '💼', url: 'https://www.linkedin.com/in/kkiran003/', sub: '/in/kkiran003' },
     { label: 'Instagram', color: '#e1306c', emoji: '📸', url: 'https://instagram.com/kranthi.kiran', sub: '@kranthi.kiran' },
     { label: 'X · Twitter', color: '#ffffff', emoji: '𝕏', url: 'https://x.com/kranthikiran03', sub: '@kranthikiran03' },
   ]
