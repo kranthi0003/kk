@@ -34,9 +34,9 @@ function normalise(raw) {
 // What's typed in Settings and Projections belongs to the plan it was typed
 // under. A new one (plan.version in the payload) starts without it, or it would
 // be hidden by numbers meant for the last. These stay, as they're as true as
-// before: what the starting stack cost and whether it counts, the tax band, and
-// when to move coins or stop saving up. Entries are never touched.
-const STAYS = ['openLocal', 'openOff', 'openUnits', 'openWhere', 'surcharge', 'threshold', 'capMonths']
+// before: what the starting stack cost and whether it counts, and when to move
+// coins or stop saving up. Entries are never touched.
+const STAYS = ['openLocal', 'openOff', 'openUnits', 'openWhere', 'threshold', 'capMonths']
 export function forPlan(st, data) {
   const version = num(data.plan.version, 1)
   if (num(st.planFor, 1) === version) return st

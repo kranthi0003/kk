@@ -35,7 +35,6 @@ export const ymAdd = (ym, n) => ymFrom(ymIndex(ym) + n)
 export const fmtYm = (ym, month = 'short') => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 1))
   .toLocaleDateString('en-GB', { month, year: 'numeric', timeZone: 'UTC' })
 export const fmtDate = (iso, opts) => (isIso(iso) ? new Date(utc(iso)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC', ...opts }) : '')
-const fyOf = (iso, startMonth = 4) => { const y = Number(iso.slice(0, 4)); return Number(iso.slice(5, 7)) >= startMonth ? y : y - 1 }
 
 // ── Number formats ───────────────────────────────────────────────────────
 const fmts = new Map()
@@ -101,8 +100,6 @@ export function planOf(data, st) {
     openBase, ...open, openCost: open.openLots.reduce((t, x) => t + x.b, 0),
     monthly: Math.max(0, v('monthly')), step: v('step'), every: clamp(Math.round(v('every', 12)), 1, 120), cap: Math.max(0, v('cap')),
     target: Math.max(0, v('target')), threshold: Math.max(0, v('threshold')), capMonths: Math.max(0, v('capMonths', 6)),
-    surcharge: Math.max(0, v('surcharge')),
-    tax: num(d.tax?.rate) * (1 + Math.max(0, v('surcharge'))) * (1 + num(d.tax?.cess)),
   }
 }
 
@@ -214,11 +211,10 @@ export function cleanEntry(e) {
 export const inBase = (e, amt) => (e.c === 'base' ? amt : e.x > 0 ? amt / e.x : 0)
 const inLocal = (e, amt) => (e.c === 'local' ? amt : amt * e.x)
 
-export function book(entries, { tax, start, fyStart, opening }) {
+export function book(entries, { start, opening }) {
   const sorted = entries.map((e, i) => ({ e, i })).sort((a, b) => (a.e.d < b.e.d ? -1 : a.e.d > b.e.d ? 1 : a.i - b.i)).map((o) => o.e)
   const lots = []
   const months = {}
-  const fys = {}
   const sells = {}
   const problems = []
   const startIdx = ymIndex(start)
@@ -282,19 +278,7 @@ export function book(entries, { tax, start, fyStart, opening }) {
       units -= q
       const share = e.u > 0 ? q / e.u : 0
       const proceedsL = inLocal(e, e.a) * share
-      const gainL = proceedsL - cost.l
-      const taxL = gainL > 0 ? gainL * tax : 0
-      const fy = fyOf(e.d, fyStart)
-      const Y = fys[fy] || (fys[fy] = { fy, units: 0, proceeds: 0, cost: 0, gains: 0, losses: 0, tax: 0, tds: 0, n: 0 })
-      Y.units += q
-      Y.proceeds += proceedsL
-      Y.cost += cost.l
-      if (gainL > 0) Y.gains += gainL
-      else Y.losses -= gainL
-      Y.tax += taxL
-      Y.tds += e.t
-      Y.n += 1
-      sells[e.id] = { q, proceedsL, costL: cost.l, gainL, taxL, gainB: inBase(e, e.a) * share - cost.b, fy }
+      sells[e.id] = { q, proceedsL, costL: cost.l, gainL: proceedsL - cost.l, gainB: inBase(e, e.a) * share - cost.b }
       mo.sold += inBase(e, e.a) * share
     } else if (e.k === 'out' || e.k === 'in') {
       const from = e.k === 'out' ? Math.max(0, units - cold) : Math.max(0, cold)
@@ -314,7 +298,7 @@ export function book(entries, { tax, start, fyStart, opening }) {
   return {
     units, cold, exch: Math.max(0, units - cold), reserve, investB, investL, basisB, basisL, contrib, since, months,
     open, putIn: (open ? open.b : 0) + contrib,
-    fys: Object.values(fys).sort((a, b) => b.fy - a.fy), sells, problems, count: entries.length, has: entries.length > 0 || !!open,
+    sells, problems, count: entries.length, has: entries.length > 0 || !!open,
   }
 }
 
@@ -379,33 +363,30 @@ const csvCell = (v, text) => {
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 export function toCsv(entries, bk, data) {
-  const fyStart = num(data.plan.tax?.fyStart, 4)
   const head = ['date', 'type', 'units', 'currency', 'amount', 'fee', 'rate_local_per_base', 'amount_base', 'amount_local', 'price_base', 'price_local',
-    'from_reserve', 'network_fee_units', 'tax_deducted_local', 'where', 'note', 'tax_year', 'cost_local_fifo', 'gain_local', 'est_tax_local']
+    'from_reserve', 'network_fee_units', 'where', 'note', 'cost_local_fifo', 'gain_local']
+  const line = (cells) => cells.map((v, i) => csvCell(v, head[i] === 'where' || head[i] === 'note')).join(',')
   const cur = data.meta.cur
   const rows = [...entries].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)).map((e) => {
     const s = bk.sells[e.id]
     const m = MONEY_KINDS.includes(e.k)
-    const fy = fyOf(e.d, fyStart)
-    return [
+    return line([
       e.d, e.k, UNIT_KINDS.includes(e.k) ? e.u : '', m ? (e.c === 'base' ? cur.base.code : cur.local.code) : '', m ? e.a : '', e.f || '', m ? e.x : '',
       m ? inBase(e, e.a).toFixed(2) : '', m ? inLocal(e, e.a).toFixed(2) : '',
       m && e.u > 0 ? (inBase(e, e.a) / e.u).toFixed(2) : '', m && e.u > 0 ? (inLocal(e, e.a) / e.u).toFixed(2) : '',
-      e.r ? 'yes' : '', e.nf || '', e.t || '', csvCell(e.v, true), csvCell(e.n, true), `${fy}-${String((fy + 1) % 100).padStart(2, '0')}`,
-      s ? s.costL.toFixed(2) : '', s ? s.gainL.toFixed(2) : '', s ? s.taxL.toFixed(2) : '',
-    ].map((v, i) => (i === 14 || i === 15 ? v : csvCell(v))).join(',')
+      e.r ? 'yes' : '', e.nf || '', e.v, e.n, s ? s.costL.toFixed(2) : '', s ? s.gainL.toFixed(2) : '',
+    ])
   })
   const o = bk.open
   const why = {
     estimate: 'cost estimated at the price in the hour it arrived',
     entered: 'cost scaled to the total entered in Settings',
-    settings: 'starting stack from plan settings; log the original purchases for tax records',
+    settings: 'starting stack from plan settings; log the original purchases',
   }
-  const first = o ? o.lots.map((x) => [
+  const first = o ? o.lots.map((x) => line([
     x.d, 'opening', x.u, cur.base.code, x.b.toFixed(2), '', x.b > 0 ? (x.l / x.b).toFixed(4) : '', x.b.toFixed(2), x.l.toFixed(2),
-    (x.b / x.u).toFixed(2), (x.l / x.u).toFixed(2), '', '', '', o.where,
-    csvCell(x.tx ? `on-chain transaction ${x.tx}; ${why[x.src]}` : why.settings, true), '', '', '', '',
-  ].map((v, i) => (i === 15 ? v : csvCell(v))).join(',')) : []
+    (x.b / x.u).toFixed(2), (x.l / x.u).toFixed(2), '', '', o.where, x.tx ? `on-chain transaction ${x.tx}; ${why[x.src]}` : why.settings, '', '',
+  ])) : []
   return [head.join(','), ...first, ...rows].join('\r\n')
 }
 

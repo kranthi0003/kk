@@ -122,7 +122,7 @@ export default function BitcoinPlan({ content: data }) {
 
   const p = useMemo(() => planOf(data, { plan: st.plan }), [data, st.plan])
   const bookOf = useCallback((entries) => {
-    const bk = book(entries, { tax: p.tax, start: p.start, fyStart: num(data.plan.tax?.fyStart, 4), opening: { lots: p.openLots, where: p.openWhere } })
+    const bk = book(entries, { start: p.start, opening: { lots: p.openLots, where: p.openWhere } })
     return { bk, months: monthsOf(p, bk, today) }
   }, [data, p, today])
   // An entry in the air doesn't count until its block lands.
