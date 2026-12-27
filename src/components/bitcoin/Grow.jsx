@@ -67,7 +67,7 @@ export default function Grow() {
             <p className="bp-big">{Number.isNaN(need) ? 'Out of reach' : need > 0 ? pct(need) : 'On its own'}</p>
             <p className="gc-quiet">{Number.isNaN(need) ? `No growth rate gets to ${goal} by ${last}.` : need > 0 ? `a year gets you to ${goal} by ${last}.` : `What you put in reaches ${goal} without growing.`}</p>
           </div>
-          <Table label={`In ${last}`} head={['Scenario', 'Growth', 'Value at the end', 'After tax', `Reaches ${goal}`]}>
+          <Table label={`In ${last}`} head={['Scenario', 'Growth', 'Value at the end', `Reaches ${goal}`]}>
             {runs.map((r) => {
               const end = r.pts[a.years]
               const cross = p.target > 0 ? crossYear({ ...a, rate: r.rate }, p.target, 40) : null
@@ -76,13 +76,12 @@ export default function Grow() {
                   <th scope="row"><i className={`bp-swatch is-${r.id}`} aria-hidden="true" />{r.label}</th>
                   <td>{pct(r.rate)}</td>
                   <td>{B(end.v)}</td>
-                  <td>{B(end.v - Math.max(0, end.v - end.paid) * p.tax)}</td>
                   <td>{cross === null ? 'Not within 40 years' : endYear(p, cross)}</td>
                 </tr>
               )
             })}
           </Table>
-          <p className="gc-quiet">Scenarios, not forecasts. After tax takes {pct(p.tax)} of the gain. Reaching {goal} assumes nothing new goes in after {last}.</p>
+          <p className="gc-quiet">Scenarios, not forecasts. Reaching {goal} assumes nothing new goes in after {last}.</p>
         </div>
       </div>
     </section>

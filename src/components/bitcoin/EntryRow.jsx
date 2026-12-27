@@ -15,13 +15,13 @@ export default function EntryRow({ e, onEdit, onRemove }) {
     <li>
       <div className="gc-buy-what">
         <p><b>{KIND[e.k]}</b>{units && <span className="bp-units">{sign}{qty(e.u)} BTC</span>}{e.r && <span className="kk-chip">from the reserve</span>}</p>
-        <p>{[fmtDate(e.d), e.v, e.nf > 0 && `network fee ${qty(e.nf)} BTC`, e.t > 0 && `${L(e.t)} tax deducted`].filter(Boolean).join(', ')}</p>
+        <p>{[fmtDate(e.d), e.v, e.nf > 0 && `network fee ${qty(e.nf)} BTC`].filter(Boolean).join(', ')}</p>
         {e.n && <p>{e.n}</p>}
       </div>
       <div className="gc-buy-paid">
         {money && <p><b>{M(e.a)}</b>{e.f > 0 && ` + ${M(e.f)} fee`}</p>}
         {money && e.u > 0 && <p>{M(e.a / e.u)} a Bitcoin</p>}
-        {sell && <p className={sell.gainL >= 0 ? 'is-up' : 'is-down'}>{sell.gainL >= 0 ? `Gain ${L(sell.gainL)}, tax about ${L(sell.taxL)}` : `Loss ${L(-sell.gainL)}, not deductible`}</p>}
+        {sell && <p className={sell.gainL >= 0 ? 'is-up' : 'is-down'}>{sell.gainL >= 0 ? `Gain ${L(sell.gainL)}` : `Loss ${L(-sell.gainL)}`}</p>}
       </div>
       <div className="gc-buy-act">
         <button type="button" className="kk-ctl" onClick={() => onEdit(e)} aria-label={`Edit ${name}`}>Edit</button>

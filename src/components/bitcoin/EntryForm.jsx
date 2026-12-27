@@ -1,6 +1,6 @@
 import React, { useId, useRef, useState } from 'react'
 import {
-  KINDS, MONEY_KINDS, UNIT_KINDS, cleanEntry, deployPlan, fmtDate, fmtYm, inBase, isIso, localIso, num, pct, qty, readAmount, splitFor, uid, utc, ymIndex, ymOf,
+  KINDS, MONEY_KINDS, UNIT_KINDS, cleanEntry, deployPlan, fmtDate, fmtYm, inBase, isIso, localIso, num, qty, readAmount, splitFor, uid, utc, ymIndex, ymOf,
 } from '../../lib/btcLedger.mjs'
 import { CloseIcon, Field } from '../gold/kit'
 import { Block, Check, KIND, Seg, monthLook, startLook, useBook, yearName } from './kit'
@@ -26,8 +26,8 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
   const cur = data.meta.cur
   const ladder = data.plan.ladder
   const [f, setF] = useState(() => (initial
-    ? { ...initial, u: text(initial.u), a: text(initial.a), f: text(initial.f), x: text(initial.x), t: text(initial.t), nf: text(initial.nf) }
-    : { k: preset.k || 'buy', d: preset.d || today, u: '', c: cur.entry === 'base' ? 'base' : 'local', a: '', f: '', x: null, r: !!preset.reserve, t: '', nf: '', v: '', n: '' }))
+    ? { ...initial, u: text(initial.u), a: text(initial.a), f: text(initial.f), x: text(initial.x), nf: text(initial.nf) }
+    : { k: preset.k || 'buy', d: preset.d || today, u: '', c: cur.entry === 'base' ? 'base' : 'local', a: '', f: '', x: null, r: !!preset.reserve, nf: '', v: '', n: '' }))
   const [more, setMore] = useState(!!(preset.reserve || initial?.r || initial?.f || (initial?.v && initial.k !== 'out' && initial.k !== 'in') || initial?.n))
   const [tried, setTried] = useState(false)
   const [without] = useState(() => (initial ? bookOf(st.entries.filter((e) => e.id !== initial.id)) : null))
@@ -68,7 +68,6 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
   if (f.k === 'res' && !(Number.isFinite(a) && a !== 0)) bad.a = 'An amount. A minus takes cash back out.'
   if (money && !(x > 0)) bad.x = 'A rate, like 92.5.'
   if (f.f && (f.k === 'buy' || f.k === 'sell') && !(fee >= 0)) bad.f = 'Use a number, or leave it blank.'
-  if (f.t && f.k === 'sell' && !(readAmount(f.t) >= 0)) bad.t = 'Use a number, or leave it blank.'
   if (move && f.nf && !(readAmount(f.nf) >= 0)) bad.nf = 'Use a number, or leave it blank.'
   else if (move && readAmount(f.nf) >= u) bad.nf = 'It has to be less than what moved.'
   const warn = (key) => (tried ? bad[key] : key === 'd' && f.d > localIso() ? bad.d : '')
@@ -86,16 +85,18 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
   const submit = (e) => {
     e.preventDefault()
     setTried(true)
-    const first = ['a', 'u', 'd', 'x', 'nf', 't', 'f'].find((key) => bad[key])
+    const first = ['a', 'u', 'd', 'x', 'nf', 'f'].find((key) => bad[key])
     if (first) {
       if (first === 'f') setMore(true)
       requestAnimationFrame(() => form.current?.querySelector(`[data-f="${first}"]`)?.focus())
       return
     }
     const zero = (v) => { const n = readAmount(v); return n > 0 ? n : 0 }
+    // `t` is tax taken off a sale, from when this form asked for it. The page
+    // doesn't use it, but it's part of the record.
     const entry = cleanEntry({
       id: initial?.id || uid(), k: f.k, d: f.d, u: units ? u : 0, c: f.c, a: money ? a : 0, f: f.k === 'buy' || f.k === 'sell' ? zero(f.f) : 0,
-      x: money ? x : 0, r: f.k === 'buy' && f.r, t: f.k === 'sell' ? zero(f.t) : 0, nf: move ? zero(f.nf) : 0, v: f.v.trim(), n: f.n.trim(),
+      x: money ? x : 0, r: f.k === 'buy' && f.r, t: f.k === 'sell' ? initial?.t : 0, nf: move ? zero(f.nf) : 0, v: f.v.trim(), n: f.n.trim(),
     })
     const r = block.current?.getBoundingClientRect()
     onSave(entry, r && { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width * 0.47 })
@@ -111,7 +112,7 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
   const input = (key, props) => (attrs) => <input {...attrs} data-f={key} className="kk-field" autoComplete="off" value={f[key]} onChange={set(key)} aria-invalid={!!warn(key)} {...props} />
   const sign = f.c === 'base' ? cur.base.sym : cur.local.sym
   const priced = (key, props) => (attrs) => (
-    <span className="bp-num has-prefix"><span aria-hidden="true">{key === 't' ? cur.local.sym : sign}</span>{input(key, { inputMode: 'decimal', placeholder: '0', ...props })(attrs)}</span>
+    <span className="bp-num has-prefix"><span aria-hidden="true">{sign}</span>{input(key, { inputMode: 'decimal', placeholder: '0', ...props })(attrs)}</span>
   )
 
   return (
@@ -150,11 +151,6 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel }) {
           <Field label={`Rate, ${cur.local.sym} for ${cur.base.sym}1`} warn={warn('x')} hint={f.x === null ? (f.d === today ? "Today's rate." : "Today's. Change it for an older one.") : ''}>
             {(attrs) => <input {...attrs} data-f="x" className="kk-field" inputMode="decimal" autoComplete="off" value={f.x === null ? text(x) : f.x} onChange={set('x')} aria-invalid={!!warn('x')} />}
           </Field>
-        )}
-        {f.k === 'sell' && (
-          <div className="is-row">
-            <Field label="Tax deducted" warn={warn('t')} hint={usd > 0 ? `Usually ${pct(num(data.plan.tax?.tds))} of the sale: ${L(usd * x * num(data.plan.tax?.tds))}.` : ''}>{priced('t')}</Field>
-          </div>
         )}
         {move && <Field label="Place">{input('v', { maxLength: 80, placeholder: 'Exchange or wallet' })}</Field>}
         {move && <div className="is-row"><Field label="Note">{input('n', { maxLength: 300, placeholder: 'Transaction ID' })}</Field></div>}

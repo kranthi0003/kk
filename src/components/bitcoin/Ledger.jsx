@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { fill, fmtDate, fmtYm, money, pct, plannedTo, qty, ymOf } from '../../lib/btcLedger.mjs'
 import EntryRow from './EntryRow'
-import { Head, Table, fmtWhen, plural, startMonth, useBook } from './kit'
+import { Head, fmtWhen, plural, startMonth, useBook } from './kit'
 
 const FEW = 4 // months shown before "show all"
 const WRONG = {
@@ -73,18 +73,6 @@ export default function Ledger({ onBackup, onRestore, onCsv, onSettings }) {
           {groups.length > FEW && <p className="bp-all"><button type="button" className="kk-link" onClick={() => setAll(!all)}>{all ? 'Show recent months only' : `Show all ${groups.length} months`}</button></p>}
           {bk.open && <Start onSettings={onSettings} />}
         </div>
-
-        {bk.fys.length > 0 && (
-          <div className="kk-sheet bp-card bp-tax">
-            <p className="kk-h3">Tax years</p>
-            <Table label="Tax years" head={['Year', 'Sold', 'Proceeds', 'Cost, first in first out', 'Taxable gains', 'Estimated tax', 'Tax deducted']}>
-              {bk.fys.map((y) => (
-                <tr key={y.fy}><th scope="row">FY {y.fy}{'\u2013'}{String((y.fy + 1) % 100).padStart(2, '0')}</th><td>{qty(y.units)}</td><td>{L(y.proceeds)}</td><td>{L(y.cost)}</td><td>{L(y.gains)}</td><td>{L(y.tax)}</td><td>{L(y.tds)}</td></tr>
-              ))}
-            </Table>
-            <p className="gc-quiet">Estimated at {pct(p.tax)}. Losses aren't set off. Your surcharge band is in <button type="button" className="kk-link" onClick={onSettings}>Settings</button></p>
-          </div>
-        )}
 
         <div className="kk-sheet gc-keep" id="bp-backup">
           <div>

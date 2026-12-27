@@ -233,8 +233,6 @@
 .bp-start-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 16px 26px 20px; border-top: 1px solid var(--k-line); }
 .bp-wrong { margin-bottom: 16px; padding: 20px 20px 14px 26px; border-color: var(--k-warn); }
 .bp-wrong li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; color: var(--k-text); }
-.bp-tax { margin-top: 16px; }
-.bp-tax .bp-table-wrap { margin-block: 16px 14px; }
 
 /* ---------- cold storage ---------- */
 
@@ -276,26 +274,21 @@
 
 /* ---------- the plan ---------- */
 
-.bp-rules { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px 56px; }
-.bp-rules > ul li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 11px 0; line-height: 1.5; color: var(--color-foreground); }
-.bp-rules > ul li + li { border-top: 1px solid var(--k-line); }
+.bp-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 52px; }
+.bp-rules li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: baseline; gap: 14px; padding: 11px 0; line-height: 1.5; color: var(--color-foreground); }
+.bp-rules li + li { border-top: 1px solid var(--k-line); }
 .bp-rules .kk-chip { justify-self: start; }
 .bp-rules [data-tone="warn"] .kk-chip { color: var(--k-bad); }
 .bp-rules [data-tone="good"] .kk-chip { color: var(--k-ok); }
-.bp-points { margin-top: 16px; line-height: 1.5; color: var(--k-text); }
-.bp-points li { position: relative; padding-left: 20px; }
-.bp-points li + li { margin-top: 10px; }
-.bp-points li::before { content: ""; position: absolute; left: 1px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--k-ink-3); }
-.bp-checks .gc-quiet, .bp-part .kk-h3 .gc-quiet { margin-left: 6px; font-weight: 400; letter-spacing: 0; }
+.bp-checks .gc-quiet { margin-left: 6px; font-weight: 400; letter-spacing: 0; }
 .bp-checks ul { margin-top: 10px; }
 .bp-checks li + li { border-top: 1px solid var(--k-line); }
 .bp-checks .bp-check { width: 100%; padding: 9px 0; }
 .bp-settings > .bp-card-top { margin-bottom: 14px; }
 .bp-settings > .bp-check { margin-top: 16px; }
 .bp-part { margin: 24px -28px 0; padding: 24px 28px 0; border-top: 1px solid var(--k-line); }
-.bp-part > :is(.gc-seg, .bp-check) { margin-top: 14px; }
+.bp-part > .bp-check { margin-top: 14px; }
 .bp-part .bp-fields { margin-top: 12px; }
-.bp-wrap { display: inline-flex; flex-wrap: wrap; }
 
 /* ---------- coin tracker ---------- */
 
@@ -329,6 +322,7 @@
   .bp-page .gc-first { --cell: clamp(20px, (min(100vw - 2 * var(--gutter), 620px) - 128px) / 12 - var(--air), 44px); }
   .bp-years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bp-two, .bp-rules { grid-template-columns: minmax(0, 1fr); }
+  .bp-rules ul + ul { border-top: 1px solid var(--k-line); }
   .bp-reserve-top { grid-template-columns: minmax(0, 1fr); }
   .bp-coins.is-split { columns: 1; }
 }
@@ -365,6 +359,10 @@
   .bp-phase-tag { top: 9px; left: 10px; font-size: 0.625rem; }
   .bp-about { display: none; }
   .bp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .bp-end thead th { font-size: 0.75rem; vertical-align: bottom; white-space: normal; text-wrap: balance; }
+  .bp-end td:last-child { white-space: normal; }
+  .bp-end :is(th, td):not(:first-child) { padding-left: 5px; }
+  .bp-end :is(th, td):not(:last-child) { padding-right: 5px; }
   .bp-entries-top, .bp-group, .bp-start > summary { padding-inline: 18px; }
   .bp-start > summary { flex-wrap: wrap; }
   .bp-start > summary .gc-mono { padding-left: 21px; }

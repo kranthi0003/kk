@@ -1,11 +1,11 @@
 import React, { useId } from 'react'
-import { before, fmtYm, isYm, limitAt, list, localIso, monthlyAt, num, pct, planArgs, plannedThrough, qty, rateNeeded, reviewNow, tickKey, ymAdd } from '../../lib/btcLedger.mjs'
-import { Check, Four, Head, NumField, Seg, Table, Tabs, spanOf, useBook } from './kit'
+import { before, fmtYm, isYm, limitAt, list, localIso, monthlyAt, num, pct, planArgs, planOf, plannedThrough, qty, rateNeeded, reviewNow, tickKey, ymAdd } from '../../lib/btcLedger.mjs'
+import { Check, Four, Head, NumField, Table, Tabs, spanOf, useBook } from './kit'
 
 const TABS = [
   { id: 'years', label: 'Year by year' },
   { id: 'buying', label: 'Buying rules' },
-  { id: 'rules', label: 'Rules and tax' },
+  { id: 'rules', label: 'Rules' },
   { id: 'checks', label: 'Checklists' },
   { id: 'settings', label: 'Settings' },
 ]
@@ -40,7 +40,7 @@ export default function Plan({ tab, onTab }) {
         <Tabs id="bp-plan-tabs" label="The plan" tabs={TABS} tab={tab} onTab={onTab}>
           {tab === 'years' && <Schedule />}
           {tab === 'buying' && <Buying />}
-          {tab === 'rules' && <Rules rules={block('list')} tax={block('text')} />}
+          {tab === 'rules' && <Rules items={list(block('list')?.items)} />}
           {tab === 'checks' && <div className="bp-two is-plain"><Checklist b={block('checklist', 'custody')} /><Checklist b={block('checklist', 'yearly')} /></div>}
           {tab === 'settings' && <Settings />}
         </Tabs>
@@ -96,16 +96,14 @@ function Buying() {
   )
 }
 
-function Rules({ rules, tax }) {
+// Side by side, half of them each.
+function Rules({ items }) {
+  const half = Math.ceil(items.length / 2)
   return (
     <div className="bp-rules">
-      <ul>
-        {list(rules?.items).map((it, i) => <li key={i} data-tone={it.tone}><span className="kk-chip">{it.tag}</span><span>{it.text}</span></li>)}
-      </ul>
-      <div>
-        <p className="kk-h3">{tax?.title}</p>
-        <ul className="bp-points">{list(tax?.points).map((t, i) => <li key={i}>{t}</li>)}</ul>
-      </div>
+      {[items.slice(0, half), items.slice(half)].map((some, n) => (
+        <ul key={n}>{some.map((it) => <li key={it.text} data-tone={it.tone}><span className="kk-chip">{it.tag}</span><span>{it.text}</span></li>)}</ul>
+      ))}
     </div>
   )
 }
@@ -136,6 +134,7 @@ function Checklist({ b }) {
 function Settings() {
   const { data, st, update, p, qt, base, local } = useBook()
   const startId = useId()
+  const changed = JSON.stringify(p) !== JSON.stringify(planOf(data, {}))
   const setPlan = (key) => (v) => update((s) => {
     const plan = { ...(s.plan || {}) }
     if (v === null || v === undefined || v === '') delete plan[key]
@@ -146,7 +145,7 @@ function Settings() {
     <div className="bp-settings">
       <div className="bp-card-top">
         <p className="kk-h3">Plan numbers</p>
-        {Object.keys(st.plan || {}).length > 0 && <button type="button" className="kk-link" onClick={() => update((s) => ({ ...s, plan: {} }))}>Back to the plan's defaults</button>}
+        {changed && <button type="button" className="kk-link" onClick={() => update((s) => ({ ...s, plan: {} }))}>Back to the plan's defaults</button>}
       </div>
       <div className="bp-fields">
         <div className="gc-field">
@@ -171,12 +170,6 @@ function Settings() {
         else plan.openOff = true
         return { ...s, plan }
       })}>Count the starting stack: {qty(p.openUnits)} BTC from {p.openCount} transactions</Check>
-
-      <div className="bp-part">
-        <p className="kk-h3">Surcharge band <span className="gc-quiet">tax on gains {pct(p.tax)}</span></p>
-        <Seg className="bp-wrap" label="Surcharge band" value={p.surcharge} onChange={(v) => setPlan('surcharge')(v === num(data.plan.surcharge) ? null : v)}
-          options={list(data.plan.tax?.bands).map((b) => ({ id: num(b.v), label: b.label }))} />
-      </div>
 
       <div className="bp-part">
         <p className="kk-h3">Live price</p>
