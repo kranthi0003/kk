@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T12:16:46.520Z",
+  "generated": "2026-12-28T02:06:22.923Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "GitHub Secret Scanning Now Catches Claude Code OAuth Tokens. Your Local Scanner Might Not",
-      "url": "https://sahilkhaire.medium.com/github-secret-scanning-now-catches-claude-code-oauth-tokens-your-local-scanner-might-not-b1ac374e9628",
-      "by": "Sahil Khaire",
-      "time": 1798373768000,
+      "title": "The Best System Design Interview Books for Senior Engineers Especially If Your Interview Is Close",
+      "url": "https://medium.com/engineering-playbook/the-best-system-design-interview-books-for-senior-engineers-especially-if-your-interview-is-close-d7e49a871bdd",
+      "by": "ProdRescue By Devrim",
+      "time": 1798423367000,
       "tags": [
-        "security",
-        "github",
-        "claude-code"
+        "java",
+        "system-design-interview",
+        "software-architecture"
       ]
     },
     {
-      "title": "Getting syslog into Elasticsearch with Logstash, with a buffer in the middle",
-      "url": "https://medium.com/@loginvignesh.web/getting-syslog-into-elasticsearch-with-logstash-with-a-buffer-in-the-middle-8d215efae0b4",
-      "by": "Vignesh Kumar S",
-      "time": 1798373618000,
+      "title": "Your AI Content Automation Is Failing Silently. Here’s How I Catch It Before Readers Do.",
+      "url": "https://medium.com/@ryoya25.happy3/your-ai-content-automation-is-failing-silently-heres-how-i-catch-it-before-readers-do-ad1bdd03dad0",
+      "by": "wworker",
+      "time": 1798423241000,
       "tags": [
-        "apache-kafka",
-        "elasticsearch",
-        "logging"
-      ]
-    },
-    {
-      "title": "Morse Code for Beginners: Learn, Translate, and Decode Morse Code",
-      "url": "https://medium.com/@kalanawanniarachchi2002/morse-code-for-beginners-learn-translate-and-decode-morse-code-5ba710c51889",
-      "by": "Kalanawanniarachchi",
-      "time": 1798373455000,
-      "tags": [
-        "technology",
-        "morse-code",
-        "education"
-      ]
-    },
-    {
-      "title": "How to Use Python to Connect Different Applications and Automate Workflows",
-      "url": "https://medium.com/codetodeploy/how-to-use-python-to-connect-different-applications-and-automate-workflows-adb4f991ca3e",
-      "by": "learn with her",
-      "time": 1798373409000,
-      "tags": [
-        "coding",
         "automation",
+        "ai",
+        "productivity"
+      ]
+    },
+    {
+      "title": "8 System Design Interview Questions That Sound Easy Until You Start Answering",
+      "url": "https://medium.com/engineering-playbook/8-system-design-interview-questions-that-sound-easy-until-you-start-answering-b96d926f030f",
+      "by": "ProdRescue By Devrim",
+      "time": 1798423058000,
+      "tags": [
+        "software-development",
+        "software-architecture",
         "programming"
       ]
     },
     {
-      "title": "I Think That Sometimes We’re Making Simple Code Too Complicated",
-      "url": "https://medium.com/data-and-beyond/i-think-that-sometimes-were-making-simple-code-too-complicated-beb98edf6972",
-      "by": "Dima from Mithridata",
-      "time": 1798373142000,
+      "title": "Muhammad Asnal Mafatih, Pelajar Jakarta Selatan di Balik Nama fatzz",
+      "url": "https://medium.com/@endless_honeydew_yak_158/muhammad-asnal-mafatih-pelajar-jakarta-selatan-di-balik-nama-fatzz-0b29161bbd36",
+      "by": "Mediumofc",
+      "time": 1798422954000,
       "tags": [
+        "technology",
         "programming",
-        "coding",
-        "technology"
+        "jakarta"
       ]
     },
     {
-      "title": "Microsoft Azure — Top 20 Scenario-Based Interview Questions and Answers (41–60)",
-      "url": "https://maliwaddevops.medium.com/microsoft-azure-top-20-scenario-based-interview-questions-and-answers-41-60-882475a79d0a",
-      "by": "Jagdish Maliwad",
-      "time": 1798373101000,
+      "title": "Azure Monitor Pipeline Takes OTLP, App Service Goes Post-Quantum, AKS Sandboxes Agents with Kata…",
+      "url": "https://vikumjayalath.medium.com/azure-monitor-pipeline-takes-otlp-app-service-goes-post-quantum-aks-sandboxes-agents-with-kata-1f2da6d16da7",
+      "by": "Vikum Jayalath",
+      "time": 1798422933000,
       "tags": [
+        "opentelemetry",
         "devops",
-        "microsoft-azure",
-        "azure-devops"
+        "azure"
       ]
     },
     {
-      "title": "Cleaning Up Ollama: Find the Models You No Longer Use",
-      "url": "https://medium.com/@rothyyorn999/cleaning-up-ollama-find-the-models-you-no-longer-use-1061cbe3d3c2",
-      "by": "RXTHY",
-      "time": 1798372861000,
+      "title": "Your System Design Interview Is in 7 Days. Stop Memorizing Architectures.",
+      "url": "https://medium.com/engineering-playbook/your-system-design-interview-is-in-7-days-stop-memorizing-architectures-c8225688a9fe",
+      "by": "ProdRescue By Devrim",
+      "time": 1798422647000,
       "tags": [
-        "python",
-        "productivity",
-        "artificial-intelligence"
+        "system-design-interview",
+        "software-engineering",
+        "programming"
       ]
     },
     {
-      "title": "Your AI Platform’s Customers Share One KV Cache by Default",
-      "url": "https://pub.towardsai.net/your-ai-platforms-customers-share-one-kv-cache-by-default-523120ded953",
-      "by": "Satsawat Natakarnkitkul (Net)",
-      "time": 1798372861000,
+      "title": "TCP vs. UDP vs. RUDP: Choosing the Right Protocol for Online Games",
+      "url": "https://rossam.medium.com/tcp-vs-udp-vs-rudp-choosing-the-right-protocol-for-online-games-60e76559002e",
+      "by": "Rossam",
+      "time": 1798422572000,
       "tags": [
-        "artificial-intelligence",
-        "llm",
-        "software-engineering"
+        "software-engineering",
+        "game-development",
+        "networking"
       ]
     },
     {
-      "title": "The New Era of Java Development: From Spring Boot to AI Agents and Cloud Engineering",
-      "url": "https://sahilwrites.medium.com/the-new-era-of-java-development-from-spring-boot-to-ai-agents-and-cloud-engineering-5f7a891dc2c4",
-      "by": "Sahil Alam",
-      "time": 1798372802000,
+      "title": "Four Operational Checks for UK Shopify Brands Selling Into the EU and US",
+      "url": "https://ocontis.medium.com/four-operational-checks-for-uk-shopify-brands-selling-into-the-eu-and-us-847436495a16",
+      "by": "Octavian Contis",
+      "time": 1798422488000,
       "tags": [
-        "backend-development",
-        "java",
-        "spring-ai"
-      ]
-    },
-    {
-      "title": "DAILY SPRING DEVOTIONAL.",
-      "url": "https://medium.com/@DailySpringDevotional/daily-spring-devotional-6088273a5e4a",
-      "by": "DEBORAH CHINEDU",
-      "time": 1798372714000,
-      "tags": [
-        "data-science",
         "programming",
-        "money"
+        "web-development",
+        "ecommerce"
+      ]
+    },
+    {
+      "title": "Setting Up Your First VPS & Securing SSH",
+      "url": "https://erwansistandi.medium.com/setting-up-your-first-vps-securing-ssh-84fcb376bb88",
+      "by": "Erwansistandi",
+      "time": 1798422475000,
+      "tags": [
+        "vps",
+        "devops",
+        "cybersecurity"
+      ]
+    },
+    {
+      "title": "His Saga Pattern Answer Was Textbook. Then the Interviewer Made the Refund Fail",
+      "url": "https://medium.com/engineering-playbook/saga-pattern-system-design-interview-b5155b27ce3c",
+      "by": "Devrim Ozcay",
+      "time": 1798422213000,
+      "tags": [
+        "software-architecture",
+        "distributed-systems",
+        "system-design-interview"
       ]
     }
   ]
