@@ -318,6 +318,9 @@ body {
   :root { --color-accent-foreground: #111; --color-primary-foreground: #111; }
   .text-background { color: #111 !important; }
   .kk-logo, .kk-year i::before, .kk-year-scale i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* the dotted lines between the slips are ink, though */
+  .kk-slips > div { background-color: transparent !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kk-slips > div > * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
   /* A card stays in one piece, and a heading with what it introduces. */
   .kk-sheet, .kk-head { break-inside: avoid; }
   .kk-head, .kk-label, .kk-tabs { break-after: avoid; }
@@ -813,7 +816,8 @@ body.reading-mode main {
 body.reading-mode main .kk-wrap { width: 100%; }
 body.reading-mode main :is(.kk-hero-grid, .kk-jobs, .kk-slips, .kk-certs, .kk-shipped, .kk-research, .kk-blog, .kk-bento, .kk-reach, .kk-lab, .kk-builds) { grid-template: none; grid-template-columns: minmax(0, 1fr); }
 body.reading-mode main :is(.is-wide, .is-full, .kk-lab > *) { grid-area: auto; }
-body.reading-mode main .kk-slips > div { background-image: none; }
+body.reading-mode main .kk-slips > div { --left: none; }
+body.reading-mode main .kk-slips > div + div { --above: var(--perf); }
 body.reading-mode main .kk-tabs { justify-content: flex-start; }
 body.reading-mode main .kk-hero { --size: 4.375rem; min-height: 0; padding-top: var(--top) !important; overflow: visible; }
 body.reading-mode main .kk-pic { height: 460px; }
@@ -1889,15 +1893,24 @@ html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edg
 
 /* ---------- stack ---------- */
 
-/* one sheet torn into slips: the dotted lines are perforations */
-.kk-slips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
-.kk-slips > div { display: flex; flex-direction: column; padding: 30px 26px 28px; background-color: color-mix(in oklab, var(--tint) 5%, var(--color-card)); }
-.kk-slips > div + div { background-image: radial-gradient(circle at 50% 50%, var(--k-ink-3) 1.6px, transparent 2px); background-size: 5px 10px; background-repeat: repeat-y; }
+/* One sheet torn into slips: the dotted lines are perforations. A slip draws the
+   ones on its left and along its top. The dots are always whole, and the two
+   lines share one dot where they cross. */
+.kk-slips { --perf: radial-gradient(circle at 50% 50%, var(--k-ink-3) 1.6px, transparent 2px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; }
+.kk-slips > div { --wash: 5%; display: flex; flex-direction: column; padding: 30px 26px 28px;
+  background: var(--left, none) 0 -2.5px / 5px 10px no-repeat round, var(--above, none) -2.5px 0 / 10px 5px round no-repeat, color-mix(in oklab, var(--tint) var(--wash), var(--color-card)); }
+.kk-slips > div:not(:nth-child(3n+1)) { --left: var(--perf); }
+.kk-slips > div:nth-child(n+4) { --above: var(--perf); }
+/* the products from his jobs */
+.kk-slips > .is-core { --wash: 8%; }
+.kk-slips > .is-core li { background: color-mix(in oklab, var(--tint) 28%, var(--color-card)); color: var(--color-foreground); }
 .kk-slip-art { align-self: flex-start; width: auto; height: 50px; color: var(--color-foreground); }
 .kk-slips .kk-h3 { margin: 26px 0 20px; }
-.kk-slips .kk-dotart-on { stroke: color-mix(in oklab, var(--tint) 5%, var(--color-card)); }
-.kk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.kk-tags li { padding: 6px 10px; border-radius: var(--r-s); background: color-mix(in oklab, var(--tint) 16%, var(--color-card)); color: color-mix(in oklab, var(--tint) var(--k-tint-ink), var(--color-foreground)); font-weight: 500; font-size: 0.875rem; line-height: 1.25; white-space: nowrap; }
+.kk-slips .kk-dotart-on { stroke: color-mix(in oklab, var(--tint) var(--wash), var(--color-card)); }
+/* The names wrap like words, so the browser can even out the rows instead of
+   leaving one alone on the last. */
+.kk-tags { margin: 0 -6px -6px 0; line-height: 0; text-wrap: balance; }
+.kk-tags li { display: inline-block; vertical-align: top; margin: 0 6px 6px 0; padding: 6px 10px; border-radius: var(--r-s); background: color-mix(in oklab, var(--tint) 16%, var(--color-card)); color: color-mix(in oklab, var(--tint) var(--k-tint-ink), var(--color-foreground)); font-weight: 500; font-size: 0.875rem; line-height: 1.25; white-space: nowrap; }
 
 .kk-sub { margin: clamp(44px, 4.6vw, 64px) 0 20px; text-align: center; }
 /* cells share one line between them: 1px gaps over the line colour */
@@ -2168,8 +2181,9 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
 @media (max-width: 1100px) {
   .kk-slips, .kk-shipped, .kk-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kk-reach { grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr); }
-  .kk-slips > div:nth-child(3) { background-image: none; }
-  .kk-slips > div:nth-child(n+3) { border-top: 1px solid var(--k-line); }
+  .kk-slips > div:nth-child(odd) { --left: none; }
+  .kk-slips > div:nth-child(even) { --left: var(--perf); }
+  .kk-slips > div:nth-child(n+3) { --above: var(--perf); }
   .kk-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kk-certs li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
@@ -2210,7 +2224,8 @@ section.kk-last[id] { scroll-margin-top: calc(var(--top) - var(--gap) * .8 + 28p
   .kk-slips, .kk-certs, .kk-shipped, .kk-research, .kk-bento, .kk-reach { grid-template-columns: minmax(0, 1fr); }
   .kk-shipped .is-wide, .kk-tile.is-wide { grid-column: auto; }
   .kk-slips > div { padding: 24px 22px; }
-  .kk-slips > div + div { background-image: none; border-top: 1px solid var(--k-line); }
+  .kk-slips > div:nth-child(n) { --left: none; }
+  .kk-slips > div:nth-child(n+2) { --above: var(--perf); }
   .kk-slips .kk-h3 { margin: 18px 0 16px; }
   .kk-certs li { padding: 14px 16px; }
   .kk-card { padding: 18px 20px 20px; }
