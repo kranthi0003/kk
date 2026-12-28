@@ -73,6 +73,7 @@ function buildExploreGroups() {
         { icon: <CameraIcon />, label: 'Photos', action: go('#/photos') },
         { icon: <TagIcon />, label: 'Brands', action: go('#/brands') },
         { icon: <CapIcon />, label: 'OMSCS', action: go('#/omscs') },
+        { icon: <OnwardIcon />, label: 'Onward', action: go('#/onward') },
       ],
     },
     {
@@ -294,7 +295,7 @@ function ExploreDropdown() {
       </button>
 
       {open && (
-        <div className="kk-pop kk-sheet kk-explore">
+        <div className="kk-pop kk-sheet kk-explore" style={{ maxHeight: 'calc(100dvh - var(--top) - 18px)', overflowY: 'auto' }}>
           <div className="kk-explore-cols">
             {groups.map(g => (
               <div key={g.label} className="min-w-0">
@@ -507,6 +508,7 @@ const LeafIcon = () => <Icon><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19
 const CameraIcon = () => <Icon><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></Icon>
 const TagIcon = () => <Icon><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><circle cx="7" cy="7" r="1" /></Icon>
 const CapIcon = () => <Icon><path d="M22 10l-10-5-10 5 10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></Icon>
+const OnwardIcon = () => <Icon><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5" /></Icon>
 const ChatIcon = () => <Icon><path d="M8 10h.01M12 10h.01M16 10h.01M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z" /></Icon>
 const MicIcon = () => <Icon><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></Icon>
 const SwordsIcon = () => <Icon><path d="M14.5 17.5 21 11l-1-4-4-1-6.5 6.5" /><path d="M9.5 17.5 3 11l1-4 4-1 6.5 6.5" /></Icon>

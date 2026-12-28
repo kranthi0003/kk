@@ -1,0 +1,110 @@
+/* #/onward (Onward.jsx), and loaded with it.
+
+   The video is upright, 9 by 16. Its picture fills the middle, from 24% to 75%
+   of the way down, with black above and below. */
+
+.ow-page {
+  /* the player, never narrower than the 200px YouTube asks for, and the black
+     edge that rounds the panel's corners without touching the player's */
+  --tall: max(356px, 100svh - var(--top) - 36px);
+  --wide: calc(var(--tall) * 9 / 16);
+  --edge: 8px;
+  --across: min(100vw - 2 * var(--gutter), max(1264px, var(--tall) * 1.75));
+  --light: oklch(92% calc(.01 * var(--site-chroma)) var(--site-hue));
+  position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; overflow-x: clip;
+}
+/* scrolls away with the page, so it's never over the player */
+.ow-page .kk-top { position: absolute; }
+.ow-page .kk-wrap { width: var(--across); }
+/* the colour swatch, not the space around it, meets the edge of the page */
+.ow-page .kk-top-end > :not(.ow-small) { margin-right: -11px; }
+.ow-page .kk-top-end .kk-pop { right: 11px; }
+.ow-small { display: none; font-weight: 500; font-size: 1.125rem; letter-spacing: -.02em; color: var(--light); }
+
+.ow { position: relative; display: grid; width: var(--across); min-height: 100vh; min-height: 100svh; margin-inline: auto; padding: var(--top) 0 8px; color: var(--color-foreground); }
+/* a whole number of dots across (22px each), so both sides of the page match */
+.ow .kk-dots { inset-inline: 50% auto; width: 100vw; width: round(100vw, 22px); translate: -50% 0; }
+
+.ow-screen { position: relative; width: calc(var(--wide) + 2 * var(--edge)); height: calc(var(--tall) + 2 * var(--edge)); padding: var(--edge); border-radius: var(--r-l); background: #000; }
+.ow-screen iframe { display: block; width: 100%; height: 100%; }
+.ow-page:not(.is-on) iframe { visibility: hidden; }
+.ow-screen button { position: absolute; inset: var(--edge); border-radius: calc(var(--r-l) - var(--edge)); }
+.ow-screen button:focus-visible { outline-color: var(--light); }
+.ow-screen img { width: 100%; height: 100%; object-fit: cover; }
+/* in the black below the picture, and leaning onward like the KK in the corner */
+.ow-play { --high: clamp(44px, var(--tall) * .1, 68px); position: absolute; left: 50%; bottom: calc(var(--tall) * .118 - var(--high) / 2); translate: -50% 0; display: grid; place-items: center; width: calc(var(--high) * 1.4); height: var(--high); background: var(--k-press); color: var(--k-on-press); clip-path: polygon(9% 6%, 100% 0, 91% 94%, 0 100%); }
+.ow-play svg { width: 40%; fill: currentColor; }
+button:hover > .ow-play { background: var(--k-press-hover); }
+
+.ow-name { font-weight: 500; line-height: .8; letter-spacing: -.045em; white-space: nowrap; }
+.ow-by { font-size: 0.9375rem; line-height: 1.5; color: var(--k-text); }
+
+/* ---------- wide: the name runs across the page with the video standing in it ---------- */
+
+@media (min-aspect-ratio: 5/4) {
+  /* the letters and a gap on each side of the video come to 3.56em */
+  .ow-page { --size: min((var(--across) - var(--wide) - 2 * var(--edge)) / 3.56, var(--tall) * .43); }
+  /* the letters stand on the bottom edge of the picture */
+  .ow { grid-template: calc(var(--edge) + var(--tall) * .7536 + var(--size) * .048) auto / auto auto auto; justify-content: space-between; align-content: start; }
+  .ow-screen { grid-area: 1 / 2 / 3; }
+  .ow-name { display: contents; font-size: var(--size); }
+  .ow-name > span { align-self: end; }
+  /* less the space a letter keeps beside it, so the ink meets the edges */
+  .ow-name > :first-child { margin-left: -.044em; }
+  .ow-name > :last-child { grid-column: 3; margin-right: -.03em; }
+  /* no wider than "ward", whatever the font */
+  .ow-words { grid-column: 3; align-self: end; width: 0; min-width: 100%; padding: 0 0 var(--edge) calc(var(--size) * .022); }
+  .ow-line { margin-bottom: 14px; font-size: max(1rem, min(var(--size) * .117, var(--tall) * .042)); line-height: 1.36; letter-spacing: -.025em; }
+  .ow-line > span { display: block; width: fit-content; }
+  .ow-line > .kk-mark { margin-left: -.24em; }
+}
+/* a phone on its side: only the picture fits on the screen */
+@media (max-height: 430px) { .ow-play { bottom: 50%; translate: -50% 50%; } }
+
+/* ---------- upright: a poster in the video's own shape, its name in the black ---------- */
+
+@media not all and (min-aspect-ratio: 5/4) {
+  .ow-page { --edge: 6px; --tall: max(356px, min(100svh - var(--top) - 64px, (100vw - 36px) * 16 / 9)); }
+  /* on a tall phone the panel is wider than the page inside its margins, so its
+     column has to be centred too */
+  .ow { place-content: center; justify-items: center; }
+  .ow-screen, .ow-name { grid-area: 1 / 1; }
+  .ow-name { z-index: 1; height: fit-content; margin-top: calc(var(--edge) + var(--tall) * .12); translate: 0 -50%; font-size: calc(var(--wide) * .27); color: var(--light); pointer-events: none; }
+  /* the player takes the name's place, so it moves up into the bar */
+  .is-on .ow-name, .ow-line { display: none; }
+  .ow-small { display: block; }
+  .ow-by { margin-top: 8px; }
+}
+
+/* ---------- while it plays ---------- */
+
+/* the lights go down, and the black around the picture becomes the page. The
+   body's colour shows beside a phone's notch. */
+.ow-page.is-on, body:has(.ow-page.is-on) { background: #000; }
+html:not(.dark, .matrix, .disco) .is-on .ow {
+  --color-foreground: oklch(84% calc(.01 * var(--site-chroma)) var(--site-hue));
+  --color-brand: oklch(70% calc(.15 * var(--site-chroma)) var(--site-hue));
+  --k-text: oklch(74% calc(.01 * var(--site-chroma)) var(--site-hue));
+  --k-dot: oklch(30% calc(.01 * var(--site-chroma)) var(--site-hue));
+  --k-press: var(--color-brand);
+  --k-on-press: #000;
+  --k-pen: var(--color-brand);
+  --k-pen-ink: #000;
+}
+/* the cursor's trail is drawn over everything, so it would cross the player */
+:root:has(.ow-page.is-on) .kk-trail { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ow-page, .ow { transition: background-color .6s, color .6s; }
+  .ow-small { animation: ow-in .6s .3s backwards; }
+  @keyframes ow-in { from { opacity: 0; } }
+}
+
+/* Reading Mode hides players and narrows the page to a column of text. There's
+   nothing to read here, so it doesn't apply. */
+body.reading-mode:has(.ow-page)::before { display: none; }
+body.reading-mode main.ow { max-width: none !important; padding: var(--top) 0 8px !important; }
+body.reading-mode .ow iframe { display: block !important; }
+
+/* code letters are wider */
+html.matrix .ow-name { letter-spacing: -.075em; }
+html.matrix .ow-line { font-size: max(1rem, min(var(--size) * .092, var(--tall) * .034)); }
