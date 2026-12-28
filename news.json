@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T02:06:22.923Z",
+  "generated": "2026-12-28T04:23:49.297Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,111 @@
   ],
   "medium": [
     {
-      "title": "The Best System Design Interview Books for Senior Engineers Especially If Your Interview Is Close",
-      "url": "https://medium.com/engineering-playbook/the-best-system-design-interview-books-for-senior-engineers-especially-if-your-interview-is-close-d7e49a871bdd",
-      "by": "ProdRescue By Devrim",
-      "time": 1798423367000,
+      "title": "Claude’s Scariest Mistake Wasn’t What It Generated. It Was What It Silently Left Out.",
+      "url": "https://medium.com/@the_atomic_architect/claude-opus-controversy-silent-ai-data-loss-b8cb8c81fcb5",
+      "by": "The Atomic Architect",
+      "time": 1798430774000,
       "tags": [
-        "java",
-        "system-design-interview",
-        "software-architecture"
+        "ai-agent",
+        "claude",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Your AI Content Automation Is Failing Silently. Here’s How I Catch It Before Readers Do.",
-      "url": "https://medium.com/@ryoya25.happy3/your-ai-content-automation-is-failing-silently-heres-how-i-catch-it-before-readers-do-ad1bdd03dad0",
-      "by": "wworker",
-      "time": 1798423241000,
+      "title": "AI 老分不清控制台和主站：我给它加了一道「业务实体路由」门",
+      "url": "https://medium.com/@2392480227h/ai-%E8%80%81%E5%88%86%E4%B8%8D%E6%B8%85%E6%8E%A7%E5%88%B6%E5%8F%B0%E5%92%8C%E4%B8%BB%E7%AB%99-%E6%88%91%E7%BB%99%E5%AE%83%E5%8A%A0%E4%BA%86%E4%B8%80%E9%81%93-%E4%B8%9A%E5%8A%A1%E5%AE%9E%E4%BD%93%E8%B7%AF%E7%94%B1-%E9%97%A8-2461afceb7d7",
+      "by": "H",
+      "time": 1798430729000,
       "tags": [
         "automation",
-        "ai",
-        "productivity"
+        "artificial-intelligence",
+        "devops"
       ]
     },
     {
-      "title": "8 System Design Interview Questions That Sound Easy Until You Start Answering",
-      "url": "https://medium.com/engineering-playbook/8-system-design-interview-questions-that-sound-easy-until-you-start-answering-b96d926f030f",
-      "by": "ProdRescue By Devrim",
-      "time": 1798423058000,
+      "title": "I Tried Audiocraft, and Generating AI Music Became a Python Experiment",
+      "url": "https://medium.com/top-python-libraries/i-tried-audiocraft-and-generating-ai-music-became-a-python-experiment-0a3d7f7dbcd8",
+      "by": "Muhummad Zaki",
+      "time": 1798430601000,
+      "tags": [
+        "data-science",
+        "python",
+        "machine-learning"
+      ]
+    },
+    {
+      "title": "Why we chose Quickwit",
+      "url": "https://agarwalvivek29.medium.com/why-we-chose-quickwit-c2b0b0e7822b",
+      "by": "Vivek Agarwal",
+      "time": 1798430462000,
+      "tags": [
+        "monitoring",
+        "observability",
+        "logging"
+      ]
+    },
+    {
+      "title": "How 10 Bits per Key Let RocksDB and Cassandra Skip Disk Reads",
+      "url": "https://medium.com/@jashambaliya1/how-10-bits-per-key-let-rocksdb-and-cassandra-skip-disk-reads-3c0b2aca6df5",
+      "by": "Jash Ambaliya",
+      "time": 1798430461000,
+      "tags": [
+        "software-engineering",
+        "programming",
+        "system-design-interview"
+      ]
+    },
+    {
+      "title": "The Hardest Problem in AI Agents Isn’t Intelligence. It’s Knowing When to Ask.",
+      "url": "https://medium.com/@angelgupt16/the-hardest-problem-in-ai-agents-isnt-intelligence-it-s-knowing-when-to-ask-783847ffd456",
+      "by": "Angelgupt",
+      "time": 1798430461000,
+      "tags": [
+        "machine-learning",
+        "ai-agent",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "I Gave an AI Agent a Fake Indian Customer. Then I Asked It to Forget Her.",
+      "url": "https://medium.com/@lakhya911/i-gave-an-ai-agent-a-fake-indian-customer-then-i-asked-it-to-forget-her-d0e032a29fb7",
+      "by": "Lakhyajit Changmai",
+      "time": 1798430444000,
+      "tags": [
+        "artificial-intelligence",
+        "ai-agent",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Decades of incidents taught us this: production knowledge should be written like a runbook, not a…",
+      "url": "https://medium.com/@devopstribune/decades-of-incidents-taught-us-this-production-knowledge-should-be-written-like-a-runbook-not-a-fa5706fae0d4",
+      "by": "DevOps Tribune",
+      "time": 1798430179000,
+      "tags": [
+        "devops"
+      ]
+    },
+    {
+      "title": "How to Clean Up a Shared Drive Without Disrupting Your Team",
+      "url": "https://medium.com/@manahilfatima33324/how-to-clean-up-a-shared-drive-without-disrupting-your-team-05f372f4584d",
+      "by": "Mustafa Awais",
+      "time": 1798430100000,
+      "tags": [
+        "business",
+        "programming",
+        "life"
+      ]
+    },
+    {
+      "title": "Boris Cherny’s 12 Claude Code Tips",
+      "url": "https://medium.com/@proflead/boris-chernys-12-claude-code-tips-f6d1260030b9",
+      "by": "proflead",
+      "time": 1798430033000,
       "tags": [
         "software-development",
-        "software-architecture",
-        "programming"
-      ]
-    },
-    {
-      "title": "Muhammad Asnal Mafatih, Pelajar Jakarta Selatan di Balik Nama fatzz",
-      "url": "https://medium.com/@endless_honeydew_yak_158/muhammad-asnal-mafatih-pelajar-jakarta-selatan-di-balik-nama-fatzz-0b29161bbd36",
-      "by": "Mediumofc",
-      "time": 1798422954000,
-      "tags": [
-        "technology",
         "programming",
-        "jakarta"
-      ]
-    },
-    {
-      "title": "Azure Monitor Pipeline Takes OTLP, App Service Goes Post-Quantum, AKS Sandboxes Agents with Kata…",
-      "url": "https://vikumjayalath.medium.com/azure-monitor-pipeline-takes-otlp-app-service-goes-post-quantum-aks-sandboxes-agents-with-kata-1f2da6d16da7",
-      "by": "Vikum Jayalath",
-      "time": 1798422933000,
-      "tags": [
-        "opentelemetry",
-        "devops",
-        "azure"
-      ]
-    },
-    {
-      "title": "Your System Design Interview Is in 7 Days. Stop Memorizing Architectures.",
-      "url": "https://medium.com/engineering-playbook/your-system-design-interview-is-in-7-days-stop-memorizing-architectures-c8225688a9fe",
-      "by": "ProdRescue By Devrim",
-      "time": 1798422647000,
-      "tags": [
-        "system-design-interview",
-        "software-engineering",
-        "programming"
-      ]
-    },
-    {
-      "title": "TCP vs. UDP vs. RUDP: Choosing the Right Protocol for Online Games",
-      "url": "https://rossam.medium.com/tcp-vs-udp-vs-rudp-choosing-the-right-protocol-for-online-games-60e76559002e",
-      "by": "Rossam",
-      "time": 1798422572000,
-      "tags": [
-        "software-engineering",
-        "game-development",
-        "networking"
-      ]
-    },
-    {
-      "title": "Four Operational Checks for UK Shopify Brands Selling Into the EU and US",
-      "url": "https://ocontis.medium.com/four-operational-checks-for-uk-shopify-brands-selling-into-the-eu-and-us-847436495a16",
-      "by": "Octavian Contis",
-      "time": 1798422488000,
-      "tags": [
-        "programming",
-        "web-development",
-        "ecommerce"
-      ]
-    },
-    {
-      "title": "Setting Up Your First VPS & Securing SSH",
-      "url": "https://erwansistandi.medium.com/setting-up-your-first-vps-securing-ssh-84fcb376bb88",
-      "by": "Erwansistandi",
-      "time": 1798422475000,
-      "tags": [
-        "vps",
-        "devops",
-        "cybersecurity"
-      ]
-    },
-    {
-      "title": "His Saga Pattern Answer Was Textbook. Then the Interviewer Made the Refund Fail",
-      "url": "https://medium.com/engineering-playbook/saga-pattern-system-design-interview-b5155b27ce3c",
-      "by": "Devrim Ozcay",
-      "time": 1798422213000,
-      "tags": [
-        "software-architecture",
-        "distributed-systems",
-        "system-design-interview"
+        "artificial-intelligence"
       ]
     }
   ]
