@@ -3,7 +3,7 @@ import { SystemStatusPill } from './SystemStatus'
 
 const links = [
   { label: 'GitHub', href: 'https://github.com/kranthi0003' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/akkiran003' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kkiran003/' },
   { label: 'X', href: 'https://x.com/kranthikiran03' },
   { label: 'Email', href: 'mailto:kranthikiranakkumahanthi@gmail.com' },
 ]

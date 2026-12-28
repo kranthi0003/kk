@@ -2,7 +2,7 @@ import React from 'react'
 
 // Shared by the floating chat and the face-to-face page.
 export const REAL_EMAIL = 'kranthikiranakkumahanthi@gmail.com'
-export const REAL_LINKEDIN = 'https://www.linkedin.com/in/akkiran003/'
+export const REAL_LINKEDIN = 'https://www.linkedin.com/in/kkiran003/'
 
 // Links the twin writes: full URLs, bare links to this site or a few profiles,
 // and email addresses. Links into this site stay in the same tab.
