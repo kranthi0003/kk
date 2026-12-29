@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T01:04:09.168Z",
+  "generated": "2026-12-29T04:30:45.625Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "What You Actually Pay When Two Devices Sign One Transaction",
-      "url": "https://medium.com/@kmentat/what-you-actually-pay-when-two-devices-sign-one-transaction-82942cdb17d0",
-      "by": "Tadeáš Kmenta",
-      "time": 1798506062000,
+      "title": "I Ran ip addr for So Many Years Before Realizing It Can’t Answer “What’s My Public IP?”",
+      "url": "https://hackernews.medium.com/i-ran-ip-addr-for-so-many-years-before-realizing-it-cant-answer-what-s-my-public-ip-c9e950b3ff00",
+      "by": "Cissy",
+      "time": 1798518106000,
       "tags": [
-        "ethereum",
-        "cryptocurrency-wallets",
-        "blockchain"
+        "computer-science",
+        "devops",
+        "networking"
       ]
     },
     {
-      "title": "Why Commercial Envelope COMcheck Submittals Fail Plan Review Under the 2021 and 2024 IECC",
-      "url": "https://medium.com/@clearload/why-commercial-envelope-comcheck-submittals-fail-plan-review-under-the-2021-and-2024-iecc-8bc66581c8e9",
-      "by": "ClearLoad",
-      "time": 1798505410000,
+      "title": "Git Worktree Remove Can Delete Your .env Without a Warning",
+      "url": "https://medium.com/@ben.whitlock/git-worktree-remove-can-delete-your-env-without-a-warning-e7e6108fe0df",
+      "by": "Ben Whitlock",
+      "time": 1798517706000,
       "tags": [
-        "commercial-real-estate",
-        "software-engineering",
-        "energy"
+        "software-development",
+        "programming",
+        "developer-tools"
       ]
     },
     {
-      "title": "Can We Audit a Clinical Interaction With an LLM?",
-      "url": "https://medium.com/@menteysriram43/can-we-audit-a-clinical-interaction-with-an-llm-7f9f961deaa0",
-      "by": "srirammentey",
-      "time": 1798504702000,
+      "title": "​มีเงินแต่ไม่ได้กินข้าว: ความจริงที่คนข้างบนมักลืม",
+      "url": "https://umarinzy1512531.medium.com/%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B9%81%E0%B8%95%E0%B9%88%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7-%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%99%E0%B8%A1%E0%B8%B1%E0%B8%81%E0%B8%A5%E0%B8%B7%E0%B8%A1-e95edd5d72b7",
+      "by": "Umarin Kingkaew",
+      "time": 1798517680000,
       "tags": [
-        "software-engineering",
-        "ai",
-        "healthcare"
+        "programming",
+        "money",
+        "self-improvement"
       ]
     },
     {
-      "title": "Is This Username Taken? Ask 12 KB Before You Ask the Database",
-      "url": "https://medium.com/@support_2686/is-this-username-taken-ask-12-kb-before-you-ask-the-database-99956021fa4f",
-      "by": "UndiAI Team",
-      "time": 1798503334000,
+      "title": "Why 80% AI Accuracy Can Still Deliver Exceptional Business Value",
+      "url": "https://medium.com/@cwei91746/why-80-ai-accuracy-can-still-deliver-exceptional-business-value-5b0f369e5836",
+      "by": "Cwei",
+      "time": 1798517587000,
       "tags": [
         "software-engineering",
-        "data-structures",
+        "business-automation",
+        "enterprise-ai"
+      ]
+    },
+    {
+      "title": "Network Security Explained: Ports, Firewalls, TCP & HTTPS",
+      "url": "https://javascript.plainenglish.io/network-security-explained-ports-firewalls-tcp-https-dd9878657c2f",
+      "by": "Hayk Simonyan",
+      "time": 1798517534000,
+      "tags": [
+        "networking",
+        "cybersecurity",
         "system-design-interview"
       ]
     },
     {
-      "title": "A Test Is a Question Put to Reality",
-      "url": "https://medium.com/@aludanyi/a-test-is-a-question-put-to-reality-ebbcd09a59eb",
-      "by": "Andras Ludanyi",
-      "time": 1798502488000,
+      "title": "My Company Let Half of Us Go. I Do 3 People’s Work Now, and I Think I’m Next",
+      "url": "https://javascript.plainenglish.io/my-company-let-half-of-us-go-i-do-3-peoples-work-now-and-i-think-i-m-next-51ae9f8c4a16",
+      "by": "The woman",
+      "time": 1798517378000,
       "tags": [
-        "programming",
-        "artificial-intelligence",
-        "technology"
-      ]
-    },
-    {
-      "title": "How to Stop Claude Code From Compacting: I Tested 5 Settings. It Lost No Rules and Cost Less.",
-      "url": "https://medium.com/@syanzen/claude-code-stop-compacting-88b6b6b38fe2",
-      "by": "syan zen",
-      "time": 1798502462000,
-      "tags": [
-        "claude",
-        "software-development",
-        "claude-code"
-      ]
-    },
-    {
-      "title": "Hexwords bilingüe EN/ES: el diccionario inglés/castellano de “palabras que son colores”",
-      "url": "https://medium.com/santiagobustelo/hexwords-biling%C3%BCe-en-es-el-diccionario-ingl%C3%A9s-castellano-de-palabras-que-son-colores-bfa5b8a7481b",
-      "by": "Santiago Bustelo",
-      "time": 1798502113000,
-      "tags": [
-        "design-systems",
-        "web-design",
-        "css"
-      ]
-    },
-    {
-      "title": "AWS Now Runs OpenAI’s Codex Agents Inside Bedrock — Here Is What That Changes",
-      "url": "https://medium.com/@kt4292/aws-now-runs-openais-codex-agents-inside-bedrock-here-is-what-that-changes-aa3f0d16255b",
-      "by": "Harry Kim",
-      "time": 1798502071000,
-      "tags": [
-        "aws",
-        "cloud-computing",
+        "careers",
+        "layoffs",
         "artificial-intelligence"
       ]
     },
     {
-      "title": "When “New” Means “Popular”",
-      "url": "https://medium.com/@karacvonthweatt/when-new-means-popular-291b1b702ef3",
-      "by": "Karac Von Thweatt",
-      "time": 1798501522000,
+      "title": "Everyone Is Building Games With AI. But Nobody Is Talking About What’s Actually Happening.",
+      "url": "https://medium.com/@sainisanchit01/everyone-is-building-games-with-ai-but-nobody-is-talking-about-whats-actually-happening-dfed82b5855a",
+      "by": "Sanchit",
+      "time": 1798517117000,
       "tags": [
-        "computer-science",
-        "rust",
-        "programming"
+        "ai",
+        "programming",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Why 100% Uptime Is the Wrong Goal: Understanding SLI, SLO, SLA, and Error Budgets",
-      "url": "https://medium.com/@shinjaehyun2018/why-100-uptime-is-the-wrong-goal-understanding-sli-slo-sla-and-error-budgets-70e16201055f",
-      "by": "신재현",
-      "time": 1798501077000,
+      "title": "Rattle’s Verified Code: What It Proves and What It Doesn’t",
+      "url": "https://nexgentech.medium.com/rattles-verified-code-what-it-proves-and-what-it-doesn-t-29d7798ad55d",
+      "by": "Logesh",
+      "time": 1798517088000,
+      "tags": [
+        "formal-verification",
+        "software-engineering",
+        "programming-languages"
+      ]
+    },
+    {
+      "title": "Android Studio Stingray 1 RC 1: The Final Validation Stage Before Stable: What Android Teams Should…",
+      "url": "https://medium.com/@shivanisisodiya24/android-studio-stingray-1-rc-1-the-final-validation-stage-before-stable-what-android-teams-should-bfc7555ba01b",
+      "by": "Shivani Sisodiya",
+      "time": 1798516923000,
       "tags": [
         "software-engineering",
-        "site-reliability-engineer",
-        "design-systems"
+        "jetpack-compose",
+        "android-development"
+      ]
+    },
+    {
+      "title": "I Pointed Claude Code at DeepSeek V4.1 Flash. Same 7 Tickets.",
+      "url": "https://ari-dev.medium.com/i-pointed-claude-code-at-deepseek-v4-1-flash-same-7-tickets-6eae0cc3a20a",
+      "by": "Ari Maulana",
+      "time": 1798516906000,
+      "tags": [
+        "ai-agent",
+        "programming",
+        "claude-code"
       ]
     }
   ]
