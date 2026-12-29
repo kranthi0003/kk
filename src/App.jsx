@@ -13,7 +13,8 @@ import Footer from './components/Footer'
 import ResumeViewer from './components/ResumeViewer'
 import AIChatbot from './components/AIChatbot'
 import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
-import { BitcoinCoin, GiveCoin, GoldCoin } from './components/CoinIcons'
+import AlwaysDark from './components/AlwaysDark'
+import { BitcoinCoin, GiveCoin, GoldCoin, StocksCoin } from './components/CoinIcons'
 import { NAME as TRUST, NOTE as TRUST_NOTE } from './latha/name'
 import { startFlow } from './lib/flow'
 import { codeWaiting } from './lib/syncLink'
@@ -359,6 +360,19 @@ function AppPages({ route, intro }) {
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
         <Lock name="Gold coins" icon={<GoldCoin />} hint={linking()} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
       </Suspense>
+    )
+  }
+
+  // US stocks, private and always dark: what went in, what it's worth and where
+  // it's heading. Kept in this browser, or synced. #/us-stocks/add?… opens its
+  // form already filled in. The public markets page is #/stocks.
+  if (route.toLowerCase().replace(/\/+$/, '') === '#/us-stocks') {
+    return (
+      <AlwaysDark>
+        <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+          <Lock name="US stocks" icon={<StocksCoin />} hint={linking()} payload={() => import('./lib/usStocksPayload')} page={() => import('./components/UsStocks')} />
+        </Suspense>
+      </AlwaysDark>
     )
   }
 

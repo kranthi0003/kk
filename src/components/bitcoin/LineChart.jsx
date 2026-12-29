@@ -2,7 +2,7 @@ import React, { useId, useRef, useState } from 'react'
 import { EPS, clamp } from '../../lib/btcLedger.mjs'
 import { useWidth } from './kit'
 
-function niceTicks(max, count = 5) {
+export function niceTicks(max, count = 5) {
   if (!(max > 0)) return [0, 1]
   const raw = max / count
   const mag = Math.pow(10, Math.floor(Math.log10(raw)))
