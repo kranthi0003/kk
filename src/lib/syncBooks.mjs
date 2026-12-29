@@ -13,6 +13,8 @@ import { DUTY, countCoins, emptyAlbum, entriesFor, placesOf, purchaseOf } from '
 import { loadAlbum, saveAlbum } from './goldStore.mjs'
 import { redo } from './syncDoc.mjs'
 import * as stocks from './usStocksStore.mjs'
+import { wasThinned } from './wealth.mjs'
+import * as worth from './wealthStore.mjs'
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const under = (items, start) => Object.entries(items).filter(([key]) => key.startsWith(start)).map(([key, value]) => [key.slice(start.length), value])
@@ -163,7 +165,36 @@ export const usStocks = {
   save: stocks.saveState,
 }
 
-export const BOOKS = [gold, bitcoin, usStocks]
+// An entry on the Wealth page is taken apart further: an amount stays with its
+// currency, its day and its fund, but its name, its category, whether it's for
+// emergencies and its note can each be changed on another device meanwhile. Every
+// day's total is an item too. One that's missing here only counts as deleted if it
+// was thinned out: an older backup doesn't know the days since, and they stay.
+const WORTH = ['k', 'n', 'c', 'a', 'd', 's', 'u', 'r', 'm', 'e', 't']
+
+export const wealth = {
+  id: 'wealth', name: 'Wealth', words: ['entry', 'entries'],
+  view(st) {
+    const items = Object.fromEntries(st.entries.map((e) => [`e/${e.id}`, WORTH.map((f) => e[f])]))
+    for (const [day, figure] of Object.entries(st.days)) items[`h/${day}`] = figure
+    if (st.backupAt) items['s/backupAt'] = st.backupAt
+    return { items, order: st.entries.map((e) => e.id) }
+  },
+  from: ({ items, order }, st) => ({
+    ...st, entries: order.map((id) => ({ id, ...Object.fromEntries(WORTH.map((f, i) => [f, items[`e/${id}`][i]])) })),
+    days: Object.fromEntries(under(items, 'h/').sort((a, b) => (a[0] < b[0] ? -1 : 1))), backupAt: items['s/backupAt'] ?? 0,
+    changedAt: Math.max(Date.now(), num(st.changedAt) + 1), // so other tabs take this one
+  }),
+  group: (key) => (key.startsWith('e/') ? key.slice(2) : ''),
+  parts: (key) => (key.startsWith('e/') ? [[0], [1], [2, 3, 4, 5, 6, 7, 8], [9], [10]] : null),
+  covers: (st) => (key) => (key.startsWith('h/') ? wasThinned(st.days, key.slice(2)) : /^(e\/|s\/backupAt$)/.test(key)),
+  count: (st) => st.entries.length,
+  blank: worth.blank,
+  load: worth.loadState,
+  save: worth.saveState,
+}
+
+export const BOOKS = [gold, bitcoin, usStocks, wealth]
 
 // Makes the change from one state to another on a third. What else happened
 // there, in another tab or on another device, stays. With `undo`, so does

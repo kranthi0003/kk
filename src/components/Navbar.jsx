@@ -8,7 +8,7 @@ import MatrixToggle from './MatrixToggle'
 import StockTicker from './StockTicker'
 import TokenLink from './TokenLink'
 import AmbientPlayer from './AmbientPlayer'
-import { BitcoinCoin, GiveCoin, GoldCoin, StocksCoin } from './CoinIcons'
+import { BitcoinCoin, GiveCoin, GoldCoin, StocksCoin, WealthCoin } from './CoinIcons'
 import { HOME as TRUST_HOME, NAME as TRUST, NOTE as TRUST_NOTE } from '../latha/name'
 
 // Matches the guard inside railGravity: with reduced motion the balls
@@ -98,12 +98,16 @@ function buildExploreGroups() {
   })).filter(g => g.items.length > 0)
 }
 
-// Bitcoin, Gold, US stocks and the trust: four coins beside Explore on the bar,
-// and named rows with the main links in the phone menu.
+// Wealth, then the three it adds up, and the trust: five coins beside Explore on
+// the bar, and named rows with the main links in the phone menu.
 function CoinLinks({ named = false, onGo }) {
   const look = named ? undefined : 'kk-icon-btn'
   return (
     <>
+      <a href="#/wealth" onClick={onGo} className={look} aria-label="Wealth, private" title="Wealth, private">
+        {named && 'Wealth'}
+        <WealthCoin />
+      </a>
       <a href="#/bitcoin" onClick={onGo} className={look} aria-label="Bitcoin, private" title="Bitcoin, private">
         {named && 'Bitcoin'}
         <BitcoinCoin />

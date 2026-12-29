@@ -75,6 +75,13 @@ function round(ids) {
   return running
 }
 const soon = () => { clearTimeout(timer); timer = setTimeout(round, SOON) }
+// One round for a page that opens, also when it shows several pages' records.
+let opening = false
+function onOpen() {
+  if (opening) return
+  opening = true
+  queueMicrotask(() => { opening = false; if (pages.size) round() })
+}
 
 function onShow() {
   if (document.visibilityState !== 'visible') return
@@ -120,7 +127,9 @@ export const sync = {
   look: (id) => ({ on: look().on, code: look().code, ...look().books[id] }),
 }
 
-// For the page `id`. `onTake` gets records that came in from another device.
+// For the page `id`. `onTake` gets records that came in from another device. A page
+// that shows what's on others too uses this once for each: all of them sync while
+// it's open.
 // While `busy` is true nothing comes in, so the page doesn't change under
 // someone's hands. `fit` makes old records ones for today's plan, if the page
 // has such a thing.
@@ -131,7 +140,7 @@ export function useSync(id, { onTake, busy, fit }) {
   useEffect(() => {
     if (!pages.size) watch(true)
     pages.set(id, { take: (state) => page.current.onTake(state), fit: (state) => page.current.fit?.(state) })
-    round()
+    onOpen()
     return () => {
       pages.delete(id)
       if (pages.size) return

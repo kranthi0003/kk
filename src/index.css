@@ -1654,9 +1654,10 @@ html.matrix .kk-dots { display: none; }
 }
 .kk-top-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-m); background: var(--k-raised); color: var(--color-foreground); font-weight: 500; font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
 .kk-top-btn:hover, .kk-top-btn[aria-expanded="true"] { background: var(--k-raised-hover); }
-/* Bitcoin, Gold, US stocks and the trust, as coins (CoinIcons.jsx) */
+/* Wealth, Bitcoin, Gold, US stocks and the trust, as coins (CoinIcons.jsx) */
 .kk-coin { width: 28px; height: 28px; --rim: transparent; }
 html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edge) 70%, transparent); }
+.kk-coin.is-wealth { --face: oklch(56% 0.16 284); --lit: oklch(86% 0.09 284); --edge: oklch(40% 0.14 284); --mark: #fff; }
 .kk-coin.is-bitcoin { --face: #f7931a; --lit: #ffd59a; --edge: #b9610a; --mark: #fff; }
 .kk-coin.is-gold { --face: var(--k-gold); --lit: var(--k-gold-lit); --edge: var(--k-gold-edge); --mark: var(--k-gold-deep); }
 .kk-coin.is-stocks { --face: oklch(62% 0.13 163); --lit: oklch(88% 0.09 163); --edge: oklch(43% 0.1 165); --mark: #fff; }
@@ -1679,14 +1680,16 @@ html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edg
 .kk-top-end.is-wide > :last-child .kk-pop { right: 11px; }
 /* where the bar is tightest */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .kk-top-links { gap: 18px; margin-left: 8px; }
-  .kk-top-end.is-wide > a { width: 34px; }
+  .kk-top-links { gap: 15px; margin-left: 8px; }
+  .kk-top-end.is-wide > a { width: 32px; }
+}
+@media (min-width: 1024px) and (max-width: 1259px) {
   /* code letters are wider */
   html.matrix :is(.kk-top-links, .kk-top-btn) { font-size: 0.8125rem; }
 }
 @media (min-width: 1024px) and (max-width: 1079px) {
-  .kk-top-links { gap: 14px; }
-  .kk-top-end.is-wide > a { width: 28px; }
+  .kk-top-links { gap: 12px; }
+  .kk-top-end.is-wide > a { width: 26px; }
 }
 @media (max-width: 380px) { .kk-top-row, .kk-top-end { gap: 4px; } }
 @media (max-width: 345px) {
