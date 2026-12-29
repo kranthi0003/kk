@@ -59,6 +59,7 @@ const SparkPrep = lazy(() => import('./components/SparkPrep'))
 const TamPrep = lazy(() => import('./components/TamPrep'))
 const PlanTracker = lazy(() => import('./components/PlanTracker'))
 const Lock = lazy(() => import('./components/Lock'))
+const Onward = lazy(() => import('./components/Onward'))
 const TwinFace = lazy(() => import('./components/TwinFace'))
 const TransformationPlan = lazy(() => import('./components/TransformationPlan'))
 const HealthJournal = lazy(() => import('./components/HealthJournal'))
@@ -419,6 +420,15 @@ function AppPages({ route, intro }) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
         <MoviesPage onBack={() => { window.location.hash = '' }} />
+      </Suspense>
+    )
+  }
+
+  // Onward — one video, played from its maker's own post on YouTube
+  if (route.toLowerCase().replace(/\/+$/, '') === '#/onward') {
+    return (
+      <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+        <Onward />
       </Suspense>
     )
   }

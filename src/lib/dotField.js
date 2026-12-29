@@ -10,7 +10,8 @@
  *           (each coin that lands).
  *
  * Dots step aside for the elements in `calm`, so words are always easy to
- * read, and dots under `solid` are skipped. Nothing runs while the canvas
+ * read, and dots under `solid` are skipped: up to `margin` pixels outside its
+ * edges, or, below 0, only that far inside them. Nothing runs while the canvas
  * is off screen, the tab is hidden, or motion is reduced; it then shows one
  * still frame.
  * ------------------------------------------------------------------ */
@@ -34,7 +35,7 @@ const tower = (i) => {
   return 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(i * 0.31 + 0.8)) + 0.5 * n * n
 }
 
-export function startDotField(canvas, { scene = 'signal', calm = () => [], solid = () => [] } = {}) {
+export function startDotField(canvas, { scene = 'signal', calm = () => [], solid = () => [], margin = -6 } = {}) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return { pulse() {}, stop() {} }
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -73,7 +74,7 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
     const first = scene === 'build' ? (height - PITCH / 2) % PITCH : PITCH / 2
     for (let y = first; y < height; y += PITCH) {
       for (let x = PITCH / 2, i = 0; x < width; x += PITCH, i++) {
-        if (covered.some(([l, a, r, b]) => x > l + 6 && x < r - 6 && y > a + 6 && y < b - 6)) continue
+        if (covered.some(([l, a, r, b]) => x > l - margin && x < r + margin && y > a - margin && y < b + margin)) continue
         let away = Infinity
         for (const [l, a, r, b] of words) away = Math.min(away, Math.hypot(Math.max(l - x, 0, x - r), Math.max(a - y, 0, y - b)))
         const shade = Math.ceil(clamp01((away - 7) / 34) * 4)
@@ -153,8 +154,8 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
     ripples = ripples.filter((r) => t - r.at < RIPPLE_MS)
     for (const r of ripples) {
       const age = (t - r.at) / RIPPLE_MS
-      r.d = 30 + age * RIPPLE_MS * 0.42
-      r.power = 0.62 * (1 - age) ** 1.4
+      r.d = r.from + age * RIPPLE_MS * 0.42
+      r.power = r.full * (1 - age) ** 1.4
     }
     draw()
     if (scene === 'build' && built >= 1) return // finished: nothing left to move
@@ -201,11 +202,12 @@ export function startDotField(canvas, { scene = 'signal', calm = () => [], solid
   document.fonts?.ready.then(refit)
 
   return {
-    pulse(el) {
+    // `from` is how far out the ripple starts, `full` how bright.
+    pulse(el, { from = 30, full = 0.62 } = {}) {
       if (!el || !onScreen || still.matches || document.hidden) return
       const box = canvas.getBoundingClientRect()
       const r = el.getBoundingClientRect()
-      ripples.push({ x: (r.left + r.right) / 2 - box.left, y: (r.top + r.bottom) / 2 - box.top, at: t, d: 0, power: 0 })
+      ripples.push({ x: (r.left + r.right) / 2 - box.left, y: (r.top + r.bottom) / 2 - box.top, at: t, from, full, d: 0, power: 0 })
       run()
     },
     stop() {

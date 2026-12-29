@@ -114,6 +114,7 @@ export default function CursorTrail() {
   return (
     <canvas
       ref={canvasRef}
+      className="kk-trail"
       aria-hidden="true"
       style={{ position: 'fixed', inset: 0, zIndex: 9998, pointerEvents: 'none' }}
     />
