@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T10:18:16.037Z",
+  "generated": "2026-12-29T11:38:44.199Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Good Fences Make Good Agents",
-      "url": "https://medium.com/@areebahmeddd/good-fences-make-good-agents-c1a574f2b8dd",
-      "by": "Areeb Ahmed",
-      "time": 1798539185000,
+      "title": "“What Happens When That Fails?” Your System Design Answer Is Only as Strong as Its Worst Box",
+      "url": "https://medium.com/engineering-playbook/system-design-failure-mode-questions-c9dbea09bd8a",
+      "by": "The Engineer's War",
+      "time": 1798544160000,
       "tags": [
-        "kubernetes",
-        "cybersecurity",
-        "ai-agent"
+        "site-reliability",
+        "interview",
+        "distributed-systems"
       ]
     },
     {
-      "title": "After NGINX Ingress Controller: Alternatives and Migration Guide",
-      "url": "https://alexandrev.medium.com/after-nginx-ingress-controller-alternatives-and-migration-guide-6e48a723d5d8",
-      "by": "Alexandre Vazquez",
-      "time": 1798539124000,
+      "title": "From 110 ms to 1.5 ms: ten fixes that made my Rust terminal app fast",
+      "url": "https://medium.com/@simonrothgang/from-110-ms-to-1-5-ms-ten-fixes-that-made-my-rust-terminal-app-fast-c1c16111080c",
+      "by": "Simon Rothgang",
+      "time": 1798544083000,
       "tags": [
-        "kubernetes",
-        "cloud-computing",
-        "docker"
-      ]
-    },
-    {
-      "title": "Module-4 Ansible",
-      "url": "https://medium.com/@zakirdev90/module-4-ansible-da179fdf2589",
-      "by": "Zakirdev",
-      "time": 1798538659000,
-      "tags": [
-        "devops",
-        "ubuntu",
-        "security"
-      ]
-    },
-    {
-      "title": "From Deployment to Reliability: Building Self-Healing Production Systems",
-      "url": "https://medium.com/@kelom.x/from-deployment-to-reliability-building-self-healing-production-systems-0845ebd380d3",
-      "by": "Kelom",
-      "time": 1798538350000,
-      "tags": [
-        "disaster-recovery",
-        "site-reliability-engineer",
-        "best-practices"
-      ]
-    },
-    {
-      "title": "Solar Wireless Alarm Repeater Test and Certification Route: EN 300 220 Duty Cycle, EN 50131–1…",
-      "url": "https://medium.com/@service_66801/solar-wireless-alarm-repeater-test-and-certification-route-en-300-220-duty-cycle-en-50131-1-919b02ffd561",
-      "by": "Jorgen Zhu",
-      "time": 1798538328000,
-      "tags": [
-        "solar-energy",
+        "claude-code",
         "software-engineering",
-        "electronics"
+        "rust"
       ]
     },
     {
-      "title": "Solar Wireless Alarm Repeater Pack Selection: 3S AA NiMH, a 5 µA Regulator and a Charger That Never…",
-      "url": "https://medium.com/@service_66801/solar-wireless-alarm-repeater-pack-selection-3s-aa-nimh-a-5-%C2%B5a-regulator-and-a-charger-that-never-0bde388ac67c",
-      "by": "Jorgen Zhu",
-      "time": 1798538301000,
+      "title": "“This Server Is Slow. You Have a Shell.” The Linux Troubleshooting Round Rewards a Checklist",
+      "url": "https://medium.com/engineering-playbook/linux-troubleshooting-interview-server-slow-e06459b44ad7",
+      "by": "The Engineer's War",
+      "time": 1798544078000,
       "tags": [
-        "solar-energy",
-        "electronics",
-        "battery"
+        "interview",
+        "linux",
+        "devops"
       ]
     },
     {
-      "title": "What’s new in Membase 1.0",
-      "url": "https://medium.com/@membase/whats-new-in-membase-1-0-fdccedbfbba0",
-      "by": "Membase",
-      "time": 1798538236000,
+      "title": "“Tell Me About an Outage You Caused.” The Answer That Sinks Senior Candidates Is the Safe One.",
+      "url": "https://medium.com/engineering-playbook/tell-me-about-an-outage-you-caused-interview-e80a6b364e85",
+      "by": "The Engineer's War",
+      "time": 1798544067000,
       "tags": [
-        "llm",
-        "programming",
-        "developer-tools"
+        "career-advice",
+        "devops",
+        "site-reliability"
       ]
     },
     {
-      "title": "Your pull request got merged. Can you explain it?",
-      "url": "https://medium.com/@welcomegseries/your-pull-request-got-merged-can-you-explain-it-b724f2a4bce2",
-      "by": "Welcomegseries",
-      "time": 1798538098000,
+      "title": "Advanced Testing: Contract Testing, Consumer-Driven Contracts, End-to-End with Playwright and…",
+      "url": "https://medium.com/@rhutu.takle/advanced-testing-contract-testing-consumer-driven-contracts-end-to-end-with-playwright-and-76a4e2cddd23",
+      "by": "Rhuturaj Takle",
+      "time": 1798543861000,
       "tags": [
-        "open-source",
+        "dotnet",
+        "software-testing",
+        "learning"
+      ]
+    },
+    {
+      "title": "Did Codex Solve Your Test or Remember the Answer?",
+      "url": "https://medium.com/@mehulpratapsingh/did-codex-solve-your-test-or-remember-the-answer-3b1d881256dc",
+      "by": "Mehulpratapsingh",
+      "time": 1798543861000,
+      "tags": [
+        "ai",
+        "artificial-intelligence",
         "programming"
       ]
     },
     {
-      "title": "Your Agent Eval Said 0 Errors. Check If the Rule Ever Fired",
-      "url": "https://medium.com/@promptmastershop/your-agent-eval-said-0-errors-check-if-the-rule-ever-fired-e131db1599a5",
-      "by": "PromptMaster",
-      "time": 1798538087000,
+      "title": "Microservices for Beginners (Part III): Understanding and Building an API Gateway with Spring Cloud…",
+      "url": "https://medium.com/@sokheng7777/microservices-for-beginners-part-iii-understanding-and-building-an-api-gateway-with-spring-cloud-19b24b7f553f",
+      "by": "DevMind",
+      "time": 1798543861000,
       "tags": [
-        "python",
-        "artificial-intelligence",
-        "software-testing"
+        "programming",
+        "software-architecture",
+        "java"
       ]
     },
     {
-      "title": "How to Break Down a Legacy Monolith Without Breaking the Business",
-      "url": "https://medium.com/@sdlccorp_/legacy-monolith-modernization-guide-341e15c75f69",
-      "by": "SDLC Corp",
-      "time": 1798537966000,
+      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
+      "url": "https://medium.com/@paul.wagner795/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-0059d1757004",
+      "by": "Neue Online Casinos",
+      "time": 1798543826000,
       "tags": [
-        "microservices",
-        "software-engineering",
-        "legacy-modernization"
+        "technology",
+        "cybersecurity",
+        "programming"
+      ]
+    },
+    {
+      "title": "The Tool Answered. Nothing Had Happened.",
+      "url": "https://medium.com/@omerfkoc/the-tool-answered-nothing-had-happened-4c8f020490b9",
+      "by": "Ömer Faruk Koç",
+      "time": 1798543748000,
+      "tags": [
+        "software-architecture",
+        "llm",
+        "ai-agent"
+      ]
+    },
+    {
+      "title": "Keeping a Bot Online 24/7 on a Small Server",
+      "url": "https://medium.com/@sarukhmazari1/keeping-a-bot-online-24-7-on-a-small-server-6a45d1de6e84",
+      "by": "Sarukh Mureed",
+      "time": 1798543713000,
+      "tags": [
+        "programming",
+        "productivity",
+        "whatsapp"
       ]
     }
   ]
