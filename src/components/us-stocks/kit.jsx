@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react'
-import { fmtYm, isYm, nf, pct, utc } from '../../lib/btcLedger.mjs'
+import { fmtYm, isYm, localIso, nf, pct, utc } from '../../lib/btcLedger.mjs'
 import { startSkyline } from '../../lib/usSkyline'
+import { fmtTime } from '../gold/kit'
 
 // Small shared pieces for the US stocks page (#/us-stocks). Panels, fields and
 // charts it has in common with the other two come from ../gold and ../bitcoin.
@@ -34,6 +35,13 @@ export const unitsOf = (id, n) => `${id === 'MSFT' ? 'share' : 'unit'}${n === 1 
 
 // "Mon 28 Dec", with the year when it isn't this one.
 export const fmtClose = (day, today) => new Date(utc(day)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC', year: day.slice(0, 4) === today.slice(0, 4) ? undefined : 'numeric' }).replace(',', '')
+// How fresh a price is, from what withQuotes() says about it: live, with its
+// time here, or the last close, with its day.
+export function freshWords({ live, at, day }, today) {
+  if (!at) return `Last close, ${fmtClose(day, today)}`
+  const on = localIso(new Date(at))
+  return `${live ? 'Live' : 'Last trade'}, ${on === today ? '' : `${fmtClose(on, today)}, `}${fmtTime(at)}`
+}
 // A building is a month, or one or more years.
 export const fmtSpan = (id) => (isYm(id) ? fmtYm(id, 'long') : id)
 

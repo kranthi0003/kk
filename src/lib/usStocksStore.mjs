@@ -1,11 +1,10 @@
 // Where the US stocks page (#/us-stocks) keeps its records in this browser, and
 // the backup files the visitor downloads. If someone links their devices, sync.js
 // reads and writes the records through here too, and sends them on encrypted.
-import { cleanEntry, readPrices } from './usStocks.mjs'
+import { cleanEntry } from './usStocks.mjs'
 import { clamp, num } from './btcLedger.mjs'
 
 const KEY = 'kk_us_stocks_v1'
-const PRICES = 'kk_us_stocks_prices_v1'
 const BACKUP = 'kk-us-stocks'
 
 // `pace` holds what was changed under "Where it's heading": a monthly amount and
@@ -87,14 +86,4 @@ export function readBackup(text) {
   const state = box?.app === BACKUP ? clean(box.state) : null
   if (!state) return { error: "That file isn't a backup from this page." }
   return { state, at: Number.isNaN(Date.parse(box.at)) ? null : new Date(box.at) }
-}
-
-// ── The last prices that loaded ────────────────────────────────────────────
-// Only the newest closes, for when the price file can't be reached.
-export function keepPrices(prices, store = area()) {
-  const funds = Object.fromEntries(Object.entries(prices.funds).map(([id, f]) => [id, { close: f.close.slice(-2), splits: f.splits }]))
-  try { store.setItem(PRICES, JSON.stringify({ funds, inr: prices.inr.slice(-1) })) } catch {}
-}
-export function keptPrices(store = area()) {
-  try { return readPrices(JSON.parse(store.getItem(PRICES))) } catch { return null }
 }

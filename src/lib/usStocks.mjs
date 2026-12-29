@@ -1,13 +1,14 @@
 // The maths behind the US stocks page (#/us-stocks): what's held, what went in,
 // what it's worth and where it could be heading. Plain functions, so
-// `node --test` can check them. Prices come from public/us-stocks.json, written
-// by scripts/gen-us-stocks.mjs; the records are kept by usStocksStore.mjs.
+// `node --test` can check them. The prices come from usPrices.mjs, and the
+// records are kept by usStocksStore.mjs.
 import { EPS, isIso, list, localIso, num, readAmount, simulate, uid, utc, ymAdd, ymIndex, ymOf } from './btcLedger.mjs'
 
-// What the page can hold. Another fund needs its symbols in gen-us-stocks.mjs too.
+// What the page can hold. Another fund needs its symbols in usPrices.mjs too. If
+// one goes from here, what was logged under it stays, and counts at what it cost.
 export const FUNDS = {
   CNDX: { name: 'Nasdaq 100', full: 'iShares Nasdaq 100 UCITS ETF' },
-  SPYL: { name: 'S&P 500', full: 'SPDR S&P 500 UCITS ETF' },
+  CSPX: { name: 'S&P 500', full: 'iShares Core S&P 500 UCITS ETF' },
   MSFT: { name: 'Microsoft', full: 'Microsoft shares' },
 }
 export const fundIds = Object.keys(FUNDS)
@@ -34,13 +35,9 @@ export const inAll = (e) => (e.k === 'sell' ? e.a - e.f : e.a + e.f)
 const inOrder = (entries) => entries.map((e, i) => ({ e, i })).sort((a, b) => (a.e.d < b.e.d ? -1 : a.e.d > b.e.d ? 1 : a.i - b.i)).map((o) => o.e)
 
 // ── Prices ─────────────────────────────────────────────────────────────────
-// The price file as the page uses it: closes as [day, price], oldest first.
-// Null when there's nothing in it.
-export function readPrices(j) {
-  const series = (all) => list(all).filter((p) => Array.isArray(p) && isIso(p[0]) && p[1] > 0).sort((a, b) => (a[0] < b[0] ? -1 : 1))
-  const funds = Object.fromEntries(Object.entries(j?.funds || {}).map(([id, f]) => [id, { close: series(f?.close), splits: series(f?.splits) }]).filter(([, f]) => f.close.length))
-  return Object.keys(funds).length ? { funds, inr: series(j.inr) } : null
-}
+// These are { funds: { CNDX: { close, splits } }, inr }, with every close as
+// [day, price], oldest first. The last one can be the price right now.
+//
 // The last value on or before a day, as [day, value], or null.
 export function onDay(series, day) {
   let lo = 0
@@ -107,7 +104,8 @@ export function book(entries, prices, fx) {
     if (lot.wait) into.waiting += lot.b
   }
   const all = blank()
-  const funds = Object.keys(lots).sort((a, b) => fundIds.indexOf(a) - fundIds.indexOf(b)).filter((id) => lots[id].length).map((id) => {
+  const place = (id) => (fundIds.indexOf(id) + 1 || 99) // one that isn't offered any more goes last
+  const funds = Object.keys(lots).sort((a, b) => place(a) - place(b)).filter((id) => lots[id].length).map((id) => {
     const price = lastClose(prices, id)
     const sum = blank()
     for (const lot of lots[id]) for (const into of [sum, all, (months[ymOf(lot.d)] ||= { ym: ymOf(lot.d), ...blank() })]) count(into, lot, price?.[1])
@@ -121,8 +119,6 @@ export function book(entries, prices, fx) {
   return {
     ...all, funds, held, months: Object.values(months).sort((a, b) => (a.ym < b.ym ? -1 : 1)), sales, sold, problems,
     waiting: entries.filter(isWaiting), has: entries.length > 0,
-    // the day of the oldest price that was used, so nothing looks newer than it is
-    day: funds.filter((f) => f.units > 0 && f.price).map((f) => f.price[0]).sort()[0] || '',
   }
 }
 

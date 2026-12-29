@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ahead, book, cleanEntry, fillIn, history, paceOf, readLink, readPrices, sameAs, waitingFor } from './usStocks.mjs'
+import { readPrices } from './usPrices.mjs'
+import { ahead, book, cleanEntry, fillIn, history, paceOf, readLink, sameAs, waitingFor } from './usStocks.mjs'
 import { backupText, blank, loadState, newest, readBackup, saveState } from './usStocksStore.mjs'
 
 // Made-up buys and prices, nothing like the real ones: two weeks of January
@@ -17,7 +18,6 @@ test('charges count as put in, and the rupee profit includes the currency', () =
   const b = book([e('buy', 'CNDX', '2030-01-03', 198, { f: 2, l: 16000, u: 2 })], prices, 100)
   assert.deepEqual([b.put, b.worth, b.putR, b.worthR], [200, 240, 16000, 24000])
   near(b.funds[0].average, 100)
-  assert.equal(b.day, '2030-01-08')
   assert.deepEqual([b.held['buyCNDX2030-01-03'].put, b.held['buyCNDX2030-01-03'].worth], [200, 240])
 })
 
@@ -27,7 +27,7 @@ test('a buy counts at what it cost until its units are in', () => {
   assert.deepEqual([b.put, b.worth, b.worthR, b.waiting.length], [200, 220, 21000, 1])
   assert.deepEqual([b.funds[0].units, b.funds[0].average], [1, 100]) // it isn't in the average either
   const alone = book([wait], prices, 100)
-  assert.deepEqual([alone.worth - alone.put, alone.worthR - alone.putR, alone.day], [0, 0, ''])
+  assert.deepEqual([alone.worth - alone.put, alone.worthR - alone.putR], [0, 0])
 })
 
 test('shares that vest count at their value that day, and a sale takes the oldest first', () => {
@@ -57,7 +57,7 @@ test('units bought before a split count as what they became', () => {
 
 test('without prices everything counts at what it cost', () => {
   const b = book([e('buy', 'CNDX', '2030-01-03', 100, { l: 8000, u: 1 })], null, null)
-  assert.deepEqual([b.put, b.worth, b.worthR, b.day], [100, 100, 8000, ''])
+  assert.deepEqual([b.put, b.worth, b.worthR], [100, 100, 8000])
   assert.ok(Number.isNaN(book([e('buy', 'CNDX', '2030-01-03', 100, { l: 8000, u: 1 })], prices, null).worthR)) // no exchange rate isn't ₹0
   assert.deepEqual(history([e('buy', 'CNDX', '2030-01-03', 100, { u: 1 })], null), [])
 })

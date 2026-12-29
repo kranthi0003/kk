@@ -47,8 +47,16 @@
 .us-sums dd { font-weight: 500; font-size: clamp(0.8125rem, 4.4cqi, 1.1875rem); line-height: 1.35; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
 .us-sums small { margin-left: 5px; font-weight: 400; font-size: 0.875rem; letter-spacing: 0; white-space: nowrap; }
 .us-sums .us-none { grid-column: 2 / -1; font-weight: 400; font-size: 0.875rem; letter-spacing: 0; color: var(--k-text); }
-.us-rate > p:first-child { flex-wrap: wrap; gap: 3px 16px; }
-.us-rate > p:first-child > .kk-live { margin-right: -7px; }
+.us-prices { margin-top: 20px; }
+.us-prices li { display: flex; align-items: baseline; gap: 10px; font: 400 0.9375rem/1.6 var(--font-mono); color: var(--color-foreground); }
+.us-prices .kk-live { align-self: center; }
+.us-prices .kk-live.is-off { --dot: color-mix(in oklab, var(--color-foreground) 26%, var(--color-background)); }
+.us-prices b { width: 4ch; font-weight: 600; }
+.us-prices li > :nth-child(3) { min-width: 9ch; font-variant-numeric: tabular-nums; }
+.us-prices small { font: 400 0.875rem/1.5 var(--font-sans); color: var(--k-text); }
+.us-prices > p { margin-top: 5px; }
+.us-prices .us-trouble { max-width: 34em; font-size: 0.875rem; line-height: 1.5; color: var(--k-warn); text-wrap: pretty; }
+.us-prices .kk-link { margin-left: 3px; font-size: 0.875rem; background-size: 100% 1.5px; }
 .us-waiting { display: flex; gap: 10px; max-width: 32em; margin-top: 20px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-foreground); }
 .us-waiting > .kk-live { --dot: var(--k-hot); margin-top: .48em; }
 .us-lead { max-width: 25em; margin-top: 22px; font-size: 1.125rem; line-height: 1.55; color: var(--k-text); text-wrap: pretty; }
@@ -89,6 +97,7 @@
 .us-fund-gain { margin-top: 10px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .us-fund .bp-dotbar { height: 14px; }
 .us-fund .gc-facts { margin-top: 0; }
+.us-fund .gc-hint { margin-top: 10px; }
 .us-fund .bp-dotbar + .gc-facts { margin-top: 16px; }
 /* one on its own is a wide card, with its figures beside it */
 @media (min-width: 861px) { .us-fund:only-child { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 20px 60px; } }

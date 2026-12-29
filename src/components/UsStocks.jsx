@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { fmtYm, localIso, utc, ymOf } from '../lib/btcLedger.mjs'
+import { fmtYm, localIso, ymOf } from '../lib/btcLedger.mjs'
+import { withQuotes } from '../lib/usPrices.mjs'
 import { book as bookOf, isWaiting, readLink, waitingFor } from '../lib/usStocks.mjs'
 import { backupText, blank, loadState, newest, onStateChange, readBackup, saveState } from '../lib/usStocksStore.mjs'
 import { linkTaken } from '../lib/usStocksLink'
@@ -20,10 +21,11 @@ import { nameOf } from './us-stocks/EntryRow'
 import Heading from './us-stocks/Heading'
 import Holdings from './us-stocks/Holdings'
 import Log from './us-stocks/Log'
+import Prices from './us-stocks/Prices'
 import Skyline from './us-stocks/Skyline'
 import SpanCard from './us-stocks/SpanCard'
-import { usePrices, useRate } from './us-stocks/feeds'
-import { Us, change, fmtClose, inr, rate, signed, tone, unitsOf, usd, usdPrice } from './us-stocks/kit'
+import { useCloses, useQuotes } from './us-stocks/feeds'
+import { Us, change, inr, signed, tone, unitsOf, usd } from './us-stocks/kit'
 import './gold/gold.css'
 import './bitcoin/bitcoin.css'
 import './us-stocks/us-stocks.css'
@@ -36,14 +38,13 @@ import './us-stocks/us-stocks.css'
 // files: what's logged stays in this browser and in backup files, unless someone
 // links their devices (sync.js). The maths is in src/lib/usStocks.mjs, storage in
 // usStocksStore.mjs, the drawing in usSkyline.js and links that fill in the form
-// in usStocksLink.js. The closes come from public/us-stocks.json, which
-// scripts/gen-us-stocks.mjs fetches for every deploy.
+// in usStocksLink.js. The prices right now come from CNBC, and the closes before
+// that from public/us-stocks.json (usPrices.mjs).
 
 const TROUBLE = {
   blocked: "This browser won't let the page save, so what you log lasts until you close the tab.",
   unreadable: "The records saved here couldn't be read, so they were set aside. Restore a backup to get them back.",
 }
-const OLD = 6 // days a last close can be old before something is wrong: longer than any run of holidays
 
 // The records, saved the moment they change and shared with other tabs and with
 // devices that are linked.
@@ -79,8 +80,8 @@ function useRecords() {
 export default function UsStocks() {
   const today = useToday()
   const { state, latest, update, take, trouble, setTrouble } = useRecords()
-  const { prices, status, reload } = usePrices()
-  const liveRate = useRate()
+  const { closes, status, reload } = useCloses()
+  const { quotes, failed, now, again } = useQuotes()
   const [sheet, setSheet] = useState(null)
   const [toast, setToast] = useState(null)
   const [said, setSaid] = useState('')
@@ -112,12 +113,13 @@ export default function UsStocks() {
   const buttons = useRef(null)
   const file = useRef(null)
 
-  const lastRate = prices?.inr.at(-1)
-  const fx = liveRate?.fx || lastRate?.[1] || null
+  const { prices, fresh } = useMemo(() => withQuotes(closes, quotes, now), [closes, quotes, now])
+  const fx = prices?.inr.at(-1)?.[1] || null
   const book = useMemo(() => bookOf(state.entries, prices, fx), [state.entries, prices, fx])
   const gain = book.worth - book.put
   const gainR = book.worthR - book.putR
-  const unsure = book.has && book.waiting.length > 0 && book.funds.every((f) => f.waiting >= f.worth) // nothing has its units yet
+  const known = book.funds.filter((f) => f.price && f.waiting < f.worth) // with units and a price
+  const unsure = book.funds.length > 0 && !known.length
 
   useEffect(() => {
     const was = document.title
@@ -238,14 +240,11 @@ export default function UsStocks() {
     setToast({ text: `Restored ${plural(next.entries.length, 'entry', 'entries')}${at ? ` from ${fmtDay(localIso(at))}` : ''}.`, undo: () => goBack(after, was) })
   }
 
-  // which day the prices are from, and whether newer ones should be here by now
-  const shownDay = book.day || book.funds.find((f) => f.price)?.price[0] || ''
-  const old = !!shownDay && (utc(today) - utc(shownDay)) / 86400000 > OLD
   const editing = sheet?.kind === 'edit' ? state.entries.find((e) => e.id === sheet.id) : null
   useEffect(() => { if (sheet?.kind === 'edit' && !editing) setSheet(null) }, [sheet, editing])
   const close = () => setSheet(null)
   const one = book.waiting.length === 1 ? book.waiting[0] : null
-  const shared = { state, update, book, prices, fx, liveRate, today, log, edit, remove, addUnits }
+  const shared = { state, update, book, prices, fresh, fx, today, log, edit, remove, addUnits }
   const picker = <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) restore(f) }} />
 
   return (
@@ -273,11 +272,11 @@ export default function UsStocks() {
                   <>
                     <h1 className="font-heading gc-have us-have" style={{ '--chars': usd(book.worth).length }}>
                       <Count value={book.worth} format={(n) => usd(n)} />
-                      <span className="gc-left"><span className="sr-only">, </span><Count value={book.worthR} format={(n) => inr(n)} />{unsure ? ' is what you paid' : " is what it's worth now"}</span>
+                      <span className="gc-left"><span className="sr-only">, </span><Count value={book.worthR} format={(n) => inr(n)} />{unsure ? ' is what you paid' : known.some((f) => fresh[f.id].live) ? " is what it's worth now" : ' at the last prices'}</span>
                     </h1>
                     <dl className="us-sums">
                       <div><dt>Put in</dt><dd><Count value={book.put} format={(n) => usd(n)} /></dd><dd><Count value={book.putR} format={(n) => inr(n)} /></dd></div>
-                      {unsure ? <div><dt>Profit or loss</dt><dd className="us-none">None to show until the units are in.</dd></div> : (
+                      {unsure ? <div><dt>Profit or loss</dt><dd className="us-none">None to show {book.funds.every((f) => f.waiting >= f.worth) ? 'until the units are in' : 'without a price'}.</dd></div> : (
                         <div>
                           <dt>Profit or loss</dt>
                           <dd className={tone(gain, book.put)}><Count value={gain} format={(n) => signed(usd, n)} /> <small>{change(gain, book.put)}</small></dd>
@@ -286,24 +285,7 @@ export default function UsStocks() {
                       )}
                       {book.sold.n > 0 && <div><dt>From sales</dt><dd className={tone(book.sold.gain)}>{signed(usd, book.sold.gain)}</dd><dd className={tone(book.sold.gainR)}>{signed(inr, book.sold.gainR)}</dd></div>}
                     </dl>
-                    <div className="gc-rate us-rate">
-                      {shownDay ? (
-                        <p>
-                          <span className="kk-live" style={old || status === 'failed' ? { '--dot': 'var(--k-warn)' } : undefined} aria-hidden="true" />
-                          {book.funds.filter((f) => f.price).map((f) => <span key={f.id}><b>{f.id}</b> {usdPrice(f.price[1])}</span>)}
-                        </p>
-                      ) : <p>{status === 'loading' ? 'Loading prices\u2026' : "Prices didn't load."}</p>}
-                      <p className="gc-quiet">
-                        <span>
-                          {!shownDay ? status !== 'loading' && 'Everything counts at what it cost for now.'
-                            : status === 'failed' ? `Newer prices didn't load. These are from ${fmtClose(shownDay, today)}.`
-                              : old ? `The last prices are from ${fmtClose(shownDay, today)}. Newer ones haven't come in.`
-                                : `Prices from ${fmtClose(shownDay, today)}.`}
-                          {fx && ` ${rate(fx)} for $1${liveRate ? '' : `, ${fmtClose(lastRate[0], today)}`}.`}
-                        </span>
-                        {status === 'failed' && <button type="button" className="kk-link" onClick={reload}>Try again</button>}
-                      </p>
-                    </div>
+                    <Prices status={status} reload={reload} failed={failed} again={again} loading={status === 'loading' || (!quotes && !failed)} />
                     <div ref={buttons} className="kk-btns">
                       <button type="button" className="btn-primary" onClick={() => log()}>Log a buy</button>
                     </div>
@@ -352,7 +334,7 @@ export default function UsStocks() {
         </main>
         <footer className="kk-foot">
           <div className="kk-wrap kk-credit gc-credit">
-            <p>Prices from Yahoo Finance, updated every morning. The rupee rate is from CoinGecko.</p>
+            <p>Live prices and the rupee rate are from CNBC. Closes are from Yahoo Finance.</p>
             <p>© {new Date().getFullYear()} <a className="kk-fill" href="#home">Kranthi Kiran</a></p>
           </div>
         </footer>
