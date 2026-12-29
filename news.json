@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T04:23:49.297Z",
+  "generated": "2026-12-29T01:04:09.168Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,111 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Claude’s Scariest Mistake Wasn’t What It Generated. It Was What It Silently Left Out.",
-      "url": "https://medium.com/@the_atomic_architect/claude-opus-controversy-silent-ai-data-loss-b8cb8c81fcb5",
-      "by": "The Atomic Architect",
-      "time": 1798430774000,
+      "title": "What You Actually Pay When Two Devices Sign One Transaction",
+      "url": "https://medium.com/@kmentat/what-you-actually-pay-when-two-devices-sign-one-transaction-82942cdb17d0",
+      "by": "Tadeáš Kmenta",
+      "time": 1798506062000,
       "tags": [
-        "ai-agent",
-        "claude",
-        "artificial-intelligence"
+        "ethereum",
+        "cryptocurrency-wallets",
+        "blockchain"
       ]
     },
     {
-      "title": "AI 老分不清控制台和主站：我给它加了一道「业务实体路由」门",
-      "url": "https://medium.com/@2392480227h/ai-%E8%80%81%E5%88%86%E4%B8%8D%E6%B8%85%E6%8E%A7%E5%88%B6%E5%8F%B0%E5%92%8C%E4%B8%BB%E7%AB%99-%E6%88%91%E7%BB%99%E5%AE%83%E5%8A%A0%E4%BA%86%E4%B8%80%E9%81%93-%E4%B8%9A%E5%8A%A1%E5%AE%9E%E4%BD%93%E8%B7%AF%E7%94%B1-%E9%97%A8-2461afceb7d7",
-      "by": "H",
-      "time": 1798430729000,
+      "title": "Why Commercial Envelope COMcheck Submittals Fail Plan Review Under the 2021 and 2024 IECC",
+      "url": "https://medium.com/@clearload/why-commercial-envelope-comcheck-submittals-fail-plan-review-under-the-2021-and-2024-iecc-8bc66581c8e9",
+      "by": "ClearLoad",
+      "time": 1798505410000,
       "tags": [
-        "automation",
-        "artificial-intelligence",
-        "devops"
+        "commercial-real-estate",
+        "software-engineering",
+        "energy"
       ]
     },
     {
-      "title": "I Tried Audiocraft, and Generating AI Music Became a Python Experiment",
-      "url": "https://medium.com/top-python-libraries/i-tried-audiocraft-and-generating-ai-music-became-a-python-experiment-0a3d7f7dbcd8",
-      "by": "Muhummad Zaki",
-      "time": 1798430601000,
-      "tags": [
-        "data-science",
-        "python",
-        "machine-learning"
-      ]
-    },
-    {
-      "title": "Why we chose Quickwit",
-      "url": "https://agarwalvivek29.medium.com/why-we-chose-quickwit-c2b0b0e7822b",
-      "by": "Vivek Agarwal",
-      "time": 1798430462000,
-      "tags": [
-        "monitoring",
-        "observability",
-        "logging"
-      ]
-    },
-    {
-      "title": "How 10 Bits per Key Let RocksDB and Cassandra Skip Disk Reads",
-      "url": "https://medium.com/@jashambaliya1/how-10-bits-per-key-let-rocksdb-and-cassandra-skip-disk-reads-3c0b2aca6df5",
-      "by": "Jash Ambaliya",
-      "time": 1798430461000,
+      "title": "Can We Audit a Clinical Interaction With an LLM?",
+      "url": "https://medium.com/@menteysriram43/can-we-audit-a-clinical-interaction-with-an-llm-7f9f961deaa0",
+      "by": "srirammentey",
+      "time": 1798504702000,
       "tags": [
         "software-engineering",
-        "programming",
+        "ai",
+        "healthcare"
+      ]
+    },
+    {
+      "title": "Is This Username Taken? Ask 12 KB Before You Ask the Database",
+      "url": "https://medium.com/@support_2686/is-this-username-taken-ask-12-kb-before-you-ask-the-database-99956021fa4f",
+      "by": "UndiAI Team",
+      "time": 1798503334000,
+      "tags": [
+        "software-engineering",
+        "data-structures",
         "system-design-interview"
       ]
     },
     {
-      "title": "The Hardest Problem in AI Agents Isn’t Intelligence. It’s Knowing When to Ask.",
-      "url": "https://medium.com/@angelgupt16/the-hardest-problem-in-ai-agents-isnt-intelligence-it-s-knowing-when-to-ask-783847ffd456",
-      "by": "Angelgupt",
-      "time": 1798430461000,
+      "title": "A Test Is a Question Put to Reality",
+      "url": "https://medium.com/@aludanyi/a-test-is-a-question-put-to-reality-ebbcd09a59eb",
+      "by": "Andras Ludanyi",
+      "time": 1798502488000,
       "tags": [
-        "machine-learning",
-        "ai-agent",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "I Gave an AI Agent a Fake Indian Customer. Then I Asked It to Forget Her.",
-      "url": "https://medium.com/@lakhya911/i-gave-an-ai-agent-a-fake-indian-customer-then-i-asked-it-to-forget-her-d0e032a29fb7",
-      "by": "Lakhyajit Changmai",
-      "time": 1798430444000,
-      "tags": [
+        "programming",
         "artificial-intelligence",
-        "ai-agent",
-        "software-engineering"
+        "technology"
       ]
     },
     {
-      "title": "Decades of incidents taught us this: production knowledge should be written like a runbook, not a…",
-      "url": "https://medium.com/@devopstribune/decades-of-incidents-taught-us-this-production-knowledge-should-be-written-like-a-runbook-not-a-fa5706fae0d4",
-      "by": "DevOps Tribune",
-      "time": 1798430179000,
+      "title": "How to Stop Claude Code From Compacting: I Tested 5 Settings. It Lost No Rules and Cost Less.",
+      "url": "https://medium.com/@syanzen/claude-code-stop-compacting-88b6b6b38fe2",
+      "by": "syan zen",
+      "time": 1798502462000,
       "tags": [
-        "devops"
-      ]
-    },
-    {
-      "title": "How to Clean Up a Shared Drive Without Disrupting Your Team",
-      "url": "https://medium.com/@manahilfatima33324/how-to-clean-up-a-shared-drive-without-disrupting-your-team-05f372f4584d",
-      "by": "Mustafa Awais",
-      "time": 1798430100000,
-      "tags": [
-        "business",
-        "programming",
-        "life"
-      ]
-    },
-    {
-      "title": "Boris Cherny’s 12 Claude Code Tips",
-      "url": "https://medium.com/@proflead/boris-chernys-12-claude-code-tips-f6d1260030b9",
-      "by": "proflead",
-      "time": 1798430033000,
-      "tags": [
+        "claude",
         "software-development",
-        "programming",
+        "claude-code"
+      ]
+    },
+    {
+      "title": "Hexwords bilingüe EN/ES: el diccionario inglés/castellano de “palabras que son colores”",
+      "url": "https://medium.com/santiagobustelo/hexwords-biling%C3%BCe-en-es-el-diccionario-ingl%C3%A9s-castellano-de-palabras-que-son-colores-bfa5b8a7481b",
+      "by": "Santiago Bustelo",
+      "time": 1798502113000,
+      "tags": [
+        "design-systems",
+        "web-design",
+        "css"
+      ]
+    },
+    {
+      "title": "AWS Now Runs OpenAI’s Codex Agents Inside Bedrock — Here Is What That Changes",
+      "url": "https://medium.com/@kt4292/aws-now-runs-openais-codex-agents-inside-bedrock-here-is-what-that-changes-aa3f0d16255b",
+      "by": "Harry Kim",
+      "time": 1798502071000,
+      "tags": [
+        "aws",
+        "cloud-computing",
         "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "When “New” Means “Popular”",
+      "url": "https://medium.com/@karacvonthweatt/when-new-means-popular-291b1b702ef3",
+      "by": "Karac Von Thweatt",
+      "time": 1798501522000,
+      "tags": [
+        "computer-science",
+        "rust",
+        "programming"
+      ]
+    },
+    {
+      "title": "Why 100% Uptime Is the Wrong Goal: Understanding SLI, SLO, SLA, and Error Budgets",
+      "url": "https://medium.com/@shinjaehyun2018/why-100-uptime-is-the-wrong-goal-understanding-sli-slo-sla-and-error-budgets-70e16201055f",
+      "by": "신재현",
+      "time": 1798501077000,
+      "tags": [
+        "software-engineering",
+        "site-reliability-engineer",
+        "design-systems"
       ]
     }
   ]
