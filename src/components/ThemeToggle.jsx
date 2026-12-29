@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { DEFAULT_CHROMA, DEFAULT_HUE, PRESETS, isDiscoOn, paintTheme, readTheme, resetTheme, saveTheme, setDisco, swatch } from '../lib/theme'
 import { setMatrix } from '../lib/matrix'
+import { Always } from './AlwaysDark'
 
 /* Theme control.
    The sphere shows the current site colour. Hovering it (or clicking, for
@@ -39,16 +40,19 @@ export default function ThemeToggle({ onRapidClick }) {
   const [open, setOpen] = useState(false)
   const [disco, setDiscoState] = useState(isDiscoOn)
   const [{ hue, chroma }, setTheme] = useState(() => readTheme())
-  const [dark, setDark] = useState(() => {
+  const [picked, setDark] = useState(() => {
     if (typeof window === 'undefined') return true
     const stored = localStorage.getItem('theme')
     return stored ? stored === 'dark' : true
   })
 
+  const always = useContext(Always) // the page is dark whatever was picked
+  const dark = picked || always
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  }, [dark])
+    localStorage.setItem('theme', picked ? 'dark' : 'light')
+  }, [dark, picked])
 
   // Close on outside click or Escape, but never mid-drag.
   useEffect(() => {
@@ -256,9 +260,10 @@ export default function ThemeToggle({ onRapidClick }) {
               {/* Light/dark switch, centred inside the wheel */}
               <button
                 onClick={toggleDark}
-                aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={dark ? 'Light mode' : 'Dark mode'}
-                className="kk-icon-btn absolute inset-0 m-auto !rounded-full"
+                disabled={always}
+                aria-label={always ? 'This page is always dark' : dark ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={always ? 'This page is always dark' : dark ? 'Light mode' : 'Dark mode'}
+                className="kk-icon-btn absolute inset-0 m-auto !rounded-full disabled:!cursor-default disabled:!bg-transparent"
                 style={{ width: RING - THICKNESS * 2 - 10, height: RING - THICKNESS * 2 - 10 }}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px] text-foreground">

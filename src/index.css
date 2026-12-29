@@ -1654,11 +1654,12 @@ html.matrix .kk-dots { display: none; }
 }
 .kk-top-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-m); background: var(--k-raised); color: var(--color-foreground); font-weight: 500; font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
 .kk-top-btn:hover, .kk-top-btn[aria-expanded="true"] { background: var(--k-raised-hover); }
-/* Bitcoin, Gold and the trust, as coins (CoinIcons.jsx) */
+/* Bitcoin, Gold, US stocks and the trust, as coins (CoinIcons.jsx) */
 .kk-coin { width: 28px; height: 28px; --rim: transparent; }
 html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edge) 70%, transparent); }
 .kk-coin.is-bitcoin { --face: #f7931a; --lit: #ffd59a; --edge: #b9610a; --mark: #fff; }
 .kk-coin.is-gold { --face: var(--k-gold); --lit: var(--k-gold-lit); --edge: var(--k-gold-edge); --mark: var(--k-gold-deep); }
+.kk-coin.is-stocks { --face: oklch(62% 0.13 163); --lit: oklch(88% 0.09 163); --edge: oklch(43% 0.1 165); --mark: #fff; }
 .kk-coin.is-rose { --face: oklch(66% 0.19 358); --lit: oklch(88% 0.09 358); --edge: oklch(48% 0.17 358); --mark: #fff; }
 .kk-coin-shine { opacity: .34; }
 /* a set, so closer to each other than to what's beside them */
@@ -1677,11 +1678,15 @@ html:not(.dark, .matrix, .disco) .kk-coin { --rim: color-mix(in oklab, var(--edg
 .kk-top-end.is-wide > :last-child { margin-right: -11px; }
 .kk-top-end.is-wide > :last-child .kk-pop { right: 11px; }
 /* where the bar is tightest */
-@media (min-width: 1024px) and (max-width: 1159px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
   .kk-top-links { gap: 18px; margin-left: 8px; }
   .kk-top-end.is-wide > a { width: 34px; }
   /* code letters are wider */
   html.matrix :is(.kk-top-links, .kk-top-btn) { font-size: 0.8125rem; }
+}
+@media (min-width: 1024px) and (max-width: 1079px) {
+  .kk-top-links { gap: 14px; }
+  .kk-top-end.is-wide > a { width: 28px; }
 }
 @media (max-width: 380px) { .kk-top-row, .kk-top-end { gap: 4px; } }
 @media (max-width: 345px) {

@@ -2,9 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { blank, forPlan } from './btcStore.mjs'
 import { cleanAlbum, coinsOf, countCoins, editEntry, splitOut, takeOut } from './goldCoins.mjs'
-import { BOOKS, bitcoin, carry, gold } from './syncBooks.mjs'
+import { BOOKS, bitcoin, carry, gold, usStocks } from './syncBooks.mjs'
 import { inFours, linkFor, newCode, readCode } from './syncCode.mjs'
 import { createSync } from './syncEngine.mjs'
+import { cleanEntry } from './usStocks.mjs'
 
 // ── A database that follows supabase/sync.sql, and browsers to go with it ──
 function database() {
@@ -62,7 +63,7 @@ async function pair(n = 0) {
 }
 const buy = (id, d, more = {}) => ({ id, k: 'buy', d, u: 1, c: 'base', a: 10, f: 0, x: 80, r: false, t: 0, nf: 0, v: '', n: '', ...more })
 
-test('one code brings both pages to another device, and the database never sees a record', async () => {
+test('one code brings every page to another device, and the database never sees a record', async () => {
   const db = database()
   const [a, b] = [browser(db), browser(db)]
   a.add('first', 7, { note: 'from the shop' })
@@ -78,7 +79,7 @@ test('one code brings both pages to another device, and the database never sees 
   assert.equal(a.ledger().oldKey, 'SEALED')
   const sent = JSON.stringify([...db.rows])
   for (const word of [code, 'shop', 'SEALED', 'first']) assert.ok(!sent.includes(word))
-  assert.equal(db.rows.size, 2)
+  assert.equal(db.rows.size, BOOKS.length)
 })
 
 test('changes on both sides join up, and the coins already synced keep their numbers', async () => {
@@ -433,7 +434,7 @@ test('a wrong code changes nothing, and stopping or deleting keeps the records',
   assert.equal((await b.go()).trouble, 'gone')
   assert.deepEqual([db.rows.size, b.count()], [0, 5])
   await b.sync.again()
-  assert.deepEqual([db.rows.size, b.sync.look().books.gold.trouble], [2, ''])
+  assert.deepEqual([db.rows.size, b.sync.look().books.gold.trouble], [BOOKS.length, ''])
 })
 
 test("a database put back to an earlier day doesn't delete what came after", async () => {
@@ -591,6 +592,28 @@ test('whatever happens in whatever order, the last thing done to each coin and e
   }
 })
 
+test('a US stocks buy gets its units on one device, and a note, another buy and a new pace on the other', async () => {
+  const { a, b } = await pair()
+  const at = (x, change) => {
+    const st = usStocks.load(x.store).state || usStocks.blank()
+    if (change) { tick(); usStocks.save({ ...st, ...change(st) }, x.store); x.sync.touch('us-stocks') }
+    return usStocks.load(x.store).state
+  }
+  const bought = (id) => cleanEntry({ id, k: 'buy', s: 'CNDX', d: '2026-01-02', a: 100, f: 1, l: 9000 }) // no units yet
+  at(a, () => ({ entries: [bought('x')], pace: { monthly: 9000, unit: 'inr', years: 15 }, backupAt: 5, sound: true }))
+  await a.go(); await b.go()
+  assert.deepEqual({ ...at(b), changedAt: 0 }, { ...at(a), sound: false, changedAt: 0 })
+  a.online = b.online = false
+  at(b, (st) => ({ entries: [...st.entries.map((e) => ({ ...e, n: 'first one' })), bought('y')], pace: { monthly: 120, unit: 'usd', raise: 0.1 } }))
+  at(a, (st) => ({ entries: st.entries.map((e) => ({ ...e, u: 2 })), pace: { ...st.pace, monthly: 12000 } }))
+  a.online = b.online = true
+  await a.go(); await b.go(); await a.go()
+  for (const x of [a, b]) {
+    assert.deepEqual(at(x).entries.map((e) => [e.id, e.u, e.n]), [['x', 2, 'first one'], ['y', 0, '']])
+    assert.deepEqual(at(x).pace, { monthly: 12000, raise: 0.1, unit: 'inr' }) // the amount keeps its own currency
+  }
+})
+
 // A page that starts to sync later, as small as a book can be.
 const later = {
   id: 'later', name: 'Later', words: ['line', 'lines'],
@@ -608,7 +631,7 @@ test("a new page syncs on devices that were linked before it came, and an older 
   lines(a, ['one', 'two'])
   update(a)
   await a.go()
-  assert.equal(db.rows.size, 3)
+  assert.equal(db.rows.size, BOOKS.length + 1)
 
   // `b` is still on the older page: it goes on as before and leaves the new records alone.
   b.add('from-b', 1)
@@ -648,5 +671,5 @@ test("a page leaves alone what it doesn't know in its own records", async () => 
 })
 
 test('every page that syncs has what the panel needs', () => {
-  assert.deepEqual(BOOKS.map((b) => [b.id, b.name, b.words.length]), [['gold', 'Gold', 2], ['bitcoin', 'Bitcoin', 2]])
+  assert.deepEqual(BOOKS.map((b) => [b.id, b.name, b.words.length]), [['gold', 'Gold', 2], ['bitcoin', 'Bitcoin', 2], ['us-stocks', 'US stocks', 2]])
 })

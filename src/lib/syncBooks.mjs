@@ -12,6 +12,7 @@ import { STAYS, blank, loadState, saveState } from './btcStore.mjs'
 import { DUTY, countCoins, emptyAlbum, entriesFor, placesOf, purchaseOf } from './goldCoins.mjs'
 import { loadAlbum, saveAlbum } from './goldStore.mjs'
 import { redo } from './syncDoc.mjs'
+import * as stocks from './usStocksStore.mjs'
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const under = (items, start) => Object.entries(items).filter(([key]) => key.startsWith(start)).map(([key, value]) => [key.slice(start.length), value])
@@ -129,7 +130,40 @@ export const bitcoin = {
   save: saveState,
 }
 
-export const BOOKS = [gold, bitcoin]
+// A US stocks entry travels like a Bitcoin one: whole, apart from its note. A
+// monthly amount takes the currency it was typed in along.
+const STOCK = ['k', 's', 'd', 'u', 'a', 'f', 'l', 'n']
+
+export const usStocks = {
+  id: 'us-stocks', name: 'US stocks', words: ['entry', 'entries'],
+  view(st) {
+    const items = Object.fromEntries(st.entries.map((e) => [`e/${e.id}`, STOCK.map((f) => e[f])]))
+    const { monthly, unit, raise, years } = st.pace
+    if (monthly !== undefined) items['p/monthly'] = [monthly, unit]
+    if (raise !== undefined) items['p/raise'] = raise
+    if (years !== undefined) items['p/years'] = years
+    if (st.backupAt) items['s/backupAt'] = st.backupAt
+    return { items, order: st.entries.map((e) => e.id) }
+  },
+  from({ items, order }, st) {
+    const [monthly, unit] = items['p/monthly'] || []
+    const pace = { monthly, raise: items['p/raise'], years: items['p/years'], unit }
+    return {
+      ...st, entries: order.map((id) => ({ id, ...Object.fromEntries(STOCK.map((f, i) => [f, items[`e/${id}`][i]])) })),
+      pace: Object.fromEntries(Object.entries(pace).filter(([, value]) => value !== undefined)), backupAt: items['s/backupAt'] ?? 0,
+      changedAt: Math.max(Date.now(), num(st.changedAt) + 1), // so other tabs take this one
+    }
+  },
+  group: (key) => (key.startsWith('e/') ? key.slice(2) : ''),
+  parts: (key) => (key.startsWith('e/') ? [[0, 1, 2, 3, 4, 5, 6], [7]] : null),
+  covers: () => (key) => /^(e\/|p\/(monthly|raise|years)$|s\/backupAt$)/.test(key),
+  count: (st) => st.entries.length,
+  blank: stocks.blank,
+  load: stocks.loadState,
+  save: stocks.saveState,
+}
+
+export const BOOKS = [gold, bitcoin, usStocks]
 
 // Makes the change from one state to another on a third. What else happened
 // there, in another tab or on another device, stays. With `undo`, so does
