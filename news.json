@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T09:02:20.380Z",
+  "generated": "2026-12-29T10:18:16.037Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,112 @@
   ],
   "medium": [
     {
-      "title": "Give Claude Code your production signals: Sentry and PostHog MCP",
-      "url": "https://medium.com/@yashshh123/give-claude-code-your-production-signals-sentry-and-posthog-mcp-802461cd3bd7",
-      "by": "Yash Shah",
-      "time": 1798534514000,
+      "title": "Good Fences Make Good Agents",
+      "url": "https://medium.com/@areebahmeddd/good-fences-make-good-agents-c1a574f2b8dd",
+      "by": "Areeb Ahmed",
+      "time": 1798539185000,
       "tags": [
-        "claude-code",
-        "software-engineering",
-        "observability"
-      ]
-    },
-    {
-      "title": "How I Back Up and Restore Self-Hosted Supabase",
-      "url": "https://medium.com/@taoufiqlotfi/how-i-back-up-and-restore-self-hosted-supabase-8419f8a0110a",
-      "by": "Taoufiq Lotfi",
-      "time": 1798534471000,
-      "tags": [
-        "supabase",
-        "postgresql",
-        "devops"
-      ]
-    },
-    {
-      "title": "Recursive Self-Improvement: When the Chisel Sharpens Itself",
-      "url": "https://medium.com/@paweesudaj/recursive-self-improvement-when-the-chisel-sharpens-itself-3b4697237efe",
-      "by": "Paweesuda Thippayanasa",
-      "time": 1798534205000,
-      "tags": [
-        "ai",
-        "rsi",
+        "kubernetes",
+        "cybersecurity",
         "ai-agent"
       ]
     },
     {
-      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
-      "url": "https://medium.com/@stefan.koch897/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-f2d947ba1939",
-      "by": "Plinko Casino Italia",
-      "time": 1798533871000,
+      "title": "After NGINX Ingress Controller: Alternatives and Migration Guide",
+      "url": "https://alexandrev.medium.com/after-nginx-ingress-controller-alternatives-and-migration-guide-6e48a723d5d8",
+      "by": "Alexandre Vazquez",
+      "time": 1798539124000,
       "tags": [
+        "kubernetes",
+        "cloud-computing",
+        "docker"
+      ]
+    },
+    {
+      "title": "Module-4 Ansible",
+      "url": "https://medium.com/@zakirdev90/module-4-ansible-da179fdf2589",
+      "by": "Zakirdev",
+      "time": 1798538659000,
+      "tags": [
+        "devops",
+        "ubuntu",
+        "security"
+      ]
+    },
+    {
+      "title": "From Deployment to Reliability: Building Self-Healing Production Systems",
+      "url": "https://medium.com/@kelom.x/from-deployment-to-reliability-building-self-healing-production-systems-0845ebd380d3",
+      "by": "Kelom",
+      "time": 1798538350000,
+      "tags": [
+        "disaster-recovery",
+        "site-reliability-engineer",
+        "best-practices"
+      ]
+    },
+    {
+      "title": "Solar Wireless Alarm Repeater Test and Certification Route: EN 300 220 Duty Cycle, EN 50131–1…",
+      "url": "https://medium.com/@service_66801/solar-wireless-alarm-repeater-test-and-certification-route-en-300-220-duty-cycle-en-50131-1-919b02ffd561",
+      "by": "Jorgen Zhu",
+      "time": 1798538328000,
+      "tags": [
+        "solar-energy",
         "software-engineering",
-        "web-development",
+        "electronics"
+      ]
+    },
+    {
+      "title": "Solar Wireless Alarm Repeater Pack Selection: 3S AA NiMH, a 5 µA Regulator and a Charger That Never…",
+      "url": "https://medium.com/@service_66801/solar-wireless-alarm-repeater-pack-selection-3s-aa-nimh-a-5-%C2%B5a-regulator-and-a-charger-that-never-0bde388ac67c",
+      "by": "Jorgen Zhu",
+      "time": 1798538301000,
+      "tags": [
+        "solar-energy",
+        "electronics",
+        "battery"
+      ]
+    },
+    {
+      "title": "What’s new in Membase 1.0",
+      "url": "https://medium.com/@membase/whats-new-in-membase-1-0-fdccedbfbba0",
+      "by": "Membase",
+      "time": 1798538236000,
+      "tags": [
+        "llm",
+        "programming",
+        "developer-tools"
+      ]
+    },
+    {
+      "title": "Your pull request got merged. Can you explain it?",
+      "url": "https://medium.com/@welcomegseries/your-pull-request-got-merged-can-you-explain-it-b724f2a4bce2",
+      "by": "Welcomegseries",
+      "time": 1798538098000,
+      "tags": [
+        "open-source",
         "programming"
       ]
     },
     {
-      "title": "Best MLM Software Company in Jalgaon — Advanced MLM Software Development Solutions for Your…",
-      "url": "https://medium.com/@sp6_58111/best-mlm-software-company-in-jalgaon-advanced-mlm-software-development-solutions-for-your-d11e545795da",
-      "by": "Sp",
-      "time": 1798533791000,
+      "title": "Your Agent Eval Said 0 Errors. Check If the Rule Ever Fired",
+      "url": "https://medium.com/@promptmastershop/your-agent-eval-said-0-errors-check-if-the-rule-ever-fired-e131db1599a5",
+      "by": "PromptMaster",
+      "time": 1798538087000,
       "tags": [
+        "python",
+        "artificial-intelligence",
+        "software-testing"
+      ]
+    },
+    {
+      "title": "How to Break Down a Legacy Monolith Without Breaking the Business",
+      "url": "https://medium.com/@sdlccorp_/legacy-monolith-modernization-guide-341e15c75f69",
+      "by": "SDLC Corp",
+      "time": 1798537966000,
+      "tags": [
+        "microservices",
         "software-engineering",
-        "software-development"
-      ]
-    },
-    {
-      "title": "Why Most Everyday File Tools Belong in Your Browser",
-      "url": "https://medium.com/@tulo.in/why-most-everyday-file-tools-belong-in-your-browser-7f3e2f92d973",
-      "by": "Tulo",
-      "time": 1798533777000,
-      "tags": [
-        "web-development",
-        "productivity",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "How to Build Flutter Apps in 2027: My Full Setup",
-      "url": "https://medium.com/@kkakkavas/how-to-build-flutter-apps-in-2027-my-full-setup-98f603027901",
-      "by": "Kostis Kakkavas",
-      "time": 1798533751000,
-      "tags": [
-        "firebase",
-        "programming",
-        "flutter"
-      ]
-    },
-    {
-      "title": "The N+1 SELECT Problem in Hibernate: A Silent Performance Killer",
-      "url": "https://medium.com/@amvy2605/the-n-1-select-problem-in-hibernate-a-silent-performance-killer-bc66e661a417",
-      "by": "Aman Vyas",
-      "time": 1798533745000,
-      "tags": [
-        "hibernate",
-        "backend-development",
-        "spring-boot"
-      ]
-    },
-    {
-      "title": "The AI Coding Setup I’d Give My Team in 2026 | Harness Engineering",
-      "url": "https://medium.com/@sreekarreddypindi/the-ai-coding-setup-id-give-my-team-in-2026-harness-engineering-3b7c75ae85b1",
-      "by": "Sreekar Reddy Pindi",
-      "time": 1798533509000,
-      "tags": [
-        "ai-agent",
-        "artificial-intelligence",
-        "generative-ai-solution"
-      ]
-    },
-    {
-      "title": "Your Agent Will Break on January 14",
-      "url": "https://jorgepit-14189.medium.com/your-agent-will-break-on-january-14-550a8551f5eb",
-      "by": "George Pipis",
-      "time": 1798533467000,
-      "tags": [
-        "artificial-intelligence",
-        "automation",
-        "ai-agent"
+        "legacy-modernization"
       ]
     }
   ]
