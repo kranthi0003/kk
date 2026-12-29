@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T04:30:45.625Z",
+  "generated": "2026-12-29T06:42:49.650Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,112 @@
   ],
   "medium": [
     {
-      "title": "I Ran ip addr for So Many Years Before Realizing It Can’t Answer “What’s My Public IP?”",
-      "url": "https://hackernews.medium.com/i-ran-ip-addr-for-so-many-years-before-realizing-it-cant-answer-what-s-my-public-ip-c9e950b3ff00",
-      "by": "Cissy",
-      "time": 1798518106000,
+      "title": "Docker Build Is Slow? Fix Your Cache in 15 Minutes in 2027",
+      "url": "https://medium.com/devops-weekly-update/docker-build-is-slow-fix-your-cache-in-15-minutes-in-2027-e5e3376602f6",
+      "by": "Shiv Jani",
+      "time": 1798526512000,
       "tags": [
-        "computer-science",
+        "github-actions",
+        "docker",
+        "buildkit"
+      ]
+    },
+    {
+      "title": "How to Run a Heavy Linux Job Without Freezing Everything Else",
+      "url": "https://medium.com/my-lifes-mirrow/how-to-run-a-heavy-linux-job-without-freezing-everything-else-2ba49077fe9d",
+      "by": "Sabit",
+      "time": 1798526461000,
+      "tags": [
+        "sre",
         "devops",
-        "networking"
+        "llm"
       ]
     },
     {
-      "title": "Git Worktree Remove Can Delete Your .env Without a Warning",
-      "url": "https://medium.com/@ben.whitlock/git-worktree-remove-can-delete-your-env-without-a-warning-e7e6108fe0df",
-      "by": "Ben Whitlock",
-      "time": 1798517706000,
+      "title": "Your Git History Can Move and Still Leave Your Permissions Behind",
+      "url": "https://revisit-tech.medium.com/your-git-history-can-move-and-still-leave-your-permissions-behind-842c04447eeb",
+      "by": "Manoj",
+      "time": 1798526388000,
       "tags": [
+        "self-hosting",
+        "software-engineering",
+        "git"
+      ]
+    },
+    {
+      "title": "AWS Automation Emptied DynamoDB’s DNS Record. Your Cron Jobs Can Have the Same Race",
+      "url": "https://medium.com/devops-simplified/aws-automation-emptied-dynamodbs-dns-record-your-cron-jobs-can-have-the-same-race-a132e7282ec7",
+      "by": "Braham Garg",
+      "time": 1798526020000,
+      "tags": [
+        "software-engineering",
+        "dns",
+        "aws"
+      ]
+    },
+    {
+      "title": "What Soft Skills Actually Mean in Engineering (And How to Develop Them)",
+      "url": "https://medium.com/@lauren.m45/what-soft-skills-actually-mean-in-engineering-and-how-to-develop-them-a385ff15a111",
+      "by": "Lauren M.",
+      "time": 1798525768000,
+      "tags": [
+        "communication",
+        "engineering-leadership",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Graphify has 166k stars. I ran it on a real library and checked its call graph against grep",
+      "url": "https://medium.com/@mahamadaliyevbotirjon184/graphify-has-166k-stars-i-ran-it-on-a-real-library-and-checked-its-call-graph-against-grep-03028ed1e62d",
+      "by": "Botirjon Mahamadaliyev",
+      "time": 1798525719000,
+      "tags": [
+        "programming",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "04 | What Does a Multi-App Monorepo Look Like in Practice?",
+      "url": "https://rikampalkar.medium.com/04-what-does-a-multi-app-monorepo-look-like-in-practice-addb4e045f3b",
+      "by": "Rikam Palkar - Microsoft MVP",
+      "time": 1798525584000,
+      "tags": [
+        "system-design-concepts",
+        "ci-cd-pipeline",
+        "devops"
+      ]
+    },
+    {
+      "title": "Nothing Is Broken, So Why Is Your Database Returning Old Data?",
+      "url": "https://medium.com/@lakshyakumarsingh.2003.va/nothing-is-broken-so-why-is-your-database-returning-old-data-a67440252b2d",
+      "by": "Lakshya Kr. Singh",
+      "time": 1798525477000,
+      "tags": [
+        "data-engineering",
         "software-development",
-        "programming",
-        "developer-tools"
+        "software-engineering"
       ]
     },
     {
-      "title": "​มีเงินแต่ไม่ได้กินข้าว: ความจริงที่คนข้างบนมักลืม",
-      "url": "https://umarinzy1512531.medium.com/%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B9%81%E0%B8%95%E0%B9%88%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7-%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%99%E0%B8%A1%E0%B8%B1%E0%B8%81%E0%B8%A5%E0%B8%B7%E0%B8%A1-e95edd5d72b7",
-      "by": "Umarin Kingkaew",
-      "time": 1798517680000,
+      "title": "If Software Had End Credits",
+      "url": "https://medium.com/@work.codocly/if-software-had-end-credits-04f03bb0b43f",
+      "by": "Codocly",
+      "time": 1798525435000,
       "tags": [
-        "programming",
-        "money",
-        "self-improvement"
+        "teamwork",
+        "culture",
+        "software-development"
       ]
     },
     {
-      "title": "Why 80% AI Accuracy Can Still Deliver Exceptional Business Value",
-      "url": "https://medium.com/@cwei91746/why-80-ai-accuracy-can-still-deliver-exceptional-business-value-5b0f369e5836",
-      "by": "Cwei",
-      "time": 1798517587000,
+      "title": "As LLMs Get Smarter, Do We Need Less Engineering?",
+      "url": "https://githubdaily.medium.com/as-llms-get-smarter-do-we-need-less-engineering-0944ea77d399",
+      "by": "Chimin",
+      "time": 1798525123000,
       "tags": [
+        "machine-learning",
         "software-engineering",
-        "business-automation",
-        "enterprise-ai"
-      ]
-    },
-    {
-      "title": "Network Security Explained: Ports, Firewalls, TCP & HTTPS",
-      "url": "https://javascript.plainenglish.io/network-security-explained-ports-firewalls-tcp-https-dd9878657c2f",
-      "by": "Hayk Simonyan",
-      "time": 1798517534000,
-      "tags": [
-        "networking",
-        "cybersecurity",
-        "system-design-interview"
-      ]
-    },
-    {
-      "title": "My Company Let Half of Us Go. I Do 3 People’s Work Now, and I Think I’m Next",
-      "url": "https://javascript.plainenglish.io/my-company-let-half-of-us-go-i-do-3-peoples-work-now-and-i-think-i-m-next-51ae9f8c4a16",
-      "by": "The woman",
-      "time": 1798517378000,
-      "tags": [
-        "careers",
-        "layoffs",
         "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "Everyone Is Building Games With AI. But Nobody Is Talking About What’s Actually Happening.",
-      "url": "https://medium.com/@sainisanchit01/everyone-is-building-games-with-ai-but-nobody-is-talking-about-whats-actually-happening-dfed82b5855a",
-      "by": "Sanchit",
-      "time": 1798517117000,
-      "tags": [
-        "ai",
-        "programming",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "Rattle’s Verified Code: What It Proves and What It Doesn’t",
-      "url": "https://nexgentech.medium.com/rattles-verified-code-what-it-proves-and-what-it-doesn-t-29d7798ad55d",
-      "by": "Logesh",
-      "time": 1798517088000,
-      "tags": [
-        "formal-verification",
-        "software-engineering",
-        "programming-languages"
-      ]
-    },
-    {
-      "title": "Android Studio Stingray 1 RC 1: The Final Validation Stage Before Stable: What Android Teams Should…",
-      "url": "https://medium.com/@shivanisisodiya24/android-studio-stingray-1-rc-1-the-final-validation-stage-before-stable-what-android-teams-should-bfc7555ba01b",
-      "by": "Shivani Sisodiya",
-      "time": 1798516923000,
-      "tags": [
-        "software-engineering",
-        "jetpack-compose",
-        "android-development"
-      ]
-    },
-    {
-      "title": "I Pointed Claude Code at DeepSeek V4.1 Flash. Same 7 Tickets.",
-      "url": "https://ari-dev.medium.com/i-pointed-claude-code-at-deepseek-v4-1-flash-same-7-tickets-6eae0cc3a20a",
-      "by": "Ari Maulana",
-      "time": 1798516906000,
-      "tags": [
-        "ai-agent",
-        "programming",
-        "claude-code"
       ]
     }
   ]
