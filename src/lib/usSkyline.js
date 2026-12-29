@@ -207,6 +207,9 @@ function tonesOf(el) {
   return tones
 }
 
+// What anyone could see of a plan. A price that moves a little changes nothing.
+const looks = ({ pitch, items }) => JSON.stringify([pitch, items.map((b) => [b.id, b.x, b.w, b.h, b.built, Math.round(b.lit * 60)])])
+
 const RISE = 1500 // from the ground to the last window
 export function startSkyline(canvas, { alone = false, months: first = [] } = {}) {
   const ctx = canvas.getContext('2d')
@@ -295,12 +298,14 @@ export function startSkyline(canvas, { alone = false, months: first = [] } = {})
 
   return {
     // Shows other months. New ones rise from the ground, and `floor` hears how
-    // far up they are, from 0 to 1.
+    // far up they are, from 0 to 1. Without it, only their prices changed.
     set(next, floor = null) {
       const was = now(performance.now())
+      const seen = looks(to)
       months = next
       to = planCity(months, width, height, alone)
-      flips.clear()
+      if (!floor && seen === looks(to)) return
+      if (floor) flips.clear()
       if (still.matches || !width || document.hidden) { from = null; floor?.(1); draw(); rest(); return }
       from = was
       began = performance.now()

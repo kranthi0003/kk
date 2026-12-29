@@ -13,6 +13,7 @@ export default function Skyline({ months, stageRef, onFloor, onOpen }) {
   const floor = useRef(onFloor)
   floor.current = onFloor
   const look = JSON.stringify(months.map((m) => [m.ym, m.put, m.worth, m.waiting]))
+  const logged = JSON.stringify(months.map((m) => [m.ym, m.put, m.waiting]))
 
   useEffect(() => {
     stage.current = startSkyline(canvas.current, { months })
@@ -20,11 +21,12 @@ export default function Skyline({ months, stageRef, onFloor, onOpen }) {
     setItems(stage.current.items())
     return () => stage.current.stop()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const shown = useRef(look)
+  const shown = useRef({ look, logged })
   useEffect(() => {
-    if (shown.current === look) return
-    shown.current = look
-    stage.current.set(months, (part) => floor.current?.(part))
+    if (shown.current.look === look) return
+    const built = shown.current.logged !== logged // or only the prices changed, and nothing goes up
+    shown.current = { look, logged }
+    stage.current.set(months, built ? (part) => floor.current?.(part) : null)
     setItems(stage.current.items())
   }, [look]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => stage.current.pick(id), [id])

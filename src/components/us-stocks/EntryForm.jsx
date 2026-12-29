@@ -3,7 +3,7 @@ import { fmtDate, fmtYm, isIso, localIso, qty, readAmount, uid, ymOf } from '../
 import { FUNDS, book as bookOf, cleanEntry, closeNear, fillIn, fundIds, inAll, onDay, sameAs } from '../../lib/usStocks.mjs'
 import { StocksCoin } from '../CoinIcons'
 import { Seg } from '../bitcoin/kit'
-import { CloseIcon, Field } from '../gold/kit'
+import { CloseIcon, Field, fmtTime } from '../gold/kit'
 import { Building, inr, rate, unitsOf, usd, usdPrice, useUs } from './kit'
 
 const TITLE = { buy: 'Log a buy', vest: 'Shares that vested', sell: 'Log a sale' }
@@ -13,7 +13,7 @@ const text = (n) => (n > 0 ? String(n) : '')
 // a link brought. `units` is for a buy that was waiting for them. The building at
 // the top is the month it goes into, under a crane until the units are typed.
 export default function EntryForm({ initial, preset = {}, units: onlyUnits = false, onSave, onCancel }) {
-  const { state, book, prices, fx, liveRate, today } = useUs()
+  const { state, book, prices, fresh, fx, today } = useUs()
   const [f, setF] = useState(() => {
     const from = initial ? { ...initial, p: initial.k === 'vest' && initial.u > 0 ? Number((initial.a / initial.u).toFixed(4)) : 0 } : { k: preset.k || 'buy', s: preset.s || (preset.k === 'vest' ? 'MSFT' : fundIds[0]), d: preset.d || today }
     const some = (k) => text(preset[k]) || text(from[k])
@@ -27,10 +27,12 @@ export default function EntryForm({ initial, preset = {}, units: onlyUnits = fal
 
   const day = isIso(f.d) ? f.d : today
   const close = closeNear(prices, f.s, day)
+  const how = fresh[f.s]
+  const closed = !close ? '' // or it hasn't yet, on the day itself
+    : how.at && close[0] === how.day ? `It's ${usdPrice(close[1])}${how.live ? ' now' : `, from ${fmtTime(how.at)}`}.` : `It closed at ${usdPrice(close[1])} on ${fmtDate(close[0], { year: undefined })}.`
   const n = fillIn(f, close?.[1])
   const word = unitsOf(f.s)
-  // the rupee rate that day: the live one for today, and that day's close before
-  const dayRate = day === today && liveRate ? fx : onDay(prices?.inr, day)?.[1] || fx || 0
+  const dayRate = onDay(prices?.inr, day)?.[1] || fx || 0 // rupees for a dollar that day
   const others = useMemo(() => state.entries.filter((e) => e.id !== initial?.id), [state.entries, initial])
   const total = inAll({ ...n, k: f.k })
   const typedRupees = readAmount(f.l)
@@ -55,8 +57,7 @@ export default function EntryForm({ initial, preset = {}, units: onlyUnits = fal
   const off = each && close ? each / close[1] : 1
   const slip = readAmount(f.a) > 0 && readAmount(f.u) > 0 && readAmount(f.p) > 0 && Math.abs((n.u * n.p) / n.a - 1) > 0.03
     ? `${qty(n.u, 6)} at ${usdPrice(n.p)} is ${usd(n.u * n.p)}, not ${usd(n.a)}.`
-    : off > 1.15 || off < 0.85 ? `That's ${usdPrice(each)} each. It closed at ${usdPrice(close[1])} on ${fmtDate(close[0], { year: undefined })}.` : ''
-  const closed = close ? `It closed at ${usdPrice(close[1])} on ${fmtDate(close[0], { year: undefined })}.` : ''
+    : off > 1.15 || off < 0.85 ? `That's ${usdPrice(each)} each. ${closed}` : ''
   const paidRate = typedRupees > 0 && total > 0 ? typedRupees / total : 0
   const hint = {
     a: !f.a.trim() && n.a > 0 ? `${usd(n.a)}, from the ${word} and the price.` : n.f > 0 && n.a > 0 ? `${usd(total)} ${f.k === 'sell' ? 'after' : 'with'} charges.` : '',
