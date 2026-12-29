@@ -3,6 +3,39 @@ import Words from './Words'
 import { DotArt } from './Dots'
 
 const ART = {
+  briefcase: [
+    '....#####....',
+    '....#...#....',
+    'ooooooooooooo',
+    'o...........o',
+    'o...........o',
+    'ooooo.#.ooooo',
+    'o...........o',
+    'o...........o',
+    'ooooooooooooo',
+  ],
+  sparkle: [
+    '....#......o.',
+    '....#.....ooo',
+    '....#......o.',
+    '...###.......',
+    '#########....',
+    '...###.......',
+    '....#.....o..',
+    '....#....ooo.',
+    '....#.....o..',
+  ],
+  tiles: [
+    'oooo..oooo',
+    'o..o..o..o',
+    'o..o..o..o',
+    'oooo..oooo',
+    '..........',
+    'oooo..####',
+    'o..o..####',
+    'o..o..####',
+    'oooo..####',
+  ],
   code: [
     '.........#.....',
     '...o.....#.o...',
@@ -36,24 +69,18 @@ const ART = {
     'o............',
     'ooooooooooooo',
   ],
-  shell: [
-    'ooooooooooooo',
-    'o...........o',
-    'o.#.........o',
-    'o..#........o',
-    'o...#.......o',
-    'o..#........o',
-    'o.#...###...o',
-    'o...........o',
-    'ooooooooooooo',
-  ],
 }
 
+// The products from his jobs come first. Each name appears once, and the tints
+// are set so that no two cards side by side share one. The AI twin has the same
+// list, under "My stack" in src/brain/work.md.
 const skillGroups = [
-  { title: 'Languages', art: ART.code, items: ['Python', 'Java', 'Ruby', 'Bash', 'Go', 'JavaScript'] },
-  { title: 'Cloud & Infra', art: ART.cloud, items: ['AWS', 'Azure', 'Terraform', 'Docker', 'Kubernetes', 'Linux'] },
-  { title: 'Data & Monitoring', art: ART.chart, items: ['PostgreSQL', 'Couchbase', 'Redis', 'Prometheus', 'Grafana'] },
-  { title: 'DevOps & Tools', art: ART.shell, items: ['GitHub Actions', 'GitOps', 'CI/CD', 'Copilot', 'VSCode'] },
+  { title: 'At Work', core: true, tint: 0, art: ART.briefcase, items: ['GitHub Actions', 'Couchbase', 'AWS Lambda', 'DynamoDB', 'API Gateway', 'EKS'] },
+  { title: 'AI', tint: 1, art: ART.sparkle, items: ['Claude', 'GitHub Copilot', 'MCP', 'Ollama', 'Gemma', 'Whisper', 'Groq'] },
+  { title: 'Languages', tint: 2, art: ART.code, items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'Swift', 'Go', 'Bash', 'SQL', 'Ruby'] },
+  { title: 'Apps & Web', tint: 1, art: ART.tiles, items: ['React', 'Node.js', 'Electron', 'Vite', 'Tailwind CSS', 'Three.js', 'Supabase', 'VS Code'] },
+  { title: 'Cloud & Infra', tint: 2, art: ART.cloud, items: ['AWS', 'Google Cloud', 'Azure', 'Linux', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'Argo CD'] },
+  { title: 'Data & Monitoring', tint: 0, art: ART.chart, items: ['PostgreSQL', 'SQLite', 'Redis', 'Kafka', 'Prometheus', 'Grafana', 'Datadog', 'Splunk'] },
 ]
 
 // `date` is the real credential issue date (not the article publication date).
@@ -90,14 +117,14 @@ export default function TechStack() {
         <div className="kk-head reveal">
           <p className="kk-label">Stack</p>
           <h2 className="kk-h2"><Words>Tools I build with</Words></h2>
-          <p><Words>The languages, platforms, and services I reach for daily.</Words></p>
+          <p><Words>What I've used at work, and what my own apps are made with.</Words></p>
         </div>
 
         <div className="kk-sheet kk-slips reveal">
-          {skillGroups.map((group, i) => (
-            <div key={group.title} style={tint(i)}>
+          {skillGroups.map(group => (
+            <div key={group.title} className={group.core ? 'is-core' : undefined} style={tint(group.tint)}>
               <DotArt rows={group.art} className="kk-slip-art" />
-              <p className="kk-h3">{group.title}</p>
+              <p className="kk-h3">{group.core ? <span className="kk-mark">{group.title}</span> : group.title}</p>
               <ul className="kk-tags">
                 {group.items.map(s => <li key={s}>{s}</li>)}
               </ul>
