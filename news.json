@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T06:47:50.654Z",
+  "generated": "2026-12-29T07:00:17.971Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,6 +74,17 @@
   ],
   "medium": [
     {
+      "title": "Module-1 DevOps and linux basic",
+      "url": "https://medium.com/@zakirdev90/module-1-devops-and-linux-basic-044aea17e802",
+      "by": "Zakirdev",
+      "time": 1798527254000,
+      "tags": [
+        "linux",
+        "cloud",
+        "devops"
+      ]
+    },
+    {
       "title": "Best Open Source AI Coding Agents (Free & Self-Hosted)",
       "url": "https://medium.com/@TesseractAcade1/best-open-source-ai-coding-agents-free-self-hosted-89c2fc3b082d",
       "by": "The Tesseract Academy",
@@ -82,6 +93,17 @@
         "developer-tools",
         "open-source",
         "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "Ansible Galaxy Is Offline After a Breach. Check Every Collection You Pulled Since December 7",
+      "url": "https://medium.com/@mirdadoeva.o/ansible-galaxy-is-offline-after-a-breach-check-every-collection-you-pulled-since-december-7-ca02a317b227",
+      "by": "Mirdadoeva Orasta",
+      "time": 1798526670000,
+      "tags": [
+        "cybersecurity",
+        "infrastructure-as-code",
+        "supply-chain-security"
       ]
     },
     {
@@ -118,6 +140,17 @@
       ]
     },
     {
+      "title": "Why Your System Feels Slow: A Practical Guide to Low-Latency Design",
+      "url": "https://medium.com/@mkcode0323/why-your-system-feels-slow-a-practical-guide-to-low-latency-design-e20edbc7f2fe",
+      "by": "KmDev",
+      "time": 1798526461000,
+      "tags": [
+        "system-design-interview",
+        "performance",
+        "software-engineering"
+      ]
+    },
+    {
       "title": "Beyond Technical Skills: The Secret to Growing as a Data Analyst",
       "url": "https://medium.com/@snaazshaikh.india/beyond-technical-skills-the-secret-to-growing-as-a-data-analyst-4415131eb018",
       "by": "Beyond the Data",
@@ -140,47 +173,14 @@
       ]
     },
     {
-      "title": "Your First Codex Task Should Include a Second User",
-      "url": "https://medium.com/@mohamadshahkhajeh/codex-laravel-api-authorization-testing-bf508baeca68",
-      "by": "Mohamad Shahkhajeh",
-      "time": 1798526276000,
-      "tags": [
-        "laravel",
-        "software-development",
-        "php"
-      ]
-    },
-    {
-      "title": "The Scariest Thing About AI Isn’t Losing Your Job. It’s Keeping It",
-      "url": "https://blog.stackademic.com/the-scariest-thing-about-ai-isnt-losing-your-job-it-s-keeping-it-3de36dfb6fdb",
-      "by": "Yusuf Seyitoğlu",
-      "time": 1798526215000,
-      "tags": [
-        "programming",
-        "artificial-intelligence",
-        "coding"
-      ]
-    },
-    {
-      "title": "Your RAG Chatbot Won’t Get You a 70 LPA AI Job. These 7 Skills Might.",
-      "url": "https://medium.com/@bvsarathc06/your-rag-chatbot-wont-get-you-a-70-lpa-ai-job-these-7-skills-might-f75eecd96f58",
-      "by": "B V Sarath Chandra",
-      "time": 1798526161000,
-      "tags": [
-        "ai",
-        "data-science",
-        "programming"
-      ]
-    },
-    {
-      "title": "AWS Automation Emptied DynamoDB’s DNS Record. Your Cron Jobs Can Have the Same Race",
-      "url": "https://medium.com/devops-simplified/aws-automation-emptied-dynamodbs-dns-record-your-cron-jobs-can-have-the-same-race-a132e7282ec7",
-      "by": "Braham Garg",
-      "time": 1798526020000,
+      "title": "Is AI Making Us Smarter or Slowly Making Us Dumb?",
+      "url": "https://medium.com/@rummansiddiqui1990/is-ai-making-us-smarter-or-slowly-making-us-dumb-0649482a67b6",
+      "by": "Rumman Hussain Siddiqui",
+      "time": 1798526384000,
       "tags": [
         "software-engineering",
-        "dns",
-        "aws"
+        "future-of-work",
+        "technology"
       ]
     }
   ]
