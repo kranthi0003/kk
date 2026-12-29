@@ -12,7 +12,7 @@ export default function Pick({ onPick, owed: first = false, picked }) {
   const [name, setName] = useState('')
   const mine = [...new Set(state.entries.map((e) => e.k))].map(kindOf).filter((k) => k.mine)
   const all = [...KINDS.filter((k) => !k.auto), ...mine]
-  const groups = owed ? [['owed', '']] : Object.entries(GROUPS)
+  const groups = owed ? ['owed'] : GROUPS
   const make = (e) => { e.preventDefault(); if (name.trim()) onPick(kindNamed(name, owed, state.entries)) }
   const chip = (k) => (
     <button key={k.id} type="button" className="kk-ctl wl-kind" aria-pressed={picked === undefined ? undefined : picked === k.id} onClick={() => onPick(k.id)}><Swatch k={k.id} />{k.name}</button>
@@ -21,7 +21,7 @@ export default function Pick({ onPick, owed: first = false, picked }) {
     <div className="wl-pick">
       <Seg className="wl-side" label="Which side it's on" value={owed ? 'owe' : 'own'} onChange={(v) => { setOwed(v === 'owe'); setNaming(false) }} options={[{ id: 'own', label: 'I own it' }, { id: 'owe', label: 'I owe it' }]} />
       <div className="wl-kinds">
-        {groups.map(([id]) => {
+        {groups.map((id) => {
           const here = all.filter((k) => k.group === id)
           return here.length > 0 && <React.Fragment key={id}>{here.map(chip)}</React.Fragment>
         })}

@@ -11,10 +11,8 @@ const sum = (all) => all.reduce((t, v) => t + v, 0)
 export const daysFrom = (a, b) => Math.round((utc(b) - utc(a)) / DAY)
 
 // ── Categories ─────────────────────────────────────────────────────────────
-export const GROUPS = {
-  shares: 'Shares', metal: 'Gold and silver', crypto: 'Crypto', things: 'Property and vehicles', later: 'Retirement and small savings',
-  funds: 'Mutual funds', fixed: 'Deposits and bonds', cash: 'Bank and cash', rest: 'Everything else',
-}
+// Those that go together, in the order they're picked from. What's owed is one more.
+export const GROUPS = ['shares', 'metal', 'crypto', 'things', 'later', 'funds', 'fixed', 'cash', 'rest']
 // `auto` ones come from their own pages. A value from one that's `slow` to change
 // stays good for a year, others for four months. `short` is for narrow places.
 const kind = (id, name, group, more) => ({ id, name, group, ...more })
@@ -145,7 +143,13 @@ export function addUp({ entries, parts, fx, funds, today }) {
   const lines = [...parts.map((p) => ({ id: p.id, k: p.id, part: p, v: p.v })), ...entries.map((e) => ({ id: e.id, k: e.k, e, ...worthOf(e, { fx, funds, today }) }))]
     .map((l, i) => ({ l, i })).sort((a, b) => place(a.l.k) - place(b.l.k) || a.i - b.i).map(({ l }) => l)
   const worth = (some) => sum(some.map((l) => l.v ?? 0))
-  const card = (some) => ({ lines: some, v: worth(some) })
+  // The same by category, biggest first, and last what has no known value.
+  const bySize = (a, b) => (b.v ?? -1) - (a.v ?? -1)
+  const byKind = (some) => [...new Set(some.map((l) => l.k))].map((k) => {
+    const of = some.filter((l) => l.k === k).sort(bySize)
+    return { k, name: kindOf(k).name, lines: of, v: of.some((l) => l.v !== null) ? worth(of) : null }
+  }).sort(bySize)
+  const card = (some) => ({ lines: some, v: worth(some), kinds: byKind(some) })
   const owed = card(lines.filter((l) => isOwed(l.k)))
   const safe = card(lines.filter((l) => l.e?.e))
   const rest = card(lines.filter((l) => !isOwed(l.k) && !l.e?.e))
@@ -155,7 +159,6 @@ export function addUp({ entries, parts, fx, funds, today }) {
   const seeds = seedsOf(split.map((s) => s.v))
   return {
     lines, rest, safe, owed, own, owe: owed.v, total: own - owed.v,
-    groups: Object.entries(GROUPS).map(([id, name]) => ({ id, name, ...card(rest.lines.filter((l) => kindOf(l.k).group === id)) })).filter((g) => g.lines.length),
     split: split.map((s, i) => ({ ...s, share: s.v / own, seeds: seeds[i] })),
     beads: owed.v > 0 ? (own > 0 ? Math.min(100, Math.round((owed.v / own) * 100)) : 100) : 0,
   }

@@ -54,7 +54,7 @@ test('the total is exactly the sum of the rupees on the page, less what is owed'
   assert.ok(all.lines.every((l) => Number.isInteger(l.v)))
   assert.equal(all.own, sum(all.lines.filter((l) => !['loan', 'card'].includes(l.id)).map((l) => l.v)))
   assert.equal(all.total, all.own - v.loan - v.card)
-  assert.equal(all.total, sum(all.groups.map((g) => g.v)) + all.safe.v - all.owed.v)
+  assert.equal(all.total, sum(all.rest.kinds.map((x) => x.v)) + all.safe.v - all.owed.v)
   assert.deepEqual([all.safe.v, all.safe.lines.length], [600000, 1])
   assert.ok(!all.rest.lines.some((l) => l.id === 'safe'))
   assert.equal(sum(all.split.map((s) => s.seeds)), 100)
@@ -65,6 +65,20 @@ test("what can't be known is left out of the sums and still shown", () => {
   const all = addUp({ entries: [entry({ id: 'usd', k: 'savings', c: 'usd', a: 500 }), entry({ id: 'mf', k: 'mf', s: '999999', u: 5 }), entry({ id: 'cash', k: 'cash', a: 700 })], parts: [{ id: 'gold', v: null, off: ['blank'] }], fx: null, funds, today })
   assert.deepEqual(all.lines.map((l) => [l.id, l.v, l.why]), [['gold', null, undefined], ['mf', null, 'fund'], ['usd', null, 'rate'], ['cash', 700, undefined]])
   assert.equal(all.total, 700)
+})
+
+test('each part goes from its biggest category to its smallest, and so does what is in one', () => {
+  const all = addUp({
+    entries: [
+      entry({ id: 'cash', k: 'cash', a: 700 }), entry({ id: 'small', k: 'mf', a: 40 }), entry({ id: 'gone', k: 'mf', s: '999999', u: 5 }), entry({ id: 'big', k: 'mf', a: 900 }),
+      entry({ id: 'usd', k: 'bonds', c: 'usd', a: 500 }), entry({ id: 'art', k: '+Art', a: 700 }), entry({ id: 'safe', k: 'cash', a: 5000, e: true }), entry({ id: 'card', k: 'card', a: 30 }), entry({ id: 'loan', k: 'carloan', a: 60 }),
+    ],
+    parts: [{ id: 'gold', v: 800, off: [] }, { id: 'us', v: 0, off: [] }], fx: null, funds, today,
+  })
+  const order = ({ kinds }) => kinds.map((x) => [x.k, x.v, x.lines.map((l) => l.id).join()])
+  // The same amount keeps the usual order. What nobody knows the value of is last, after what's worth nothing.
+  assert.deepEqual(order(all.rest), [['mf', 940, 'big,small,gone'], ['gold', 800, 'gold'], ['cash', 700, 'cash'], ['+Art', 700, 'art'], ['us', 0, 'us'], ['bonds', null, 'usd']])
+  assert.deepEqual([order(all.safe), order(all.owed)], [[['cash', 5000, 'safe']], [['carloan', 60, 'loan'], ['card', 30, 'card']]])
 })
 
 test('owing more than is owned gives a negative total and a full rim', () => {
