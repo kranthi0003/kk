@@ -4,7 +4,7 @@ import { cleanEntry, grownTo, isOwed, kindOf, nameOf, readSum, worthOf } from '.
 import { Seg } from '../bitcoin/kit'
 import { CloseIcon, Field } from '../gold/kit'
 import { nav } from './FundField'
-import { inr, usd, useWealth } from './kit'
+import { inr, upper, usd, useWealth } from './kit'
 import { useDetails } from './Row'
 
 // The quick way to a new value: tap a line, type, save. Money that went in, or was
@@ -22,7 +22,7 @@ export default function UpdateForm({ e, onSave, onEdit, onRemove, onCancel }) {
   const owed = isOwed(e.k)
   const now = { fx: rate.fx, funds, today }
   const line = { e, ...worthOf(e, now) }
-  const { about, old } = ofEntry(line, kindOf(e.k).name)
+  const { about, note } = ofEntry(line, kindOf(e.k).name)
   const fund = e.s && funds?.get(e.s)
   const write = (n) => (e.s ? `${qty(n, 4)} units` : e.c === 'usd' ? usd(n) : inr(n))
 
@@ -47,7 +47,7 @@ export default function UpdateForm({ e, onSave, onEdit, onRemove, onCancel }) {
         <div>
           <p className="kk-label">{kindOf(e.k).name}</p>
           <h2 id={title} className="gc-form-title wl-name">{nameOf(e)}</h2>
-          <p className="gc-quiet">{line.v === null ? '' : `${inr(line.v)}. `}{about}.{old && <span className="is-old"> {old}</span>}</p>
+          <p className="gc-quiet">{line.v === null ? '' : `${inr(line.v)}. `}{upper(about)}.{note && <span className="is-old"> {note}</span>}</p>
           {e.t && <p className="gc-quiet wl-note">{e.t}</p>}
         </div>
         <button type="button" className="kk-icon-btn" onClick={onCancel} aria-label="Close"><CloseIcon /></button>

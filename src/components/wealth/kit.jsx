@@ -28,6 +28,7 @@ export const shortDay = (day, today) => (day === today ? 'today' : written(day, 
 // When a price is from: a time today, or a day.
 export const whenOf = (day, at, today) => (day !== today ? written(day, today, { weekday: 'short' }) : at ? new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : 'today')
 export const agoWords = (months) => (months >= 24 ? `${Math.floor(months / 12)} years ago` : months >= 12 ? 'a year ago' : `${months} months ago`)
+export const upper = (text) => text[0].toUpperCase() + text.slice(1)
 export const listOf = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0] || '')
 
 // ── Colours ────────────────────────────────────────────────────────────────

@@ -14,7 +14,7 @@
 @media print { .wl-page { --wl: oklch(48% 0.05 262); --wl-owed: oklch(52% 0.19 24); --wl-ink: 24%; } }
 .wl-page h2:focus { outline: none; }
 .wl-page .gc-hint:empty { display: none; }
-.wl-page :is(.wl-state, .wl-card, .wl-twin, .gc-form-top) .kk-link { padding: 2px 1px 3px; font-size: inherit; background-size: 100% 1.5px; }
+.wl-page :is(.wl-state, .wl-says, .wl-twin, .gc-form-top) .kk-link { padding: 2px 1px 3px; font-size: inherit; background-size: 100% 1.5px; }
 .wl-page .kk-link:hover { background-size: 100% 100%; }
 
 /* ---------- first screen ---------- */
@@ -83,28 +83,81 @@
 
 /* ---------- line by line ---------- */
 
-.wl-cards { columns: 2; column-gap: 16px; }
-.wl-card { --k-gold-ink: color-mix(in oklab, var(--tone), #000 var(--wl-ink)); break-inside: avoid; overflow: hidden; }
-.wl-card:not(:last-child) { margin-bottom: 16px; }
-.wl-card:focus { outline: none; border-color: var(--k-line-strong); }
-.wl-card-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 16px; padding: 22px 24px 18px; }
-.wl-card-top .kk-h3 { display: flex; align-items: center; gap: 10px; }
-.wl-sum { font-weight: 500; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.025em; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
-.wl-card-top .bp-dotbar { height: 14px; }
-.wl-card-top .gc-mono { text-align: right; }
-.wl-card li { border-top: 1px solid var(--k-line); }
-.wl-row { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto 18px; align-items: center; gap: 12px; width: 100%; padding: 13px 16px 13px 24px; text-align: left; color: inherit; }
+/* One line for each thing, as wide as the panel. Where that's too narrow, the small
+   words go under the name, and on a phone the bar gets a line of its own. The bar is
+   as wide in every row, so they can be compared. */
+.wl-table { --in: 28px; container-type: inline-size; overflow: hidden; overflow: clip; }
+.wl-line {
+  display: grid; align-items: center; width: 100%; padding: 11px 20px 11px var(--in); text-align: left; color: inherit;
+  grid: "dot . what . worth . share . bar . about . next" auto / 11px 14px minmax(0, 15rem) 16px 9.5rem 14px 3.5rem 22px minmax(0, 1fr) 30px minmax(0, 19rem) 10px 18px;
+}
+.wl-line > .wl-swatch { grid-area: dot; }
+.wl-line > svg { grid-area: next; color: var(--k-quiet); }
+.wl-what { grid-area: what; font-weight: 500; font-size: 1rem; line-height: 1.4; color: var(--color-foreground); overflow-wrap: anywhere; }
+.wl-worth { grid-area: worth; text-align: right; font-weight: 500; font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
+.wl-share { grid-area: share; text-align: right; font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--k-text); }
+.wl-about { grid-area: about; font-size: 0.8125rem; line-height: 1.4; color: var(--k-text); overflow-wrap: anywhere; text-wrap: pretty; }
+.wl-about > b { font-weight: 400; color: var(--color-foreground); }
+/* beside a sum, with the percent under the others */
+.wl-says { grid-column: share-start / next-end; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 22px; align-items: baseline; font-size: 0.875rem; line-height: 1.45; color: var(--k-text); }
+.wl-says > b { text-align: right; font-weight: 400; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.wl-says > span { grid-column: 2; }
+.wl-bar { grid-area: bar; display: block; height: 12px; }
+.wl-bar i { display: block; height: 100%; min-width: 3px; border-radius: 1px 3px 3px 1px; background: color-mix(in oklab, var(--tone), #000 var(--wl-ink)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.is-safe .wl-bar i { min-width: 6px; background: none; box-shadow: inset 0 0 0 2px var(--color-foreground); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .wl-bar i { transform-origin: 0 50%; transition: transform .7s cubic-bezier(.2, .8, .2, 1), width .4s; }
+  .wl-table:not(.is-seen) .wl-bar i { transform: scaleX(0); }
+}
+@media print {
+  .wl-table { break-inside: auto; }
+  .wl-line { break-inside: avoid; }
+  .wl-part-top, .wl-cat-top { break-after: avoid; }
+  .wl-line > svg { display: none; }
+}
+
+.wl-part + .wl-part, .wl-total { border-top: 1px solid var(--k-line-strong); }
+.wl-part-top { padding-block: 20px 14px; }
+.wl-total { padding-block: 20px 22px; }
+.wl-part-top > .wl-what, .wl-total > .wl-what { grid-column: dot-start / what-end; font-size: 1.125rem; letter-spacing: -.015em; }
+.wl-part-top > .wl-worth { font-size: 1.125rem; letter-spacing: -.015em; }
+.wl-total > .wl-worth { font-size: 1.375rem; letter-spacing: -.025em; }
+.wl-cat { border-top: 1px solid var(--k-line); }
+:is(.wl-part, .wl-cat, .wl-row) { scroll-margin-block: calc(var(--top) + 16px) 24px; }
+:is(.wl-part, .wl-cat):focus { outline: none; }
 .wl-row:hover { background: color-mix(in oklab, var(--k-raised) 55%, var(--color-card)); }
-.wl-row:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
-.wl-row > .wl-swatch { align-self: start; margin-top: 7px; }
-.wl-row > svg { color: var(--k-quiet); }
+/* the one that was just opened, or that the sunflower was asked for */
+:is(.wl-cat, .wl-row):focus, .wl-part:focus > .wl-part-top { background: color-mix(in oklab, var(--tone, var(--color-foreground)) 13%, var(--color-card)); }
 .wl-row:hover > svg { color: var(--color-foreground); }
-.wl-what { display: grid; gap: 2px; min-width: 0; font-size: 0.875rem; line-height: 1.45; color: var(--k-text); }
-.wl-what b { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; font-weight: 500; font-size: 1rem; color: var(--color-foreground); overflow-wrap: anywhere; }
-.wl-what .kk-chip { padding-block: 2px; font-style: normal; }
-.wl-worth { font-weight: 500; font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
+.wl-row:focus-visible { outline-offset: -4px; border-radius: var(--r-m); }
+/* several things in one category hang from its dot */
+.wl-cat-top { padding-bottom: 6px; }
+.wl-cat ul { position: relative; padding-bottom: 7px; }
+.wl-cat ul::before { content: ""; position: absolute; inset: -6px auto 22px calc(var(--in) + 5px); border-left: 1px solid color-mix(in oklab, var(--tone) 55%, transparent); }
+.wl-line.is-small { padding-block: 5px; }
+.wl-line.is-small > .wl-what { padding-left: 10px; }
+.wl-line.is-small > :is(.wl-what, .wl-worth) { font-weight: 400; font-size: 0.875rem; color: var(--k-text); }
+.wl-line.is-small > .wl-bar { height: 5px; }
+.wl-line.is-small > .wl-bar i { opacity: .72; }
 .is-old { color: var(--k-warn); }
-.wl-none { padding: 0 24px 22px; font-size: 0.9375rem; line-height: 1.55; color: var(--k-text); text-wrap: pretty; }
+@container (max-width: 1119px) {
+  .wl-line.is-small > .wl-about { padding-left: 10px; }
+  .wl-line { grid: "dot . what . worth . share . bar . next" auto ". . about . worth . share . bar . next" auto / 11px 14px minmax(0, 1.3fr) 12px 8.5rem 12px 3.5rem 22px minmax(0, 1fr) 14px 18px; }
+}
+@container (max-width: 639px) {
+  .wl-part, .wl-total { --in: 18px; }
+  .wl-line { grid: "dot . what . worth . next" auto ". . about . share . ." auto ". . bar bar bar . ." auto / 11px 11px minmax(0, 1fr) 12px auto 8px 16px; padding-block: 13px; padding-right: 12px; }
+  .wl-share { align-self: start; margin-top: 2px; font-size: 0.8125rem; }
+  .wl-about { grid-column: what-start / worth-end; margin-top: 2px; }
+  .wl-share ~ .wl-about { padding-right: 3.5rem; }
+  .wl-bar { height: 8px; margin-top: 9px; }
+  .wl-cat-top { padding-bottom: 8px; }
+  .wl-line.is-small { padding-block: 6px; }
+  .wl-line.is-small > .wl-bar { display: none; }
+  .wl-says { display: block; grid-column: dot-start / next-end; margin-top: 3px; }
+  .wl-says > b { font-size: inherit; }
+  .wl-part-top > :is(.wl-what, .wl-worth) { font-size: 1rem; }
+}
 .wl-board { margin-top: 16px; padding: 22px 24px 24px; }
 .wl-board > .wl-pick { margin-top: 16px; }
 .wl-end { padding-top: 0; }
@@ -155,7 +208,6 @@
   .wl-first .gc-words, .wl-first .gc-album { justify-self: stretch; }
   .wl-split { --across: 3; }
   .wl-flower { height: clamp(250px, 74vw, 430px); }
-  .wl-cards { columns: 1; }
 }
 @media (max-width: 620px) {
   .wl-panel { padding: 14px 14px 10px; }
@@ -166,9 +218,6 @@
   .wl-split { --across: 2; }
   .wl-legend { gap: 0 2px; }
   .wl-legend button { gap: 7px; min-height: 36px; padding-inline: 6px; }
-  .wl-card-top { padding: 18px 18px 15px; }
-  .wl-row { gap: 11px; padding: 13px 12px 13px 18px; }
-  .wl-none { padding: 0 18px 18px; }
   .wl-board { padding: 18px 18px 20px; }
   .wl-page .bp-card { padding: 18px 14px 14px; }
   .wl-mini { width: 80px; }

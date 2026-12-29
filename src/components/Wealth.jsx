@@ -13,13 +13,13 @@ import Sheet from './gold/Sheet'
 import { CloseIcon, fmtDay } from './gold/kit'
 import SyncLine from './sync/SyncLine'
 import SyncSheet from './sync/SyncSheet'
-import Cards, { cardOf } from './wealth/Cards'
+import Table from './wealth/Table'
 import EntryForm from './wealth/EntryForm'
 import OverTime from './wealth/OverTime'
 import Split from './wealth/Split'
 import UpdateForm from './wealth/UpdateForm'
 import { useFunds, useParts } from './wealth/feeds'
-import { EyeIcon, HIDDEN, Wealth as Shared, inr as rupees, listOf, usd as dollars, whenOf } from './wealth/kit'
+import { EyeIcon, HIDDEN, Wealth as Shared, inr as rupees, listOf, upper, usd as dollars, whenOf } from './wealth/kit'
 import './gold/gold.css'
 import './bitcoin/bitcoin.css'
 import './wealth/wealth.css'
@@ -42,7 +42,6 @@ const TROUBLE = {
 }
 const PAGE = { gold: ['gold', '#/gold', 'coins'], btc: ['Bitcoin', '#/bitcoin', 'entries'], us: ['US stocks', '#/us-stocks', 'entries'], funds: ['mutual funds'], rate: ['the dollar'] }
 const named = (id) => PAGE[id][0]
-const upper = (text) => text[0].toUpperCase() + text.slice(1)
 // When each price is from: "Gold and Bitcoin are from 14:05, US stocks from Mon 28 Dec."
 function timesOf(some, today) {
   const times = new Map()
@@ -164,6 +163,7 @@ export default function Wealth({ content: plan }) {
   const wrong = off.filter((o) => !(o.id === 'us' && o.why === 'blank' && o.v === null && off.some((x) => x.id === 'rate')))
   const blind = waiting && parts.some((p) => p.v === null && p.off.includes('wait')) // there's no number to show yet
   const whole = !waiting && !wrong.length && !devices.ask
+  const partial = wrong.length > 0 || !!devices.ask
   const fresh = !state.entries.length && parts.every((p) => p.off.includes('none') || p.v === 0)
 
   // Once a day, and when something is added or changed on any of the pages, today's
@@ -215,13 +215,24 @@ export default function Wealth({ content: plan }) {
     return () => clearTimeout(timer)
   }, [toast])
 
-  // Goes to the card a category is in, and marks it.
+  // Goes to a category's row, or to the emergency fund, and marks it.
   const go = (k) => {
-    const el = document.getElementById(`wl-card-${cardOf(k)}`)
+    const el = document.querySelector(`.wl-table [data-k="${CSS.escape(k)}"]`)
     if (!el) return
-    el.scrollIntoView({ block: 'center', behavior: prefersStill() ? 'instant' : 'smooth' })
-    el.focus({ preventScroll: true })
+    el.scrollIntoView({ block: el.offsetHeight > window.innerHeight / 2 ? 'start' : 'center', behavior: prefersStill() ? 'instant' : 'smooth' })
+    const row = el.querySelector(':scope > .wl-row') || el
+    row.focus({ preventScroll: true })
   }
+  // After a sheet closes, focus is on the row it was about. A new value can have moved
+  // that row, because the biggest come first.
+  const about = useRef(null)
+  useEffect(() => {
+    if (sheet) { about.current = sheet.id; return }
+    const row = about.current && document.getElementById(`wl-${about.current}`)
+    if (!row) return
+    row.focus({ preventScroll: true })
+    row.scrollIntoView({ block: 'nearest', behavior: prefersStill() ? 'instant' : 'smooth' })
+  }, [sheet])
   const add = (preset = {}) => setSheet({ kind: 'add', preset })
   const open = (id) => setSheet({ kind: 'update', id })
   // Undo takes back that one change and nothing else, so whatever came since,
@@ -274,7 +285,7 @@ export default function Wealth({ content: plan }) {
 
   const priced = [...parts.filter((p) => p.n > 0 && p.day), ...(codes.length && fundsDay ? [{ id: 'funds', day: fundsDay, at: 0 }] : [])]
 
-  const shared = { state, sums, parts, rate, funds, fundsStatus, today, fresh, hidden, inr, usd, count, open, add, go }
+  const shared = { state, sums, parts, rate, funds, fundsStatus, today, fresh, blind, partial, hidden, inr, usd, count, open, add, go }
   const total = inr(sums.total)
   const rows = [['Savings and investments', sums.rest.v], ['Emergency fund', sums.safe.v], ['You owe', -sums.owe]].filter(([, v]) => v !== 0)
 
@@ -335,7 +346,7 @@ export default function Wealth({ content: plan }) {
                       {blind ? <span className="wl-wait">{'\u20b9'}<i>.</i><i>.</i><i>.</i></span> : hidden ? <span>{total}</span> : <Count value={sums.total} format={(n) => inr(n)} />}
                       <span className="gc-left">
                         <span className="sr-only">, </span>
-                        {blind ? 'Adding it up' : !whole && !waiting ? `${inDollars(sums.total)} so far, but it isn't complete` : <>{inDollars(sums.total)} {sums.owe > 0 ? 'after what you owe' : 'in all'}</>}
+                        {blind ? 'Adding it up' : partial ? `${inDollars(sums.total)} so far, but it isn't complete` : <>{inDollars(sums.total)} {sums.owe > 0 ? 'after what you owe' : 'in all'}</>}
                       </span>
                     </h1>
                     {rows.length > 1 && !blind && (
@@ -370,7 +381,7 @@ export default function Wealth({ content: plan }) {
           </section>
 
           {!fresh && !blind && <OverTime points={points} />}
-          <Cards />
+          <Table />
           <section className="kk-section wl-end" aria-label="Backup">
             <div className="kk-wrap">
               <div className="kk-sheet gc-keep">
