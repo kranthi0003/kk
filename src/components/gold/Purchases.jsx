@@ -45,7 +45,7 @@ function Figures({ entries, rates, fresh, today, onOpen }) {
 }
 
 // Every purchase, newest first, and the backup that keeps them safe.
-export default function Purchases({ entries, rates, fresh, today, backupAt, onOpen, onEdit, onRemove, onBackup, onRestore, onEmpty }) {
+export default function Purchases({ entries, rates, fresh, today, backupAt, synced, onOpen, onEdit, onRemove, onBackup, onRestore, onEmpty }) {
   const [all, setAll] = useState(false)
   const file = useRef(null)
   const rows = useMemo(() => {
@@ -89,7 +89,7 @@ export default function Purchases({ entries, rates, fresh, today, backupAt, onOp
         <div className="kk-sheet gc-keep">
           <div>
             <p className="kk-h3">Keep a copy</p>
-            <p>These coins are only in this browser. A backup file brings them back here or on another device. {backupAt ? `Last one: ${fmtWhen(backupAt)}.` : 'None made yet.'}</p>
+            <p>{synced ? 'Your coins are on all your linked devices. A backup file is one more way to get them back, and restoring one changes them everywhere.' : 'These coins are only in this browser. A backup file brings them back here or on another device.'} {backupAt ? `Last one: ${fmtWhen(backupAt)}.` : 'None made yet.'}</p>
           </div>
           <div className="gc-keep-act">
             <button type="button" className="btn-secondary" onClick={onBackup} disabled={!entries.length}>Download a backup</button>

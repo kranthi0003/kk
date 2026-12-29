@@ -1,7 +1,6 @@
-// Where the gold album (#/gold) is kept, and the only file that knows. Coins
-// stay in this browser's localStorage and in backup files the visitor
-// downloads; nothing is sent anywhere. To sync the album or make it public,
-// change this file and nothing else.
+// Where the gold album (#/gold) is kept in this browser, and the backup files
+// the visitor downloads. If someone links their devices, sync.js reads and
+// writes the album through here too, and sends it on encrypted.
 import { cleanAlbum } from './goldCoins.mjs'
 
 const KEY = 'kk_gold_v1'
@@ -39,14 +38,19 @@ export function saveAlbum(album, store = area()) {
   } catch { return false }
 }
 
-// Tells this tab when another one changes the album.
+// Tells this tab when another one changes the album. A phone can freeze a tab,
+// and then it hears nothing, so it looks again when it's back.
 export function onAlbumChange(fn) {
-  const heard = (e) => {
-    if (e.key !== KEY && e.key !== null) return
-    fn(loadAlbum().album)
-  }
+  const heard = (e) => { if (e.key === KEY || e.key === null) fn(loadAlbum().album) }
+  const back = () => { const { album } = loadAlbum(); if (album && document.visibilityState === 'visible') fn(album) }
   window.addEventListener('storage', heard)
-  return () => window.removeEventListener('storage', heard)
+  window.addEventListener('pageshow', back)
+  document.addEventListener('visibilitychange', back)
+  return () => {
+    window.removeEventListener('storage', heard)
+    window.removeEventListener('pageshow', back)
+    document.removeEventListener('visibilitychange', back)
+  }
 }
 
 // ── Backup files ───────────────────────────────────────────────────────────

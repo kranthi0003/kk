@@ -1,0 +1,42 @@
+/* Syncing, on the Gold and Bitcoin pages. Built on their styles (gold.css). */
+
+.sy-line .kk-link { margin-left: 2px; padding: 3px 1px 4px; font-size: 0.875rem; background-size: 100% 1.5px; }
+.sy-line.is-warn { color: var(--k-warn); }
+.sy-other { margin-bottom: 22px; font-size: 1rem; line-height: 1.5; color: var(--k-text); }
+.sy-other .kk-link { margin-left: 4px; }
+
+.sy-text { font-size: 1rem; line-height: 1.55; color: var(--k-text); text-wrap: pretty; }
+.sy-text.is-warn { color: var(--k-warn); }
+.sy-text .kk-link { font-size: 0.9375rem; }
+.kk-h3 + .sy-text { margin-top: 6px; }
+.sy-form { margin-top: 18px; }
+.sy-form > .btn-secondary { margin-top: 14px; }
+.sy-field { display: flex; align-items: center; gap: 8px; }
+.sy-field .kk-field { flex: 1; font-family: var(--font-mono); text-overflow: ellipsis; }
+.sy-field .kk-ctl { flex: none; min-height: 48px; }
+.sy-code { margin-top: 12px; font: 400 1.0625rem/1.7 var(--font-mono); letter-spacing: .01em; color: var(--color-foreground); overflow-wrap: anywhere; user-select: all; }
+
+.sy-share { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; margin-top: 18px; }
+.sy-share p { margin-bottom: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--k-text); text-wrap: pretty; }
+/* black on white with a margin, whatever the theme, or cameras can't read it */
+.sy-qr { padding: 16px; border-radius: var(--r-m); background: #fff; line-height: 0; }
+
+.sy-picks { display: grid; gap: 10px; margin-top: 20px; }
+.sy-picks button { display: grid; gap: 3px; padding: 14px 18px; border-radius: var(--r-m); background: var(--k-raised); text-align: left; line-height: 1.4; color: var(--color-foreground); }
+.sy-picks button:hover { background: var(--k-raised-hover); }
+.sy-picks b { font-weight: 500; font-size: 1.0625rem; }
+.sy-picks span { font-size: 0.875rem; color: var(--k-text); }
+
+.sy-earlier > summary { cursor: pointer; font-size: 1.125rem; }
+.sy-earlier ul { margin-top: 12px; }
+.sy-earlier li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; }
+.sy-earlier li + li { border-top: 1px solid var(--k-line); }
+.sy-earlier li b { display: block; font-weight: 500; }
+.sy-earlier li span { font-size: 0.875rem; color: var(--k-text); }
+.sy-earlier > .kk-link { margin-top: 10px; font-size: 0.875rem; }
+.sy-leave { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.sy-leave .kk-link { font-size: 0.875rem; background-size: 100% 1.5px; }
+
+@media (max-width: 460px) {
+  .sy-share { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; text-align: center; }
+}

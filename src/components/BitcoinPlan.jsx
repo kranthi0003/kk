@@ -11,11 +11,13 @@ import {
 } from '../lib/btcStore.mjs'
 import { chime, ting } from '../lib/goldSound'
 import { startDotField } from '../lib/dotField'
+import { sync, useCodeWaiting, useSync } from '../lib/sync'
+import { bitcoin, carry } from '../lib/syncBooks.mjs'
 import { prefersStill } from '../lib/useOnScreen'
 import ThemeToggle from './ThemeToggle'
 import SetArt from './gold/SetArt'
 import Sheet from './gold/Sheet'
-import { CloseIcon, LockIcon, SoundIcon } from './gold/kit'
+import { CloseIcon, SoundIcon } from './gold/kit'
 import Board, { STRIP } from './bitcoin/Board'
 import BlockCard from './bitcoin/BlockCard'
 import EntryForm from './bitcoin/EntryForm'
@@ -29,6 +31,8 @@ import Wallet from './bitcoin/Wallet'
 import Years from './bitcoin/Years'
 import { useQuote, useToday, useWallet, useYear } from './bitcoin/feeds'
 import { Book, Count, KIND, MenuIcon, download, fmtWhen, monthLook, plural, sourceOf, startLook, startMonth, yearArt, yearName } from './bitcoin/kit'
+import SyncLine from './sync/SyncLine'
+import SyncSheet from './sync/SyncSheet'
 import './gold/gold.css'
 import './bitcoin/bitcoin.css'
 
@@ -42,8 +46,9 @@ import './bitcoin/bitcoin.css'
 // page is unlocked. These files only draw it, so keep its details out of them,
 // comments included. The maths is in btcLedger.mjs, storage in btcStore.mjs and
 // the drawings in btcArt.js; the blocks move on the gold album's stage
-// (goldStage.js). What's logged stays in this browser and in backup files, and
-// the page only reads public prices and the wallet's public balance.
+// (goldStage.js). What's logged stays in this browser and in backup files,
+// unless someone links their devices (sync.js). Apart from that, the page only
+// reads public prices and the wallet's public balance.
 
 const TROUBLE = {
   blocked: "This browser won't let the page save, so what you log lasts until you close the tab.",
@@ -74,22 +79,37 @@ const without = (entry) => (all) => all.filter((e) => e.id !== entry.id)
 // them go through `fit`, which makes them ones for this plan.
 function useRecords(data) {
   const fit = useCallback((s) => forPlan(s, data), [data])
-  const [boot] = useState(() => { const { st, trouble } = loadState(); return { st: fit(st), trouble } })
+  const [boot] = useState(() => { sync.mend(); const { st, trouble } = loadState(); return { st: fit(st), trouble } })
   const [st, setSt] = useState(boot.st)
   const [trouble, setTrouble] = useState(boot.trouble)
   const latest = useRef(st)
+  const saved = useRef(st) // what's saved, as far as this tab knows. `latest` can have more, if saving failed.
   const put = useCallback((next) => {
     latest.current = next
     setSt(next)
-    const saved = saveState(next)
-    setTrouble((was) => (saved ? (was === 'blocked' ? '' : was) : 'blocked'))
-    return saved
+    const done = saveState(next)
+    if (done) saved.current = next
+    setTrouble((was) => (done ? (was === 'blocked' ? '' : was) : 'blocked'))
+    sync.touch('bitcoin')
+    return done
   }, [])
+  // Records from somewhere else: another tab, or another device. What this tab
+  // couldn't save goes on top.
+  const take = useCallback((other) => {
+    const now = fit(other)
+    if (JSON.stringify(now) === JSON.stringify(saved.current)) return
+    latest.current = latest.current === saved.current ? now : fit(carry(bitcoin, saved.current, latest.current, now))
+    saved.current = now
+    setSt(latest.current)
+  }, [fit])
   // The newest records there are, this tab's or another's.
-  const newestNow = useCallback(() => fit(newest(latest.current)), [fit])
+  const newestNow = useCallback(() => {
+    const now = newest(latest.current)
+    if (now !== latest.current) take(now)
+    return latest.current
+  }, [take])
   const update = useCallback((fn) => put({ ...fn(newestNow()), changedAt: Date.now() }), [put, newestNow])
-  useEffect(() => onStateChange((other) => { latest.current = fit(other); setSt(latest.current) }), [fit])
-  return { st, latest, newestNow, fit, put, update, trouble, setTrouble }
+  return { st, latest, newestNow, fit, put, update, take, trouble, setTrouble }
 }
 
 export default function BitcoinPlan({ content: data }) {
@@ -97,7 +117,7 @@ export default function BitcoinPlan({ content: data }) {
   const { B, L } = useMemo(() => ({ B: (n, o) => money(n, base, o), L: (n, o) => money(n, local, o) }), [base, local])
   const halvings = useMemo(() => new Set(list(data.plan.events).filter((e) => /halving/i.test(e.label)).map((e) => ymOf(e.d))), [data])
   const today = useToday()
-  const { st, latest, newestNow, fit, put, update, trouble, setTrouble } = useRecords(data)
+  const { st, latest, newestNow, fit, put, update, take, trouble, setTrouble } = useRecords(data)
   const [flying, setFlying] = useState('') // an entry that's logged but still in the air
   const [busy, setBusy] = useState(false)
   const [sheet, setSheet] = useState(null)
@@ -108,6 +128,23 @@ export default function BitcoinPlan({ content: data }) {
   const [away, setAway] = useState(false)
   const [old, setOld] = useState(() => hasOld()) // records from before 24 Nov 2026
   const [planTab, setPlanTab] = useState('years')
+  const still = busy || (!!sheet && sheet.kind !== 'sync') // nothing comes in meanwhile
+  const devices = useSync('bitcoin', {
+    busy: still, fit,
+    onTake: (next) => {
+      const more = next.entries.length - latest.current.entries.length
+      take(next)
+      setTrouble('')
+      if (more > 0) setToast((t) => (t?.undo ? t : { text: `${plural(more, 'entry', 'entries')} came in from another device.` }))
+    },
+  })
+  useCodeWaiting(() => setSheet({ kind: 'sync' }))
+  useEffect(() => {
+    if (still) return undefined
+    const now = loadState()
+    if (now.found) take(now.st)
+    return onStateChange(take)
+  }, [still, take])
   const board = useRef(null)
   const words = useRef(null)
   const panel = useRef(null)
@@ -202,9 +239,13 @@ export default function BitcoinPlan({ content: data }) {
   // Opens the earlier records and joins them to today's. The sealed originals
   // are only put away once the joined ones are safely saved.
   const bringOver = useCallback(async (key) => {
-    const earlier = await openOld(key)
+    const all = await openOld(key)
     setOld(false)
-    if (!earlier) return
+    if (!all) return
+    const gone = sync.gone('bitcoin') // deleted on another device since
+    const earlier = {
+      ...all, entries: all.entries.filter((e) => !gone.has(`e/${e.id}`)), ticks: Object.fromEntries(Object.entries(all.ticks).filter(([key]) => !gone.has(`t/${key}`))),
+    }
     if (put({ ...mergeStates(newestNow(), fit(earlier)), oldKey: key, changedAt: Date.now() })) retireOld()
     setSheet(null)
     setToast({ text: `Brought over ${plural(earlier.entries.length, 'earlier entry', 'earlier entries')}.` })
@@ -292,7 +333,7 @@ export default function BitcoinPlan({ content: data }) {
     if (slot < 0) {
       setFlying('')
       setBusy(false)
-      offerUndo(`${KIND[entry.k]} logged.`, without(entry))
+      setToast({ text: `${KIND[entry.k]} logged.`, undo: () => goBack({ ...latest.current, entries: all }, { ...latest.current, entries: without(entry)(all) }) })
       return
     }
 
@@ -319,23 +360,18 @@ export default function BitcoinPlan({ content: data }) {
     setBusy(false)
   }
 
-  // Undo takes back that one change and nothing else, so whatever was logged
-  // since, here or in another tab, stays.
-  const offerUndo = (text, back) => setToast({ text, undo: () => { update((s) => ({ ...s, entries: back(s.entries) })); setToast(null) } })
-  const saveEdit = (entry) => {
-    const swap = (next) => (all) => all.map((e) => (e.id === next.id ? next : e))
-    const was = latest.current.entries.find((e) => e.id === entry.id)
+  // Undo takes back that one change and nothing else, so whatever came since,
+  // here, in another tab or from another device, stays.
+  const goBack = (after, before) => { put(carry(bitcoin, after, fit(before), newestNow(), true)); setToast(null) }
+  const change = (entries, text) => {
+    const before = latest.current
+    const after = { ...before, entries }
     setSheet(null)
-    update((s) => ({ ...s, entries: swap(entry)(s.entries) }))
-    offerUndo('Saved.', swap(was))
+    put(carry(bitcoin, before, after, newestNow()))
+    setToast({ text, undo: () => goBack(after, before) })
   }
-  const remove = (entry) => {
-    const at = latest.current.entries.findIndex((e) => e.id === entry.id)
-    setSheet(null)
-    update((s) => ({ ...s, entries: without(entry)(s.entries) }))
-    // back in its old place: entries of the same day count in order
-    offerUndo(`Removed: ${KIND[entry.k]}, ${fmtDate(entry.d)}.`, (all) => [...all.slice(0, at), entry, ...all.slice(at)])
-  }
+  const saveEdit = (entry) => change(latest.current.entries.map((e) => (e.id === entry.id ? entry : e)), 'Saved.')
+  const remove = (entry) => change(without(entry)(latest.current.entries), `Removed: ${KIND[entry.k]}, ${fmtDate(entry.d)}.`)
   const log = (preset = {}) => { if (!busy) setSheet({ kind: 'log', preset }) }
   const edit = (entry) => setSheet({ kind: 'edit', id: entry.id })
   const openSlot = (i) => {
@@ -357,22 +393,24 @@ export default function BitcoinPlan({ content: data }) {
     const { st: next, at, error } = await readBackup(await file.text(), was.oldKey)
     if (error) { setToast({ text: NO_RESTORE[error] }); return }
     keepPrevious(was)
-    put({ ...fit(next), oldKey: was.oldKey, changedAt: Date.now() })
+    const after = { ...fit(next), oldKey: was.oldKey, changedAt: Date.now() }
+    put(after)
     setTrouble((t) => (t === 'unreadable' ? '' : t))
     setToast({
       text: `Restored ${plural(next.entries.length, 'entry', 'entries')}${at ? ` from ${fmtWhen(at)}` : ''}.`,
-      undo: () => { put({ ...fit(takePrevious() || was), changedAt: Date.now() }); setToast(null) },
+      undo: () => goBack(after, takePrevious() || was),
     })
   }
   const csv = () => download(`${data.meta.csv}-${localIso()}.csv`, `\ufeff${toCsv(st.entries, bk, data)}`, 'text/csv;charset=utf-8')
 
-  const due = dueItems({ data, st, p, bk, qt, zone, today })
+  const due = dueItems({ data, st, p, bk, qt, zone, today, synced: devices.on && !devices.trouble })
   const others = due.filter((d) => d.id !== 'buy').map((d) => ({ ...d, ...DUE[d.id](d, B) }))
   const act = (d) => ({
     deploy: () => log({ k: 'buy', reserve: true }), cold: () => log({ k: 'out' }), problems: () => go('bp-ledger'), review: () => openPlan('checks'), backup,
   })[d.id]()
 
   const editing = sheet?.kind === 'edit' ? st.entries.find((e) => e.id === sheet.id) : null
+  useEffect(() => { if (sheet?.kind === 'edit' && !editing) setSheet(null) }, [sheet, editing])
   const close = () => setSheet(null)
   const total = early.length + months.length
   const shared = {
@@ -432,7 +470,8 @@ export default function BitcoinPlan({ content: data }) {
                   {month && <p className="gc-quiet">{month.done ? `${monthName} is in.` : `${B(Math.max(0, month.due - month.got))} due for ${monthName}`}</p>}
                   {k < 0 && <p className="gc-quiet">Starts in {startMonth(p, today)} with {B(monthlyAt(p, 0))}</p>}
                 </div>
-                <p className="gc-private"><LockIcon /><span>{TROUBLE[trouble] || 'Saved in this browser only.'}{trouble === 'unreadable' && <> <button type="button" className="kk-link" onClick={() => go('bp-backup')}>Restore one</button></>}</span></p>
+                <SyncLine state={devices} onOpen={() => setSheet({ kind: 'sync' })} {...(st.entries.length ? {} : { off: 'Nothing is logged on this device yet.', act: 'Link this device' })}
+                  trouble={TROUBLE[trouble] && <>{TROUBLE[trouble]}{trouble === 'unreadable' && <> <button type="button" className="kk-link" onClick={() => go('bp-backup')}>Restore one</button></>}</>} />
                 {old && <p className="gc-private"><span>What you logged before 24 Nov 2026 is still sealed here, with the password this page had then. <button type="button" className="kk-link" onClick={() => setSheet({ kind: 'old' })}>Bring it over</button></span></p>}
               </div>
 
@@ -452,7 +491,7 @@ export default function BitcoinPlan({ content: data }) {
 
           <Month due={others} onDue={act} />
           <Years onReplay={replay} />
-          <Ledger onBackup={backup} onRestore={restore} onCsv={csv} onSettings={() => openPlan('settings')} />
+          <Ledger onBackup={backup} onRestore={restore} onCsv={csv} onSettings={() => openPlan('settings')} synced={devices.on} />
           <Wallet />
           <Grow />
           <Plan tab={planTab} onTab={setPlanTab} />
@@ -479,6 +518,10 @@ export default function BitcoinPlan({ content: data }) {
 
         {sheet?.kind === 'log' && (
           <Sheet label="Log an entry" onClose={close}><EntryForm preset={sheet.preset} onSave={bringIn} onCancel={close} /></Sheet>
+        )}
+        {sheet?.kind === 'sync' && (
+          <SyncSheet state={devices} has={st.entries.length} onClose={close} onBack={goBack}
+            onDone={(text, undo) => setToast({ text, undo: undo && (() => { undo(); setToast(null) }) })} />
         )}
         {sheet?.kind === 'old' && <Sheet label="Earlier records" onClose={close}><OldRecords onOpen={bringOver} onClose={close} /></Sheet>}
         {editing && (
