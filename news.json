@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T07:00:17.971Z",
+  "generated": "2026-12-29T09:02:20.380Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,112 @@
   ],
   "medium": [
     {
-      "title": "Module-1 DevOps and linux basic",
-      "url": "https://medium.com/@zakirdev90/module-1-devops-and-linux-basic-044aea17e802",
-      "by": "Zakirdev",
-      "time": 1798527254000,
+      "title": "Give Claude Code your production signals: Sentry and PostHog MCP",
+      "url": "https://medium.com/@yashshh123/give-claude-code-your-production-signals-sentry-and-posthog-mcp-802461cd3bd7",
+      "by": "Yash Shah",
+      "time": 1798534514000,
       "tags": [
-        "linux",
-        "cloud",
+        "claude-code",
+        "software-engineering",
+        "observability"
+      ]
+    },
+    {
+      "title": "How I Back Up and Restore Self-Hosted Supabase",
+      "url": "https://medium.com/@taoufiqlotfi/how-i-back-up-and-restore-self-hosted-supabase-8419f8a0110a",
+      "by": "Taoufiq Lotfi",
+      "time": 1798534471000,
+      "tags": [
+        "supabase",
+        "postgresql",
         "devops"
       ]
     },
     {
-      "title": "Best Open Source AI Coding Agents (Free & Self-Hosted)",
-      "url": "https://medium.com/@TesseractAcade1/best-open-source-ai-coding-agents-free-self-hosted-89c2fc3b082d",
-      "by": "The Tesseract Academy",
-      "time": 1798526761000,
+      "title": "Recursive Self-Improvement: When the Chisel Sharpens Itself",
+      "url": "https://medium.com/@paweesudaj/recursive-self-improvement-when-the-chisel-sharpens-itself-3b4697237efe",
+      "by": "Paweesuda Thippayanasa",
+      "time": 1798534205000,
       "tags": [
-        "developer-tools",
-        "open-source",
-        "artificial-intelligence"
+        "ai",
+        "rsi",
+        "ai-agent"
       ]
     },
     {
-      "title": "Ansible Galaxy Is Offline After a Breach. Check Every Collection You Pulled Since December 7",
-      "url": "https://medium.com/@mirdadoeva.o/ansible-galaxy-is-offline-after-a-breach-check-every-collection-you-pulled-since-december-7-ca02a317b227",
-      "by": "Mirdadoeva Orasta",
-      "time": 1798526670000,
-      "tags": [
-        "cybersecurity",
-        "infrastructure-as-code",
-        "supply-chain-security"
-      ]
-    },
-    {
-      "title": "Turn Left at Dave’s House",
-      "url": "https://medium.com/@ashokramsi/turn-left-at-daves-house-e91d77570bcf",
-      "by": "Ashok Ram",
-      "time": 1798526621000,
+      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
+      "url": "https://medium.com/@stefan.koch897/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-f2d947ba1939",
+      "by": "Plinko Casino Italia",
+      "time": 1798533871000,
       "tags": [
         "software-engineering",
-        "database",
-        "open-source"
+        "web-development",
+        "programming"
       ]
     },
     {
-      "title": "Docker Build Is Slow? Fix Your Cache in 15 Minutes in 2027",
-      "url": "https://medium.com/devops-weekly-update/docker-build-is-slow-fix-your-cache-in-15-minutes-in-2027-e5e3376602f6",
-      "by": "Shiv Jani",
-      "time": 1798526512000,
+      "title": "Best MLM Software Company in Jalgaon — Advanced MLM Software Development Solutions for Your…",
+      "url": "https://medium.com/@sp6_58111/best-mlm-software-company-in-jalgaon-advanced-mlm-software-development-solutions-for-your-d11e545795da",
+      "by": "Sp",
+      "time": 1798533791000,
       "tags": [
-        "github-actions",
-        "docker",
-        "buildkit"
+        "software-engineering",
+        "software-development"
       ]
     },
     {
-      "title": "How to Run a Heavy Linux Job Without Freezing Everything Else",
-      "url": "https://medium.com/my-lifes-mirrow/how-to-run-a-heavy-linux-job-without-freezing-everything-else-2ba49077fe9d",
-      "by": "Sabit",
-      "time": 1798526461000,
+      "title": "Why Most Everyday File Tools Belong in Your Browser",
+      "url": "https://medium.com/@tulo.in/why-most-everyday-file-tools-belong-in-your-browser-7f3e2f92d973",
+      "by": "Tulo",
+      "time": 1798533777000,
       "tags": [
-        "sre",
-        "devops",
-        "llm"
-      ]
-    },
-    {
-      "title": "Why Your System Feels Slow: A Practical Guide to Low-Latency Design",
-      "url": "https://medium.com/@mkcode0323/why-your-system-feels-slow-a-practical-guide-to-low-latency-design-e20edbc7f2fe",
-      "by": "KmDev",
-      "time": 1798526461000,
-      "tags": [
-        "system-design-interview",
-        "performance",
+        "web-development",
+        "productivity",
         "software-engineering"
       ]
     },
     {
-      "title": "Beyond Technical Skills: The Secret to Growing as a Data Analyst",
-      "url": "https://medium.com/@snaazshaikh.india/beyond-technical-skills-the-secret-to-growing-as-a-data-analyst-4415131eb018",
-      "by": "Beyond the Data",
-      "time": 1798526444000,
+      "title": "How to Build Flutter Apps in 2027: My Full Setup",
+      "url": "https://medium.com/@kkakkavas/how-to-build-flutter-apps-in-2027-my-full-setup-98f603027901",
+      "by": "Kostis Kakkavas",
+      "time": 1798533751000,
       "tags": [
+        "firebase",
         "programming",
-        "data-science",
-        "productivity"
+        "flutter"
       ]
     },
     {
-      "title": "Your Git History Can Move and Still Leave Your Permissions Behind",
-      "url": "https://revisit-tech.medium.com/your-git-history-can-move-and-still-leave-your-permissions-behind-842c04447eeb",
-      "by": "Manoj",
-      "time": 1798526388000,
+      "title": "The N+1 SELECT Problem in Hibernate: A Silent Performance Killer",
+      "url": "https://medium.com/@amvy2605/the-n-1-select-problem-in-hibernate-a-silent-performance-killer-bc66e661a417",
+      "by": "Aman Vyas",
+      "time": 1798533745000,
       "tags": [
-        "self-hosting",
-        "software-engineering",
-        "git"
+        "hibernate",
+        "backend-development",
+        "spring-boot"
       ]
     },
     {
-      "title": "Is AI Making Us Smarter or Slowly Making Us Dumb?",
-      "url": "https://medium.com/@rummansiddiqui1990/is-ai-making-us-smarter-or-slowly-making-us-dumb-0649482a67b6",
-      "by": "Rumman Hussain Siddiqui",
-      "time": 1798526384000,
+      "title": "The AI Coding Setup I’d Give My Team in 2026 | Harness Engineering",
+      "url": "https://medium.com/@sreekarreddypindi/the-ai-coding-setup-id-give-my-team-in-2026-harness-engineering-3b7c75ae85b1",
+      "by": "Sreekar Reddy Pindi",
+      "time": 1798533509000,
       "tags": [
-        "software-engineering",
-        "future-of-work",
-        "technology"
+        "ai-agent",
+        "artificial-intelligence",
+        "generative-ai-solution"
+      ]
+    },
+    {
+      "title": "Your Agent Will Break on January 14",
+      "url": "https://jorgepit-14189.medium.com/your-agent-will-break-on-january-14-550a8551f5eb",
+      "by": "George Pipis",
+      "time": 1798533467000,
+      "tags": [
+        "artificial-intelligence",
+        "automation",
+        "ai-agent"
       ]
     }
   ]
