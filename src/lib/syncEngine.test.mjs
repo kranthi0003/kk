@@ -2,10 +2,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { blank, forPlan } from './btcStore.mjs'
 import { cleanAlbum, coinsOf, countCoins, editEntry, splitOut, takeOut } from './goldCoins.mjs'
-import { BOOKS, bitcoin, carry, gold, usStocks } from './syncBooks.mjs'
+import { BOOKS, bitcoin, carry, gold, usStocks, wealth } from './syncBooks.mjs'
 import { inFours, linkFor, newCode, readCode } from './syncCode.mjs'
 import { createSync } from './syncEngine.mjs'
 import { cleanEntry } from './usStocks.mjs'
+import { cleanEntry as cleanWorth, thinned } from './wealth.mjs'
 
 // ── A database that follows supabase/sync.sql, and browsers to go with it ──
 function database() {
@@ -614,6 +615,67 @@ test('a US stocks buy gets its units on one device, and a note, another buy and 
   }
 })
 
+const worthAt = (x, change) => {
+  const st = wealth.load(x.store).state || wealth.blank()
+  if (change) { tick(); wealth.save({ ...st, ...change(st) }, x.store); x.sync.touch('wealth') }
+  return wealth.load(x.store).state
+}
+const owned = (id, more) => cleanWorth({ id, k: 'savings', d: '2026-12-01', a: 100, ...more })
+const dayAgo = (n) => new Date(Date.parse('2026-12-29T00:00:00Z') - n * 864e5).toISOString().slice(0, 10)
+
+test('the Wealth page joins devices that were linked before it, and what each adds while apart comes together', async () => {
+  const { db, a, b } = await pair(3)
+  const older = BOOKS.filter((x) => x !== wealth)
+  for (const x of [a, b]) x.sync = createSync({ store: x.store, now: () => clock, call: x.call, books: older })
+  db.rows.clear(); a.sync.stop(); b.sync.stop()
+  await a.sync.start(); await b.sync.link(a.sync.look().code)
+  assert.equal(db.rows.size, 3)
+  // Both get the new page, and only one of them is on it when something is added.
+  for (const x of [a, b]) x.sync = createSync({ store: x.store, now: () => clock, call: x.call })
+  worthAt(a, () => ({ entries: [owned('x', { n: 'Everyday' }), owned('fund', { k: 'mf', s: '111111', u: 5 })], days: { [dayAgo(1)]: [100, 0, 90, 1, 1] }, hidden: true }))
+  await a.go(); await b.go()
+  assert.equal(db.rows.size, 4)
+  assert.deepEqual({ ...worthAt(b), changedAt: 0 }, { ...worthAt(a), hidden: false, changedAt: 0 }) // hiding is each device's own
+
+  a.online = b.online = false
+  a.add('coin', 1) // on the gold page
+  worthAt(a, (st) => ({ entries: [...st.entries.map((e) => (e.id === 'x' ? { ...e, a: 250, d: '2026-12-28' } : e)), owned('from-a')], days: { ...st.days, [dayAgo(0)]: [350, 0, 90, 5, 1] } }))
+  worthAt(b, (st) => ({ entries: [...st.entries.map((e) => (e.id === 'x' ? { ...e, e: true, n: 'For emergencies' } : e.id === 'fund' ? { ...e, u: 7 } : e)), owned('from-b', { k: '-Chit fund' })], days: { ...st.days, [dayAgo(2)]: [90, 0, 90, 5, 1] } }))
+  a.online = b.online = true
+  await a.go(); await b.go(); await a.go()
+  for (const x of [a, b]) {
+    assert.deepEqual(worthAt(x).entries.map((e) => [e.id, e.k, e.n, e.a, e.d, e.u, e.e]).sort(), [
+      ['from-a', 'savings', '', 100, '2026-12-01', 0, false], ['from-b', '-Chit fund', '', 100, '2026-12-01', 0, false],
+      ['fund', 'mf', '', 0, '2026-12-01', 7, false], ['x', 'savings', 'For emergencies', 250, '2026-12-28', 0, true],
+    ])
+    assert.deepEqual(Object.keys(worthAt(x).days), [dayAgo(2), dayAgo(1), dayAgo(0)])
+    assert.equal(x.count(), 4)
+  }
+})
+
+test("days that were thinned out stay out, and going back to an older copy keeps the days since", async () => {
+  const { a, b } = await pair()
+  const all = Object.fromEntries(Array.from({ length: 200 }, (_, i) => [dayAgo(i), [1000 - i, 0, 90, 1, 1]]))
+  worthAt(a, () => ({ entries: [owned('x')], days: Object.fromEntries(Object.entries(all).filter(([d]) => d <= dayAgo(5))) }))
+  await a.go(); await b.go()
+  const copy = wealth.view(worthAt(b))
+  const kept = thinned(all)
+  worthAt(a, () => ({ entries: [owned('x', { a: 5 })], days: kept }))
+  await a.go(); await b.go(); await a.go()
+  for (const x of [a, b]) assert.deepEqual(Object.keys(worthAt(x).days), Object.keys(kept).sort())
+
+  b.sync.bringBack('wealth', copy)
+  await b.go(); await a.go()
+  for (const x of [a, b]) {
+    assert.equal(worthAt(x).entries[0].a, 100)
+    assert.ok([0, 1, 2, 3, 4].every((n) => dayAgo(n) in worthAt(x).days))
+  }
+  // Records that lack some of those days, from a backup say, take none away from another device.
+  worthAt(a, () => ({ entries: [owned('x', { a: 7 })], days: Object.fromEntries(Object.entries(kept).filter(([d]) => d <= dayAgo(30))) }))
+  await a.go(); await b.go()
+  assert.deepEqual([worthAt(b).entries[0].a, dayAgo(0) in worthAt(b).days, dayAgo(20) in worthAt(b).days], [7, true, true])
+})
+
 // A page that starts to sync later, as small as a book can be.
 const later = {
   id: 'later', name: 'Later', words: ['line', 'lines'],
@@ -671,5 +733,5 @@ test("a page leaves alone what it doesn't know in its own records", async () => 
 })
 
 test('every page that syncs has what the panel needs', () => {
-  assert.deepEqual(BOOKS.map((b) => [b.id, b.name, b.words.length]), [['gold', 'Gold', 2], ['bitcoin', 'Bitcoin', 2], ['us-stocks', 'US stocks', 2]])
+  assert.deepEqual(BOOKS.map((b) => [b.id, b.name, b.words.length]), [['gold', 'Gold', 2], ['bitcoin', 'Bitcoin', 2], ['us-stocks', 'US stocks', 2], ['wealth', 'Wealth', 2]])
 })

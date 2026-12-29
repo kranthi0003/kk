@@ -4,8 +4,7 @@ import { NUMBERS, SETS } from '../lib/goldArt'
 import {
   GOAL, MAX_COINS, SET, albumOf, cleanAlbum, coinsOf, countCoins, dayKey, editEntry, emptyAlbum, newId, ratesFor, reached, splitOut, takeOut, totals,
 } from '../lib/goldCoins.mjs'
-import { backupText, loadAlbum, loadPrice, onAlbumChange, readBackup, saveAlbum, savePrice } from '../lib/goldStore.mjs'
-import { fetchGold } from '../lib/goldPrice.mjs'
+import { backupText, loadAlbum, onAlbumChange, readBackup, saveAlbum } from '../lib/goldStore.mjs'
 import { chime, ting } from '../lib/goldSound'
 import { startDotField } from '../lib/dotField'
 import { sync, useCodeWaiting, useSync } from '../lib/sync'
@@ -20,6 +19,7 @@ import RateForm from './gold/RateForm'
 import SetArt from './gold/SetArt'
 import Sets from './gold/Sets'
 import Sheet from './gold/Sheet'
+import { useGoldPrice } from './gold/feeds'
 import { BackIcon, CloseIcon, NextIcon, Purity, SoundIcon, coinsWord, fmtDay, fmtTime, percent, rupees, signed } from './gold/kit'
 import SyncLine from './sync/SyncLine'
 import SyncSheet from './sync/SyncSheet'
@@ -32,7 +32,6 @@ import './gold/gold.css'
 // src/lib/goldCoins.mjs, storage in goldStore.mjs, the price in goldPrice.mjs,
 // the drawings in goldArt.js and the movement in goldStage.js.
 
-const REFRESH = 5 * 60000
 const MILE = {
   25: "That's a quarter of the album.", 50: "That's half the album.", 75: 'Three quarters of the album.',
   100: 'The album is full. The next coin starts a second one.',
@@ -63,35 +62,6 @@ function useToday() {
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', check) }
   }, [])
   return day
-}
-
-// The newest price there is: the last one that loaded, until a newer one does.
-function useGoldPrice() {
-  const [price, setPrice] = useState(() => loadPrice())
-  const [status, setStatus] = useState('loading')
-  const tried = useRef(0)
-  const load = useCallback(async (signal) => {
-    tried.current = Date.now()
-    setStatus('loading')
-    try {
-      const next = await fetchGold(signal)
-      setPrice((now) => {
-        if (now && now.at > next.at) return now
-        savePrice(next)
-        return next
-      })
-      setStatus('ok')
-    } catch { if (!signal?.aborted) setStatus('failed') }
-  }, [])
-  useEffect(() => {
-    const stop = new AbortController()
-    const again = () => { if (!document.hidden && Date.now() - tried.current > REFRESH - 1000) load(stop.signal) }
-    load(stop.signal)
-    const timer = setInterval(again, REFRESH)
-    document.addEventListener('visibilitychange', again)
-    return () => { stop.abort(); clearInterval(timer); document.removeEventListener('visibilitychange', again) }
-  }, [load])
-  return { price, status, reload: () => load() }
 }
 
 // Rupees that count up to a new total instead of jumping.

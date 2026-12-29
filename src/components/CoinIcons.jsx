@@ -30,6 +30,9 @@ const GIVE = 'M16 17.2c-4.3-3.1-6.7-5.5-6.7-8.4 0-2 1.55-3.5 3.45-3.5 1.35 0 2.5
 const TOWERS = 'M8.2 17.4h4.2v6.4H8.2zM13.9 13h4.2v10.8h-4.2zM19.6 8.4h1.6V6.2h1v2.2h1.6v15.4h-4.2z'
 const WINDOWS = 'M9.6 19.2h1.4v1.4H9.6zM15.3 14.8h1.4v1.4h-1.4zM15.3 18.4h1.4v1.4h-1.4zM21 10.6h1.4V12H21zM21 14.2h1.4v1.4H21zM21 17.8h1.4v1.4H21z'
 
+// The middle of the sunflower on #/wealth: seeds a golden angle apart.
+const SEEDS = 'M14.4 14.6a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M16.3 18.1a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M10.7 15.7a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M17.9 13.3a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M13.5 21.0a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M11.4 11.3a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M20.3 17.6a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M8.6 19.0a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M16.8 9.4a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M17.2 22.8a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M7.3 12.7a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M22.2 13.6a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M10.1 23.4a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0M12.5 7.4a1.62 1.62 0 1 0 3.24 0a1.62 1.62 0 1 0-3.24 0'
+
 export function BitcoinCoin() {
   return (
     <Coin metal="bitcoin">
@@ -58,6 +61,16 @@ export function StocksCoin() {
       <path d={TOWERS} transform="translate(.45 .5)" fill="var(--edge)" />
       <path d={TOWERS} fill="var(--mark)" />
       <path d={WINDOWS} fill="var(--edge)" />
+    </Coin>
+  )
+}
+
+// The flower on the Wealth page, which has a seed for everything the others hold.
+export function WealthCoin() {
+  return (
+    <Coin metal="wealth">
+      <path d={SEEDS} transform="translate(.4 .5)" fill="var(--edge)" />
+      <path d={SEEDS} fill="var(--mark)" />
     </Coin>
   )
 }

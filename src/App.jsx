@@ -14,7 +14,7 @@ import ResumeViewer from './components/ResumeViewer'
 import AIChatbot from './components/AIChatbot'
 import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
 import AlwaysDark from './components/AlwaysDark'
-import { BitcoinCoin, GiveCoin, GoldCoin, StocksCoin } from './components/CoinIcons'
+import { BitcoinCoin, GiveCoin, GoldCoin, StocksCoin, WealthCoin } from './components/CoinIcons'
 import { NAME as TRUST, NOTE as TRUST_NOTE } from './latha/name'
 import { startFlow } from './lib/flow'
 import { codeWaiting } from './lib/syncLink'
@@ -360,6 +360,19 @@ function AppPages({ route, intro }) {
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
         <Lock name="Gold coins" icon={<GoldCoin />} hint={linking()} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
       </Suspense>
+    )
+  }
+
+  // Wealth, private and always dark: everything owned minus everything owed. Gold,
+  // Bitcoin and US stocks come in from their own pages. The lock opens the Bitcoin
+  // page's payload, because that page's functions need it.
+  if (route.toLowerCase().replace(/\/+$/, '') === '#/wealth') {
+    return (
+      <AlwaysDark>
+        <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
+          <Lock name="Wealth" icon={<WealthCoin />} hint={linking()} payload={() => import('./lib/bitcoinPayload')} page={() => import('./components/Wealth')} />
+        </Suspense>
+      </AlwaysDark>
     )
   }
 
