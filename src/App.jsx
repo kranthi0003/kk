@@ -16,6 +16,7 @@ import AgentIntro, { wantsAgentIntro } from './components/AgentIntro'
 import { BitcoinCoin, GiveCoin, GoldCoin } from './components/CoinIcons'
 import { NAME as TRUST, NOTE as TRUST_NOTE } from './latha/name'
 import { startFlow } from './lib/flow'
+import { codeWaiting } from './lib/syncLink'
 
 
 const BattlePage = lazy(() => import('./components/battle/BattlePage'))
@@ -161,6 +162,9 @@ export default function App() {
     </>
   )
 }
+
+// Someone scanned the code that links this device to their others.
+const linking = () => (codeWaiting() ? 'Once it opens, this device gets linked to your others.' : '')
 
 function AppPages({ route, intro }) {
   const [matrixActive, setMatrixActive] = useState(false)
@@ -343,17 +347,17 @@ function AppPages({ route, intro }) {
   if (['#/bitcoin', '#/stack'].includes(route.toLowerCase().replace(/\/+$/, ''))) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
-        <Lock name="Bitcoin" icon={<BitcoinCoin />} payload={() => import('./lib/bitcoinPayload')} page={() => import('./components/BitcoinPlan')} />
+        <Lock name="Bitcoin" icon={<BitcoinCoin />} hint={linking()} payload={() => import('./lib/bitcoinPayload')} page={() => import('./components/BitcoinPlan')} />
       </Suspense>
     )
   }
 
-  // Gold coins, private: an album of a hundred 1 gram coins, kept in this
-  // browser, and what they're worth at today's rate.
+  // Gold coins, private: an album of a hundred 1 gram coins and what they're
+  // worth at today's rate. Kept in this browser, or synced (lib/sync.js).
   if (route.toLowerCase().replace(/\/+$/, '') === '#/gold') {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
-        <Lock name="Gold coins" icon={<GoldCoin />} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
+        <Lock name="Gold coins" icon={<GoldCoin />} hint={linking()} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
       </Suspense>
     )
   }

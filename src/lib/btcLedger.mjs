@@ -392,7 +392,7 @@ export function toCsv(entries, bk, data) {
 
 // ── What's due ───────────────────────────────────────────────────────────
 // Things to do now, most pressing first. The page puts them into words.
-export function dueItems({ data, st, p, bk, qt, zone, today }) {
+export function dueItems({ data, st, p, bk, qt, zone, today, synced = false }) {
   const out = []
   const ym = ymOf(today)
   const k = ymIndex(ym) - ymIndex(p.start)
@@ -413,7 +413,8 @@ export function dueItems({ data, st, p, bk, qt, zone, today }) {
     const { year, due } = reviewNow(review, p, today)
     if (due && list(review.items).some((it) => !st.ticks[tickKey(review, it.id, year)])) out.push({ id: 'review', year })
   }
-  if (bk.count && (!st.backupAt || Date.now() - st.backupAt > 30 * DAY_MS)) out.push({ id: 'backup', first: !st.backupAt })
+  // Synced records are on more than one device already, so they don't need the reminder.
+  if (bk.count && !synced && (!st.backupAt || Date.now() - st.backupAt > 30 * DAY_MS)) out.push({ id: 'backup', first: !st.backupAt })
   return out
 }
 

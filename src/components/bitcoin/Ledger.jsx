@@ -22,7 +22,7 @@ function Tile({ label, value, children }) {
 
 // Everything logged, newest first, with the starting stack underneath, what it
 // adds up to, and the backup that keeps it safe.
-export default function Ledger({ onBackup, onRestore, onCsv, onSettings }) {
+export default function Ledger({ onBackup, onRestore, onCsv, onSettings, synced }) {
   const { st, p, bk, qt, k, today, base, B, L, log, edit, remove } = useBook()
   const [all, setAll] = useState(false)
   const file = useRef(null)
@@ -77,7 +77,7 @@ export default function Ledger({ onBackup, onRestore, onCsv, onSettings }) {
         <div className="kk-sheet gc-keep" id="bp-backup">
           <div>
             <p className="kk-h3">Keep a copy</p>
-            <p>What you log is only in this browser. A backup file brings it back here or on another device. {st.backupAt ? `Last one: ${fmtWhen(st.backupAt)}.` : 'None made yet.'}</p>
+            <p>{synced ? 'What you log is on all your linked devices. A backup file is one more way to get it back, and restoring one changes it everywhere.' : 'What you log is only in this browser. A backup file brings it back here or on another device.'} {st.backupAt ? `Last one: ${fmtWhen(st.backupAt)}.` : 'None made yet.'}</p>
           </div>
           <div className="gc-keep-act">
             <button type="button" className="btn-secondary" onClick={onBackup}>Download a backup</button>

@@ -16,7 +16,8 @@ import './lock.css'
 // `payload` loads a file written by scripts/private-payload.mjs. `page` loads the
 // page itself, and isn't called until the password is right. The page gets what
 // was in the payload as `content`, along with any other props given here. `note`
-// is what the lock says about the page, "private" unless told otherwise.
+// is what the lock says about the page, "private" unless told otherwise, and
+// `hint` is one more sentence, if there's something to say.
 
 const opened = new Map() // name → the page and its content, once unlocked
 
@@ -32,7 +33,7 @@ export default function Lock(props) {
   return <Door key={props.name} {...props} />
 }
 
-function Door({ name, icon, note = 'private', payload, page, ...rest }) {
+function Door({ name, icon, note = 'private', hint, payload, page, ...rest }) {
   const [state, setState] = useState(() => (opened.has(name) ? 'open' : unlocked() ? 'trying' : 'asking'))
   const asked = useRef(false)
 
@@ -51,7 +52,7 @@ function Door({ name, icon, note = 'private', payload, page, ...rest }) {
   }
   if (state === 'trying') return <div className="pr-backdrop-base" aria-hidden="true" />
   return (
-    <Ask name={name} icon={icon} note={note} payload={payload}
+    <Ask name={name} icon={icon} note={note} hint={hint} payload={payload}
       onTry={(typed, meanwhile) => enter({ name, payload, page }, typed, meanwhile)}
       onOpen={() => { asked.current = true; setState('open') }} />
   )
@@ -65,7 +66,7 @@ const TURN = [
 ]
 const NO = [0, -9, 8, -6, 4, 0].map((x) => ({ transform: `translateX(${x}px)` }))
 
-function Ask({ name, icon, note, payload, onTry, onOpen }) {
+function Ask({ name, icon, note, hint, payload, onTry, onOpen }) {
   const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -125,7 +126,7 @@ function Ask({ name, icon, note, payload, onTry, onOpen }) {
           <div ref={words} className="kk-lock-words">
             <span ref={coin} className="kk-lock-coin">{icon}</span>
             <h1 className="font-heading">{name}</h1>
-            <p>This page is {note}.</p>
+            <p>This page is {note}.{hint && ` ${hint}`}</p>
             <form onSubmit={submit}>
               {/* the name a password manager saves it under */}
               <input type="text" name="username" autoComplete="username" value="private pages" readOnly hidden />

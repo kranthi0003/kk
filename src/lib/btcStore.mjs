@@ -1,6 +1,6 @@
-// Where the Bitcoin page (#/bitcoin) keeps its records, and the only file that
-// knows. They stay in this browser's localStorage and in backup files the
-// visitor downloads; nothing is sent anywhere.
+// Where the Bitcoin page (#/bitcoin) keeps its records in this browser, and the
+// backup files the visitor downloads. If someone links their devices, sync.js
+// reads and writes the records through here too, and sends them on encrypted.
 //
 // The format is the one the page has always used, so older records and older
 // backups open here, and a backup made here opens in an older copy of the page.
@@ -36,7 +36,7 @@ function normalise(raw) {
 // be hidden by numbers meant for the last. These stay, as they're as true as
 // before: what the starting stack cost and whether it counts, and when to move
 // coins or stop saving up. Entries are never touched.
-const STAYS = ['openLocal', 'openOff', 'openUnits', 'openWhere', 'threshold', 'capMonths']
+export const STAYS = ['openLocal', 'openOff', 'openUnits', 'openWhere', 'threshold', 'capMonths']
 export function forPlan(st, data) {
   const version = num(data.plan.version, 1)
   if (num(st.planFor, 1) === version) return st
@@ -63,7 +63,7 @@ const area = () => {
   } catch { return null }
 }
 
-// { st, trouble }. Records that can't be read are set aside, not lost.
+// { st, trouble, found }. Records that can't be read are set aside, not lost.
 export function loadState(store = area()) {
   let raw = null
   try {
@@ -72,7 +72,8 @@ export function loadState(store = area()) {
   } catch { return { st: blank(), trouble: 'blocked' } }
   if (!raw) return { st: blank(), trouble: '' }
   try {
-    return { st: normalise(JSON.parse(raw)), trouble: '' }
+    const saved = JSON.parse(raw)
+    return { st: normalise(saved), trouble: '', found: Array.isArray(saved?.entries) }
   } catch {
     setAside(raw, store)
     return { st: blank(), trouble: 'unreadable' }
@@ -105,11 +106,19 @@ export function newest(st, store = area()) {
   return saved && num(saved.changedAt) > num(st.changedAt) ? normalise(saved) : st
 }
 
-// Tells this tab when another one changes the records.
+// Tells this tab when another one changes the records. A phone can freeze a
+// tab, and then it hears nothing, so it looks again when it's back.
 export function onStateChange(fn) {
   const heard = (e) => { if (e.key === STORE || e.key === null) fn(loadState().st) }
+  const back = () => { const { st, found } = loadState(); if (found && document.visibilityState === 'visible') fn(st) }
   window.addEventListener('storage', heard)
-  return () => window.removeEventListener('storage', heard)
+  window.addEventListener('pageshow', back)
+  document.addEventListener('visibilitychange', back)
+  return () => {
+    window.removeEventListener('storage', heard)
+    window.removeEventListener('pageshow', back)
+    document.removeEventListener('visibilitychange', back)
+  }
 }
 
 // ── Backup files ───────────────────────────────────────────────────────────

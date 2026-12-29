@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  albumOf, cheapestOf, cleanAlbum, coinsOf, paceOf, premiumOf, ratesFor, reached, readNumber, setsOf, splitOut, totals,
+  albumOf, cheapestOf, cleanAlbum, coinsOf, countCoins, editEntry, paceOf, placesOf, premiumOf, ratesFor, reached, readNumber, setsOf, splitOut, takeOut, totals,
 } from './goldCoins.mjs'
 import { backupText, loadAlbum, loadPrice, readBackup, saveAlbum } from './goldStore.mjs'
 import { fromDaily, fromLive } from './goldPrice.mjs'
@@ -65,6 +65,39 @@ test('taking one coin out of a purchase keeps every number in place', () => {
   assert.equal(splitOut(entries, 8).entries, entries)
 })
 
+test('a coin stays the same coin however its purchase is changed', () => {
+  const at = (entries) => entries.map((e) => [e.id, placesOf(e).join()])
+  let all = [{ ...buy(8, null), id: 'a' }, { ...buy(2, 9000), id: 'b' }]
+  all = takeOut(all, 5)
+  assert.deepEqual(at(all), [['a+0-3.5', '0,1,2,3,5,6,7'], ['b', '0,1']])
+  all = splitOut(all, 6).entries
+  assert.deepEqual(at(all), [['a+0-3.5', '0,1,2,3,5'], ['a+6', '6'], ['a+7', '7'], ['b', '0,1']])
+  all = editEntry(all, 'a+6', { paid: 9100 })
+  assert.equal(coinsOf(all)[5].entry.paid, 9100)
+
+  // Fewer coins go from the end, and more go on after the last one.
+  assert.deepEqual(at(editEntry(all, 'b', { n: 1 })), [...at(all).slice(0, 3), ['b', '0']])
+  assert.deepEqual(at(editEntry(all, 'b', { n: 4 })), [...at(all).slice(0, 3), ['b', '0,1,2,3']])
+  const more = editEntry(all, 'a+0-3.5', { n: 7 })
+  assert.deepEqual(at(more), [['a+0-3.5', '0,1,2,3,5'], ['a+6', '6'], ['a+7', '7,8,9'], ['b', '0,1']])
+  assert.equal(coinsOf(more)[5].entry.paid, 9100)
+  assert.deepEqual(at(cleanAlbum({ entries: more }).entries), at(more))
+  const dearer = editEntry(all, 'a+0-3.5', { n: 6, paid: 9500 })
+  assert.deepEqual(dearer.map((e) => [e.n, e.paid]), [[5, 9500], [1, 9100], [1, null], [1, 9500], [2, 9000]])
+})
+
+test('an id that says too much, or the same as another, is sorted out without losing a coin', () => {
+  let all = [{ ...buy(60, null), id: 'abcdefghijkl' }]
+  for (let no = 2; no < 30; no += 1) all = takeOut(all, no)
+  assert.equal(countCoins(all), 32)
+  assert.ok(all.every((e) => e.id.length <= 40))
+  assert.equal(new Set(all.flatMap((e) => placesOf(e))).size, 32)
+  const twice = { entries: [{ ...buy(3, 1), id: 'a' }, { ...buy(2, 2), id: 'b' }, { ...buy(3, 3), id: 'a' }, { ...buy(1, 4), id: 'a+1' }] }
+  const clean = cleanAlbum(twice).entries
+  assert.deepEqual(clean.map((e) => [e.id, e.n, e.paid]), [['a', 3, 1], ['b', 2, 2], ['a~2', 3, 3], ['a~3', 1, 4]])
+  assert.deepEqual(cleanAlbum(twice).entries, clean)
+})
+
 test('the pace needs a second purchase and a month to go on', () => {
   assert.equal(paceOf([buy(30, null)], TODAY), null)
   assert.equal(paceOf([buy(30, null, '2026-01-01')], TODAY), null)
@@ -103,7 +136,8 @@ test('an album survives storage and a backup file, and nothing else is accepted'
   assert.ok(readBackup('hello').error)
 
   const messy = cleanAlbum({ entries: [{ n: 0 }, null, { n: '3', paid: 'abc', date: '2026-02-30', karat: 18 }, { n: 5000 }], duty: 'x', own: { rate: 5 } })
-  assert.deepEqual(messy.entries.map((e) => [e.n, e.paid, e.date, e.karat]), [[3, null, '', 22], [997, null, '', 22]])
+  assert.deepEqual(messy.entries.map((e) => [e.n, e.paid, e.date, e.karat]), [[3, null, '', 22], [1000, null, '', 22]])
+  assert.equal(countCoins(cleanAlbum({ entries: Array(9).fill({ n: 1000 }) }).entries), 5000)
   assert.equal(messy.duty, 15)
   assert.equal(messy.own, null)
 

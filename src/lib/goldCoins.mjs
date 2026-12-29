@@ -6,6 +6,7 @@
 export const GOAL = 100 // coins in an album
 export const SET = 10 // coins in a set
 export const MAX_COINS = 1000
+const HOLD = 5000 // coins the page will read: two devices can each have added up to the limit
 export const MILESTONES = [25, 50, 75, 100]
 // 22K coins carry the 916 hallmark: 91.6% of what the same weight of 24K is worth.
 export const FINENESS = { 22: 0.916, 24: 1 }
@@ -52,22 +53,61 @@ export function cleanEntry(raw) {
   }
 }
 
+// Which coins of its purchase an entry holds, counting from 0. That's the first
+// n unless the id says otherwise: `abc+5` starts at the sixth coin, and
+// `abc+0-3.5` holds the first four and goes on from the sixth. So a coin stays
+// the same coin on every device, however its purchase was split up since.
+const PART = /^(.+?)\+(\d+(?:-\d+)?(?:\.\d+(?:-\d+)?)*)$/
+export const purchaseOf = (id) => id.match(PART)?.[1] ?? id
+export function placesOf(e) {
+  const runs = (e.id.match(PART)?.[2] ?? '0').split('.').map((r) => r.split('-').map(Number))
+  const out = []
+  runs.forEach(([from, to = from], i) => {
+    const end = i === runs.length - 1 ? Infinity : to
+    for (let k = from; k <= end && out.length < e.n; k++) out.push(k)
+  })
+  for (let k = Math.max(...out) + 1; out.length < e.n; k++) out.push(k)
+  return out
+}
+// The entries that hold these coins of a purchase: one, unless its id would get
+// too long to say which.
+export function entriesFor(purchase, places, like) {
+  const runs = []
+  for (const k of places) {
+    const run = runs.at(-1)
+    if (run && run[1] === k - 1) run[1] = k
+    else runs.push([k, k])
+  }
+  const says = runs.map(([a, b], i) => (i === runs.length - 1 || a === b ? a : `${a}-${b}`)).join('.')
+  const id = says === '0' ? purchase : `${purchase}+${says}`
+  if (id.length <= 40 || runs.length === 1) return [{ ...like, id, n: places.length }]
+  const cut = places.indexOf(runs[Math.ceil(runs.length / 2)][0])
+  return [...entriesFor(purchase, places.slice(0, cut), like), ...entriesFor(purchase, places.slice(cut), like)]
+}
+
 export const emptyAlbum = () => ({ v: 1, started: false, entries: [], duty: DUTY, own: null, sound: false, backupAt: 0 })
 
 // Anything read from storage or a backup file goes through here, so the page
 // only ever sees well-formed records. Returns null if it isn't an album.
 export function cleanAlbum(raw) {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.entries)) return null
-  const seen = new Set()
+  const last = new Map() // the last coin seen of each purchase
   const entries = []
-  let room = MAX_COINS
+  let room = HOLD
   for (const item of raw.entries) {
     const e = cleanEntry(item)
     if (!e || !room) continue
-    if (seen.has(e.id)) e.id = newId()
-    seen.add(e.id)
     e.n = Math.min(e.n, room)
     room -= e.n
+    // The parts of a purchase stand together, in order. One that doesn't fit is a purchase of its own.
+    const from = purchaseOf(e.id)
+    const near = entries.length > 0 && purchaseOf(entries.at(-1).id) === from
+    if (last.has(from) && !(near && placesOf(e)[0] > last.get(from))) {
+      let k = 2
+      while (last.has(`${from.slice(0, 34)}~${k}`)) k++
+      e.id = `${from.slice(0, 34)}~${k}`
+    }
+    last.set(purchaseOf(e.id), placesOf(e).at(-1))
     entries.push(e)
   }
   const duty = readNumber(raw.duty)
@@ -92,25 +132,53 @@ export function coinsOf(entries) {
   return out
 }
 
-// Makes one coin its own purchase, so it can have its own price and date. The
-// rest of the purchase stays around it and no coin changes its number.
-export function splitOut(entries, no) {
+// Where coin `no` is: its entry, and its place in it.
+function find(entries, no) {
   let at = 0
   for (let i = 0; i < entries.length; i++) {
-    const e = entries[i]
-    if (no > at + e.n) { at += e.n; continue }
-    if (e.n === 1) return { entries, id: e.id }
-    const before = no - at - 1
-    const after = e.n - before - 1
-    const one = { ...e, id: newId(), n: 1 }
-    const parts = [
-      before && { ...e, n: before },
-      one,
-      after && { ...e, id: before ? newId() : e.id, n: after },
-    ].filter(Boolean)
-    return { entries: [...entries.slice(0, i), ...parts, ...entries.slice(i + 1)], id: one.id }
+    if (no <= at + entries[i].n) return { i, e: entries[i], k: no - at - 1 }
+    at += entries[i].n
   }
-  return { entries, id: null }
+  return null
+}
+
+// Gives one coin an entry of its own, so it can have its own price and date.
+// The rest of the purchase stays around it and no coin changes its number.
+export function splitOut(entries, no) {
+  const { i, e, k } = find(entries, no) || {}
+  if (!e) return { entries, id: null }
+  if (e.n === 1) return { entries, id: e.id }
+  const places = placesOf(e)
+  const [one] = entriesFor(purchaseOf(e.id), [places[k]], e)
+  const parts = [places.slice(0, k), places.slice(k + 1)].map((some) => (some.length ? entriesFor(purchaseOf(e.id), some, e) : []))
+  return { entries: [...entries.slice(0, i), ...parts[0], one, ...parts[1], ...entries.slice(i + 1)], id: one.id }
+}
+
+// Takes out one coin, and only that one.
+export function takeOut(entries, no) {
+  const { i, e, k } = find(entries, no) || {}
+  if (!e) return entries
+  const rest = placesOf(e).filter((_, j) => j !== k)
+  return [...entries.slice(0, i), ...(rest.length ? entriesFor(purchaseOf(e.id), rest, e) : []), ...entries.slice(i + 1)]
+}
+
+// Changes an entry. More coins go on after the last one its purchase has, and
+// every coin that was there keeps its place and its number.
+export function editEntry(entries, id, patch) {
+  const i = entries.findIndex((e) => e.id === id)
+  if (i < 0) return entries
+  const next = { ...entries[i], ...patch, id }
+  const from = purchaseOf(id)
+  const places = placesOf(entries[i]).slice(0, next.n)
+  const more = next.n - places.length
+  let last = i
+  while (last + 1 < entries.length && purchaseOf(entries[last + 1].id) === from) last++
+  const end = placesOf(entries[last])
+  const extra = Array.from({ length: more }, (_, k) => end.at(-1) + 1 + k)
+  if (last === i || !more) return [...entries.slice(0, i), ...entriesFor(from, [...places, ...extra], next), ...entries.slice(i + 1)]
+  const like = (e) => JSON.stringify([e.paid, e.date, e.karat, e.note])
+  const tail = like(entries[last]) === like(next) ? entriesFor(from, [...end, ...extra], entries[last]) : [entries[last], ...entriesFor(from, extra, next)]
+  return [...entries.slice(0, i), ...entriesFor(from, places, next), ...entries.slice(i + 1, last), ...tail, ...entries.slice(last + 1)]
 }
 
 // ── Rates and totals ───────────────────────────────────────────────────────

@@ -250,4 +250,5 @@ html:has(.gc-sheet[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .gc-toast p { flex: 1; }
   .gc-sheet { width: 100%; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--r-l) var(--r-l) 0 0; }
   .gc-sheet-in { padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); }
+  .gc-part + .gc-part { margin-inline: -18px; padding-inline: 18px; }
 }
