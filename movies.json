@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T11:37:47.254Z",
+  "generated": "2026-12-30T04:21:08.338Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -31,7 +31,7 @@
       "precision": null,
       "by": "Rohit Shetty",
       "desc": "Upcoming Indian film by Rohit Shetty",
-      "poster": null,
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/43/Golmaal_5_film_poster.jpg/120px-Golmaal_5_film_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Golmaal_5",
       "imdb": "https://www.imdb.com/title/tt9598520/"
     },

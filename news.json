@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T11:38:44.199Z",
+  "generated": "2026-12-30T04:22:17.900Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "“What Happens When That Fails?” Your System Design Answer Is Only as Strong as Its Worst Box",
-      "url": "https://medium.com/engineering-playbook/system-design-failure-mode-questions-c9dbea09bd8a",
-      "by": "The Engineer's War",
-      "time": 1798544160000,
+      "title": "Every Kubelet Started on cgroup v2. A Week Later One Java Service Kept Getting OOMKilled",
+      "url": "https://medium.com/@subham11/every-kubelet-started-on-cgroup-v2-a-week-later-one-java-service-kept-getting-oomkilled-0d3f84d619e6",
+      "by": "Satyyam Das",
+      "time": 1798603613000,
       "tags": [
-        "site-reliability",
-        "interview",
+        "devops",
+        "java",
+        "linux"
+      ]
+    },
+    {
+      "title": "How Large Language Models Actually Work: Understanding Transformers Through the Human Body",
+      "url": "https://medium.com/@kartikgautam14/how-large-language-models-actually-work-understanding-transformers-through-the-human-body-a1aa0c0c0e85",
+      "by": "Kartikey Gautam",
+      "time": 1798603439000,
+      "tags": [
+        "artificial-intelligence",
+        "large-language-models",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Spring Boot Container Killed with Exit Code 137? How to Fix Java Memory in Docker",
+      "url": "https://medium.com/@s.saru7072/spring-boot-container-killed-with-exit-code-137-how-to-fix-java-memory-in-docker-7ab0a8f36d8f",
+      "by": "Sarukhan Muthuraman",
+      "time": 1798603423000,
+      "tags": [
+        "docker",
+        "devops",
+        "spring-boot"
+      ]
+    },
+    {
+      "title": "S3 Holds 500 Trillion Objects. Here Is How It Almost Never Loses One",
+      "url": "https://medium.com/@jashambaliya1/s3-holds-500-trillion-objects-here-is-how-it-almost-never-loses-one-68a8bfa15385",
+      "by": "Jash Ambaliya",
+      "time": 1798603263000,
+      "tags": [
+        "software-architecture",
+        "cloud-computing",
         "distributed-systems"
       ]
     },
     {
-      "title": "From 110 ms to 1.5 ms: ten fixes that made my Rust terminal app fast",
-      "url": "https://medium.com/@simonrothgang/from-110-ms-to-1-5-ms-ten-fixes-that-made-my-rust-terminal-app-fast-c1c16111080c",
-      "by": "Simon Rothgang",
-      "time": 1798544083000,
+      "title": "Why we chose Odigos, and how our eBPF tracing works",
+      "url": "https://agarwalvivek29.medium.com/why-we-chose-odigos-and-how-our-ebpf-tracing-works-a96b2c5e8909",
+      "by": "Vivek Agarwal",
+      "time": 1798603261000,
       "tags": [
-        "claude-code",
-        "software-engineering",
-        "rust"
-      ]
-    },
-    {
-      "title": "“This Server Is Slow. You Have a Shell.” The Linux Troubleshooting Round Rewards a Checklist",
-      "url": "https://medium.com/engineering-playbook/linux-troubleshooting-interview-server-slow-e06459b44ad7",
-      "by": "The Engineer's War",
-      "time": 1798544078000,
-      "tags": [
-        "interview",
-        "linux",
-        "devops"
-      ]
-    },
-    {
-      "title": "“Tell Me About an Outage You Caused.” The Answer That Sinks Senior Candidates Is the Safe One.",
-      "url": "https://medium.com/engineering-playbook/tell-me-about-an-outage-you-caused-interview-e80a6b364e85",
-      "by": "The Engineer's War",
-      "time": 1798544067000,
-      "tags": [
-        "career-advice",
+        "site-reliability-engineer",
         "devops",
-        "site-reliability"
+        "ebpf"
       ]
     },
     {
-      "title": "Advanced Testing: Contract Testing, Consumer-Driven Contracts, End-to-End with Playwright and…",
-      "url": "https://medium.com/@rhutu.takle/advanced-testing-contract-testing-consumer-driven-contracts-end-to-end-with-playwright-and-76a4e2cddd23",
-      "by": "Rhuturaj Takle",
-      "time": 1798543861000,
+      "title": "Git Says Nothing to Commit After You Rename a File on a Mac",
+      "url": "https://medium.com/@ben.whitlock/git-says-nothing-to-commit-after-you-rename-a-file-on-a-mac-a38e927e51a1",
+      "by": "Ben Whitlock",
+      "time": 1798603251000,
       "tags": [
-        "dotnet",
-        "software-testing",
-        "learning"
+        "mac",
+        "developer-tools",
+        "programming"
       ]
     },
     {
-      "title": "Did Codex Solve Your Test or Remember the Answer?",
-      "url": "https://medium.com/@mehulpratapsingh/did-codex-solve-your-test-or-remember-the-answer-3b1d881256dc",
-      "by": "Mehulpratapsingh",
-      "time": 1798543861000,
+      "title": "Git Was Built for Developers. What Happens When the Developers Are Thousands of AI Agents?",
+      "url": "https://shankar-bhavani.medium.com/git-was-built-for-developers-what-happens-when-the-developers-are-thousands-of-ai-agents-53b73a8bc607",
+      "by": "Bhavani Shankar",
+      "time": 1798603219000,
       "tags": [
-        "ai",
+        "git",
+        "system-design-concepts",
+        "distributed-systems"
+      ]
+    },
+    {
+      "title": "39 of 49 AI Coding Skills Didn’t Improve Results. Here’s How to Test Yours.",
+      "url": "https://inamdaraditya.medium.com/39-of-49-ai-coding-skills-didnt-improve-results-here-s-how-to-test-yours-0d9419cba204",
+      "by": "Aditya Inamdar",
+      "time": 1798603218000,
+      "tags": [
         "artificial-intelligence",
+        "software-engineering",
+        "llm"
+      ]
+    },
+    {
+      "title": "The Most Dangerous AI-Generated Code Isn’t Obviously Wrong",
+      "url": "https://medium.com/@nedunooria/the-most-dangerous-ai-generated-code-isnt-obviously-wrong-403957b6c63a",
+      "by": "Aneesh Nedunoori",
+      "time": 1798603203000,
+      "tags": [
+        "artificial-intelligence",
+        "coding",
         "programming"
       ]
     },
     {
-      "title": "Microservices for Beginners (Part III): Understanding and Building an API Gateway with Spring Cloud…",
-      "url": "https://medium.com/@sokheng7777/microservices-for-beginners-part-iii-understanding-and-building-an-api-gateway-with-spring-cloud-19b24b7f553f",
-      "by": "DevMind",
-      "time": 1798543861000,
+      "title": "El costo oculto de confiar en tus tipos de TypeScript",
+      "url": "https://medium.com/@johnnyhuirilef/el-costo-oculto-de-confiar-en-tus-tipos-de-typescript-0299ba928e24",
+      "by": "Johnny J. Huirilef Millán",
+      "time": 1798603201000,
       "tags": [
-        "programming",
-        "software-architecture",
-        "java"
-      ]
-    },
-    {
-      "title": "Authentication and Compliance Hydration: An Architectural Review of High-Throughput Casino Nodes",
-      "url": "https://medium.com/@paul.wagner795/authentication-and-compliance-hydration-an-architectural-review-of-high-throughput-casino-nodes-0059d1757004",
-      "by": "Neue Online Casinos",
-      "time": 1798543826000,
-      "tags": [
-        "technology",
-        "cybersecurity",
-        "programming"
-      ]
-    },
-    {
-      "title": "The Tool Answered. Nothing Had Happened.",
-      "url": "https://medium.com/@omerfkoc/the-tool-answered-nothing-had-happened-4c8f020490b9",
-      "by": "Ömer Faruk Koç",
-      "time": 1798543748000,
-      "tags": [
-        "software-architecture",
-        "llm",
-        "ai-agent"
-      ]
-    },
-    {
-      "title": "Keeping a Bot Online 24/7 on a Small Server",
-      "url": "https://medium.com/@sarukhmazari1/keeping-a-bot-online-24-7-on-a-small-server-6a45d1de6e84",
-      "by": "Sarukh Mureed",
-      "time": 1798543713000,
-      "tags": [
-        "programming",
-        "productivity",
-        "whatsapp"
+        "software-development",
+        "nodejs",
+        "mongodb"
       ]
     }
   ]
