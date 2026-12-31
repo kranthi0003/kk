@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T04:21:08.338Z",
+  "generated": "2026-12-31T04:21:32.506Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -9,7 +9,7 @@
       "precision": "day",
       "by": null,
       "desc": "Upcoming Indian Hindi-language romantic war film",
-      "poster": null,
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/31/Love_%26_War_film_poster.jpg/120px-Love_%26_War_film_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Love_%26_War_(2027_film)",
       "imdb": "https://www.imdb.com/title/tt31036416/"
     },
@@ -113,17 +113,6 @@
       "imdb": "https://www.imdb.com/title/tt37458144/"
     },
     {
-      "title": "Chitukurinji",
-      "lang": "Tamil",
-      "date": null,
-      "precision": null,
-      "by": null,
-      "desc": "Upcoming Indian Tamil-language film",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/42/Chitukurinji_poster.jpg/120px-Chitukurinji_poster.jpg",
-      "url": "https://en.wikipedia.org/wiki/Chitukurinji",
-      "imdb": "https://www.imdb.com/title/tt43580360/"
-    },
-    {
       "title": "Dare Devil",
       "lang": "Tamil",
       "date": null,
@@ -132,7 +121,7 @@
       "desc": "Upcoming film directed by Adhik Ravichandran",
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/2c/Dare_Devil_film_poster.jpg/120px-Dare_Devil_film_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Dare_Devil_(film)",
-      "imdb": null
+      "imdb": "https://www.imdb.com/title/tt37263582/"
     },
     {
       "title": "Demonte Colony 3",
@@ -155,6 +144,17 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Fauzi_%282027_film%29_poster.jpg/120px-Fauzi_%282027_film%29_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Fauzi_(film)",
       "imdb": "https://www.imdb.com/title/tt29295821/"
+    },
+    {
+      "title": "Gladiators – In Pursuit of Challenges",
+      "lang": "Tamil",
+      "date": null,
+      "precision": null,
+      "by": "A.L. Vijay",
+      "desc": "2026 documentary film by A.L. Vijay",
+      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Gladiators_-_In_Pursuit_of_Challenges_poster.jpg/120px-Gladiators_-_In_Pursuit_of_Challenges_poster.jpg",
+      "url": "https://en.wikipedia.org/wiki/Gladiators_%E2%80%93_In_Pursuit_of_Challenges",
+      "imdb": "https://www.imdb.com/title/tt39289007/"
     }
   ]
 }

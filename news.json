@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T04:22:17.900Z",
+  "generated": "2026-12-31T04:22:42.559Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Every Kubelet Started on cgroup v2. A Week Later One Java Service Kept Getting OOMKilled",
-      "url": "https://medium.com/@subham11/every-kubelet-started-on-cgroup-v2-a-week-later-one-java-service-kept-getting-oomkilled-0d3f84d619e6",
-      "by": "Satyyam Das",
-      "time": 1798603613000,
+      "title": "Python Lists: From Basics to Practical Examples — A Beginner’s Guide",
+      "url": "https://medium.com/@sathvikab41/python-lists-from-basics-to-practical-examples-a-beginners-guide-c768591b85a4",
+      "by": "Sathvikab",
+      "time": 1798690728000,
       "tags": [
-        "devops",
-        "java",
-        "linux"
-      ]
-    },
-    {
-      "title": "How Large Language Models Actually Work: Understanding Transformers Through the Human Body",
-      "url": "https://medium.com/@kartikgautam14/how-large-language-models-actually-work-understanding-transformers-through-the-human-body-a1aa0c0c0e85",
-      "by": "Kartikey Gautam",
-      "time": 1798603439000,
-      "tags": [
-        "artificial-intelligence",
-        "large-language-models",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Spring Boot Container Killed with Exit Code 137? How to Fix Java Memory in Docker",
-      "url": "https://medium.com/@s.saru7072/spring-boot-container-killed-with-exit-code-137-how-to-fix-java-memory-in-docker-7ab0a8f36d8f",
-      "by": "Sarukhan Muthuraman",
-      "time": 1798603423000,
-      "tags": [
-        "docker",
-        "devops",
-        "spring-boot"
-      ]
-    },
-    {
-      "title": "S3 Holds 500 Trillion Objects. Here Is How It Almost Never Loses One",
-      "url": "https://medium.com/@jashambaliya1/s3-holds-500-trillion-objects-here-is-how-it-almost-never-loses-one-68a8bfa15385",
-      "by": "Jash Ambaliya",
-      "time": 1798603263000,
-      "tags": [
-        "software-architecture",
-        "cloud-computing",
-        "distributed-systems"
-      ]
-    },
-    {
-      "title": "Why we chose Odigos, and how our eBPF tracing works",
-      "url": "https://agarwalvivek29.medium.com/why-we-chose-odigos-and-how-our-ebpf-tracing-works-a96b2c5e8909",
-      "by": "Vivek Agarwal",
-      "time": 1798603261000,
-      "tags": [
-        "site-reliability-engineer",
-        "devops",
-        "ebpf"
-      ]
-    },
-    {
-      "title": "Git Says Nothing to Commit After You Rename a File on a Mac",
-      "url": "https://medium.com/@ben.whitlock/git-says-nothing-to-commit-after-you-rename-a-file-on-a-mac-a38e927e51a1",
-      "by": "Ben Whitlock",
-      "time": 1798603251000,
-      "tags": [
-        "mac",
-        "developer-tools",
+        "python",
+        "machine-learning",
         "programming"
       ]
     },
     {
-      "title": "Git Was Built for Developers. What Happens When the Developers Are Thousands of AI Agents?",
-      "url": "https://shankar-bhavani.medium.com/git-was-built-for-developers-what-happens-when-the-developers-are-thousands-of-ai-agents-53b73a8bc607",
-      "by": "Bhavani Shankar",
-      "time": 1798603219000,
+      "title": "Rust 1.101.0",
+      "url": "https://sadiqueali.medium.com/rust-1-101-0-ed9e2f1d398f",
+      "by": "Sadique Ali",
+      "time": 1798690681000,
       "tags": [
-        "git",
-        "system-design-concepts",
-        "distributed-systems"
+        "optimization",
+        "laravel",
+        "programming"
       ]
     },
     {
-      "title": "39 of 49 AI Coding Skills Didn’t Improve Results. Here’s How to Test Yours.",
-      "url": "https://inamdaraditya.medium.com/39-of-49-ai-coding-skills-didnt-improve-results-here-s-how-to-test-yours-0d9419cba204",
-      "by": "Aditya Inamdar",
-      "time": 1798603218000,
+      "title": "Escape Analysis Grounds Eager Results with Eclipse Collections in Java",
+      "url": "https://donraab.medium.com/escape-analysis-grounds-eager-results-with-eclipse-collections-in-java-5f51ae90c431",
+      "by": "Donald Raab",
+      "time": 1798690521000,
       "tags": [
-        "artificial-intelligence",
-        "software-engineering",
-        "llm"
+        "escape-analysis",
+        "programming",
+        "eclipse-collections"
       ]
     },
     {
-      "title": "The Most Dangerous AI-Generated Code Isn’t Obviously Wrong",
-      "url": "https://medium.com/@nedunooria/the-most-dangerous-ai-generated-code-isnt-obviously-wrong-403957b6c63a",
-      "by": "Aneesh Nedunoori",
-      "time": 1798603203000,
+      "title": "3 AdMob Mistakes That Can Kill Your App. The Third Can Cost You the Account.",
+      "url": "https://medium.com/@iammofidul/3-admob-mistakes-that-can-kill-your-app-the-third-can-cost-you-the-account-1bb484f8e325",
+      "by": "Mofidul Islam",
+      "time": 1798690492000,
       "tags": [
-        "artificial-intelligence",
+        "startup",
+        "mobile-app-development",
+        "programming"
+      ]
+    },
+    {
+      "title": "Why Every Lambda in Your Loop Returns the Same Value",
+      "url": "https://medium.com/becomebetter-dev/why-every-lambda-in-your-loop-returns-the-same-value-686885ff5e46",
+      "by": "Lucas Samba",
+      "time": 1798690059000,
+      "tags": [
         "coding",
+        "python",
         "programming"
       ]
     },
     {
-      "title": "El costo oculto de confiar en tus tipos de TypeScript",
-      "url": "https://medium.com/@johnnyhuirilef/el-costo-oculto-de-confiar-en-tus-tipos-de-typescript-0299ba928e24",
-      "by": "Johnny J. Huirilef Millán",
-      "time": 1798603201000,
+      "title": "The Slow Query That Took 1.3 Milliseconds",
+      "url": "https://medium.com/@jaberadam2001/the-slow-query-that-took-1-3-milliseconds-dc8f851a44b1",
+      "by": "Adam Jaber",
+      "time": 1798690058000,
       "tags": [
-        "software-development",
-        "nodejs",
-        "mongodb"
+        "database",
+        "software-engineering",
+        "programming"
+      ]
+    },
+    {
+      "title": "What Happens to Messages That Keep Failing?",
+      "url": "https://ashfaq-riyaldeen.medium.com/what-happens-to-messages-that-keep-failing-4ffc4cd57904",
+      "by": "Ashfaq Riyaldeen",
+      "time": 1798689961000,
+      "tags": [
+        "distributed-systems",
+        "software-engineering",
+        "enterprise-integration"
+      ]
+    },
+    {
+      "title": "ACA 1095-C Error: The Same Month Listed Twice",
+      "url": "https://medium.com/@llctoolsai/aca-1095-c-error-the-same-month-listed-twice-90cafe8df7be",
+      "by": "Llctoolsai",
+      "time": 1798689718000,
+      "tags": [
+        "entrepreneurship",
+        "software-engineering",
+        "productivity"
+      ]
+    },
+    {
+      "title": "12 Open-Source MCP Servers That Give Claude Code Real Hands and Eyes",
+      "url": "https://medium.com/@JustSnehal/12-open-source-mcp-servers-that-give-claude-code-real-hands-and-eyes-bdf0c156cf64",
+      "by": "Snehal Singh",
+      "time": 1798689662000,
+      "tags": [
+        "mcp-server",
+        "ai",
+        "programming"
+      ]
+    },
+    {
+      "title": "Two-Thirds of New Steam Games Earned Under $1,000. What Solo Developers Really Keep",
+      "url": "https://medium.com/@jashambaliya1/two-thirds-of-new-steam-games-earned-under-1-000-what-solo-developers-really-keep-bbfbbbfcfc37",
+      "by": "Jash Ambaliya",
+      "time": 1798689662000,
+      "tags": [
+        "entrepreneurship",
+        "side-hustle",
+        "programming"
       ]
     }
   ]
