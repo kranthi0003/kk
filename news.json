@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T07:18:11.361Z",
+  "generated": "2027-01-01T07:49:43.880Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,112 +74,113 @@
   ],
   "medium": [
     {
-      "title": "How Does Postgres Find 1 Row in a Billion?",
-      "url": "https://medium.com/@goindishubhrata/how-does-postgres-find-1-row-in-a-billion-80d2a801507d",
-      "by": "Goindishubhrata",
-      "time": 1798787741000,
+      "title": "5 Powerful AI Prompts to 10x Your LinkedIn Profile in 2027",
+      "url": "https://medium.com/lets-code-future/5-powerful-ai-prompts-to-10x-your-linkedin-profile-in-2027-145b3e10cadf",
+      "by": "Shivani Writes",
+      "time": 1798789380000,
       "tags": [
+        "ai",
         "software-engineering",
-        "software-development",
-        "postgresql-database"
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Terraform on Google Cloud: keeping secrets out of the code",
-      "url": "https://articles.readytowork.jp/terraform-on-google-cloud-keeping-secrets-out-of-the-code-70bd976dbf8b",
-      "by": "Bishal Bhattarai",
-      "time": 1798787275000,
+      "title": "Why Plain CLIs Beat MCP for 80% of Coding Agent Workflows",
+      "url": "https://medium.com/@abhi-mishra/why-plain-clis-beat-mcp-for-80-of-coding-agent-workflows-c03efe927366",
+      "by": "Abhishek Mishra",
+      "time": 1798789379000,
       "tags": [
-        "terraform",
-        "google-cloud-platform",
-        "cloud-security"
-      ]
-    },
-    {
-      "title": "Value vs Reference Types in Swift: Copy It, or Share It?",
-      "url": "https://medium.com/code-lab-notes/value-vs-reference-types-in-swift-copy-it-or-share-it-d000a92aca3f",
-      "by": "Code Lab Notes",
-      "time": 1798787218000,
-      "tags": [
-        "programming",
-        "interview",
-        "ios"
-      ]
-    },
-    {
-      "title": "Why Node.js Is Changing Its Release Schedule in 2027",
-      "url": "https://medium.com/skillstuff/why-node-js-is-changing-its-release-schedule-in-2027-ba1cb1144896",
-      "by": "TechByRahmat",
-      "time": 1798787204000,
-      "tags": [
-        "software-development",
-        "backend-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "3 Ideas Every Data Engineer Confuses : Concurrency, Parallelism, and Async",
-      "url": "https://medium.com/@bvsarathc06/3-ideas-every-data-engineer-confuses-concurrency-parallelism-and-async-2e6a3ec1d708",
-      "by": "B V Sarath Chandra",
-      "time": 1798787161000,
-      "tags": [
-        "programming",
-        "data-engineering",
-        "system-design-concepts"
-      ]
-    },
-    {
-      "title": "Git Remembers Everything: Why Deleting a File Doesn’t Delete a Secret",
-      "url": "https://byshlokamdar.medium.com/git-remembers-everything-why-deleting-a-file-doesnt-delete-a-secret-5f91d2c97ddb",
-      "by": "Shloka Kamdar",
-      "time": 1798787161000,
-      "tags": [
-        "github",
-        "software-development",
-        "git"
-      ]
-    },
-    {
-      "title": "99 of 100 Edits Saved. 3 Questions Your Batch API Must Answer",
-      "url": "https://medium.com/@abiby/99-of-100-edits-saved-3-questions-your-batch-api-must-answer-2660a9d2259e",
-      "by": "Abby",
-      "time": 1798787161000,
-      "tags": [
+        "developer-tools",
         "software-engineering",
-        "database",
         "backend-development"
       ]
     },
     {
-      "title": "What AI’s Breakthroughs in Maths Tell Us About the Future of Software Engineering",
-      "url": "https://medium.com/@drtonyfu/what-ais-breakthroughs-in-maths-tell-us-about-the-future-of-software-engineering-31aca975314e",
-      "by": "Tony Fu",
-      "time": 1798786995000,
+      "title": "A Healthy Pod Does Not Mean a Good ML Model: A Kubernetes Release Checklist",
+      "url": "https://medium.com/@akupheaws/a-healthy-pod-does-not-mean-a-good-ml-model-a-kubernetes-release-checklist-425dfc7664b1",
+      "by": "Dieudonne Akuphe",
+      "time": 1798789185000,
       "tags": [
-        "artificial-intelligence",
-        "software-engineering",
-        "ai"
+        "data-science",
+        "devops",
+        "kubernetes"
       ]
     },
     {
-      "title": "AI Is Making Senior Engineers More Valuable, Not Less",
-      "url": "https://medium.com/@marco_5073/ai-is-making-senior-engineers-more-valuable-not-less-820c33a31a2f",
-      "by": "Marco Sala",
-      "time": 1798786863000,
+      "title": "Kubernetes HPA Is Not Enough: Measure Readiness Before You Trust Autoscaling",
+      "url": "https://medium.com/@akupheaws/kubernetes-hpa-is-not-enough-measure-readiness-before-you-trust-autoscaling-cbe17251e5df",
+      "by": "Dieudonne Akuphe",
+      "time": 1798789055000,
       "tags": [
-        "career-development",
-        "artificial-intelligence",
-        "future-of-work"
+        "devops",
+        "cloud-computing",
+        "aws"
       ]
     },
     {
-      "title": "Yapay Zekâyı Sohbet Robotu Gibi Kullanmayı Bırakın. Bir Mühendislik Ekibi Gibi Kullanın.",
-      "url": "https://medium.com/@hasann.kucuk/yapay-zek%C3%A2y%C4%B1-sohbet-robotu-gibi-kullanmay%C4%B1-b%C4%B1rak%C4%B1n-bir-m%C3%BChendislik-ekibi-gibi-kullan%C4%B1n-8de80ce12558",
-      "by": "Hasan Kucuk",
-      "time": 1798786862000,
+      "title": "I Built a Kubernetes Platform From a Blank VM With One Command",
+      "url": "https://medium.com/@patil-vidyasagar/i-built-a-kubernetes-platform-from-a-blank-vm-with-one-command-a883ac93d07c",
+      "by": "Vidyasagar Balaso Patil",
+      "time": 1798789031000,
+      "tags": [
+        "platform-engineering",
+        "kubernetes",
+        "cloud-native"
+      ]
+    },
+    {
+      "title": "An AI SRE Agent Should Pass These Tests Before It Touches an Incident",
+      "url": "https://medium.com/@akupheaws/an-ai-sre-agent-should-pass-these-tests-before-it-touches-an-incident-53faf66e6c9a",
+      "by": "Dieudonne Akuphe",
+      "time": 1798788941000,
+      "tags": [
+        "observability",
+        "ai-agent",
+        "sre"
+      ]
+    },
+    {
+      "title": "“superfluous response.WriteHeader call” in Go: Find the First Write",
+      "url": "https://medium.com/golang-in-plain-english/superfluous-response-writeheader-call-in-go-find-the-first-write-8f95dd20b68c",
+      "by": "Braham Garg",
+      "time": 1798788863000,
+      "tags": [
+        "go",
+        "web-development",
+        "software-development"
+      ]
+    },
+    {
+      "title": "Amazon EKS with Terraform and GitHub Actions: Preview, Deploy, and Decommission",
+      "url": "https://medium.com/@akupheaws/amazon-eks-with-terraform-and-github-actions-preview-deploy-and-decommission-a1498703c13e",
+      "by": "Dieudonne Akuphe",
+      "time": 1798788780000,
+      "tags": [
+        "terraform",
+        "github-actions",
+        "aws"
+      ]
+    },
+    {
+      "title": "Top 10 Code Quality and Maintainability Metrics Tools",
+      "url": "https://liu-111.medium.com/top-10-code-quality-and-maintainability-metrics-tools-56bbb52f6c53",
+      "by": "Jesse L",
+      "time": 1798788502000,
       "tags": [
         "software-engineering",
-        "artificial-intelligence"
+        "software-development",
+        "coding"
+      ]
+    },
+    {
+      "title": "Why 2027 Is the Sweet Spot for Mid-Level Java Backend Engineers",
+      "url": "https://medium.com/@harshvardhansinha302/why-2027-is-the-sweet-spot-for-mid-level-java-backend-engineers-641f1b8adf17",
+      "by": "Harshvardhan Sinha",
+      "time": 1798788493000,
+      "tags": [
+        "backend-development",
+        "java",
+        "software-engineering"
       ]
     }
   ]
