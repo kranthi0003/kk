@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T07:49:43.880Z",
+  "generated": "2027-01-01T07:56:42.172Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -73,6 +73,17 @@
     }
   ],
   "medium": [
+    {
+      "title": "Core Java Interview Questions and Concepts for Developers with 3–5 Years of Experience",
+      "url": "https://medium.com/@pardeepgill82/core-java-interview-questions-and-concepts-for-developers-with-3-5-years-of-experience-a693a9929dba",
+      "by": "Interview Playbook",
+      "time": 1798789957000,
+      "tags": [
+        "java",
+        "interview",
+        "jobs"
+      ]
+    },
     {
       "title": "5 Powerful AI Prompts to 10x Your LinkedIn Profile in 2027",
       "url": "https://medium.com/lets-code-future/5-powerful-ai-prompts-to-10x-your-linkedin-profile-in-2027-145b3e10cadf",
@@ -170,17 +181,6 @@
         "software-engineering",
         "software-development",
         "coding"
-      ]
-    },
-    {
-      "title": "Why 2027 Is the Sweet Spot for Mid-Level Java Backend Engineers",
-      "url": "https://medium.com/@harshvardhansinha302/why-2027-is-the-sweet-spot-for-mid-level-java-backend-engineers-641f1b8adf17",
-      "by": "Harshvardhan Sinha",
-      "time": 1798788493000,
-      "tags": [
-        "backend-development",
-        "java",
-        "software-engineering"
       ]
     }
   ]
