@@ -196,6 +196,13 @@
   --k-gold-deep: oklch(47% 0.105 64);
   --k-gold-ink: oklch(62% 0.13 74);
 
+  /* Silver, for the ornaments on the same page: the same five shades. */
+  --k-silver: oklch(83% 0.012 250);
+  --k-silver-lit: oklch(99% 0.003 250);
+  --k-silver-edge: oklch(60% 0.022 256);
+  --k-silver-deep: oklch(41% 0.024 258);
+  --k-silver-ink: oklch(56% 0.024 256);
+
   /* Bitcoin's orange, for the blocks on #/bitcoin: the same five shades as the
      gold, which that page hands to the gold page's parts. */
   --k-btc: oklch(75.5% 0.165 61);
@@ -226,6 +233,7 @@
     --k-hot-pen: var(--k-hot);
     --k-hot-pen-ink: var(--color-accent-foreground);
     --k-gold-ink: var(--k-gold);
+    --k-silver-ink: var(--k-silver);
     --k-btc-ink: var(--k-btc);
   }
   html.matrix {
@@ -235,6 +243,10 @@
     --k-gold-lit: oklch(97% 0.1 112);
     --k-gold-edge: oklch(60% 0.13 112);
     --k-gold-deep: oklch(36% 0.08 128);
+    --k-silver: oklch(85% 0.06 155);
+    --k-silver-lit: oklch(98% 0.04 150);
+    --k-silver-edge: oklch(58% 0.07 158);
+    --k-silver-deep: oklch(34% 0.05 160);
     --k-btc: oklch(79% 0.17 72);
     --k-btc-lit: oklch(95% 0.09 96);
     --k-btc-edge: oklch(57% 0.135 66);

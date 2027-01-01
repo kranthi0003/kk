@@ -2,9 +2,10 @@ import React from 'react'
 import { qty } from '../../lib/btcLedger.mjs'
 import { hasMatured, isOld, isOwed, kindOf, monthsOld, nameOf } from '../../lib/wealth.mjs'
 import { NextIcon, coinsWord } from '../gold/kit'
+import { gramsOf } from '../silver/kit'
 import { Swatch, agoWords, listOf, shortDay, upper, useWealth, whenOf } from './kit'
 
-const PAGE = { gold: '#/gold', btc: '#/bitcoin', us: '#/us-stocks' }
+const PAGE = { gold: '#/gold', silver: '#/gold/silver', btc: '#/bitcoin', us: '#/us-stocks' }
 const DATE = /([A-Z][a-z]{2} )?\d+ [A-Z][a-z]{2,3}\b( \d{4})?/g
 
 // What's said about a line besides its name and its value: how it's made up, and the
@@ -36,6 +37,7 @@ export function useDetails() {
     if (id === 'btc') return { about: none ? "Only what you started with. Nothing you've bought since is on this device." : [`${count(qty(n))} BTC`, usd(dollars), n > 0 && when].filter(Boolean).join(', ') }
     if (none) return { about: 'Nothing is saved on this device.' }
     if (id === 'gold') return { about: !n ? 'No coins.' : [coinsWord(n).replace(/^\d+/, count), when].filter(Boolean).join(', '), note: off.includes('blank') && 'Its price is missing.' }
+    if (id === 'silver') return { about: [`${count(gramsOf(n))} g`, when].filter(Boolean).join(', '), note: off.includes('blank') && 'Its price is missing.' }
     if (!n) return { about: 'Nothing logged.' }
     // With the oldest time of a day, because they're never more than a few minutes apart.
     const days = new Map()

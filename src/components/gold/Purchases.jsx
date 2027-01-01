@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { GOAL, averagePaid, cheapestOf, countCoins, paceOf, restCost } from '../../lib/goldCoins.mjs'
-import { coinsWord, fmtDay, fmtWhen, rupees, signed } from './kit'
+import { coinsWord, fmtDay, rupees, signed } from './kit'
 
 const FEW = 6
 
@@ -23,7 +23,7 @@ function paceWords(perMonth) {
 const fmtMonth = (key) => fmtDay(key, { day: undefined })
 
 // What the purchases add up to. Each figure waits until there's enough to go on.
-function Figures({ entries, rates, fresh, today, onOpen }) {
+function Figures({ entries, rates, rateWord, today, onOpen }) {
   const left = GOAL - countCoins(entries)
   const pace = paceOf(entries, today)
   const rest = rates ? restCost(left, rates[22]) : null
@@ -33,7 +33,7 @@ function Figures({ entries, rates, fresh, today, onOpen }) {
   return (
     <div className="gc-figures">
       {pace && <Tile label="100 coins by" value={fmtMonth(pace.on)}>At your pace, {paceWords(pace.perMonth)} since {fmtDay(pace.since)}.</Tile>}
-      {rest !== null && <Tile label={left === 1 ? 'The last one' : `The other ${left}`} value={rupees(rest)}>What {left === 1 ? 'it' : 'they'} would cost at {fresh ? "today's" : 'the last'} 22K rate with 3% GST, before making.</Tile>}
+      {rest !== null && <Tile label={left === 1 ? 'The last one' : `The other ${left}`} value={rupees(rest)}>What {left === 1 ? 'it' : 'they'} would cost at {rateWord} 22K rate with 3% GST, before making.</Tile>}
       {best && (
         <Tile label="Cheapest" value={rupees(best.entry.paid)}>
           <button type="button" className="kk-link" onClick={() => onOpen(best.no)}>No. {best.no}</button>{best.entry.date && `, ${fmtDay(best.entry.date)}`}
@@ -44,10 +44,9 @@ function Figures({ entries, rates, fresh, today, onOpen }) {
   )
 }
 
-// Every purchase, newest first, and the backup that keeps them safe.
-export default function Purchases({ entries, rates, fresh, today, backupAt, synced, onOpen, onEdit, onRemove, onBackup, onRestore, onEmpty }) {
+// Every purchase, newest first. What's under them comes from the page.
+export default function Purchases({ entries, rates, rateWord, today, onOpen, onEdit, onRemove, children }) {
   const [all, setAll] = useState(false)
-  const file = useRef(null)
   const rows = useMemo(() => {
     let no = 1
     return entries.map((e) => { const from = no; no += e.n; return { e, from } }).reverse()
@@ -60,7 +59,7 @@ export default function Purchases({ entries, rates, fresh, today, backupAt, sync
           <p className="kk-label">Purchases</p>
           <h2 id="gc-buys" className="kk-h2">What you paid</h2>
         </div>
-        <Figures entries={entries} rates={rates} fresh={fresh} today={today} onOpen={onOpen} />
+        <Figures entries={entries} rates={rates} rateWord={rateWord} today={today} onOpen={onOpen} />
         <ul className="kk-sheet gc-buys">
           {!rows.length && <li className="gc-none">Nothing yet.</li>}
           {shown.map(({ e, from }) => {
@@ -86,18 +85,7 @@ export default function Purchases({ entries, rates, fresh, today, backupAt, sync
         </ul>
         {rows.length > FEW && <p className="gc-more"><button type="button" className="kk-link" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button></p>}
 
-        <div className="kk-sheet gc-keep">
-          <div>
-            <p className="kk-h3">Keep a copy</p>
-            <p>{synced ? 'Your coins are on all your linked devices. A backup file is one more way to get them back, and restoring one changes them everywhere.' : 'These coins are only in this browser. A backup file brings them back here or on another device.'} {backupAt ? `Last one: ${fmtWhen(backupAt)}.` : 'None made yet.'}</p>
-          </div>
-          <div className="gc-keep-act">
-            <button type="button" className="btn-secondary" onClick={onBackup} disabled={!entries.length}>Download a backup</button>
-            <button type="button" className="btn-secondary" onClick={() => file.current.click()}>Restore</button>
-            {entries.length > 0 && <button type="button" className="kk-link" onClick={onEmpty}>Empty the album</button>}
-            <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onRestore(f) }} />
-          </div>
-        </div>
+        {children}
       </div>
     </section>
   )

@@ -7,7 +7,7 @@ import { CloseIcon, Field, Purity, coinsWord, percent, rupees } from './kit'
 // Buying coins, or changing a purchase already in the album. `from` is the
 // number its first coin has or will have, and `room` how many it can hold.
 // `scope` is for a coin that came with others: change all of them, or one.
-export default function EntryForm({ entry, count = 1, from, room, scope, rates, fresh, today, onSave, onCancel }) {
+export default function EntryForm({ entry, count = 1, from, room, scope, rates, fresh, rateWord, today, onSave, onCancel }) {
   const [n, setN] = useState(String(entry ? entry.n : count))
   const [paid, setPaid] = useState(entry && entry.paid !== null ? String(entry.paid) : '')
   const [date, setDate] = useState(entry ? entry.date : today)
@@ -36,10 +36,10 @@ export default function EntryForm({ entry, count = 1, from, room, scope, rates, 
   let paidWarn = paidBad
   if (price !== null) {
     const low = price < rate * 0.2
-    if (rate && price > 0 && (price > rate * 1.7 || (low && typed))) paidWarn = `For one? Today's is ${rupees(rate)}.`
+    if (rate && price > 0 && (price > rate * 1.7 || (low && typed))) paidWarn = `For one? The rate is ${rupees(rate)}.`
     paidHint = [
       shown > 1 && `${rupees(price * shown)} in all.`,
-      rate && fresh && date === today && !low && `${percent((price / rate - 1) * 100)} on today's rate.`,
+      rate && fresh && date === today && !low && `${percent((price / rate - 1) * 100)} on ${rateWord} rate.`,
     ].filter(Boolean).join(' ') || 'With GST and making.'
   }
 

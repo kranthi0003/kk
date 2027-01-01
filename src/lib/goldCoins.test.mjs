@@ -1,27 +1,24 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  albumOf, cheapestOf, cleanAlbum, coinsOf, countCoins, editEntry, paceOf, placesOf, premiumOf, ratesFor, reached, readNumber, setsOf, splitOut, takeOut, totals,
+  albumOf, cheapestOf, cleanAlbum, coinsOf, countCoins, editEntry, paceOf, placesOf, ratesFor, reached, readNumber, setsOf, splitOut, takeOut, totals,
 } from './goldCoins.mjs'
 import { backupText, loadAlbum, loadPrice, readBackup, saveAlbum } from './goldStore.mjs'
-import { fromDaily, fromLive } from './goldPrice.mjs'
 
 const TODAY = '2026-06-30'
 const buy = (n, paid, date = '', karat = 22) => ({ id: `${n}-${paid}-${date}-${karat}`, n, paid, date, karat, note: '' })
 
-test("India's rate is the world price plus duty, and 22K is 91.6% of it", () => {
-  assert.deepEqual(ratesFor({ world: 10000, duty: 15, today: TODAY }), { 22: 10534, 24: 11500, own: false })
-  assert.deepEqual(ratesFor({ world: 10000, duty: 0, today: TODAY }), { 22: 9160, 24: 10000, own: false })
-  assert.equal(ratesFor({ world: null, today: TODAY }), null)
+test('22K is 91.6% of the price of pure gold', () => {
+  assert.deepEqual(ratesFor({ pure: 11500, today: TODAY }), { 22: 10534, 24: 11500, own: false })
+  assert.equal(ratesFor({ pure: null, today: TODAY }), null)
 })
 
 test("a rate typed in for today wins, whichever purity it's for, and yesterday's doesn't", () => {
-  const today = (karat, rate) => ratesFor({ world: 10000, today: TODAY, own: { rate, karat, on: TODAY } })
+  const today = (karat, rate) => ratesFor({ pure: 11500, today: TODAY, own: { rate, karat, on: TODAY } })
   assert.deepEqual(today(22, 10992), { 22: 10992, 24: 12000, own: true })
   assert.deepEqual(today(24, 12000), { 22: 10992, 24: 12000, own: true })
-  assert.equal(ratesFor({ world: 10000, today: TODAY, own: { rate: 99999, karat: 22, on: '2026-06-29' } })[22], 10534)
-  assert.equal(ratesFor({ world: null, today: TODAY, own: { rate: 99999, karat: 22, on: '2026-06-29' } }), null)
-  assert.equal(premiumOf(10534, 22, 10000), 15)
+  assert.equal(ratesFor({ pure: 11500, today: TODAY, own: { rate: 99999, karat: 22, on: '2026-06-29' } })[22], 10534)
+  assert.equal(ratesFor({ pure: null, today: TODAY, own: { rate: 99999, karat: 22, on: '2026-06-29' } }), null)
 })
 
 test('totals with mixed prices, blank prices and both purities', () => {
@@ -150,16 +147,5 @@ test('blocked storage is reported, not thrown', () => {
   const blocked = { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') } }
   assert.equal(loadAlbum(blocked).trouble, 'blocked')
   assert.equal(saveAlbum(cleanAlbum({ entries: [] }), blocked), false)
-  assert.equal(loadPrice(blocked), null)
-})
-
-test('both price feeds become rupees per gram with their own date', () => {
-  const live = fromLive({ currency: 'INR', price: 311034.768, updatedAt: '2026-06-30T09:00:00Z' })
-  assert.ok(Math.abs(live.world - 10000) < 1e-6)
-  const daily = fromDaily({ date: '2026-06-29', xau: { inr: 311034.768 } })
-  assert.ok(Math.abs(daily.world - 10000) < 1e-6)
-  assert.equal(daily.day, '2026-06-29')
-  assert.throws(() => fromLive({ currency: 'USD', price: 4000, updatedAt: '2026-06-30T09:00:00Z' }))
-  assert.throws(() => fromLive({ currency: 'INR', price: 0, updatedAt: '2026-06-30T09:00:00Z' }))
-  assert.throws(() => fromDaily({ date: '2026-06-29', xau: {} }))
+  assert.equal(loadPrice('gold', blocked), null)
 })

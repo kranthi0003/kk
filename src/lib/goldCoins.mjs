@@ -1,7 +1,7 @@
 // The gold album (#/gold): its data model and the maths behind the page. An
 // album is a list of purchases; coins are numbered in the order they were
 // added. Plain functions, so `node --test` can check them. Where it's all kept
-// is goldStore.mjs, and where the price comes from is goldPrice.mjs.
+// is goldStore.mjs, and where the price comes from is bullion.mjs.
 
 export const GOAL = 100 // coins in an album
 export const SET = 10 // coins in a set
@@ -182,25 +182,17 @@ export function editEntry(entries, id, patch) {
 }
 
 // ── Rates and totals ───────────────────────────────────────────────────────
-// What a gram is worth in India, by purity. `world` is the international price
-// of a gram of pure gold in rupees. A rate typed in for today wins over the
-// estimate; one from another day doesn't. Rates are whole rupees, so the total
-// is exactly the number of coins times the rate on the page.
-export function ratesFor({ world, duty = DUTY, own = null, today }) {
+// What a gram is worth in India, by purity. `pure` is the price of a gram of pure
+// gold in rupees (priceOf in bullion.mjs). A rate typed in for today wins over it;
+// one from another day doesn't. Rates are whole rupees, so the total is exactly
+// the number of coins times the rate on the page.
+export function ratesFor({ pure: price, own = null, today }) {
   if (own && own.on === today) {
     const pure = own.rate / FINENESS[own.karat]
     return { 22: Math.round(pure * FINENESS[22]), 24: Math.round(pure * FINENESS[24]), own: true }
   }
-  if (!(world > 0)) return null
-  const pure = world * (1 + duty / 100)
-  return { 22: Math.round(pure * FINENESS[22]), 24: Math.round(pure), own: false }
-}
-
-// The premium over the world price that a typed-in rate works out to, as a
-// percentage, so the estimate can follow someone's own shop from then on.
-export function premiumOf(rate, karat, world) {
-  if (!(rate > 0) || !(world > 0)) return null
-  return Math.round((rate / FINENESS[karat] / world - 1) * 1000) / 10
+  if (!(price > 0)) return null
+  return { 22: Math.round(price * FINENESS[22]), 24: Math.round(price), own: false }
 }
 
 // Coins without a price count towards the value, but not towards the gain.

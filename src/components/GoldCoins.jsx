@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { priceOf } from '../lib/bullion.mjs'
 import { NUMBERS, SETS } from '../lib/goldArt'
 import {
   GOAL, MAX_COINS, SET, albumOf, cleanAlbum, coinsOf, countCoins, dayKey, editEntry, emptyAlbum, newId, ratesFor, reached, splitOut, takeOut, totals,
@@ -8,29 +9,36 @@ import { backupText, loadAlbum, onAlbumChange, readBackup, saveAlbum } from '../
 import { chime, ting } from '../lib/goldSound'
 import { startDotField } from '../lib/dotField'
 import { sync, useCodeWaiting, useSync } from '../lib/sync'
+import { weigh } from '../lib/silver.mjs'
 import { carry, gold } from '../lib/syncBooks.mjs'
 import { prefersStill } from '../lib/useOnScreen'
 import ThemeToggle from './ThemeToggle'
 import Board from './gold/Board'
 import CoinCard from './gold/CoinCard'
 import EntryForm from './gold/EntryForm'
+import GoldRate from './gold/GoldRate'
+import Keep from './gold/Keep'
+import Money from './gold/Money'
 import Purchases from './gold/Purchases'
-import RateForm from './gold/RateForm'
+import Rate, { Ibja, isNewest } from './gold/Rate'
 import SetArt from './gold/SetArt'
 import Sets from './gold/Sets'
 import Sheet from './gold/Sheet'
-import { useGoldPrice } from './gold/feeds'
-import { BackIcon, CloseIcon, NextIcon, Purity, SoundIcon, coinsWord, fmtDay, fmtTime, percent, rupees, signed } from './gold/kit'
+import { useBullion } from './gold/feeds'
+import { BackIcon, CloseIcon, DownIcon, NextIcon, Purity, SoundIcon, coinsWord, fmtDay, percent, rupees, signed } from './gold/kit'
+import Silver from './silver/Silver'
+import { grams } from './silver/kit'
+import { useSilver } from './silver/useSilver'
 import SyncLine from './sync/SyncLine'
 import SyncSheet from './sync/SyncSheet'
 import './gold/gold.css'
 
 // #/gold: an album for 1 gram gold coins, a hundred of them in ten sets of
 // ten. Coins fly in when they're bought, and the page adds up what they're all
-// worth at today's rate. What a visitor enters stays in their own browser,
-// unless they link their devices (sync.js). The maths is in
-// src/lib/goldCoins.mjs, storage in goldStore.mjs, the price in goldPrice.mjs,
-// the drawings in goldArt.js and the movement in goldStage.js.
+// worth at India's rate. Under it is the silver, by weight (gold/… and silver/…).
+// What a visitor enters stays in their own browser, unless they link their devices
+// (sync.js). The maths is in src/lib/goldCoins.mjs, storage in goldStore.mjs, the
+// prices in bullion.mjs, the drawings in goldArt.js and the movement in goldStage.js.
 
 const MILE = {
   25: "That's a quarter of the album.", 50: "That's half the album.", 75: 'Three quarters of the album.',
@@ -62,27 +70,6 @@ function useToday() {
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', check) }
   }, [])
   return day
-}
-
-// Rupees that count up to a new total instead of jumping.
-function Money({ value, className }) {
-  const el = useRef(null)
-  const shown = useRef(value)
-  useEffect(() => {
-    const from = shown.current
-    const show = (n) => { shown.current = n; el.current.textContent = rupees(n) }
-    if (from === value || prefersStill()) { show(value); return undefined }
-    let raf = 0
-    const start = performance.now()
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / 520)
-      show(t === 1 ? value : from + (value - from) * (1 - (1 - t) ** 3))
-      if (t < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [value])
-  return <span ref={el} className={className}>{rupees(shown.current)}</span>
 }
 
 // The first thing a new album asks. `n` is what's typed, or the slot tapped.
@@ -123,14 +110,16 @@ function FirstCount({ n, onType, onStart, onRestore, onLink }) {
   )
 }
 
-export default function GoldCoins() {
+// `part` is the one the address names: #/gold/silver opens the page at the silver.
+export default function GoldCoins({ part }) {
   const today = useToday()
-  const { price, status, reload } = useGoldPrice()
+  const bullion = useBullion()
   const [start] = useState(() => { sync.mend(); return loadAlbum() })
   const [album, setAlbum] = useState(() => start.album || emptyAlbum())
   const [trouble, setTrouble] = useState(start.trouble)
   const [flying, setFlying] = useState(0) // coins bought but still in the air
   const [busy, setBusy] = useState(false) // from the first of them to the end of the finale
+  const [hanging, setHanging] = useState(0) // how many lots of silver are on their way down
   const [page, setPage] = useState(() => albumOf(countCoins(album.entries))) // which hundred is open
   const [sheet, setSheet] = useState(null)
   const [cap, setCap] = useState(null)
@@ -147,6 +136,8 @@ export default function GoldCoins() {
   const dots = useRef(null)
   const field = useRef(null)
   const buttons = useRef(null)
+  const top = useRef(null)
+  const ornaments = useRef(null)
 
   const keep = useCallback((change) => {
     let next = cleanAlbum({ ...latest.current, ...change })
@@ -170,7 +161,7 @@ export default function GoldCoins() {
     setAlbum(next)
     setPage(albumOf(countCoins(next.entries)))
   }, [])
-  const still = busy || (!!sheet && sheet.kind !== 'sync') // nothing comes in meanwhile
+  const still = busy || hanging > 0 || (!!sheet && sheet.kind !== 'sync') // nothing comes in meanwhile
   const devices = useSync('gold', {
     busy: still,
     onTake: (next) => {
@@ -180,17 +171,19 @@ export default function GoldCoins() {
       if (more > 0) setToast((t) => (t?.undo ? t : { text: `${coinsWord(more)} came in from another device.` }))
     },
   })
+  const silver = useSilver({
+    prices: bullion.silver, today, still,
+    onMore: (g) => setToast((t) => (t?.undo ? t : { text: `${grams(g)} of silver came in from another device.` })),
+  })
   useCodeWaiting(() => setSheet({ kind: 'sync' }))
 
   const coins = useMemo(() => coinsOf(album.entries), [album.entries])
   const total = coins.length
   const landed = total - flying
   const inAlbum = useMemo(() => coins.slice(0, landed), [coins, landed])
-  const rates = useMemo(
-    () => ratesFor({ world: price?.world, duty: album.duty, own: album.own, today }),
-    [price, album.duty, album.own, today],
-  )
-  const fresh = !!rates && (rates.own || price.day === today)
+  const price = priceOf(bullion.gold, { duty: album.duty, today })
+  const rates = useMemo(() => ratesFor({ pure: price?.pure, own: album.own, today }), [price?.pure, album.own, today])
+  const fresh = isNewest(price, rates?.own, today)
   const worth = rates ? inAlbum.reduce((s, c) => s + rates[c.karat], 0) : null
   const sums = useMemo(() => totals(album.entries, rates), [album.entries, rates])
   const asking = !album.started
@@ -199,9 +192,20 @@ export default function GoldCoins() {
   useEffect(() => {
     const was = document.title
     document.title = 'Gold coins | Kranthi Kiran'
-    window.scrollTo({ top: 0, behavior: 'instant' })
     return () => { document.title = was }
   }, [])
+  useEffect(() => {
+    if (part !== 'silver') { window.scrollTo({ top: 0, behavior: 'instant' }); return undefined }
+    // What's above it grows once the prices are in, so for a moment it's found again,
+    // unless someone is already doing something.
+    const found = new ResizeObserver(() => ornaments.current?.scrollIntoView({ behavior: 'instant' }))
+    found.observe(top.current)
+    const stop = () => found.disconnect()
+    const timer = setTimeout(stop, 4000)
+    const all = ['pointerdown', 'wheel', 'keydown', 'touchstart']
+    all.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }))
+    return () => { stop(); clearTimeout(timer); all.forEach((e) => window.removeEventListener(e, stop)) }
+  }, [part])
   useEffect(() => {
     if (still) return undefined
     const { album: now } = loadAlbum()
@@ -383,29 +387,55 @@ export default function GoldCoins() {
     setSheet(null)
     change({ entries: editEntry(entries, id, patch) }, 'Saved.')
   }
+  const held = { coins: album.entries.length > 0, silver: silver.st.entries.length > 0 }
   const backup = () => {
     const at = new Date()
-    download(`gold-coins-${dayKey(at)}.json`, backupText(album, at))
+    download(`gold-${held.silver ? 'and-silver' : 'coins'}-${dayKey(at)}.json`, backupText(album, at, silver.st))
     keep({ backupAt: at.getTime() })
     setToast({ text: 'Backup downloaded. Keep it somewhere safe.' })
   }
+  // A file with only one of the two leaves the other as it is.
   const restore = async (file) => {
-    const { album: next, at, error } = readBackup(await file.text())
-    if (error) { setToast({ text: error }); return }
-    change({ ...next, sound: album.sound }, `Restored ${coinsWord(countCoins(next.entries))}${at ? ` from ${fmtDay(dayKey(at))}` : ''}.`)
+    const { album: next, silver: more, at, error } = readBackup(await file.text())
+    const n = countCoins(next?.entries || [])
+    const g = weigh(more?.entries || [])
+    if (error || !(n || g)) { setToast({ text: error || "There's nothing in that backup." }); return }
+    const before = latest.current
+    if (n) { keep({ ...next, sound: album.sound }); setPage(albumOf(n)) }
+    const after = latest.current
+    const back = g ? silver.change({ entries: more.entries }) : null
+    setToast({
+      text: `Restored ${[n && coinsWord(n), g && `${grams(g)} of silver`].filter(Boolean).join(' and ')}${at ? ` from ${fmtDay(dayKey(at))}` : ''}.`,
+      undo: () => { back?.(); if (n) goBack(after, before); else setToast(null) },
+    })
   }
 
-  const own = rates?.own
-  const worthWord = fresh ? 'Worth today' : price ? `Worth on ${fmtDay(price.day, { year: undefined })}` : 'Worth'
-  const rateNote = own ? 'Your rate for today.'
-    : !price ? ''
-      : fresh ? `Estimate before GST${price.exact ? `, ${fmtTime(price.at)}` : ''}.`
-        : `Last price, ${fmtDay(price.day)}${price.exact ? `, ${fmtTime(price.at)}` : ''}.`
+  const wordFor = (p, own) => (own || p?.day === today ? 'Worth today' : isNewest(p, own, today) ? 'Worth now' : p ? `Worth on ${fmtDay(p.day, { year: undefined })}` : 'Worth')
+  const worthWord = wordFor(price, rates?.own)
+  const rateWord = worthWord === 'Worth today' ? "today's" : 'the latest'
+  const toSilver = useCallback(() => {
+    ornaments.current.focus({ preventScroll: true })
+    ornaments.current.scrollIntoView({ behavior: prefersStill() ? 'instant' : 'smooth' })
+  }, [])
+  // Under the gold: what the silver weighs and is worth, leading down to it. An old
+  // price says its day here too, because the gold's can be newer.
+  const silverFresh = isNewest(silver.price, silver.rate?.own, today)
+  const also = silver.link.ask ? <button type="button" className="kk-link" onClick={() => setSheet({ kind: 'sync', book: 'silver' })}>Which silver is right?</button>
+    : (held.silver || !asking) && (
+      <button type="button" className="kk-link" onClick={toSilver}>
+        <i aria-hidden="true" />{held.silver ? `${asking ? '' : 'And '}${grams(silver.sums.g)} of silver${silver.rate ? `, ${rupees(silver.sums.value)}${silverFresh ? '' : ` on ${fmtDay(silver.price.day, { year: undefined })}`}` : ''}` : 'Add your silver'}<DownIcon />
+      </button>
+    )
   const editing = sheet?.kind === 'edit' ? album.entries.find((e) => e.id === sheet.id) : null
   useEffect(() => { if (sheet?.kind === 'edit' && !editing) setSheet(null) }, [sheet, editing])
   const lastPage = Math.max(page, albumOf(landed))
   const close = () => setSheet(null)
   const showCoin = (no) => { setSheet({ kind: 'coin', no }); setPage(Math.floor((no - 1) / GOAL)) }
+  const from = [...new Set([price?.from, silver.price?.from].filter(Boolean))]
+  const copy = (
+    <Keep synced={devices.on} backupAt={album.backupAt} any={held.coins || held.silver} onBackup={backup} onRestore={restore}
+      onEmpty={held.coins ? () => change({ entries: [], started: false }, devices.on ? 'Album emptied, on every device.' : 'Album emptied.') : null} />
+  )
 
   return (
     <>
@@ -423,7 +453,7 @@ export default function GoldCoins() {
         </nav>
 
         <main id="gc-main" tabIndex={-1}>
-          <section className="gc-first">
+          <section ref={top} className="gc-first">
             <span className="kk-dots" aria-hidden="true"><canvas ref={dots} /></span>
             <div className="kk-wrap gc-first-grid">
               <div ref={words} className={`gc-words ${asking ? 'is-asking' : ''}`}>
@@ -436,6 +466,7 @@ export default function GoldCoins() {
                       if (n) bringIn({ n, karat, paid: null, date: '', note: '' }, from)
                       else keep({ started: true })
                     }} />
+                    {also && <p className="gc-also">{also}</p>}
                   </>
                 ) : (
                   <>
@@ -459,20 +490,10 @@ export default function GoldCoins() {
                         </>
                       )}
                       {sums.gain === null && total > 0 && rates && !flying && <p className="gc-quiet">Tap a coin to add what you paid for it.</p>}
+                      {also && <p className="gc-also">{also}</p>}
                     </div>
-                    <div className="gc-rate">
-                      {rates ? (
-                        <p>
-                          <span className={`kk-live ${fresh ? 'is-on' : ''}`} style={fresh ? undefined : { '--dot': 'var(--k-warn)' }} aria-hidden="true" />
-                          <b>22K</b> {rupees(rates[22])} a gram
-                        </p>
-                      ) : <p>{status === 'loading' ? 'Loading the gold price\u2026' : "The gold price didn't load."}</p>}
-                      <p className="gc-quiet">
-                        {rateNote}
-                        {status === 'failed' && !own && <button type="button" className="kk-link" onClick={reload}>Try again</button>}
-                        <button type="button" className="kk-link" onClick={() => setSheet({ kind: 'rate' })}>{rates ? 'Change the rate' : "Type today's rate"}</button>
-                      </p>
-                    </div>
+                    <Rate metal="gold" name="22K" text={rates ? rupees(rates[22]) : ''} price={price} own={rates?.own} status={bullion.gold.status} today={today}
+                      onRetry={bullion.reload} onChange={() => setSheet({ kind: 'rate' })} />
                     <div ref={buttons} className="kk-btns">
                       <button type="button" className="btn-primary" onClick={() => openAdd()} disabled={total >= MAX_COINS}>Add coins</button>
                     </div>
@@ -502,16 +523,18 @@ export default function GoldCoins() {
             </div>
           </section>
 
+          <Silver silver={silver} today={today} worthWord={wordFor(silver.price, silver.rate?.own)} fresh={silverFresh} sound={album.sound} onSound={() => keep({ sound: !album.sound })} place={ornaments}
+            sheet={sheet} onSheet={setSheet} onToast={setToast} onBusy={(n) => setHanging((h) => h + n)} onRetry={bullion.reload} />
           <Sets entries={album.entries} album={page} coins={landed} onReplay={replay} />
           {!asking && (
-            <Purchases entries={album.entries} rates={rates} fresh={fresh} today={today} backupAt={album.backupAt} synced={devices.on}
-              onOpen={showCoin} onEdit={(id) => setSheet({ kind: 'edit', id })} onRemove={removeEntry}
-              onBackup={backup} onRestore={restore} onEmpty={() => change({ entries: [], started: false }, devices.on ? 'Album emptied, on every device.' : 'Album emptied.')} />
+            <Purchases entries={album.entries} rates={rates} rateWord={rateWord} today={today}
+              onOpen={showCoin} onEdit={(id) => setSheet({ kind: 'edit', id })} onRemove={removeEntry}>{copy}</Purchases>
           )}
+          {asking && held.silver && <div className="kk-section"><div className="kk-wrap">{copy}</div></div>}
         </main>
         <footer className="kk-foot">
           <div className="kk-wrap kk-credit gc-credit">
-            <p>Gold price from <a className="kk-fill" href="https://gold-api.com" target="_blank" rel="noopener noreferrer">gold-api.com</a></p>
+            {from.length > 0 && <p>Worked out from the rates of {from.map((f, i) => <React.Fragment key={f}>{i > 0 && ' and '}{f === 'india' ? <Ibja /> : <a className="kk-fill" href="https://gold-api.com" target="_blank" rel="noopener noreferrer">gold-api.com</a>}</React.Fragment>)}</p>}
             <p>© {new Date().getFullYear()} <a className="kk-fill" href="#home">Kranthi Kiran</a></p>
           </div>
         </footer>
@@ -530,14 +553,14 @@ export default function GoldCoins() {
 
         {sheet?.kind === 'add' && (
           <Sheet label="Add coins" onClose={close}>
-            <EntryForm count={sheet.count} from={total + 1} room={MAX_COINS - total} rates={rates} fresh={fresh} today={today} onSave={bringIn} onCancel={close} />
+            <EntryForm count={sheet.count} from={total + 1} room={MAX_COINS - total} rates={rates} fresh={fresh} rateWord={rateWord} today={today} onSave={bringIn} onCancel={close} />
           </Sheet>
         )}
         {editing && (
           <Sheet label="Edit coins" onClose={close}>
             <EntryForm key={sheet.only ? 'one' : 'all'} entry={editing} from={coins.findIndex((c) => c.entry === editing) + 1} room={MAX_COINS - total + editing.n}
               scope={sheet.no && editing.n > 1 ? { only: sheet.only, no: sheet.no, set: (only) => setSheet({ ...sheet, only }) } : null}
-              rates={rates} fresh={fresh} today={today} onSave={saveEdit} onCancel={close} />
+              rates={rates} fresh={fresh} rateWord={rateWord} today={today} onSave={saveEdit} onCancel={close} />
           </Sheet>
         )}
         {sheet?.kind === 'coin' && coins[sheet.no - 1] && (
@@ -552,12 +575,12 @@ export default function GoldCoins() {
           </Sheet>
         )}
         {sheet?.kind === 'sync' && (
-          <SyncSheet state={devices} has={total} onClose={close} onBack={goBack}
+          <SyncSheet key={sheet.book} state={sheet.book ? silver.link : devices} has={sheet.book ? silver.st.entries.length : total} onClose={close} onBack={sheet.book ? silver.goBack : goBack}
             onDone={(text, undo) => setToast({ text, undo: undo && (() => { undo(); setToast(null) }) })} />
         )}
         {sheet?.kind === 'rate' && (
           <Sheet label="Gold rate" onClose={close}>
-            <RateForm album={album} price={price} rates={rates} today={today} onClose={close} onChange={(next, text) => { keep(next); close(); setToast({ text }) }} />
+            <GoldRate album={album} price={price} today={today} onClose={close} onChange={(next, text) => { keep(next); close(); setToast({ text }) }} />
           </Sheet>
         )}
       </div>

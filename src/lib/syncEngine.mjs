@@ -223,8 +223,19 @@ export function createSync({ store, call, now = Date.now, books = BOOKS, alone =
   return {
     run,
     choose,
-    // Before a page reads its records: puts back any that went missing.
-    mend() { if (code()) for (const book of books) { try { if (!book.load(store).state) noteNow(book) } catch { /* it reads what it can */ } } },
+    // Before a page reads its records: puts back any that went missing, and what an
+    // older version of the page left out because it didn't know it (`lacks`).
+    mend() {
+      if (!code()) return
+      for (const book of books) {
+        try {
+          const { state } = book.load(store)
+          if (state && !book.lacks?.(state)) continue
+          const kept = noteNow(book)
+          if (state && kept.joined) keep(book, kept.doc, kept)
+        } catch { /* it reads what it can */ }
+      }
+    },
     // After a page saves something, so the change gets the right time.
     touch(id) {
       if (!code()) return

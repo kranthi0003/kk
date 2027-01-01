@@ -12,7 +12,7 @@ const percent = (x) => (x < 0.0005 ? '<0.1%' : x === 1 ? '100%' : x >= 0.9995 ? 
 // at the same place and are on one scale, what's owed too, so the longest one is the
 // most money. What's for emergencies is hollow, like its rings in the sunflower.
 export default function Table() {
-  const { sums, add, state, fresh, blind, partial, inr, usd, rate } = useWealth()
+  const { sums, add, state, silver, fresh, blind, partial, inr, usd, rate } = useWealth()
   const { rest, safe, owed, own, owe, total } = sums
   const most = Math.max(1, ...[rest, safe, owed].flatMap((part) => part.kinds.map((kind) => kind.v ?? 0)))
   const share = (v) => (own > 0 && v > 0 && !fresh ? percent(v / own) : '')
@@ -59,7 +59,7 @@ export default function Table() {
   return (
     <section className="kk-section" id="wl-all" aria-labelledby="wl-all-h">
       <div className="kk-wrap">
-        <Head id="wl-all-h" label="Line by line" title="What it's made of">Gold, Bitcoin and US stocks come in from their own pages. Tap anything else to update it.</Head>
+        <Head id="wl-all-h" label="Line by line" title="What it's made of">Gold, {silver && 'silver, '}Bitcoin and US stocks come in from their own pages. Tap anything else to update it.</Head>
         <div ref={table} className={`kk-sheet wl-table ${seen ? 'is-seen' : ''}`}>
           {part('rest', 'Savings and investments', rest)}
           {part('safe', 'Emergency fund', safe, <>Tick "emergency fund" on anything you add, and it's kept here, apart from your investments. It still counts in the total.</>)}

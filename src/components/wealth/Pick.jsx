@@ -6,7 +6,7 @@ import { PlusIcon, Swatch, useWealth } from './kit'
 // Every category there is, to pick one from. Someone's own ones are in it too, and
 // so is a place to name another.
 export default function Pick({ onPick, owed: first = false, picked }) {
-  const { state } = useWealth()
+  const { state, silver } = useWealth()
   const [owed, setOwed] = useState(first)
   const [naming, setNaming] = useState(false)
   const [name, setName] = useState('')
@@ -33,7 +33,7 @@ export default function Pick({ onPick, owed: first = false, picked }) {
           <button type="submit" className="btn-secondary" disabled={!name.trim()}>Use it</button>
         </form>
       )}
-      <p className="gc-hint">{owed ? "What's left to pay, not what you borrowed at the start." : 'Your gold coins, Bitcoin and US stocks are already in, from their own pages. Leave those out here.'}</p>
+      <p className="gc-hint">{owed ? "What's left to pay, not what you borrowed at the start." : `Your gold coins, ${silver ? 'silver, ' : ''}Bitcoin and US stocks are already in, from their own pages. Leave those out here.`}</p>
     </div>
   )
 }

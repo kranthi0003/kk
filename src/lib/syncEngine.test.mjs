@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { blank, forPlan } from './btcStore.mjs'
 import { cleanAlbum, coinsOf, countCoins, editEntry, splitOut, takeOut } from './goldCoins.mjs'
-import { BOOKS, bitcoin, carry, gold, usStocks, wealth } from './syncBooks.mjs'
+import { cleanSilver } from './silver.mjs'
+import { BOOKS, bitcoin, carry, gold, silver, usStocks, wealth } from './syncBooks.mjs'
 import { inFours, linkFor, newCode, readCode } from './syncCode.mjs'
 import { createSync } from './syncEngine.mjs'
 import { cleanEntry } from './usStocks.mjs'
@@ -629,12 +630,12 @@ test('the Wealth page joins devices that were linked before it, and what each ad
   for (const x of [a, b]) x.sync = createSync({ store: x.store, now: () => clock, call: x.call, books: older })
   db.rows.clear(); a.sync.stop(); b.sync.stop()
   await a.sync.start(); await b.sync.link(a.sync.look().code)
-  assert.equal(db.rows.size, 3)
+  assert.equal(db.rows.size, older.length)
   // Both get the new page, and only one of them is on it when something is added.
   for (const x of [a, b]) x.sync = createSync({ store: x.store, now: () => clock, call: x.call })
   worthAt(a, () => ({ entries: [owned('x', { n: 'Everyday' }), owned('fund', { k: 'mf', s: '111111', u: 5 })], days: { [dayAgo(1)]: [100, 0, 90, 1, 1] }, hidden: true }))
   await a.go(); await b.go()
-  assert.equal(db.rows.size, 4)
+  assert.equal(db.rows.size, BOOKS.length)
   assert.deepEqual({ ...worthAt(b), changedAt: 0 }, { ...worthAt(a), hidden: false, changedAt: 0 }) // hiding is each device's own
 
   a.online = b.online = false
@@ -674,6 +675,93 @@ test("days that were thinned out stay out, and going back to an older copy keeps
   worthAt(a, () => ({ entries: [owned('x', { a: 7 })], days: Object.fromEntries(Object.entries(kept).filter(([d]) => d <= dayAgo(30))) }))
   await a.go(); await b.go()
   assert.deepEqual([worthAt(b).entries[0].a, dayAgo(0) in worthAt(b).days, dayAgo(20) in worthAt(b).days], [7, true, true])
+})
+
+test("an entry that isn't the Gold page's silver is only asked about once, and an older page can't forget it", async () => {
+  const { a, b } = await pair()
+  worthAt(a, () => ({ entries: [owned('x', { k: 'metal' }), owned('y', { k: 'metal' })], apart: ['x'] }))
+  await a.go(); await b.go()
+  assert.deepEqual(worthAt(b).apart, ['x'])
+  // The page as it was before there was silver knows nothing of it, and saves without it.
+  const forget = ({ apart, ...st }) => st // eslint-disable-line no-unused-vars
+  const older = {
+    ...wealth, view: (st) => wealth.view(forget(st)), from: (doc, st) => forget(wealth.from(doc, st)), covers: () => (key) => /^(e\/|s\/backupAt$)/.test(key),
+    save: (st, store) => wealth.save(forget(st), store),
+  }
+  b.sync = createSync({ store: b.store, now: () => clock, call: b.call, books: BOOKS.map((x) => (x === wealth ? older : x)) })
+  worthAt(b, (st) => ({ entries: st.entries.map((e) => ({ ...e, a: 250 })), apart: undefined }))
+  await b.go(); await a.go()
+  assert.deepEqual([worthAt(a).entries.map((e) => e.a), worthAt(a).apart], [[250, 250], ['x']])
+  // Then that device gets the new page. What it doesn't know isn't something it took back.
+  older.save(worthAt(b), b.store)
+  assert.equal(worthAt(b).apart, undefined)
+  b.sync = createSync({ store: b.store, now: () => clock, call: b.call })
+  b.sync.mend() // as every page does first
+  assert.deepEqual(worthAt(b).apart, ['x'])
+  await b.go(); await a.go(); await b.go()
+  for (const x of [a, b]) assert.deepEqual(worthAt(x).apart, ['x'])
+  worthAt(b, (st) => ({ entries: st.entries.filter((e) => e.id !== 'x'), apart: [] }))
+  await b.go(); await a.go(); await b.go()
+  for (const x of [a, b]) assert.deepEqual([worthAt(x).entries.map((e) => e.id), worthAt(x).apart], [['y'], []])
+})
+
+const silverAt = (x, change) => {
+  const st = silver.load(x.store).state || silver.blank()
+  if (change) { tick(); silver.save(cleanSilver({ ...st, ...change(st), changedAt: clock }), x.store); x.sync.touch('silver') }
+  return silver.load(x.store).state
+}
+const weight = (id, g, more) => ({ id, g, what: '', fine: 92.5, paid: null, date: '', ...more })
+
+test("silver reaches devices that were linked before it, and one that's still on the older Gold page can't drop it", async () => {
+  const { db, a, b } = await pair(3)
+  const older = BOOKS.filter((x) => x !== silver)
+  for (const x of [a, b]) { x.sync.stop(); x.kept.delete('kk_silver_v1'); x.sync = createSync({ store: x.store, now: () => clock, call: x.call, books: older }) }
+  db.rows.clear()
+  await a.sync.start(); await b.sync.link(a.sync.look().code)
+  const coins = [a, b].map((x) => x.kept.get('kk_gold_v1'))
+
+  // One of them gets the new page, and adds silver. Nothing about the coins changes, not even a letter.
+  a.sync = createSync({ store: a.store, now: () => clock, call: a.call })
+  silverAt(a, () => ({ entries: [weight('x', 120, { what: 'Anklets', paid: 15000 })] }))
+  await a.go()
+  assert.deepEqual([a, b].map((x) => x.kept.get('kk_gold_v1')), coins)
+  // The other goes on with the older one, on both sides.
+  b.add('from-b', 1)
+  await b.go(); await a.go()
+  assert.deepEqual([a.count(), b.count(), silverAt(a).entries.length, silverAt(b)], [4, 4, 1, null])
+  // A tab of the first that's still open with the older page saves the album too.
+  const tab = createSync({ store: a.store, now: () => clock, call: a.call, books: older })
+  gold.save(cleanAlbum({ ...a.album(), duty: 12 }), a.store); tab.touch('gold')
+  await tab.run()
+  assert.equal(silverAt(a).entries.length, 1)
+
+  b.sync = createSync({ store: b.store, now: () => clock, call: b.call })
+  await b.go()
+  assert.deepEqual(silverAt(b).entries, silverAt(a).entries)
+})
+
+test('silver changed on two devices at once: a price stays with its weight, and the rest joins up', async () => {
+  const { a, b } = await pair()
+  silverAt(a, () => ({ entries: [weight('x', 100, { paid: 9000 }), weight('gone', 5)], own: { rate: 150, on: '2026-06-30' } }))
+  await a.go(); await b.go()
+  a.online = b.online = false
+  silverAt(a, (st) => ({ entries: [...st.entries.map((e) => (e.id === 'x' ? { ...e, what: 'Anklets', fine: 80 } : e)), weight('from-a', 10)] }))
+  silverAt(b, (st) => ({ entries: [...st.entries.filter((e) => e.id !== 'gone').map((e) => ({ ...e, g: 110, paid: 9900 })), weight('from-b', 20)], own: null }))
+  a.online = b.online = true
+  await a.go(); await b.go(); await a.go()
+  for (const x of [a, b]) {
+    assert.deepEqual(silverAt(x).entries.map((e) => [e.id, e.g, e.what, e.fine, e.paid]), [['x', 110, 'Anklets', 80, 9900], ['from-a', 10, '', 92.5, null], ['from-b', 20, '', 92.5, null]])
+    assert.equal(silverAt(x).own, null)
+  }
+  // Undo on one of them leaves alone what came from the other.
+  const before = silverAt(a)
+  silverAt(a, (st) => ({ entries: st.entries.filter((e) => e.id !== 'from-b') }))
+  const after = silverAt(a)
+  silverAt(b, (st) => ({ entries: [...st.entries, weight('later', 30)] }))
+  await b.go(); await a.go()
+  silverAt(a, (st) => carry(silver, after, before, st, true))
+  await a.go(); await b.go()
+  for (const x of [a, b]) assert.deepEqual(silverAt(x).entries.map((e) => e.id), ['x', 'from-a', 'from-b', 'later'])
 })
 
 // A page that starts to sync later, as small as a book can be.
@@ -733,5 +821,5 @@ test("a page leaves alone what it doesn't know in its own records", async () => 
 })
 
 test('every page that syncs has what the panel needs', () => {
-  assert.deepEqual(BOOKS.map((b) => [b.id, b.name, b.words.length]), [['gold', 'Gold', 2], ['bitcoin', 'Bitcoin', 2], ['us-stocks', 'US stocks', 2], ['wealth', 'Wealth', 2]])
+  assert.deepEqual(BOOKS.map((b) => [b.id, b.name, b.words.length]), [['gold', 'Gold', 2], ['silver', 'Silver', 2], ['bitcoin', 'Bitcoin', 2], ['us-stocks', 'US stocks', 2], ['wealth', 'Wealth', 2]])
 })

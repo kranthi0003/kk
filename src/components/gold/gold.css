@@ -33,6 +33,10 @@
 .gc-rate > p:first-child { display: flex; align-items: center; gap: 9px; font: 400 0.9375rem/1.5 var(--font-mono); color: var(--color-foreground); }
 .gc-rate b { font-weight: 600; }
 .gc-rate .gc-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+/* whose price it is, in a sentence */
+.gc-src { color: var(--color-foreground); text-decoration: underline 1px var(--k-ink-3); text-underline-offset: 3px; }
+.gc-src:hover { text-decoration-color: currentColor; }
+.gc-rate .gc-quiet > span { text-wrap: pretty; }
 .gc-rate .kk-link, .gc-hint .kk-link { padding: 3px 1px 4px; font-size: 0.875rem; background-size: 100% 1.5px; }
 .gc-hint .kk-link { font-size: 0.8125rem; }
 /* the thinner line on small links still fills in behind the words */

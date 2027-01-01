@@ -21,6 +21,7 @@ export const KINDS = [
   kind('shares', 'Indian shares', 'shares'),
   kind('vested', 'Vested employer shares', 'shares', { short: 'Employer shares' }),
   kind('gold', 'Gold coins', 'metal', { auto: true }),
+  kind('silver', 'Silver', 'metal', { auto: true }),
   kind('metal', 'Other gold and silver', 'metal', { short: 'Other gold, silver' }),
   kind('btc', 'Bitcoin', 'crypto', { auto: true }),
   kind('crypto', 'Other crypto', 'crypto'),
@@ -167,6 +168,13 @@ export function addUp({ entries, parts, fx, funds, today }) {
 // ── Typing the same thing twice ────────────────────────────────────────────
 // One like it that's there already: the same fund, or the same category and name.
 export const twinOf = (entries, e) => entries.find((x) => x.id !== e.id && x.k === e.k && x.s === e.s && (e.s || x.n.toLowerCase() === e.n.toLowerCase())) || null
+
+// Whether something owned says it's silver, in its name, its note or the category
+// someone made for it. `maybeSilver` is also when it's with the metals and doesn't
+// say that it's gold: it could be the silver that comes in from the Gold page.
+const wordsOf = (e) => `${kindOf(e.k).mine ? kindOf(e.k).name : ''} ${e.n} ${e.t}`
+export const saysSilver = (e) => !isOwed(e.k) && !e.s && /\b(silver|chandi|vendi|payal|anklets?)\b/i.test(wordsOf(e))
+export const maybeSilver = (e) => (e.k === 'metal' ? saysSilver(e) || !/\bgold\b/i.test(wordsOf(e)) : !!kindOf(e.k).mine && saysSilver(e))
 
 // ── The total over time ────────────────────────────────────────────────────
 // One figure a day, as [owned, owed, rupees for a dollar, minutes since midnight,

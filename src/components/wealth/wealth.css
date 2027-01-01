@@ -33,7 +33,7 @@
 .wl-sums dt { font-size: 0.875rem; line-height: 1.35; color: var(--k-text); }
 .wl-sums dd { text-align: right; font-weight: 500; font-size: clamp(0.9375rem, 4.2cqi, 1.1875rem); line-height: 1.35; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
 .wl-sums dd + dd { font-weight: 400; color: var(--k-text); }
-.wl-page .wl-state { max-width: 34em; }
+.wl-page .wl-state { max-width: 34em; gap: 8px; }
 .wl-state > div { display: grid; gap: 8px; }
 .wl-page .wl-state p { display: flex; align-items: baseline; gap: 10px; font: 400 0.9375rem/1.5 var(--font-sans); color: var(--k-text); text-wrap: pretty; }
 .wl-state .kk-live { translate: 0 -1px; }

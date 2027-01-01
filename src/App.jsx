@@ -354,11 +354,13 @@ function AppPages({ route, intro }) {
   }
 
   // Gold coins, private: an album of a hundred 1 gram coins and what they're
-  // worth at today's rate. Kept in this browser, or synced (lib/sync.js).
-  if (route.toLowerCase().replace(/\/+$/, '') === '#/gold') {
+  // worth at today's rate, with silver by weight under it (#/gold/silver opens
+  // there). Kept in this browser, or synced (lib/sync.js).
+  const gold = route.toLowerCase().match(/^#\/gold(?:\/(silver))?\/*$/)
+  if (gold) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-background flex items-center justify-center"><div className="text-xs font-mono text-muted-foreground animate-pulse">loading…</div></div>}>
-        <Lock name="Gold coins" icon={<GoldCoin />} hint={linking()} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
+        <Lock name="Gold coins" part={gold[1]} icon={<GoldCoin />} hint={linking()} payload={() => import('./lib/goldPayload')} page={() => import('./components/GoldCoins')} />
       </Suspense>
     )
   }
