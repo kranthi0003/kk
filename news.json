@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T06:52:42.746Z",
+  "generated": "2027-01-01T07:18:11.361Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,54 +74,43 @@
   ],
   "medium": [
     {
-      "title": "PipeFrame, Part 4: Filtering and Sorting Without the Bracket Noise",
-      "url": "https://medium.com/@yasser.mustafa/pipeframe-part-4-filtering-and-sorting-without-the-bracket-noise-4031daafb02a",
-      "by": "Yasser Mustafa, PhD",
-      "time": 1798786231000,
+      "title": "How Does Postgres Find 1 Row in a Billion?",
+      "url": "https://medium.com/@goindishubhrata/how-does-postgres-find-1-row-in-a-billion-80d2a801507d",
+      "by": "Goindishubhrata",
+      "time": 1798787741000,
       "tags": [
-        "data-science",
-        "python",
-        "pandas"
+        "software-engineering",
+        "software-development",
+        "postgresql-database"
       ]
     },
     {
-      "title": "My 3 paid Android apps are free from January 1 to 10",
-      "url": "https://medium.com/@ugian.support/my-3-paid-android-apps-are-free-from-january-1-to-10-32a090985945",
-      "by": "Ugian Support",
-      "time": 1798786173000,
+      "title": "Terraform on Google Cloud: keeping secrets out of the code",
+      "url": "https://articles.readytowork.jp/terraform-on-google-cloud-keeping-secrets-out-of-the-code-70bd976dbf8b",
+      "by": "Bishal Bhattarai",
+      "time": 1798787275000,
       "tags": [
-        "android",
+        "terraform",
+        "google-cloud-platform",
+        "cloud-security"
+      ]
+    },
+    {
+      "title": "Value vs Reference Types in Swift: Copy It, or Share It?",
+      "url": "https://medium.com/code-lab-notes/value-vs-reference-types-in-swift-copy-it-or-share-it-d000a92aca3f",
+      "by": "Code Lab Notes",
+      "time": 1798787218000,
+      "tags": [
         "programming",
-        "android-apps"
+        "interview",
+        "ios"
       ]
     },
     {
-      "title": "Google Cloud’s Free $300 Credit: How to Claim It and Run an 8 vCPU / 32GB VM Without a Surprise…",
-      "url": "https://medium.com/@jinqian312/google-clouds-free-300-credit-how-to-claim-it-and-run-an-8-vcpu-32gb-vm-without-a-surprise-e5e5ae2ececb",
-      "by": "Jinqian",
-      "time": 1798785627000,
-      "tags": [
-        "devops",
-        "google-cloud",
-        "cloud-computing"
-      ]
-    },
-    {
-      "title": "Serverless Autoscaling Without Cost Guardrails Is a Financial Outage",
-      "url": "https://medium.com/@pcb.circuitbridge/serverless-autoscaling-without-cost-guardrails-is-a-financial-outage-32d665d78b5b",
-      "by": "Kairo by Vectoral AI",
-      "time": 1798785616000,
-      "tags": [
-        "devops",
-        "cloud-computing",
-        "serverless"
-      ]
-    },
-    {
-      "title": "New Year, Same Request: Why Good Systems Never Charge You Twice",
-      "url": "https://medium.com/@amankoli1206/new-year-same-request-why-good-systems-never-charge-you-twice-2142d00c2913",
-      "by": "Aman koli",
-      "time": 1798785390000,
+      "title": "Why Node.js Is Changing Its Release Schedule in 2027",
+      "url": "https://medium.com/skillstuff/why-node-js-is-changing-its-release-schedule-in-2027-ba1cb1144896",
+      "by": "TechByRahmat",
+      "time": 1798787204000,
       "tags": [
         "software-development",
         "backend-development",
@@ -129,58 +118,68 @@
       ]
     },
     {
-      "title": "Xiaomi M365 vs Pro Brake Rotor & Pad Fitment | NovaScooter",
-      "url": "https://medium.com/@chenbei0595/xiaomi-m365-vs-pro-brake-rotor-pad-fitment-novascooter-070c81eb4d57",
-      "by": "Chenbei",
-      "time": 1798785362000,
-      "tags": [
-        "b2b",
-        "software-engineering",
-        "electric-scooters"
-      ]
-    },
-    {
-      "title": "Docker Compose .env Changes Not Applied? Why Restart Keeps Giving You the Old Values",
-      "url": "https://medium.com/devops-simplified/docker-compose-env-changes-not-applied-why-restart-keeps-giving-you-the-old-values-bef000f86a92",
-      "by": "Braham Garg",
-      "time": 1798785311000,
-      "tags": [
-        "devops",
-        "docker",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Cara Membaca Query Panjang Orang Lain Tanpa Pusing (Panduan Pemula)",
-      "url": "https://medium.com/@sitiastiyanurhayati/cara-membaca-query-panjang-orang-lain-tanpa-pusing-panduan-pemula-6b7580a118fe",
-      "by": "astiyanurha",
-      "time": 1798785291000,
+      "title": "3 Ideas Every Data Engineer Confuses : Concurrency, Parallelism, and Async",
+      "url": "https://medium.com/@bvsarathc06/3-ideas-every-data-engineer-confuses-concurrency-parallelism-and-async-2e6a3ec1d708",
+      "by": "B V Sarath Chandra",
+      "time": 1798787161000,
       "tags": [
         "programming",
-        "query",
-        "database"
+        "data-engineering",
+        "system-design-concepts"
       ]
     },
     {
-      "title": "Mobile App Development Explained: How Are Apps Actually Built?",
-      "url": "https://learnwithme24.medium.com/mobile-app-development-explained-how-are-apps-actually-built-50a894e44f70",
-      "by": "sneha",
-      "time": 1798785273000,
+      "title": "Git Remembers Everything: Why Deleting a File Doesn’t Delete a Secret",
+      "url": "https://byshlokamdar.medium.com/git-remembers-everything-why-deleting-a-file-doesnt-delete-a-secret-5f91d2c97ddb",
+      "by": "Shloka Kamdar",
+      "time": 1798787161000,
       "tags": [
-        "ios-app-development",
-        "programming",
-        "technology"
+        "github",
+        "software-development",
+        "git"
       ]
     },
     {
-      "title": "LLM Pass@k: Finding a Correct Answer Is Not Selecting One",
-      "url": "https://thupilipraveenkumar.medium.com/llm-pass-k-finding-a-correct-answer-is-not-selecting-one-5f4df06d128d",
-      "by": "Praveen Kumar",
-      "time": 1798785103000,
+      "title": "99 of 100 Edits Saved. 3 Questions Your Batch API Must Answer",
+      "url": "https://medium.com/@abiby/99-of-100-edits-saved-3-questions-your-batch-api-must-answer-2660a9d2259e",
+      "by": "Abby",
+      "time": 1798787161000,
       "tags": [
         "software-engineering",
-        "large-language-models",
-        "machine-learning"
+        "database",
+        "backend-development"
+      ]
+    },
+    {
+      "title": "What AI’s Breakthroughs in Maths Tell Us About the Future of Software Engineering",
+      "url": "https://medium.com/@drtonyfu/what-ais-breakthroughs-in-maths-tell-us-about-the-future-of-software-engineering-31aca975314e",
+      "by": "Tony Fu",
+      "time": 1798786995000,
+      "tags": [
+        "artificial-intelligence",
+        "software-engineering",
+        "ai"
+      ]
+    },
+    {
+      "title": "AI Is Making Senior Engineers More Valuable, Not Less",
+      "url": "https://medium.com/@marco_5073/ai-is-making-senior-engineers-more-valuable-not-less-820c33a31a2f",
+      "by": "Marco Sala",
+      "time": 1798786863000,
+      "tags": [
+        "career-development",
+        "artificial-intelligence",
+        "future-of-work"
+      ]
+    },
+    {
+      "title": "Yapay Zekâyı Sohbet Robotu Gibi Kullanmayı Bırakın. Bir Mühendislik Ekibi Gibi Kullanın.",
+      "url": "https://medium.com/@hasann.kucuk/yapay-zek%C3%A2y%C4%B1-sohbet-robotu-gibi-kullanmay%C4%B1-b%C4%B1rak%C4%B1n-bir-m%C3%BChendislik-ekibi-gibi-kullan%C4%B1n-8de80ce12558",
+      "by": "Hasan Kucuk",
+      "time": 1798786862000,
+      "tags": [
+        "software-engineering",
+        "artificial-intelligence"
       ]
     }
   ]
