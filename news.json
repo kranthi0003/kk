@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T04:22:13.540Z",
+  "generated": "2027-01-01T06:52:42.746Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "I Read Everything About Blood, the Language Built for AI Agents. Here's What I'm Stealing.",
-      "url": "https://medium.com/ai-engineering-simplified/i-read-everything-about-blood-the-language-built-for-ai-agents-heres-what-i-m-stealing-2c01370678f0",
-      "by": "Aniket",
-      "time": 1798776770000,
+      "title": "PipeFrame, Part 4: Filtering and Sorting Without the Bracket Noise",
+      "url": "https://medium.com/@yasser.mustafa/pipeframe-part-4-filtering-and-sorting-without-the-bracket-noise-4031daafb02a",
+      "by": "Yasser Mustafa, PhD",
+      "time": 1798786231000,
       "tags": [
+        "data-science",
+        "python",
+        "pandas"
+      ]
+    },
+    {
+      "title": "My 3 paid Android apps are free from January 1 to 10",
+      "url": "https://medium.com/@ugian.support/my-3-paid-android-apps-are-free-from-january-1-to-10-32a090985945",
+      "by": "Ugian Support",
+      "time": 1798786173000,
+      "tags": [
+        "android",
         "programming",
-        "software-engineering",
-        "artificial-intelligence"
+        "android-apps"
       ]
     },
     {
-      "title": "Trust Checks for AI-Assisted Research Software",
-      "url": "https://medium.com/@michael-p-goodman/trust-checks-for-ai-assisted-research-software-3913d2e5f763",
-      "by": "Michael P. Goodman",
-      "time": 1798776154000,
+      "title": "Google Cloud’s Free $300 Credit: How to Claim It and Run an 8 vCPU / 32GB VM Without a Surprise…",
+      "url": "https://medium.com/@jinqian312/google-clouds-free-300-credit-how-to-claim-it-and-run-an-8-vcpu-32gb-vm-without-a-surprise-e5e5ae2ececb",
+      "by": "Jinqian",
+      "time": 1798785627000,
       "tags": [
-        "research",
-        "software-engineering",
-        "open-science"
+        "devops",
+        "google-cloud",
+        "cloud-computing"
       ]
     },
     {
-      "title": "Alerts worth waking up for",
-      "url": "https://agarwalvivek29.medium.com/alerts-worth-waking-up-for-e56b0f4fce11",
-      "by": "Vivek Agarwal",
-      "time": 1798776062000,
+      "title": "Serverless Autoscaling Without Cost Guardrails Is a Financial Outage",
+      "url": "https://medium.com/@pcb.circuitbridge/serverless-autoscaling-without-cost-guardrails-is-a-financial-outage-32d665d78b5b",
+      "by": "Kairo by Vectoral AI",
+      "time": 1798785616000,
       "tags": [
-        "site-reliability-engineer",
-        "observability",
-        "alerting"
+        "devops",
+        "cloud-computing",
+        "serverless"
       ]
     },
     {
-      "title": "CI Is Red. Stop Reading the Log From the Top.",
-      "url": "https://medium.com/@saitodesu/ci-is-red-stop-reading-the-log-from-the-top-9874d78c6e59",
-      "by": "Taku Saito",
-      "time": 1798775784000,
+      "title": "New Year, Same Request: Why Good Systems Never Charge You Twice",
+      "url": "https://medium.com/@amankoli1206/new-year-same-request-why-good-systems-never-charge-you-twice-2142d00c2913",
+      "by": "Aman koli",
+      "time": 1798785390000,
       "tags": [
-        "cicd",
-        "claude-code",
-        "developer-productivity"
-      ]
-    },
-    {
-      "title": "3 Agent Plugins Everyone Needs",
-      "url": "https://medium.com/@viplavshaiva/3-agent-plugins-everyone-needs-a41b6c63537c",
-      "by": "Viplav Shaiva",
-      "time": 1798774642000,
-      "tags": [
-        "cybersecurity",
-        "web-development",
-        "artificial-intelligence"
-      ]
-    },
-    {
-      "title": "90 Days to AI Engineer: A 12-Week, 12-Project Plan for Jan to Mar 2027",
-      "url": "https://ai.plainenglish.io/90-days-to-ai-engineer-a-12-week-12-project-plan-for-jan-to-mar-2027-d5c0ef49a97b",
-      "by": "Sakshi",
-      "time": 1798774315000,
-      "tags": [
-        "careers",
-        "software-engineering",
-        "machine-learning"
-      ]
-    },
-    {
-      "title": "LINQ — deferred vs immediate execution",
-      "url": "https://medium.com/@abhibhaiofficial/linq-deferred-vs-immediate-execution-3f11d5ca625a",
-      "by": "Abhishek Kumar",
-      "time": 1798774275000,
-      "tags": [
-        "programming",
-        "c-sharp-programming",
-        "dotnet"
-      ]
-    },
-    {
-      "title": "12 Things I Do Before Every Coding Interview (And Why They Work)",
-      "url": "https://vijayasekhar-deepak.medium.com/12-things-i-do-before-every-coding-interview-and-why-they-work-4a836009596e",
-      "by": "Vijayasekhar Deepak",
-      "time": 1798774262000,
-      "tags": [
-        "front-end-development",
-        "javascript",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "PostgreSQL Table Partitioning: Range, List, and Hash Explained",
-      "url": "https://medium.com/@yogeshft/postgresql-table-partitioning-range-list-and-hash-explained-13abc844b164",
-      "by": "Yogesh Yadav",
-      "time": 1798774261000,
-      "tags": [
-        "sql",
-        "postgresql",
+        "software-development",
+        "backend-development",
         "programming"
       ]
     },
     {
-      "title": "Node.js: The process Object — argv, env, Exit Codes, and Signals",
-      "url": "https://medium.com/@nisargratani/node-js-the-process-object-argv-env-exit-codes-and-signals-7026bcc01d3a",
-      "by": "Nisarg Ratani",
-      "time": 1798774261000,
+      "title": "Xiaomi M365 vs Pro Brake Rotor & Pad Fitment | NovaScooter",
+      "url": "https://medium.com/@chenbei0595/xiaomi-m365-vs-pro-brake-rotor-pad-fitment-novascooter-070c81eb4d57",
+      "by": "Chenbei",
+      "time": 1798785362000,
       "tags": [
-        "backend-development",
-        "javascript",
-        "nodejs"
+        "b2b",
+        "software-engineering",
+        "electric-scooters"
+      ]
+    },
+    {
+      "title": "Docker Compose .env Changes Not Applied? Why Restart Keeps Giving You the Old Values",
+      "url": "https://medium.com/devops-simplified/docker-compose-env-changes-not-applied-why-restart-keeps-giving-you-the-old-values-bef000f86a92",
+      "by": "Braham Garg",
+      "time": 1798785311000,
+      "tags": [
+        "devops",
+        "docker",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Cara Membaca Query Panjang Orang Lain Tanpa Pusing (Panduan Pemula)",
+      "url": "https://medium.com/@sitiastiyanurhayati/cara-membaca-query-panjang-orang-lain-tanpa-pusing-panduan-pemula-6b7580a118fe",
+      "by": "astiyanurha",
+      "time": 1798785291000,
+      "tags": [
+        "programming",
+        "query",
+        "database"
+      ]
+    },
+    {
+      "title": "Mobile App Development Explained: How Are Apps Actually Built?",
+      "url": "https://learnwithme24.medium.com/mobile-app-development-explained-how-are-apps-actually-built-50a894e44f70",
+      "by": "sneha",
+      "time": 1798785273000,
+      "tags": [
+        "ios-app-development",
+        "programming",
+        "technology"
+      ]
+    },
+    {
+      "title": "LLM Pass@k: Finding a Correct Answer Is Not Selecting One",
+      "url": "https://thupilipraveenkumar.medium.com/llm-pass-k-finding-a-correct-answer-is-not-selecting-one-5f4df06d128d",
+      "by": "Praveen Kumar",
+      "time": 1798785103000,
+      "tags": [
+        "software-engineering",
+        "large-language-models",
+        "machine-learning"
       ]
     }
   ]
