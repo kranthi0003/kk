@@ -4,7 +4,7 @@ import { codeTaken, codeWaiting, sync } from '../../lib/sync'
 import { inFours, linkFor, readCode } from '../../lib/syncCode.mjs'
 import Sheet from '../gold/Sheet'
 import { CloseIcon } from '../gold/kit'
-import { countOf, failWords, pageNames, syncWords, thingsOf, whenWords } from './words'
+import { countOf, failWords, pageNames, pageOf, syncWords, thingsOf, whenWords } from './words'
 
 // The panel behind the line that says where the records are: turning syncing on,
 // linking a device with a code, and everything about the devices that share one.
@@ -173,7 +173,7 @@ function Linked({ state, onClose, onDone, onBack }) {
   const { text, warn } = syncWords(state)
   const { trouble, code, at } = state
   if (trouble === 'gone') return <Gone state={state} onClose={onClose} onDone={onDone} />
-  const link = linkFor(state.id, code)
+  const link = linkFor(pageOf(state.id), code)
   return (
     <>
       <div className="gc-part">

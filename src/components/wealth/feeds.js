@@ -2,13 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as btcStore from '../../lib/btcStore.mjs'
 import { readFunds } from '../../lib/funds.mjs'
 import { loadAlbum, onAlbumChange } from '../../lib/goldStore.mjs'
+import * as silverStore from '../../lib/silverStore.mjs'
 import { useSync } from '../../lib/sync'
 import { withQuotes } from '../../lib/usPrices.mjs'
 import * as usStore from '../../lib/usStocksStore.mjs'
-import { bitcoinPart, goldPart, isStale, ratePart, stocksPart } from '../../lib/wealthParts.mjs'
+import { bitcoinPart, goldPart, isStale, ratePart, silverPart, stocksPart } from '../../lib/wealthParts.mjs'
 import { keepFunds, keepQuote, keptFunds, keptQuote } from '../../lib/wealthStore.mjs'
 import { getJson, useQuote } from '../bitcoin/feeds'
-import { useGoldPrice } from '../gold/feeds'
+import { useBullion } from '../gold/feeds'
 import { useCloses, useQuotes } from '../us-stocks/feeds'
 
 // What the Wealth page reads that isn't its own: the records of the other three
@@ -31,6 +32,7 @@ function useRecordsOf(id, load, onChange, busy) {
   return [records, link]
 }
 const loadGold = () => loadAlbum().album
+const loadSilver = () => silverStore.loadState().state
 const loadStocks = () => usStore.loadState().state
 
 // Whether that much time has passed since the page opened.
@@ -40,14 +42,15 @@ function useLate(ms) {
   return late
 }
 
-// { parts, links, rate, reload }: what Gold, Bitcoin and US stocks are worth, what
-// syncing says about each, and rupees for a dollar. `none` lists the ones someone
-// has said they have nothing in.
+// { parts, links, rate, reload }: what Gold, Bitcoin and US stocks are worth, and
+// silver if there is any, what syncing says about each, and rupees for a dollar.
+// `none` lists the ones someone has said they have nothing in.
 export function useParts({ plan, today, busy, none }) {
   const [album, goldLink] = useRecordsOf('gold', loadGold, onAlbumChange, busy)
+  const [silver, silverLink] = useRecordsOf('silver', loadSilver, silverStore.onStateChange, busy)
   const [ledger, btcLink] = useRecordsOf('bitcoin', btcStore.loadState, btcStore.onStateChange, busy)
   const [stocks, usLink] = useRecordsOf('us-stocks', loadStocks, usStore.onStateChange, busy)
-  const gold = useGoldPrice()
+  const bullion = useBullion(!!silver?.entries.length)
   const [live, refreshBtc] = useQuote(plan.meta.feed, !ledger.st.feedOff)
   const { closes, status, reload: reloadCloses } = useCloses()
   const { quotes, failed, now, again } = useQuotes()
@@ -65,12 +68,13 @@ export function useParts({ plan, today, busy, none }) {
   const rate = useMemo(() => ratePart({ prices, quotes, fresh, asking, today }), [prices, quotes, fresh, asking, today])
   const { fx } = rate
   const parts = useMemo(() => [
-    goldPart({ album, price: gold.price, status: gold.status, today, link: goldLink, sure: none.includes('gold') }),
+    goldPart({ album, price: bullion.gold, today, link: goldLink, sure: none.includes('gold') }),
+    silverPart({ st: silver, price: bullion.silver, today, link: silverLink }),
     bitcoinPart({ plan, st: ledger.st, live, kept: quote, today, link: btcLink, sure: none.includes('btc') }),
     stocksPart({ st: stocks, prices, fresh, fx, asking: (!quotes && !failed) || (failed && status === 'loading'), failed, today, link: usLink, sure: none.includes('us') }),
-  ], [album, gold.price, gold.status, plan, ledger, live, quote, stocks, prices, fresh, fx, quotes, failed, status, today, none, ...[goldLink, btcLink, usLink].flatMap((l) => [l.on, l.joined, !!l.ask])]) // eslint-disable-line react-hooks/exhaustive-deps
-  const reload = () => { gold.reload(); refreshBtc(); again(); if (status === 'failed') reloadCloses() }
-  return { parts, links: { gold: goldLink, btc: btcLink, us: usLink }, rate, reload }
+  ].filter(Boolean), [album, silver, bullion, plan, ledger, live, quote, stocks, prices, fresh, fx, quotes, failed, status, today, none, ...[goldLink, silverLink, btcLink, usLink].flatMap((l) => [l.on, l.joined, !!l.ask])]) // eslint-disable-line react-hooks/exhaustive-deps
+  const reload = () => { bullion.reload(); refreshBtc(); again(); if (status === 'failed') reloadCloses() }
+  return { parts, links: { gold: goldLink, silver: silverLink, btc: btcLink, us: usLink }, rate, reload }
 }
 
 // { funds, off, day, reload }: every fund's price once the file is there, or the

@@ -1,5 +1,5 @@
-// What the Wealth page (#/wealth) brings in from the other three: Gold, Bitcoin and
-// US stocks. Each is worked out with its own page's functions, from the same
+// What the Wealth page (#/wealth) brings in from the other three: Gold, with the
+// silver that's on it, Bitcoin and US stocks. Each is worked out with its own page's functions, from the same
 // records and prices, so the two pages always agree. Plain functions, so
 // `node --test` can check them; the prices are fetched in components/wealth/feeds.js.
 //
@@ -13,7 +13,9 @@
 //   blank  there's no price at all
 import { book as btcBook, localIso, num, planOf, quoteOf, utc } from './btcLedger.mjs'
 import { forPlan } from './btcStore.mjs'
+import { priceOf } from './bullion.mjs'
 import { countCoins, ratesFor, totals } from './goldCoins.mjs'
+import { rateFor, totals as silverTotals } from './silver.mjs'
 import { FUNDS, book as stocksBook } from './usStocks.mjs'
 
 const OLD = 6 // days a last close can be old before something is wrong: longer than any run of holidays
@@ -24,18 +26,44 @@ export const isStale = (day, today) => !!day && (utc(today) - utc(day)) / 864000
 const whole = (link) => !!link?.on && !!link.joined
 const reasons = (all) => Object.keys(all).filter((why) => all[why])
 
-// `album` is null when nothing was ever saved here. `status` is how loading the
-// price went: loading, ok or failed.
-export function goldPart({ album, price, status, today, link, sure }) {
+// What's wrong with a metal's price. India's rate isn't late at a weekend, and the
+// world price, when that stands in, only once it's old or a newer one didn't load.
+const priceTrouble = ({ price, own, status, today, held }) => {
+  const good = own || (!!price && (price.from === 'india' ? !price.late : price.day === today))
+  const failed = price?.from === 'india' || price?.late || status === 'failed'
+  return { wait: held && !good && status === 'loading', late: held && price && !good && status !== 'loading' && failed, blank: held && !price && !own && status !== 'loading' }
+}
+
+// `album` is null when nothing was ever saved here. `price` is what useBullion has
+// for gold: { india, world, status }, the last being how loading it went.
+export function goldPart({ album, price: prices, today, link, sure, time }) {
   const none = !album?.started && !sure && !whole(link)
   const entries = album?.entries || []
   const coins = countCoins(entries)
-  const rates = album && ratesFor({ world: price?.world, duty: album.duty, own: album.own, today })
-  const today_ = rates?.own || price?.day === today
+  const price = priceOf(prices, { duty: album?.duty, today, time })
+  const rates = album && ratesFor({ pure: price?.pure, own: album.own, today })
+  const own = !!rates?.own
+  const { wait, late, blank } = priceTrouble({ price, own, status: prices?.status, today, held: coins > 0 })
   return {
     id: 'gold', n: coins, held: [22, 24].map((k) => countCoins(entries.filter((e) => e.karat === k))), usd: null, v: coins ? totals(entries, rates).value : none ? null : 0,
-    day: rates?.own ? today : price?.day || '', at: rates && !rates.own && price.exact ? price.at : 0,
-    off: reasons({ wait: coins && !today_ && status === 'loading', none, apart: !!link?.ask, late: coins && rates && !today_ && (status === 'failed' || isStale(price.day, today)), blank: coins && !rates && status !== 'loading' }),
+    day: own ? today : price?.day || '', at: own ? 0 : price?.at || 0, from: own ? 'own' : price?.from,
+    off: reasons({ wait, none, apart: !!link?.ask, late, blank }),
+  }
+}
+
+// The silver on the same page, or null when there isn't any here. That could mean
+// there's some on another device, but most people have none, so nothing is said.
+export function silverPart({ st, price: prices, today, link, time }) {
+  if (!st?.entries.length) return null
+  const price = priceOf(prices, { today, time })
+  const rate = rateFor({ pure: price?.pure, own: st.own, today })
+  const own = !!rate?.own
+  const { g, value } = silverTotals(st.entries, rate)
+  const { wait, late, blank } = priceTrouble({ price, own, status: prices?.status, today, held: true })
+  return {
+    id: 'silver', n: g, held: [g, st.entries.reduce((s, e) => s + e.g * e.fine, 0).toFixed(1)], usd: null, v: value,
+    day: own ? today : price?.day || '', at: own ? 0 : price?.at || 0, from: own ? 'own' : price?.from,
+    off: reasons({ wait, apart: !!link?.ask, late, blank }),
   }
 }
 

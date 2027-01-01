@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { isIso, localIso, pct, uid } from '../../lib/btcLedger.mjs'
-import { addUp, cleanEntry, grownTo, isOwed, kindOf, readSum, twinOf, worthOf } from '../../lib/wealth.mjs'
+import { addUp, cleanEntry, grownTo, isOwed, kindOf, readSum, saysSilver, twinOf, worthOf } from '../../lib/wealth.mjs'
 import { FUNDS } from '../../lib/usStocks.mjs'
 import { Check, Seg } from '../bitcoin/kit'
 import { CloseIcon, Field } from '../gold/kit'
@@ -10,6 +10,7 @@ import Pick from './Pick'
 import { inr, shortDay, usd, useWealth } from './kit'
 
 // What to type for a category, where it isn't obvious or could be counted twice.
+const NOT_SILVER = 'Not the coins or the silver on your Gold page. Those are in already.'
 const TELL = {
   metal: 'Not the coins in your album. Those are in already.', crypto: "Not your Bitcoin. That's in already.",
   vested: 'Not the shares on your US stocks page. Those are in already.', property: 'What it would sell for today.', vehicle: 'What it would sell for today.',
@@ -18,15 +19,17 @@ const TELL = {
 }
 const HOLD = {
   savings: 'Bank or account', cash: 'Where it is', fd: 'Bank, or what it\'s for', rd: 'Bank, or what it\'s for', bonds: 'Who issued it', shares: 'Broker or company', vested: 'Company', property: 'Which one',
-  vehicle: 'Which one', insurance: 'Policy', lent: 'Who has it', borrowed: 'Who lent it', card: 'Which card', metal: 'Silver, bars, jewellery', crypto: 'Which one', epf: 'Employer', other: 'What it is', debt: 'What it is',
+  vehicle: 'Which one', insurance: 'Policy', lent: 'Who has it', borrowed: 'Who lent it', card: 'Which card', metal: 'Bars, jewellery', crypto: 'Which one', epf: 'Employer', other: 'What it is', debt: 'What it is',
 }
 const START = 'Type an amount, like 50,000 or 1.2 lakh.'
 const text = (n) => (n > 0 ? String(n) : '')
 
-// What a typed name says is on one of the other pages already.
-function doubled(e) {
+// What a typed name says is on one of the other pages already. `silver` is whether
+// any comes in from there.
+function doubled(e, silver) {
   if (isOwed(e.k) || e.s) return ''
   if (/\b(bitcoin|btc)\b/i.test(e.n)) return 'Your Bitcoin is in already, from its own page. This would count it twice.'
+  if (silver && saysSilver(e)) return "If this is the silver on your Gold page, it's in already."
   if (e.k === 'metal' && /\bcoins?\b/i.test(e.n)) return 'If these are in your album, they are in already.'
   const held = ['shares', 'rest'].includes(kindOf(e.k).group) && Object.entries(FUNDS).find(([id, f]) => [id, f.name].some((w) => e.n.toLowerCase().split(/[^a-z0-9&]+/).join(' ').includes(w.toLowerCase())))
   return held ? `If this is the ${held[1].name} on your US stocks page, it's in already.` : ''
@@ -36,7 +39,7 @@ function doubled(e) {
 // small flower is the whole of it as it would be with this in, and what's being
 // typed stands out.
 export default function EntryForm({ initial, preset = {}, onSave, onCancel, onTwin }) {
-  const { state, parts, rate, funds, today } = useWealth()
+  const { state, parts, silver, rate, funds, today } = useWealth()
   const [k, setK] = useState(initial?.k || preset.k || '')
   const [f, setF] = useState(() => {
     const e = initial || {}
@@ -76,7 +79,7 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel, onTw
   const others = useMemo(() => state.entries.filter((e) => e.id !== initial?.id), [state.entries, initial])
   const whole = useMemo(() => addUp({ entries: v > 0 ? [...others, entry] : others, parts, fx: rate.fx, funds, today }), [others, JSON.stringify(entry), v, parts, rate.fx, funds, today]) // eslint-disable-line react-hooks/exhaustive-deps
   const twin = initial ? null : twinOf(state.entries, entry)
-  const double = doubled(entry)
+  const double = doubled(entry, silver)
 
   const bad = {}
   if (byFund) {
@@ -99,7 +102,7 @@ export default function EntryForm({ initial, preset = {}, onSave, onCancel, onTw
   const input = (key, props) => (attrs) => <input {...attrs} data-f={key} className="kk-field" autoComplete="off" value={f[key]} onChange={set(key)} aria-invalid={!!warn(key)} {...props} />
 
   // The amount said back, because a zero too many is easy to miss.
-  const said = !(a > 0) ? (warn('a') || TELL[k] || (owed ? "What's left to pay today." : 'What it is worth today.'))
+  const said = !(a > 0) ? (warn('a') || (k === 'metal' && silver && NOT_SILVER) || TELL[k] || (owed ? "What's left to pay today." : 'What it is worth today.'))
     : f.c === 'usd' ? `${usd(a)}, ${v === null ? 'and the dollar rate is missing' : `which is ${inr(v)}`}.` : `${inr(a)}.`
   const grown = r > 0 && a > 0 && !bad.d ? grownTo(entry, today) : 0
   const share = v > 0 && !owed && whole.own > 0 ? `${pct(v / whole.own)} of what you own` : ''

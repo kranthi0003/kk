@@ -1,0 +1,55 @@
+/* The silver on the Gold page (#/gold). It's made of that page's parts (gold.css),
+   with silver wherever they have gold. Loaded with the page. */
+
+.sv { --k-gold: var(--k-silver); --k-gold-lit: var(--k-silver-lit); --k-gold-edge: var(--k-silver-edge); --k-gold-deep: var(--k-silver-deep); --k-gold-ink: var(--k-silver-ink); }
+.sv:focus { outline: none; }
+.sv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: start; gap: 40px clamp(32px, 5vw, 76px); }
+
+.sv-words { --size: clamp(2.5rem, 4.4vw, 4rem); padding-top: 18px; }
+.sv-words .kk-h2 { margin-top: 18px; }
+.sv-words .kk-h2 > span { display: block; }
+.sv-have { margin-top: calc(var(--size) * .24); font-weight: 500; font-size: calc(var(--size) * 1.1); line-height: 1; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-foreground); }
+.sv-words .gc-worth { margin-top: calc(var(--size) * .4); }
+.sv-words .gc-worth > .gc-quiet:not(:first-child) { max-width: 32em; }
+
+.sv-panel { padding: 18px 22px 16px; }
+/* wider than what's in it, so a strand that swings isn't cut off (SIDE in silverStage.js) */
+.sv-anklet { display: block; width: calc(100% + 36px); height: clamp(330px, 31vw, 430px); margin-inline: -18px; touch-action: pan-y; }
+.sv-anklet[data-lit] { cursor: pointer; }
+.sv-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-height: 1.5em; margin-top: 12px; font: 400 0.8125rem/1.5 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--k-text); }
+.sv-read b { font-weight: 500; color: var(--color-foreground); overflow-wrap: anywhere; }
+
+.sv-list { margin-top: 32px; }
+.sv-list li { grid-template-columns: 30px minmax(0, 1fr) auto auto; }
+.sv-list li.is-lit { background: color-mix(in oklab, var(--k-raised) 42%, transparent); }
+.sv-what .gc-art { width: auto; max-width: 30px; height: 28px; margin: auto; }
+
+.sv-form-art { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: var(--r-m); background: var(--k-raised); }
+.sv-form-art .gc-art { width: auto; height: 46px; }
+.sv-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sv-kinds .kk-ctl { display: inline-flex; align-items: center; gap: 8px; }
+.sv-kinds .gc-art { width: auto; height: 17px; }
+.sv-fine :is(label > span) { flex-direction: column; gap: 4px; min-height: 50px; padding: 0 6px; }
+.sv-other { margin-top: 10px; }
+.gc-form-grid.is-one { grid-template-columns: minmax(0, 1fr); }
+
+/* under the gold's value, on the page's first screen: a bead, and what there is */
+.gc-also { margin-top: 14px; }
+.gc-also .kk-link { display: inline-flex; align-items: center; gap: 8px; }
+.gc-also i { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--k-silver-lit), var(--k-silver) 42%, var(--k-silver-edge)); }
+.gc-also svg { width: 15px; height: 15px; }
+
+/* reading mode leaves pictures out, so their panel goes too */
+body.reading-mode .sv-grid { grid-template-columns: minmax(0, 1fr); }
+body.reading-mode .sv-panel { display: none; }
+
+@media (max-width: 860px) {
+  .sv-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .sv-words { padding-top: 0; }
+  .sv-anklet { height: 400px; }
+}
+@media (max-width: 620px) {
+  .sv-panel { margin-inline: -4px; padding: 16px 12px 14px; }
+  .sv-anklet { height: 360px; }
+  .sv-list li { grid-template-columns: 26px minmax(0, 1fr) auto; }
+}

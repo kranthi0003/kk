@@ -53,4 +53,5 @@ export const LockIcon = () => <Icon><rect x="5" y="11" width="14" height="9.5" r
 export const CloseIcon = () => <Icon><path d="M18 6 6 18M6 6l12 12" /></Icon>
 export const BackIcon = () => <Icon><path d="m15 5-7 7 7 7" /></Icon>
 export const NextIcon = () => <Icon><path d="m9 5 7 7-7 7" /></Icon>
+export const DownIcon = () => <Icon><path d="M12 5v14M6 13l6 6 6-6" /></Icon>
 export const SoundIcon = ({ on }) => <Icon><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />{on ? <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /> : <path d="m16 9.5 5 5M21 9.5l-5 5" />}</Icon>

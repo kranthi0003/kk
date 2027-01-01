@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { localIso } from '../lib/btcLedger.mjs'
-import { addUp, figureOf, heldMark, isDue, nameOf, pointsOf, thinned } from '../lib/wealth.mjs'
+import { addUp, figureOf, heldMark, isDue, maybeSilver, nameOf, pointsOf, thinned } from '../lib/wealth.mjs'
 import { backupText, blank, loadState, newest, onStateChange, readBackup, saveState } from '../lib/wealthStore.mjs'
 import { startDotField } from '../lib/dotField'
 import { sync, useCodeWaiting, useSync } from '../lib/sync'
@@ -24,9 +24,10 @@ import './gold/gold.css'
 import './bitcoin/bitcoin.css'
 import './wealth/wealth.css'
 
-// #/wealth: everything someone owns, minus everything they owe, as one total. Gold,
-// Bitcoin and US stocks come in from their own pages at what they're worth right
-// now, and everything else is typed in here. A sunflower shows how it's split.
+// #/wealth: everything someone owns, minus everything they owe, as one total. Gold
+// and silver, Bitcoin and US stocks come in from their own pages at what they're
+// worth right now, and everything else is typed in here. A sunflower shows how it's
+// split.
 //
 // The page is behind the site's lock, and nothing about its owner is in these
 // files: what's typed stays in this browser and in backup files, unless someone
@@ -40,7 +41,7 @@ const TROUBLE = {
   blocked: "This browser won't let the page save, so what you add lasts until you close the tab.",
   unreadable: "The records saved here couldn't be read, so they were set aside. Restore a backup to get them back.",
 }
-const PAGE = { gold: ['gold', '#/gold', 'coins'], btc: ['Bitcoin', '#/bitcoin', 'entries'], us: ['US stocks', '#/us-stocks', 'entries'], funds: ['mutual funds'], rate: ['the dollar'] }
+const PAGE = { gold: ['gold', '#/gold', 'coins'], silver: ['silver', '#/gold/silver', 'entries'], btc: ['Bitcoin', '#/bitcoin', 'entries'], us: ['US stocks', '#/us-stocks', 'entries'], funds: ['mutual funds'], rate: ['the dollar'] }
 const named = (id) => PAGE[id][0]
 // When each price is from: "Gold and Bitcoin are from 14:05, US stocks from Mon 28 Dec."
 function timesOf(some, today) {
@@ -148,6 +149,7 @@ export default function Wealth({ content: plan }) {
 
   const codes = useMemo(() => [...new Set(state.entries.map((e) => e.s).filter(Boolean))], [state.entries])
   const { funds, status: fundsStatus, off: fundsOff, day: fundsDay, reload: reloadFunds } = useFunds(codes, codes.length > 0 || still, today)
+  const silver = parts.some((p) => p.id === 'silver')
   const sums = useMemo(() => addUp({ entries: state.entries, parts, fx: rate.fx, funds, today }), [state.entries, parts, rate.fx, funds, today])
   const { hidden } = state
   const { inr, usd, count } = hidden ? HIDDEN : { inr: rupees, usd: dollars, count: (n) => n }
@@ -238,20 +240,33 @@ export default function Wealth({ content: plan }) {
   // Undo takes back that one change and nothing else, so whatever came since,
   // here, in another tab or from another device, stays.
   const goBack = (after, before) => { update((s) => carry(wealth, after, before, s, true)); setToast(null) }
-  const save = (entries, text) => {
+  // `seen` is an entry that was just typed or changed, so if it could be the same
+  // silver as on the Gold page, they know.
+  const save = (entries, text, seen) => {
     const before = latest.current
-    const after = { ...before, entries }
+    const marks = silver && seen ? [...before.apart, seen] : before.apart
+    const after = { ...before, entries, apart: entries.map((e) => e.id).filter((id) => marks.includes(id)) }
     setSheet(null)
     update((s) => carry(wealth, before, after, s))
     setToast({ text, undo: () => goBack(after, before) })
     setSaid(text)
   }
   const saveNew = (entry) => {
-    save([...latest.current.entries, entry], `Added: ${nameOf(entry)}.`)
+    save([...latest.current.entries, entry], `Added: ${nameOf(entry)}.`, entry.id)
     field.current?.pulse(panel.current, { from: 260 })
   }
-  const saveEdit = (entry) => save(latest.current.entries.map((e) => (e.id === entry.id ? entry : e)), `Saved: ${nameOf(entry)}.`)
+  const saveEdit = (entry) => save(latest.current.entries.map((e) => (e.id === entry.id ? entry : e)), `Saved: ${nameOf(entry)}.`, entry.id)
   const remove = (entry) => save(latest.current.entries.filter((e) => e.id !== entry.id), `Removed: ${nameOf(entry)}.`)
+
+  // What could be the silver from the Gold page typed in here as well, and so counted
+  // twice. Only they know, so it stays as it is until they say or change something.
+  const twice = silver ? state.entries.filter((e) => maybeSilver(e) && !state.apart.includes(e.id)) : []
+  const keepBoth = (id) => {
+    const before = latest.current
+    const after = { ...before, apart: [...before.apart, id] }
+    update((s) => carry(wealth, before, after, s))
+    setToast({ text: 'Then both count.', undo: () => goBack(after, before) })
+  }
 
   // Someone says there's nothing on those pages, so what's missing isn't missing.
   const noneThere = (ids) => {
@@ -285,13 +300,13 @@ export default function Wealth({ content: plan }) {
 
   const priced = [...parts.filter((p) => p.n > 0 && p.day), ...(codes.length && fundsDay ? [{ id: 'funds', day: fundsDay, at: 0 }] : [])]
 
-  const shared = { state, sums, parts, rate, funds, fundsStatus, today, fresh, blind, partial, hidden, inr, usd, count, open, add, go }
+  const shared = { state, sums, parts, silver, rate, funds, fundsStatus, today, fresh, blind, partial, hidden, inr, usd, count, open, add, go }
   const total = inr(sums.total)
   const rows = [['Savings and investments', sums.rest.v], ['Emergency fund', sums.safe.v], ['You owe', -sums.owe]].filter(([, v]) => v !== 0)
 
   // The grid of dots behind the first screen. Something new sends a ripple out from
   // the flower. It starts again when the words change shape, to keep clear of them.
-  const shape = [fresh, blind, rows.length, sums.split.length, ...notes.map((n) => n.id)].join()
+  const shape = [fresh, blind, rows.length, sums.split.length, twice.length, ...notes.map((n) => n.id)].join()
   useEffect(() => {
     field.current = startDotField(dots.current, {
       scene: 'rest',
@@ -361,6 +376,7 @@ export default function Wealth({ content: plan }) {
                           <span>{waiting ? 'Checking today\u2019s prices\u2026' : priced.length ? `${timesOf(priced, today)}${rate.fx ? ` \u20b9${rate.fx.toFixed(2)} for $1.` : ''}` : 'Everything is up to date.'}</span>
                         </p>
                       )}
+                      {twice.map((e) => <Note key={e.id} text={`Is your silver in "${nameOf(e)}" too? Then it's counted twice.`} acts={[['Open it', () => open(e.id)], ["It isn't", () => keepBoth(e.id)]]} />)}
                     </div>
                     <div ref={buttons} className="kk-btns">
                       <button type="button" className="btn-primary" onClick={() => add()}>Add something</button>
@@ -400,7 +416,7 @@ export default function Wealth({ content: plan }) {
         </main>
         <footer className="kk-foot">
           <div className="kk-wrap kk-credit gc-credit">
-            <p>Gold from gold-api.com, Bitcoin from CoinGecko, US stocks and the dollar from CNBC, mutual funds from AMFI.</p>
+            <p>{silver ? 'Gold and silver' : 'Gold'} from {parts.some((p) => p.from === 'world') ? 'gold-api.com' : 'IBJA'}, Bitcoin from CoinGecko, US stocks and the dollar from CNBC, mutual funds from AMFI.</p>
             <p>© {new Date().getFullYear()} <a className="kk-fill" href="#home">Kranthi Kiran</a></p>
           </div>
         </footer>

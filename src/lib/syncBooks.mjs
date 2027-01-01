@@ -11,6 +11,8 @@ import { EPS, num } from './btcLedger.mjs'
 import { STAYS, blank, loadState, saveState } from './btcStore.mjs'
 import { DUTY, countCoins, emptyAlbum, entriesFor, placesOf, purchaseOf } from './goldCoins.mjs'
 import { loadAlbum, saveAlbum } from './goldStore.mjs'
+import { blank as noSilver } from './silver.mjs'
+import * as ornaments from './silverStore.mjs'
 import { redo } from './syncDoc.mjs'
 import * as stocks from './usStocksStore.mjs'
 import { wasThinned } from './wealth.mjs'
@@ -61,6 +63,31 @@ export const gold = {
     return { state: album, trouble }
   },
   save: saveAlbum,
+}
+
+// Silver is on the Gold page too (`page`), in a book of its own. What someone paid
+// stays with the weight it was for, and the rest of an entry can change on another
+// device.
+const SILVER = ['g', 'what', 'fine', 'paid', 'date']
+
+export const silver = {
+  id: 'silver', page: 'gold', name: 'Silver', words: ['silver entry', 'silver entries'],
+  view: (st) => ({
+    items: { ...Object.fromEntries(st.entries.map((e) => [`e/${e.id}`, SILVER.map((f) => e[f])])), ...(st.own && { 's/own': [st.own.rate, st.own.on] }) },
+    order: st.entries.map((e) => e.id),
+  }),
+  from: ({ items, order }, st) => ({
+    ...st, entries: order.map((id) => ({ id, ...Object.fromEntries(SILVER.map((f, i) => [f, items[`e/${id}`][i]])) })),
+    own: items['s/own'] ? { rate: items['s/own'][0], on: items['s/own'][1] } : null,
+    changedAt: Math.max(Date.now(), num(st.changedAt) + 1), // so other tabs take this one
+  }),
+  group: (key) => (key.startsWith('e/') ? key.slice(2) : ''),
+  parts: (key) => (key.startsWith('e/') ? [[0, 3], [1], [2], [4]] : null),
+  covers: () => (key) => /^(e\/|s\/own$)/.test(key),
+  count: (st) => st.entries.length,
+  blank: noSilver,
+  load: ornaments.loadState,
+  save: ornaments.saveState,
 }
 
 // A Bitcoin entry travels whole, apart from its place and note: mixing the
@@ -169,7 +196,8 @@ export const usStocks = {
 // currency, its day and its fund, but its name, its category, whether it's for
 // emergencies and its note can each be changed on another device meanwhile. Every
 // day's total is an item too. One that's missing here only counts as deleted if it
-// was thinned out: an older backup doesn't know the days since, and they stay.
+// was thinned out: an older backup doesn't know the days since, and they stay. So is
+// every entry that isn't the silver from the Gold page (`apart`).
 const WORTH = ['k', 'n', 'c', 'a', 'd', 's', 'u', 'r', 'm', 'e', 't']
 
 export const wealth = {
@@ -177,24 +205,25 @@ export const wealth = {
   view(st) {
     const items = Object.fromEntries(st.entries.map((e) => [`e/${e.id}`, WORTH.map((f) => e[f])]))
     for (const [day, figure] of Object.entries(st.days)) items[`h/${day}`] = figure
+    for (const id of st.apart || []) items[`a/${id}`] = 1
     if (st.backupAt) items['s/backupAt'] = st.backupAt
     return { items, order: st.entries.map((e) => e.id) }
   },
   from: ({ items, order }, st) => ({
     ...st, entries: order.map((id) => ({ id, ...Object.fromEntries(WORTH.map((f, i) => [f, items[`e/${id}`][i]])) })),
-    days: Object.fromEntries(under(items, 'h/').sort((a, b) => (a[0] < b[0] ? -1 : 1))), backupAt: items['s/backupAt'] ?? 0,
+    days: Object.fromEntries(under(items, 'h/').sort((a, b) => (a[0] < b[0] ? -1 : 1))), apart: order.filter((id) => `a/${id}` in items), backupAt: items['s/backupAt'] ?? 0,
     changedAt: Math.max(Date.now(), num(st.changedAt) + 1), // so other tabs take this one
   }),
   group: (key) => (key.startsWith('e/') ? key.slice(2) : ''),
   parts: (key) => (key.startsWith('e/') ? [[0], [1], [2, 3, 4, 5, 6, 7, 8], [9], [10]] : null),
-  covers: (st) => (key) => (key.startsWith('h/') ? wasThinned(st.days, key.slice(2)) : /^(e\/|s\/backupAt$)/.test(key)),
+  covers: (st) => (key) => (key.startsWith('h/') ? wasThinned(st.days, key.slice(2)) : /^([ea]\/|s\/backupAt$)/.test(key)),
   count: (st) => st.entries.length,
   blank: worth.blank,
   load: worth.loadState,
   save: worth.saveState,
 }
 
-export const BOOKS = [gold, bitcoin, usStocks, wealth]
+export const BOOKS = [gold, silver, bitcoin, usStocks, wealth]
 
 // Makes the change from one state to another on a third. What else happened
 // there, in another tab or on another device, stays. With `undo`, so does

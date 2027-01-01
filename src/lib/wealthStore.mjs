@@ -11,17 +11,19 @@ const PRICES = 'kk_wealth_prices_v1'
 const BACKUP = 'kk-wealth'
 const MOST = 1000 // entries
 
-// `days` is the total so far, a figure for each day (wealth.mjs). Two things each
-// device keeps to itself: `hidden`, whether the amounts are, and `none`, the other
-// pages someone has said they have nothing on.
-export const blank = () => ({ v: 1, entries: [], days: {}, hidden: false, none: [], backupAt: 0, changedAt: 0 })
+// `days` is the total so far, a figure for each day (wealth.mjs), and `apart` the
+// entries that were looked at since silver comes in from the Gold page, and aren't
+// the same silver. Two things each device keeps to itself: `hidden`, whether the
+// amounts are, and `none`, the other pages someone has said they have nothing on.
+export const blank = () => ({ v: 1, entries: [], days: {}, apart: [], hidden: false, none: [], backupAt: 0, changedAt: 0 })
 
 // Records read from storage or a file, or null if that isn't what they are.
 function clean(raw) {
   if (!raw || !Array.isArray(raw.entries)) return null
   const ids = new Set()
   const entries = raw.entries.filter((e) => e && typeof e === 'object').map(cleanEntry).filter((e) => !ids.has(e.id) && ids.add(e.id)).slice(0, MOST)
-  return { ...blank(), entries, days: cleanDays(raw.days), hidden: raw.hidden === true, none: ['gold', 'btc', 'us'].filter((id) => Array.isArray(raw.none) && raw.none.includes(id)), backupAt: num(raw.backupAt), changedAt: num(raw.changedAt) }
+  const apart = Array.isArray(raw.apart) ? entries.map((e) => e.id).filter((id) => raw.apart.includes(id)) : []
+  return { ...blank(), entries, days: cleanDays(raw.days), apart, hidden: raw.hidden === true, none: ['gold', 'btc', 'us'].filter((id) => Array.isArray(raw.none) && raw.none.includes(id)), backupAt: num(raw.backupAt), changedAt: num(raw.changedAt) }
 }
 
 // Null when the browser blocks storage: what's written to the stand-in the site

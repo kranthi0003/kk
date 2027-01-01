@@ -33,11 +33,11 @@ export const listOf = (words) => (words.length > 1 ? `${words.slice(0, -1).join(
 
 // ── Colours ────────────────────────────────────────────────────────────────
 // Every category has its own. Those of a kind sit together on the colour wheel, in
-// the order they go round the flower, and the three from other pages keep the
-// colour they have there.
+// the order they go round the flower, and those from other pages keep the colour
+// they have there.
 const TONES = {
   us: '76% .15 163', shares: '62% .1 178', vested: '86% .13 145',
-  gold: '81% .148 85', metal: '90% .05 95',
+  gold: '81% .148 85', silver: '80% .012 255', metal: '90% .05 95',
   btc: '75.5% .165 61', crypto: '64% .15 46',
   property: '67% .16 25', vehicle: '79% .1 12',
   epf: '70% .15 345', ppf: '81% .09 338', nps: '60% .15 352', post: '88% .05 330',
