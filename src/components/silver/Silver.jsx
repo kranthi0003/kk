@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { SHOPS } from '../../lib/bullion.mjs'
 import { newId, readNumber } from '../../lib/goldCoins.mjs'
 import { jingle } from '../../lib/goldSound'
-import { FINE, gramOf, rateFor, readWeight, weigh, worthOf } from '../../lib/silver.mjs'
+import { FINE, gramOf, gramPaid, rateFor, readWeight, weigh, worthOf } from '../../lib/silver.mjs'
 import { prefersStill } from '../../lib/useOnScreen'
 import Money from '../gold/Money'
 import Rate from '../gold/Rate'
@@ -67,6 +67,7 @@ function Entries({ entries, rate, lit, onLit, onEdit, onRemove }) {
               <div className="gc-buy-paid">
                 <p>{rate ? <b>{rupees(worthOf(e, rate))}</b> : '\u2014'}</p>
                 <p>{e.paid === null ? <span className="gc-quiet">No price</span> : <>paid {rupees(e.paid)}{gain !== null && <> <span className={gain < 0 ? 'is-down' : 'is-up'}>{signed(gain)}</span></>}</>}</p>
+                {e.paid > 0 && <p>at {paise(gramPaid(e))} a gram</p>}
               </div>
               <div className="gc-buy-act">
                 <button type="button" className="kk-ctl" onClick={() => onEdit(e.id)} aria-label={`Edit ${which}`}>Edit</button>
