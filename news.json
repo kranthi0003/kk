@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T08:15:20.495Z",
+  "generated": "2027-01-01T12:21:50.028Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Day 3: Building a Network in the Cloud with Terraform",
-      "url": "https://medium.com/@sinemayk/day-3-building-a-network-in-the-cloud-with-terraform-ae7a6117292e",
-      "by": "Sinem Kirtac",
-      "time": 1798790678000,
+      "title": "Wait, Mutex and Semaphore Aren’t That Weird — I Just Needed a Broken Balance to See Why",
+      "url": "https://medium.com/@makarandjagadale916/wait-mutex-and-semaphore-arent-that-weird-i-just-needed-a-broken-balance-to-see-why-647f5d382d58",
+      "by": "Makarand Jagadale",
+      "time": 1798805818000,
       "tags": [
-        "aws-vpc",
-        "aws",
+        "software-engineering",
+        "mutex",
+        "semaphore"
+      ]
+    },
+    {
+      "title": "Android Is Compose First: What Every Android Developer Should Know in 2027",
+      "url": "https://medium.com/@jecky999/android-is-compose-first-what-every-android-developer-should-know-in-2027-cb833c8f67c2",
+      "by": "Jaykishan Sewak",
+      "time": 1798805423000,
+      "tags": [
+        "software-engineering",
+        "jetpack-compose",
+        "android-development"
+      ]
+    },
+    {
+      "title": "Argo CD Interview Questions and Answers (121–140)",
+      "url": "https://maliwaddevops.medium.com/argo-cd-interview-questions-and-answers-121-140-c97a454a9b4b",
+      "by": "Jagdish Maliwad",
+      "time": 1798805412000,
+      "tags": [
+        "argo-workflows",
+        "cloud-computing",
         "devops"
       ]
     },
     {
-      "title": "Design Web Crawler — SDE1–2027",
-      "url": "https://medium.com/@piyushraj.code/design-web-crawler-sde1-2027-d225a0dcf2cb",
-      "by": "Piyush Raj",
-      "time": 1798790502000,
+      "title": "7 Spring Boot Mistakes That Pass Code Review",
+      "url": "https://medium.com/@artemmitchel/7-spring-boot-mistakes-that-pass-code-review-85a426e711db",
+      "by": "Backend Engineer",
+      "time": 1798805161000,
       "tags": [
-        "distributed-systems",
-        "software-development",
-        "system-design-interview"
+        "backend",
+        "java",
+        "spring-boot"
       ]
     },
     {
-      "title": "2027 ChatGPT Plus / Pro、Claude Pro / Max 与 Codex 额度怎么选最省钱？国内开通避坑指南",
-      "url": "https://medium.com/@3049462882a/2027-chatgpt-plus-pro-claude-pro-max-%E4%B8%8E-codex-%E9%A2%9D%E5%BA%A6%E6%80%8E%E4%B9%88%E9%80%89%E6%9C%80%E7%9C%81%E9%92%B1-%E5%9B%BD%E5%86%85%E5%BC%80%E9%80%9A%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-900b3488bb4b",
-      "by": "A",
-      "time": 1798790480000,
+      "title": "Beyond Simple LLMs: Building Intelligent Applications With LangChain Tools, Memory and Embeddings",
+      "url": "https://ai.plainenglish.io/beyond-simple-llms-building-intelligent-applications-with-langchain-tools-memory-and-embeddings-76ac8129bf2c",
+      "by": "codingsprints",
+      "time": 1798805065000,
       "tags": [
-        "claude",
-        "chatgpt",
+        "python",
+        "langchain",
         "software-engineering"
       ]
     },
     {
-      "title": "2026 Made Me a Father. Here’s What I Want From 2027.",
-      "url": "https://medium.com/@ronomahedi/2026-made-me-a-father-heres-what-i-want-from-2027-6c35593259b7",
-      "by": "Abul Kalam Azad",
-      "time": 1798790463000,
+      "title": "10 Rust Projects That Teach You More Than Another Tutorial",
+      "url": "https://rothybuilds.medium.com/10-rust-projects-with-code-dcf066c5d4d0",
+      "by": "Rothy Builds",
+      "time": 1798804863000,
       "tags": [
-        "fatherhood",
-        "life-lessons",
-        "life"
-      ]
-    },
-    {
-      "title": "Happy New Year! Why dates still break software, from Y2K to 2038",
-      "url": "https://medium.com/@sammybilex/happy-new-year-why-dates-still-break-software-from-y2k-to-2038-30d2c10ea4ac",
-      "by": "Oluwatobiloba (Tobi) Bilewu",
-      "time": 1798790462000,
-      "tags": [
-        "quality-assurance",
-        "technology",
-        "new-year"
-      ]
-    },
-    {
-      "title": "mkdir Is Boring and That’s the Point: 10 Directory Tricks for 2026",
-      "url": "https://ion-utale.medium.com/mkdir-is-boring-and-thats-the-point-10-directory-tricks-for-2026-1251dd18fd44",
-      "by": "Ion Utale",
-      "time": 1798790462000,
-      "tags": [
-        "command-line",
-        "linux",
+        "software-development",
+        "rust",
         "programming"
       ]
     },
     {
-      "title": "Stack Overflow Questions Fell to 725 in November 2026, and 73% Still Got an Answer",
-      "url": "https://medium.com/@nazmul_hasan/stack-overflow-questions-fell-to-725-in-november-2026-and-73-still-got-an-answer-5265511ff588",
-      "by": "Nazmul Hasan",
-      "time": 1798790462000,
+      "title": "Argo CD Interview Questions and Answers (101–120)",
+      "url": "https://maliwaddevops.medium.com/argo-cd-interview-questions-and-answers-101-120-d83bcd414167",
+      "by": "Jagdish Maliwad",
+      "time": 1798804863000,
       "tags": [
-        "data-science",
-        "programming",
-        "python"
+        "cloud-computing",
+        "argo-cd",
+        "gitops-with-argocd"
       ]
     },
     {
-      "title": "7 Things Web Developers Should Learn Before the Next Technology Shift",
-      "url": "https://medium.com/@abiby/7-things-web-developers-should-learn-before-the-next-technology-shift-3a731cd51677",
-      "by": "Abby",
-      "time": 1798790462000,
+      "title": "Apple Silicon vs NVIDIA: Where Each One Wins for Local AI",
+      "url": "https://medium.com/@rothyyorn999/apple-silicon-vs-nvidia-where-each-one-wins-for-local-ai-b1f2078fda46",
+      "by": "RXTHY",
+      "time": 1798804862000,
       "tags": [
-        "programming",
-        "technology",
-        "web-development"
+        "artificial-intelligence",
+        "llm",
+        "apple"
       ]
     },
     {
-      "title": "What Are We Actually Pooling in a Database Connection Pool-",
-      "url": "https://amitech.medium.com/what-are-we-actually-pooling-in-a-database-connection-pool-9712d53c23a4",
-      "by": "Amit",
-      "time": 1798790421000,
+      "title": "TOTP Without the Jargon: How Time-Based 2FA Actually Works Under the Hood",
+      "url": "https://medium.com/@anamsmit11/totp-without-the-jargon-how-time-based-2fa-actually-works-under-the-hood-72e815927a83",
+      "by": "Anam Smit",
+      "time": 1798804862000,
       "tags": [
-        "backend-engineering",
-        "software-engineering",
-        "networking"
-      ]
-    },
-    {
-      "title": "I Took a Fiverr Project. It Ended With My PC Getting Hacked!",
-      "url": "https://medium.com/@muhammadtaifkhan/i-took-a-fiverr-project-it-ended-with-my-pc-getting-hacked-3cc9d02bc804",
-      "by": "Muhammad Taif Khan",
-      "time": 1798790360000,
-      "tags": [
-        "software-engineering",
         "cybersecurity",
-        "software-testing"
+        "security",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "Seven Days, One Small LLM Tool: What Actually Took the Work",
+      "url": "https://medium.com/@rothyyorn9/what-actually-took-the-work-building-llm-tool-9aaf4dde9de9",
+      "by": "Rothy Yorn",
+      "time": 1798804861000,
+      "tags": [
+        "artificial-intelligence",
+        "programming",
+        "llm"
       ]
     }
   ]
