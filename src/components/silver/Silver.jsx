@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { SHOPS } from '../../lib/bullion.mjs'
 import { newId, readNumber } from '../../lib/goldCoins.mjs'
 import { jingle } from '../../lib/goldSound'
-import { FINE, gainOf, gramOf, gramPaid, rateFor, readWeight, weigh, worthOf } from '../../lib/silver.mjs'
+import { FINE, gainOf, gramOf, gramPaid, rateFor, readWeight, showWeight, weigh, worthOf } from '../../lib/silver.mjs'
 import { prefersStill } from '../../lib/useOnScreen'
 import Money from '../gold/Money'
 import Rate from '../gold/Rate'
@@ -12,7 +12,7 @@ import { fmtDay, percent, rupees, signed } from '../gold/kit'
 import SyncLine from '../sync/SyncLine'
 import Anklet from './Anklet'
 import EntryForm from './EntryForm'
-import { Ornament, fineWords, grams, gramsOf, paise, pointed } from './kit'
+import { Ornament, fineWords, paise, pointed, weightWords } from './kit'
 import './silver.css'
 
 // The silver on the Gold page: ornaments by weight, hung up as one long anklet. Its
@@ -56,12 +56,12 @@ function Entries({ entries, rate, lit, onLit, onEdit, onRemove }) {
       <ul className="kk-sheet gc-buys sv-list">
         {(all ? rows : rows.slice(0, FEW)).map((e) => {
           const gain = gainOf(e, rate)
-          const which = `${grams(e.g)}${e.what ? ` of ${e.what}` : ''}`
+          const which = `${weightWords(e.g)}${e.what ? ` of ${e.what}` : ''}`
           return (
             <li key={e.id} className={lit === e.id ? 'is-lit' : ''} onPointerMove={(ev) => { if (pointed(ev)) onLit(e.id) }} onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') onLit(null) }}>
               <span className="sv-what"><Ornament what={e.what} /></span>
               <div className="gc-buy-what">
-                <p><b>{grams(e.g)}</b>{e.fine !== FINE[0] && <span className="kk-chip">{fineWords(e.fine)}</span>}</p>
+                <p><b>{weightWords(e.g)}</b>{e.fine !== FINE[0] && <span className="kk-chip">{fineWords(e.fine)}</span>}</p>
                 <p>{e.what || 'Silver'}, {e.date ? fmtDay(e.date) : 'no date'}</p>
               </div>
               <div className="gc-buy-paid">
@@ -120,7 +120,7 @@ export default function Silver({ silver, today, worthWord, fresh, sound, onSound
     onBusy(-1)
     anklet.current?.stage?.show(weigh(silver.latest.current.entries)) // something else may have changed meanwhile
     // Something removed while the beads were falling has its own Undo up, and that stays.
-    onToast((t) => (t && !t.added ? t : { added: true, text: `${grams(entry.g)} added.`, undo: () => { back(); onToast(null) } }))
+    onToast((t) => (t && !t.added ? t : { added: true, text: `${weightWords(entry.g)} added.`, undo: () => { back(); onToast(null) } }))
   }
   useEffect(() => {
     const hurry = () => anklet.current?.stage?.hurry()
@@ -141,13 +141,14 @@ export default function Silver({ silver, today, worthWord, fresh, sound, onSound
     const gone = list.find((e) => e.id === id)
     if (!gone) return
     setLit(null)
-    toast(`Removed ${grams(gone.g)}.`, change({ entries: list.filter((e) => e !== gone) }))
+    toast(`Removed ${weightWords(gone.g)}.`, change({ entries: list.filter((e) => e !== gone) }))
   }
 
   const own = rate?.own ? st.own : null
   const page = rateFor({ pure: price?.pure, today }) // the one the page has, whatever someone typed in
   const since = !rate || fresh ? '' : ` on ${fmtDay(price.day, { year: undefined })}` // an old price says so wherever it's used
   const kinds = [...new Set(entries.map((e) => e.fine))]
+  const [number, unit] = showWeight(sums.g)
   return (
     <section id="gc-silver" ref={place} className="kk-section sv" aria-labelledby="sv-name sv-title" tabIndex={-1}>
       <div className="kk-wrap">
@@ -161,14 +162,14 @@ export default function Silver({ silver, today, worthWord, fresh, sound, onSound
               </>
             ) : (
               <>
-                <h2 id="sv-title" className="sv-have"><span className="gc-tick" key={sums.g}>{gramsOf(sums.g)}</span> g</h2>
+                <h2 id="sv-title" className="sv-have"><span className="gc-tick" key={sums.g}>{number}</span> {unit}</h2>
                 <div className="gc-worth">
                   <p className="gc-quiet">{worthWord}</p>
                   <p className="gc-total">{rate ? <Money value={sums.value} /> : '\u2014'}</p>
                   {sums.gain !== null && (
                     <p className="gc-gain">
                       <b className={sums.gain < 0 ? 'is-down' : 'is-up'}>{signed(sums.gain)}{sums.gainPct !== null && ` (${percent(sums.gainPct)})`}</b>{' '}
-                      {sums.unpriced ? `on the ${grams(sums.priced)} with a price` : 'on what you paid'}
+                      {sums.unpriced ? `on the ${weightWords(sums.priced)} with a price` : 'on what you paid'}
                     </p>
                   )}
                   <p className="gc-quiet">The metal only, {kinds.length > 1 ? 'by its purity' : `at ${fineWords(kinds[0])}`}, without making charges.</p>

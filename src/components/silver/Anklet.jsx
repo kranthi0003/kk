@@ -2,7 +2,7 @@ import React, { useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { BEAD, STRAND, unitFor, weigh, worthOf } from '../../lib/silver.mjs'
 import { startStage } from '../../lib/silverStage'
 import { SoundIcon, rupees } from '../gold/kit'
-import { fineWords, grams, kilos, pointed } from './kit'
+import { fineWords, pointed, weightWords } from './kit'
 
 // The silver as one long anklet, and a line under it that reads whatever is pointed
 // at. Every entry has a stretch of it, in the order they were added. `wish` is the
@@ -34,14 +34,14 @@ export default function Anklet({ entries, rate, wish = 0, lit, sound, onSound, o
   const strands = Math.floor(total / by / STRAND + 1e-9)
   const beads = Math.ceil((total / by - strands * STRAND) / BEAD - 1e-9)
   const told = !total ? 'An anklet with nothing on it yet.'
-    : `An anklet laid open, with ${[strands && `${strands} full strand${strands === 1 ? '' : 's'}`, beads && `${beads} bead${beads === 1 ? '' : 's'}${strands ? ' on the next' : ''}`].filter(Boolean).join(' and ')}: ${grams(total)}.`
+    : `An anklet laid open, with ${[strands && `${strands} full strand${strands === 1 ? '' : 's'}`, beads && `${beads} bead${beads === 1 ? '' : 's'}${strands ? ' on the next' : ''}`].filter(Boolean).join(' and ')}: ${weightWords(total)}.`
   return (
     <>
       <div className="gc-album-top">
         <p className="kk-label">Anklet</p>
         <div>
           <button type="button" className="kk-icon-btn" aria-pressed={sound} aria-label="Anklet sounds" title={sound ? 'Turn sounds off' : 'Turn sounds on'} onClick={onSound}><SoundIcon on={sound} /></button>
-          <p className="gc-mono">1 bead = {kilos(BEAD * by)}</p>
+          <p className="gc-mono">1 bead = {weightWords(BEAD * by)}</p>
         </div>
       </div>
       <canvas ref={canvas} className="sv-anklet" role="img" aria-label={told} data-lit={lit ? '' : undefined}
@@ -49,8 +49,8 @@ export default function Anklet({ entries, rate, wish = 0, lit, sound, onSound, o
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') onLit(null) }}
         onClick={(e) => { const id = under(e); if (id && (lit === id || window.matchMedia('(hover: hover)').matches)) onOpen(id); else onLit(id) }} />
       <p className="sv-read">
-        {one ? <><b>{one.e.what || 'Silver'}</b><span>{grams(one.e.g)}</span><span>{fineWords(one.e.fine)}</span>{rate && <span>{rupees(worthOf(one.e, rate))}</span>}</>
-          : <span>1 strand = {kilos(STRAND * by)}</span>}
+        {one ? <><b>{one.e.what || 'Silver'}</b><span>{weightWords(one.e.g)}</span><span>{fineWords(one.e.fine)}</span>{rate && <span>{rupees(worthOf(one.e, rate))}</span>}</>
+          : <span>1 strand = {weightWords(STRAND * by)}</span>}
       </p>
     </>
   )

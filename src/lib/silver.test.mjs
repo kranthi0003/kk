@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { backupText, readBackup } from './goldStore.mjs'
 import { cleanAlbum } from './goldCoins.mjs'
-import { STRAND, blank, cleanSilver, gainOf, gramOf, gramPaid, paidFor, rateFor, readFine, readWeight, totals, unitFor, worthOf } from './silver.mjs'
+import { STRAND, blank, cleanSilver, gainOf, gramOf, gramPaid, paidFor, rateFor, readFine, readWeight, showWeight, totals, unitFor, worthOf } from './silver.mjs'
 import { loadState, newest, saveState } from './silverStore.mjs'
 
 const TODAY = '2026-06-30'
@@ -15,6 +15,11 @@ test('weights and purities are read the way people type them', () => {
   for (const typed of ['', ' ', '0', '-5', 'abc', '5 lb', '1.2.3', '5 5 g x', '1001 kg', '999999999999']) assert.equal(readWeight(typed), null, typed)
   for (const [typed, fine] of [['92.5', 92.5], ['925', 92.5], ['999', 99.9], ['80%', 80], ['100', 100], ['835', 83.5]]) assert.equal(readFine(typed), fine, typed)
   for (const typed of ['', '0', '1000', '-80', 'pure']) assert.equal(readFine(typed), null, typed)
+})
+
+test('a weight is in grams up to a kilo and in kilos from there, to the gram', () => {
+  for (const [g, said] of [[5, '5 g'], [312.3, '312.3 g'], [999.99, '999.99 g'], [1000, '1 kg'], [2500, '2.5 kg'], [3275, '3.275 kg'], [4546.86, '4.547 kg'], [25000, '25 kg']]) assert.equal(showWeight(g).join(' '), said)
+  for (const g of [312.3, 2500, 3275]) assert.equal(readWeight(showWeight(g).join(' ')), g) // and can be typed back
 })
 
 test('there is always a picture that can be drawn: never more than 120 strands, and a few grams still show', () => {

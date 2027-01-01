@@ -27,7 +27,7 @@ import Sheet from './gold/Sheet'
 import { useBullion } from './gold/feeds'
 import { BackIcon, CloseIcon, DownIcon, NextIcon, Purity, SoundIcon, coinsWord, fmtDay, percent, rupees, signed } from './gold/kit'
 import Silver from './silver/Silver'
-import { grams } from './silver/kit'
+import { weightWords } from './silver/kit'
 import { useSilver } from './silver/useSilver'
 import SyncLine from './sync/SyncLine'
 import SyncSheet from './sync/SyncSheet'
@@ -173,7 +173,7 @@ export default function GoldCoins({ part }) {
   })
   const silver = useSilver({
     prices: bullion.silver, today, still,
-    onMore: (g) => setToast((t) => (t?.undo ? t : { text: `${grams(g)} of silver came in from another device.` })),
+    onMore: (g) => setToast((t) => (t?.undo ? t : { text: `${weightWords(g)} of silver came in from another device.` })),
   })
   useCodeWaiting(() => setSheet({ kind: 'sync' }))
 
@@ -405,7 +405,7 @@ export default function GoldCoins({ part }) {
     const after = latest.current
     const back = g ? silver.change({ entries: more.entries }) : null
     setToast({
-      text: `Restored ${[n && coinsWord(n), g && `${grams(g)} of silver`].filter(Boolean).join(' and ')}${at ? ` from ${fmtDay(dayKey(at))}` : ''}.`,
+      text: `Restored ${[n && coinsWord(n), g && `${weightWords(g)} of silver`].filter(Boolean).join(' and ')}${at ? ` from ${fmtDay(dayKey(at))}` : ''}.`,
       undo: () => { back?.(); if (n) goBack(after, before); else setToast(null) },
     })
   }
@@ -423,7 +423,7 @@ export default function GoldCoins({ part }) {
   const also = silver.link.ask ? <button type="button" className="kk-link" onClick={() => setSheet({ kind: 'sync', book: 'silver' })}>Which silver is right?</button>
     : (held.silver || !asking) && (
       <button type="button" className="kk-link" onClick={toSilver}>
-        <i aria-hidden="true" />{held.silver ? `${asking ? '' : 'And '}${grams(silver.sums.g)} of silver${silver.rate ? `, ${rupees(silver.sums.value)}${silverFresh ? '' : ` on ${fmtDay(silver.price.day, { year: undefined })}`}` : ''}` : 'Add your silver'}<DownIcon />
+        <i aria-hidden="true" />{held.silver ? `${asking ? '' : 'And '}${weightWords(silver.sums.g)} of silver${silver.rate ? `, ${rupees(silver.sums.value)}${silverFresh ? '' : ` on ${fmtDay(silver.price.day, { year: undefined })}`}` : ''}` : 'Add your silver'}<DownIcon />
       </button>
     )
   const editing = sheet?.kind === 'edit' ? album.entries.find((e) => e.id === sheet.id) : null
