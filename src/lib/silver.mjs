@@ -20,6 +20,11 @@ export function readWeight(typed) {
   const g = round(Number(n) * (UNITS[unit] ?? NaN), 100)
   return g > 0 && g <= MOST ? g : null
 }
+// A weight the way people say it, as [number, unit]: in kilos from a thousand grams on,
+// down to the gram.
+const inGrams = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 })
+const inKilos = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 })
+export const showWeight = (g) => (g < 1000 ? [inGrams.format(g), 'g'] : [inKilos.format(g / 1000), 'kg'])
 // A purity as a percentage, or the way it's stamped: "92.5", "80%", "925".
 export function readFine(typed) {
   const n = readNumber(String(typed ?? '').replace('%', ''))

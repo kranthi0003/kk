@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react'
 import { isDay, readNumber } from '../../lib/goldCoins.mjs'
 import { FINE, gramOf, gramPaid, paidFor, readFine, readWeight, worthOf } from '../../lib/silver.mjs'
 import { CloseIcon, Field, rupees } from '../gold/kit'
-import { KINDS, Ornament, fineWords, grams } from './kit'
+import { KINDS, Ornament, fineWords, weightWords } from './kit'
 
 const STAMP = { 92.5: '925', 80: '800', 99.9: '999' }
 
@@ -73,7 +73,7 @@ export default function EntryForm({ entry, rate, since = '', today, onSave, onCa
         <span className="sv-form-art"><Ornament what={what} /></span>
         <div>
           <p className="kk-label">{entry ? 'Edit' : 'Add silver'}</p>
-          <h2 id={title} className="gc-form-title">{weight ? grams(weight) : 'How much?'}</h2>
+          <h2 id={title} className="gc-form-title">{weight ? weightWords(weight) : 'How much?'}</h2>
           <p className="gc-quiet">{worth !== null ? `${rupees(worth)} of silver${since}` : 'By weight'}</p>
         </div>
         <button type="button" className="kk-icon-btn" onClick={onCancel} aria-label="Close"><CloseIcon /></button>
@@ -108,7 +108,7 @@ export default function EntryForm({ entry, rate, since = '', today, onSave, onCa
       </div>
 
       <div className="gc-form-end">
-        <button type="submit" className="btn-primary">{entry ? 'Save' : weight ? `Add ${grams(weight)}` : 'Add it'}</button>
+        <button type="submit" className="btn-primary">{entry ? 'Save' : weight ? `Add ${weightWords(weight)}` : 'Add it'}</button>
         <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>
       </div>
     </form>
