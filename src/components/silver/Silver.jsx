@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { SHOPS } from '../../lib/bullion.mjs'
 import { newId, readNumber } from '../../lib/goldCoins.mjs'
 import { jingle } from '../../lib/goldSound'
-import { FINE, gramOf, gramPaid, rateFor, readWeight, weigh, worthOf } from '../../lib/silver.mjs'
+import { FINE, gainOf, gramOf, gramPaid, rateFor, readWeight, weigh, worthOf } from '../../lib/silver.mjs'
 import { prefersStill } from '../../lib/useOnScreen'
 import Money from '../gold/Money'
 import Rate from '../gold/Rate'
@@ -55,7 +55,7 @@ function Entries({ entries, rate, lit, onLit, onEdit, onRemove }) {
     <>
       <ul className="kk-sheet gc-buys sv-list">
         {(all ? rows : rows.slice(0, FEW)).map((e) => {
-          const gain = rate && e.paid !== null ? worthOf(e, rate) - e.paid : null
+          const gain = gainOf(e, rate)
           const which = `${grams(e.g)}${e.what ? ` of ${e.what}` : ''}`
           return (
             <li key={e.id} className={lit === e.id ? 'is-lit' : ''} onPointerMove={(ev) => { if (pointed(ev)) onLit(e.id) }} onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') onLit(null) }}>

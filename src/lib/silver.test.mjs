@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { backupText, readBackup } from './goldStore.mjs'
 import { cleanAlbum } from './goldCoins.mjs'
-import { STRAND, blank, cleanSilver, gramOf, gramPaid, paidFor, rateFor, readFine, readWeight, totals, unitFor, worthOf } from './silver.mjs'
+import { STRAND, blank, cleanSilver, gainOf, gramOf, gramPaid, paidFor, rateFor, readFine, readWeight, totals, unitFor, worthOf } from './silver.mjs'
 import { loadState, newest, saveState } from './silverStore.mjs'
 
 const TODAY = '2026-06-30'
@@ -48,6 +48,16 @@ test('a price is typed for a gram and kept as the total, and a total that was th
   const was = some('a', 7, { paid: 1000 })
   assert.equal(gramPaid(was), 142.86)
   assert.deepEqual([paidFor(7, 150, was), paidFor(7, null, was)], [1050, null])
+})
+
+test("a gain is the difference between the two amounts shown, and the page's is the sum of them", () => {
+  const rate = { gram: 160 }
+  const all = [some('a', 84.5, { paid: paidFor(84.5, 165) }), some('b', 33.3, { paid: paidFor(33.3, 151.25) }), some('c', 10)]
+  assert.equal(all[0].paid, 13942.5)
+  assert.deepEqual(all.map((e) => gainOf(e, rate)), [12506 - 13943, 4928 - 5037, null])
+  const t = totals(all, rate)
+  assert.deepEqual([t.cost, t.gain], [13943 + 5037, 12506 - 13943 + 4928 - 5037])
+  assert.equal(gainOf(all[0], null), null)
 })
 
 test('no price is no value, never zero, and his own rate wins for its day', () => {

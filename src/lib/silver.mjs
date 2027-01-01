@@ -76,13 +76,16 @@ export function rateFor({ pure, own = null, today }) {
 export const gramOf = (fine, rate) => (fine >= 99.9 ? 1 : fine / 100) * rate.gram
 // The metal alone, in whole rupees, so a total is exactly the sum of what's shown.
 export const worthOf = (e, rate) => (rate ? Math.round(e.g * gramOf(e.fine, rate)) : null)
+// What was paid can have paise, from a price by the gram. It's shown in whole rupees, so
+// it counts in them too.
+export const gainOf = (e, rate) => (rate && e.paid !== null ? worthOf(e, rate) - Math.round(e.paid) : null)
 
 // What has no price counts towards the value, but not towards the gain.
 export function totals(entries, rate) {
   const priced = entries.filter((e) => e.paid !== null)
   const sum = (some, of) => some.reduce((s, e) => s + of(e), 0)
-  const cost = sum(priced, (e) => e.paid)
-  const gain = rate && priced.length ? sum(priced, (e) => worthOf(e, rate)) - cost : null
+  const cost = sum(priced, (e) => Math.round(e.paid))
+  const gain = rate && priced.length ? sum(priced, (e) => gainOf(e, rate)) : null
   return {
     g: weigh(entries), value: rate ? sum(entries, (e) => worthOf(e, rate)) : null, cost, priced: weigh(priced), unpriced: weigh(entries.filter((e) => e.paid === null)),
     gain, gainPct: gain !== null && cost > 0 ? (gain / cost) * 100 : null,
