@@ -40,6 +40,17 @@ export function cleanEntry(raw) {
   }
 }
 
+// What a gram of it cost, which is how the form asks for the price. A total doesn't
+// always divide evenly, so this can be rounded.
+export const gramPaid = (e) => (e && e.paid !== null ? round(e.paid / e.g, 100) : null)
+// The total for `g` grams at a price a gram. `was` is the entry as it's saved: as long as
+// its gram price is the one shown for it, its own total is what counts, to the paisa.
+export function paidFor(g, gram, was = null) {
+  if (gram === null) return null
+  const kept = was && gram === gramPaid(was)
+  return kept && g === was.g ? was.paid : round((kept ? was.paid / was.g : gram) * g, 100)
+}
+
 // `own` is a rate typed in for one day, for a gram of 99.9%.
 export const blank = () => ({ v: 1, entries: [], own: null, changedAt: 0 })
 

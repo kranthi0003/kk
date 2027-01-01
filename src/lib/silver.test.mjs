@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { backupText, readBackup } from './goldStore.mjs'
 import { cleanAlbum } from './goldCoins.mjs'
-import { STRAND, blank, cleanSilver, gramOf, rateFor, readFine, readWeight, totals, unitFor, worthOf } from './silver.mjs'
+import { STRAND, blank, cleanSilver, gramOf, gramPaid, paidFor, rateFor, readFine, readWeight, totals, unitFor, worthOf } from './silver.mjs'
 import { loadState, newest, saveState } from './silverStore.mjs'
 
 const TODAY = '2026-06-30'
@@ -33,6 +33,21 @@ test('it is worth its silver, and a total is exactly the sum of what each is wor
   assert.equal(t.value, all.reduce((s, e) => s + worthOf(e, rate), 0))
   assert.deepEqual([t.g, t.priced, t.unpriced, t.cost], [46.1, 12.77, 33.33, 1500])
   assert.equal(t.gain, worthOf(all[1], rate) + worthOf(all[2], rate) - 1500)
+})
+
+test('a price is typed for a gram and kept as the total, and a total that was there never moves by itself', () => {
+  assert.equal(paidFor(84.5, 152.5), 12886.25)
+  assert.equal(gramPaid(some('a', 84.5, { paid: 12886.25 })), 152.5) // so it comes back as it was typed
+  assert.deepEqual([paidFor(84.5, null), gramPaid(some('a', 84.5)), gramPaid(null)], [null, null, null])
+  // Totals that were typed whole, and don't divide evenly.
+  for (const [g, paid] of [[7, 1000], [48, 5200], [333.33, 41000], [9.99, 1234.56], [1, 0], [0.01, 5]]) {
+    const was = some('a', g, { paid })
+    assert.equal(paidFor(g, gramPaid(was), was), paid, `${paid} for ${g} g`)
+    assert.equal(paidFor(g * 2, gramPaid(was), was), paid * 2) // twice the weight at the same price, not at a rounded one
+  }
+  const was = some('a', 7, { paid: 1000 })
+  assert.equal(gramPaid(was), 142.86)
+  assert.deepEqual([paidFor(7, 150, was), paidFor(7, null, was)], [1050, null])
 })
 
 test('no price is no value, never zero, and his own rate wins for its day', () => {

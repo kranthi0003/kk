@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react'
 import { isDay, readNumber } from '../../lib/goldCoins.mjs'
-import { FINE, readFine, readWeight, worthOf } from '../../lib/silver.mjs'
-import { CloseIcon, Field, percent, rupees } from '../gold/kit'
+import { FINE, gramOf, gramPaid, paidFor, readFine, readWeight, worthOf } from '../../lib/silver.mjs'
+import { CloseIcon, Field, rupees } from '../gold/kit'
 import { KINDS, Ornament, fineWords, grams } from './kit'
 
 const STAMP = { 92.5: '925', 80: '800', 99.9: '999' }
@@ -28,7 +28,8 @@ function Fineness({ value, typed, onPick, onType, warn }) {
   )
 }
 
-// Adding silver, or changing an entry. Only the weight has to be known.
+// Adding silver, or changing an entry. Only the weight has to be known. The price is
+// asked for a gram, the way shops say it, and saved for all of it.
 // `since` is the day the rate is from, if that isn't the newest.
 export default function EntryForm({ entry, rate, since = '', today, onSave, onCancel }) {
   const usual = !entry || FINE.includes(entry.fine)
@@ -36,34 +37,35 @@ export default function EntryForm({ entry, rate, since = '', today, onSave, onCa
   const [what, setWhat] = useState(entry?.what || '')
   const [fine, setFine] = useState(usual ? entry?.fine ?? FINE[0] : null)
   const [typed, setTyped] = useState(usual ? '' : String(entry.fine))
-  const [paid, setPaid] = useState(entry && entry.paid !== null ? String(entry.paid) : '')
+  const [gram, setGram] = useState(entry && entry.paid !== null ? String(gramPaid(entry)) : '')
   const [date, setDate] = useState(entry ? entry.date : today)
   const [tried, setTried] = useState(false)
-  const [left, setLeft] = useState(!!entry) // the price is all there, so it can be judged
+  const [left, setLeft] = useState(false) // the weight is all there, so it can be judged
   const title = useId()
 
   const weight = readWeight(g)
   const purity = fine ?? readFine(typed)
-  const price = readNumber(paid)
+  const price = readNumber(gram)
+  const paid = weight ? paidFor(weight, price, entry) : null
   const worth = weight && purity && rate ? worthOf({ g: weight, fine: purity }, rate) : null
   const bad = {
     g: weight ? '' : g.trim() ? 'Use a weight, like 45 or 45.5.' : 'How many grams?',
     fine: purity ? '' : 'Use a number, like 83.5.',
-    paid: paid.trim() && price === null ? 'Use a number, like 12500.' : '',
+    gram: gram.trim() && price === null ? 'Use a number, like 165.' : '',
     date: date && (!isDay(date) || date > today) ? "That day hasn't come yet." : '',
   }
-  // A price far below the metal was likely typed for a single gram. One that's still
-  // being typed is always low, so that waits until the field is left.
-  const over = price > 0 && worth ? (price / worth - 1) * 100 : null
-  const low = over !== null && over < -75 && left
-  const paidHint = !price ? "Blank if you don't know." : over === null ? 'With GST and making.'
-    : over >= 0 && date === today && !since ? `${percent(over)} on the metal alone.` : `The metal ${since ? 'was' : 'is'} worth ${rupees(worth)}${since || ' now'}.`
+  // The total is said back. One typed here by habit is many times what a gram costs,
+  // even with a lot of making on it.
+  const total = paid > 0 && `${rupees(paid)} in all.`
+  const asTotal = total && purity && rate && price > 5 * gramOf(purity, rate) && `For one gram? That makes ${rupees(paid)} in all.`
+  const hint = !total ? "With making and GST, if you paid them. Blank if you don't know."
+    : worth === null ? total : `${total} The metal ${since ? 'was' : 'is'} worth ${rupees(worth)}${since || ' now'}.`
 
   const submit = (e) => {
     e.preventDefault()
     setTried(true)
-    if (bad.g || bad.fine || bad.paid || bad.date) return
-    onSave({ g: weight, what: what.trim(), fine: purity, paid: price, date })
+    if (bad.g || bad.fine || bad.gram || bad.date) return
+    onSave({ g: weight, what: what.trim(), fine: purity, paid, date })
   }
   return (
     <form onSubmit={submit} noValidate aria-labelledby={title}>
@@ -79,7 +81,7 @@ export default function EntryForm({ entry, rate, since = '', today, onSave, onCa
 
       <div className="gc-form-grid">
         <Field label="Weight in grams" warn={(tried || (left && g.trim())) && bad.g}>
-          {(a) => <input {...a} data-first="" className="kk-field" inputMode="decimal" autoComplete="off" value={g} onChange={(e) => setG(e.target.value)} aria-invalid={tried && !!bad.g} />}
+          {(a) => <input {...a} data-first="" className="kk-field" inputMode="decimal" autoComplete="off" value={g} onChange={(e) => { setG(e.target.value); setLeft(false) }} onBlur={() => setLeft(true)} aria-invalid={tried && !!bad.g} />}
         </Field>
         <Field label="Date" warn={bad.date} hint={date ? '' : "Blank if you don't know."}>
           {(a) => <input {...a} type="date" className="kk-field" max={today} value={date} onChange={(e) => setDate(e.target.value)} />}
@@ -94,11 +96,11 @@ export default function EntryForm({ entry, rate, since = '', today, onSave, onCa
         </div>
         <Fineness value={fine} typed={typed} onPick={setFine} onType={setTyped} warn={(tried || typed.trim()) && bad.fine} />
         <div className="is-row">
-          <Field label="Price for all of it" hint={paidHint} warn={bad.paid || (low && `For all of it? The silver alone is ${rupees(worth)}.`)}>
+          <Field label="What you paid for a gram" hint={hint} warn={bad.gram || asTotal}>
             {(a) => (
               <div className="gc-money">
                 <span aria-hidden="true">₹</span>
-                <input {...a} className="kk-field" inputMode="decimal" autoComplete="off" value={paid} onChange={(e) => { setPaid(e.target.value); setLeft(false) }} onBlur={() => setLeft(true)} aria-invalid={!!bad.paid} />
+                <input {...a} className="kk-field" inputMode="decimal" autoComplete="off" value={gram} onChange={(e) => setGram(e.target.value)} aria-invalid={!!bad.gram} />
               </div>
             )}
           </Field>
