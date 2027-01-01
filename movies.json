@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T04:21:32.506Z",
+  "generated": "2027-01-01T04:21:04.330Z",
   "source": "Wikipedia + Wikidata",
   "films": [
     {
@@ -7,11 +7,22 @@
       "lang": "Hindi",
       "date": "2027-01-21",
       "precision": "day",
-      "by": null,
-      "desc": "Upcoming Indian Hindi-language romantic war film",
+      "by": "Sanjay Leela Bhansali",
+      "desc": "Upcoming Indian film by Sanjay Leela Bhansali",
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/31/Love_%26_War_film_poster.jpg/120px-Love_%26_War_film_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Love_%26_War_(2027_film)",
       "imdb": "https://www.imdb.com/title/tt31036416/"
+    },
+    {
+      "title": "Monster",
+      "lang": "Hindi",
+      "date": "2027-05-27",
+      "precision": "day",
+      "by": "Vamshi Paidipally",
+      "desc": "Upcoming film by Vamshi Paidipally",
+      "poster": null,
+      "url": "https://en.wikipedia.org/wiki/Monster_(2027_film)",
+      "imdb": "https://www.imdb.com/title/tt39089126/"
     },
     {
       "title": "Varanasi",
@@ -144,17 +155,6 @@
       "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/e/eb/Fauzi_%282027_film%29_poster.jpg/120px-Fauzi_%282027_film%29_poster.jpg",
       "url": "https://en.wikipedia.org/wiki/Fauzi_(film)",
       "imdb": "https://www.imdb.com/title/tt29295821/"
-    },
-    {
-      "title": "Gladiators – In Pursuit of Challenges",
-      "lang": "Tamil",
-      "date": null,
-      "precision": null,
-      "by": "A.L. Vijay",
-      "desc": "2026 documentary film by A.L. Vijay",
-      "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/a/a5/Gladiators_-_In_Pursuit_of_Challenges_poster.jpg/120px-Gladiators_-_In_Pursuit_of_Challenges_poster.jpg",
-      "url": "https://en.wikipedia.org/wiki/Gladiators_%E2%80%93_In_Pursuit_of_Challenges",
-      "imdb": "https://www.imdb.com/title/tt39289007/"
     }
   ]
 }

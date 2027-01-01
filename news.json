@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T04:22:42.559Z",
+  "generated": "2027-01-01T04:22:13.540Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Python Lists: From Basics to Practical Examples — A Beginner’s Guide",
-      "url": "https://medium.com/@sathvikab41/python-lists-from-basics-to-practical-examples-a-beginners-guide-c768591b85a4",
-      "by": "Sathvikab",
-      "time": 1798690728000,
+      "title": "I Read Everything About Blood, the Language Built for AI Agents. Here's What I'm Stealing.",
+      "url": "https://medium.com/ai-engineering-simplified/i-read-everything-about-blood-the-language-built-for-ai-agents-heres-what-i-m-stealing-2c01370678f0",
+      "by": "Aniket",
+      "time": 1798776770000,
       "tags": [
-        "python",
-        "machine-learning",
-        "programming"
-      ]
-    },
-    {
-      "title": "Rust 1.101.0",
-      "url": "https://sadiqueali.medium.com/rust-1-101-0-ed9e2f1d398f",
-      "by": "Sadique Ali",
-      "time": 1798690681000,
-      "tags": [
-        "optimization",
-        "laravel",
-        "programming"
-      ]
-    },
-    {
-      "title": "Escape Analysis Grounds Eager Results with Eclipse Collections in Java",
-      "url": "https://donraab.medium.com/escape-analysis-grounds-eager-results-with-eclipse-collections-in-java-5f51ae90c431",
-      "by": "Donald Raab",
-      "time": 1798690521000,
-      "tags": [
-        "escape-analysis",
         "programming",
-        "eclipse-collections"
-      ]
-    },
-    {
-      "title": "3 AdMob Mistakes That Can Kill Your App. The Third Can Cost You the Account.",
-      "url": "https://medium.com/@iammofidul/3-admob-mistakes-that-can-kill-your-app-the-third-can-cost-you-the-account-1bb484f8e325",
-      "by": "Mofidul Islam",
-      "time": 1798690492000,
-      "tags": [
-        "startup",
-        "mobile-app-development",
-        "programming"
-      ]
-    },
-    {
-      "title": "Why Every Lambda in Your Loop Returns the Same Value",
-      "url": "https://medium.com/becomebetter-dev/why-every-lambda-in-your-loop-returns-the-same-value-686885ff5e46",
-      "by": "Lucas Samba",
-      "time": 1798690059000,
-      "tags": [
-        "coding",
-        "python",
-        "programming"
-      ]
-    },
-    {
-      "title": "The Slow Query That Took 1.3 Milliseconds",
-      "url": "https://medium.com/@jaberadam2001/the-slow-query-that-took-1-3-milliseconds-dc8f851a44b1",
-      "by": "Adam Jaber",
-      "time": 1798690058000,
-      "tags": [
-        "database",
         "software-engineering",
-        "programming"
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "What Happens to Messages That Keep Failing?",
-      "url": "https://ashfaq-riyaldeen.medium.com/what-happens-to-messages-that-keep-failing-4ffc4cd57904",
-      "by": "Ashfaq Riyaldeen",
-      "time": 1798689961000,
+      "title": "Trust Checks for AI-Assisted Research Software",
+      "url": "https://medium.com/@michael-p-goodman/trust-checks-for-ai-assisted-research-software-3913d2e5f763",
+      "by": "Michael P. Goodman",
+      "time": 1798776154000,
       "tags": [
-        "distributed-systems",
+        "research",
         "software-engineering",
-        "enterprise-integration"
+        "open-science"
       ]
     },
     {
-      "title": "ACA 1095-C Error: The Same Month Listed Twice",
-      "url": "https://medium.com/@llctoolsai/aca-1095-c-error-the-same-month-listed-twice-90cafe8df7be",
-      "by": "Llctoolsai",
-      "time": 1798689718000,
+      "title": "Alerts worth waking up for",
+      "url": "https://agarwalvivek29.medium.com/alerts-worth-waking-up-for-e56b0f4fce11",
+      "by": "Vivek Agarwal",
+      "time": 1798776062000,
       "tags": [
-        "entrepreneurship",
+        "site-reliability-engineer",
+        "observability",
+        "alerting"
+      ]
+    },
+    {
+      "title": "CI Is Red. Stop Reading the Log From the Top.",
+      "url": "https://medium.com/@saitodesu/ci-is-red-stop-reading-the-log-from-the-top-9874d78c6e59",
+      "by": "Taku Saito",
+      "time": 1798775784000,
+      "tags": [
+        "cicd",
+        "claude-code",
+        "developer-productivity"
+      ]
+    },
+    {
+      "title": "3 Agent Plugins Everyone Needs",
+      "url": "https://medium.com/@viplavshaiva/3-agent-plugins-everyone-needs-a41b6c63537c",
+      "by": "Viplav Shaiva",
+      "time": 1798774642000,
+      "tags": [
+        "cybersecurity",
+        "web-development",
+        "artificial-intelligence"
+      ]
+    },
+    {
+      "title": "90 Days to AI Engineer: A 12-Week, 12-Project Plan for Jan to Mar 2027",
+      "url": "https://ai.plainenglish.io/90-days-to-ai-engineer-a-12-week-12-project-plan-for-jan-to-mar-2027-d5c0ef49a97b",
+      "by": "Sakshi",
+      "time": 1798774315000,
+      "tags": [
+        "careers",
         "software-engineering",
-        "productivity"
+        "machine-learning"
       ]
     },
     {
-      "title": "12 Open-Source MCP Servers That Give Claude Code Real Hands and Eyes",
-      "url": "https://medium.com/@JustSnehal/12-open-source-mcp-servers-that-give-claude-code-real-hands-and-eyes-bdf0c156cf64",
-      "by": "Snehal Singh",
-      "time": 1798689662000,
+      "title": "LINQ — deferred vs immediate execution",
+      "url": "https://medium.com/@abhibhaiofficial/linq-deferred-vs-immediate-execution-3f11d5ca625a",
+      "by": "Abhishek Kumar",
+      "time": 1798774275000,
       "tags": [
-        "mcp-server",
-        "ai",
+        "programming",
+        "c-sharp-programming",
+        "dotnet"
+      ]
+    },
+    {
+      "title": "12 Things I Do Before Every Coding Interview (And Why They Work)",
+      "url": "https://vijayasekhar-deepak.medium.com/12-things-i-do-before-every-coding-interview-and-why-they-work-4a836009596e",
+      "by": "Vijayasekhar Deepak",
+      "time": 1798774262000,
+      "tags": [
+        "front-end-development",
+        "javascript",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "PostgreSQL Table Partitioning: Range, List, and Hash Explained",
+      "url": "https://medium.com/@yogeshft/postgresql-table-partitioning-range-list-and-hash-explained-13abc844b164",
+      "by": "Yogesh Yadav",
+      "time": 1798774261000,
+      "tags": [
+        "sql",
+        "postgresql",
         "programming"
       ]
     },
     {
-      "title": "Two-Thirds of New Steam Games Earned Under $1,000. What Solo Developers Really Keep",
-      "url": "https://medium.com/@jashambaliya1/two-thirds-of-new-steam-games-earned-under-1-000-what-solo-developers-really-keep-bbfbbbfcfc37",
-      "by": "Jash Ambaliya",
-      "time": 1798689662000,
+      "title": "Node.js: The process Object — argv, env, Exit Codes, and Signals",
+      "url": "https://medium.com/@nisargratani/node-js-the-process-object-argv-env-exit-codes-and-signals-7026bcc01d3a",
+      "by": "Nisarg Ratani",
+      "time": 1798774261000,
       "tags": [
-        "entrepreneurship",
-        "side-hustle",
-        "programming"
+        "backend-development",
+        "javascript",
+        "nodejs"
       ]
     }
   ]
