@@ -13,7 +13,7 @@ const MOST = 1000 // entries
 
 // `days` is the total so far, a figure for each day (wealth.mjs), and `apart` the
 // entries that were looked at since silver comes in from the Gold page, and aren't
-// the same silver. Two things each device keeps to itself: `hidden`, whether the
+// the same silver. It's undefined in records an older page saved. Two things each device keeps to itself: `hidden`, whether the
 // amounts are, and `none`, the other pages someone has said they have nothing on.
 export const blank = () => ({ v: 1, entries: [], days: {}, apart: [], hidden: false, none: [], backupAt: 0, changedAt: 0 })
 
@@ -22,7 +22,7 @@ function clean(raw) {
   if (!raw || !Array.isArray(raw.entries)) return null
   const ids = new Set()
   const entries = raw.entries.filter((e) => e && typeof e === 'object').map(cleanEntry).filter((e) => !ids.has(e.id) && ids.add(e.id)).slice(0, MOST)
-  const apart = Array.isArray(raw.apart) ? entries.map((e) => e.id).filter((id) => raw.apart.includes(id)) : []
+  const apart = Array.isArray(raw.apart) ? entries.map((e) => e.id).filter((id) => raw.apart.includes(id)) : undefined
   return { ...blank(), entries, days: cleanDays(raw.days), apart, hidden: raw.hidden === true, none: ['gold', 'btc', 'us'].filter((id) => Array.isArray(raw.none) && raw.none.includes(id)), backupAt: num(raw.backupAt), changedAt: num(raw.changedAt) }
 }
 

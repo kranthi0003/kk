@@ -682,14 +682,24 @@ test("an entry that isn't the Gold page's silver is only asked about once, and a
   worthAt(a, () => ({ entries: [owned('x', { k: 'metal' }), owned('y', { k: 'metal' })], apart: ['x'] }))
   await a.go(); await b.go()
   assert.deepEqual(worthAt(b).apart, ['x'])
-  // The page as it was before there was silver knows nothing of it.
-  const older = { ...wealth, view: (st) => wealth.view({ ...st, apart: [] }), from: (doc, st) => ({ ...wealth.from(doc, st), apart: [] }), covers: (st) => (key) => !key.startsWith('a/') && wealth.covers(st)(key) }
+  // The page as it was before there was silver knows nothing of it, and saves without it.
+  const forget = ({ apart, ...st }) => st // eslint-disable-line no-unused-vars
+  const older = {
+    ...wealth, view: (st) => wealth.view(forget(st)), from: (doc, st) => forget(wealth.from(doc, st)), covers: () => (key) => /^(e\/|s\/backupAt$)/.test(key),
+    save: (st, store) => wealth.save(forget(st), store),
+  }
   b.sync = createSync({ store: b.store, now: () => clock, call: b.call, books: BOOKS.map((x) => (x === wealth ? older : x)) })
-  worthAt(b, (st) => ({ entries: st.entries.map((e) => ({ ...e, a: 250 })), apart: [] }))
+  worthAt(b, (st) => ({ entries: st.entries.map((e) => ({ ...e, a: 250 })), apart: undefined }))
   await b.go(); await a.go()
   assert.deepEqual([worthAt(a).entries.map((e) => e.a), worthAt(a).apart], [[250, 250], ['x']])
+  // Then that device gets the new page. What it doesn't know isn't something it took back.
+  older.save(worthAt(b), b.store)
+  assert.equal(worthAt(b).apart, undefined)
   b.sync = createSync({ store: b.store, now: () => clock, call: b.call })
-  await b.go()
+  b.sync.mend() // as every page does first
+  assert.deepEqual(worthAt(b).apart, ['x'])
+  await b.go(); await a.go(); await b.go()
+  for (const x of [a, b]) assert.deepEqual(worthAt(x).apart, ['x'])
   worthAt(b, (st) => ({ entries: st.entries.filter((e) => e.id !== 'x'), apart: [] }))
   await b.go(); await a.go(); await b.go()
   for (const x of [a, b]) assert.deepEqual([worthAt(x).entries.map((e) => e.id), worthAt(x).apart], [['y'], []])

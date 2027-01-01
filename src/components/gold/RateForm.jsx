@@ -3,6 +3,8 @@ import { DUTY } from '../../lib/goldCoins.mjs'
 import { Ibja, rateFrom } from './Rate'
 import { CloseIcon, Field, fmtDay, fmtTime, percent } from './kit'
 
+export const tradeName = (price, what) => (price.from === 'india' ? `IBJA's rate, ${what}` : `World price with duty, ${what}`)
+
 // A metal's rate, for gold and for silver: someone's own for today, and where the
 // page's comes from. `read` turns what's typed into rupees, or null. `base` is the
 // page's rate for the same thing, and `facts` what it works out to, as [[name, amount]].
@@ -32,12 +34,11 @@ export default function RateForm({ name, label, picker, read, example, base, own
           </Field>
         </div>
         <p className="gc-hint">
-          Before GST. It counts until midnight, then {here ? "IBJA's" : 'the estimate'} is back.
-          {gap !== null && Math.abs(gap) < 50 && ` That's ${percent(gap)} on ${here ? "IBJA's" : 'the estimate'}.`}
+          Before GST. It counts until midnight.{gap !== null && Math.abs(gap) < 50 && ` That's ${percent(gap)} on the page's rate.`}
         </p>
         <div className="gc-form-end">
           <button type="submit" className="btn-primary">Use this rate</button>
-          {own && <button type="button" className="btn-secondary" onClick={onBack}>{here ? "Use IBJA's" : 'Use the estimate'}</button>}
+          {own && <button type="button" className="btn-secondary" onClick={onBack}>Use the page's rate</button>}
         </div>
       </form>
 
@@ -46,8 +47,8 @@ export default function RateForm({ name, label, picker, read, example, base, own
         {price && <dl className="gc-facts">{facts.map(([what, amount]) => <div key={what} className="kk-leader"><dt>{what}</dt><dd>{amount}</dd></div>)}</dl>}
         <p className="gc-hint">
           {!price ? 'No rate has loaded yet.'
-            : here ? <><Ibja />'s {rateFrom(price, today)}. It's the jewellers' association, and it gives a rate around noon and one around five on working days. Shops usually quote more, and GST comes on top.</>
-              : `IBJA's rates didn't come in, so this is an estimate: the world price${price.at ? ` at ${fmtTime(price.at)}` : ''}${price.day === today ? '' : ` on ${fmtDay(price.day)}`} with ${duty}% added. India's import duty is ${DUTY}% since 13 May 2026.`}
+            : here ? <><Ibja /> is the jewellers' association, and its {rateFrom(price, today)} is what dealers and banks go by. Shops sell for more, and this adds what they usually do. If you sell, expect something closer to IBJA's.</>
+              : `IBJA's rates didn't come in, so this starts from the world price${price.at ? ` at ${fmtTime(price.at)}` : ''}${price.day === today ? '' : ` on ${fmtDay(price.day)}`} with ${duty}% added, and then what shops usually add. India's import duty is ${DUTY}% since 13 May 2026.`}
         </p>
       </div>
     </div>

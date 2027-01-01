@@ -29,7 +29,8 @@ function Fineness({ value, typed, onPick, onType, warn }) {
 }
 
 // Adding silver, or changing an entry. Only the weight has to be known.
-export default function EntryForm({ entry, rate, today, onSave, onCancel }) {
+// `since` is the day the rate is from, if that isn't the newest.
+export default function EntryForm({ entry, rate, since = '', today, onSave, onCancel }) {
   const usual = !entry || FINE.includes(entry.fine)
   const [g, setG] = useState(entry ? String(entry.g) : '')
   const [what, setWhat] = useState(entry?.what || '')
@@ -56,7 +57,7 @@ export default function EntryForm({ entry, rate, today, onSave, onCancel }) {
   const over = price > 0 && worth ? (price / worth - 1) * 100 : null
   const low = over !== null && over < -75 && left
   const paidHint = !price ? "Blank if you don't know." : over === null ? 'With GST and making.'
-    : over >= 0 && date === today ? `${percent(over)} on the metal alone.` : `The metal is worth ${rupees(worth)} now.`
+    : over >= 0 && date === today && !since ? `${percent(over)} on the metal alone.` : `The metal ${since ? 'was' : 'is'} worth ${rupees(worth)}${since || ' now'}.`
 
   const submit = (e) => {
     e.preventDefault()
@@ -71,7 +72,7 @@ export default function EntryForm({ entry, rate, today, onSave, onCancel }) {
         <div>
           <p className="kk-label">{entry ? 'Edit' : 'Add silver'}</p>
           <h2 id={title} className="gc-form-title">{weight ? grams(weight) : 'How much?'}</h2>
-          <p className="gc-quiet">{worth !== null ? `${rupees(worth)} of silver` : 'By weight'}</p>
+          <p className="gc-quiet">{worth !== null ? `${rupees(worth)} of silver${since}` : 'By weight'}</p>
         </div>
         <button type="button" className="kk-icon-btn" onClick={onCancel} aria-label="Close"><CloseIcon /></button>
       </div>

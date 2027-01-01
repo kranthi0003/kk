@@ -3,12 +3,17 @@ import SetArt from '../gold/SetArt'
 
 // Small shared pieces for the silver on the Gold page.
 
+// Whether someone is pointing. The page can also scroll or open under a mouse that's
+// lying still, and that means nothing.
+export const pointed = (e) => e.pointerType === 'mouse' && (e.movementX !== 0 || e.movementY !== 0)
+
 const weight = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 })
 export const gramsOf = (g) => weight.format(g)
 export const grams = (g) => `${gramsOf(g)} g`
+export const kilos = (g) => (g < 1000 ? grams(g) : `${gramsOf(g / 1000)} kg`)
 export const fineWords = (fine) => `${Number(fine.toFixed(2))}%`
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 })
-export const paise = (n) => money.format(n)
+export const paise = (n) => money.format(n).replace('.00', '')
 
 // ── What it is ─────────────────────────────────────────────────────────────
 // A drawing for the ornaments people have most, like the coins' engravings. What's

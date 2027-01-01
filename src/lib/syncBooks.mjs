@@ -197,7 +197,8 @@ export const usStocks = {
 // emergencies and its note can each be changed on another device meanwhile. Every
 // day's total is an item too. One that's missing here only counts as deleted if it
 // was thinned out: an older backup doesn't know the days since, and they stay. So is
-// every entry that isn't the silver from the Gold page (`apart`).
+// every entry that isn't the silver from the Gold page (`apart`). Records an older page
+// saved don't have that, and then nothing is known about them here.
 const WORTH = ['k', 'n', 'c', 'a', 'd', 's', 'u', 'r', 'm', 'e', 't']
 
 export const wealth = {
@@ -209,14 +210,15 @@ export const wealth = {
     if (st.backupAt) items['s/backupAt'] = st.backupAt
     return { items, order: st.entries.map((e) => e.id) }
   },
-  from: ({ items, order }, st) => ({
+  from: ({ items, order }, st, apart = order.filter((id) => `a/${id}` in items)) => ({
     ...st, entries: order.map((id) => ({ id, ...Object.fromEntries(WORTH.map((f, i) => [f, items[`e/${id}`][i]])) })),
-    days: Object.fromEntries(under(items, 'h/').sort((a, b) => (a[0] < b[0] ? -1 : 1))), apart: order.filter((id) => `a/${id}` in items), backupAt: items['s/backupAt'] ?? 0,
+    days: Object.fromEntries(under(items, 'h/').sort((a, b) => (a[0] < b[0] ? -1 : 1))), apart: st.apart || apart.length ? apart : undefined, backupAt: items['s/backupAt'] ?? 0,
     changedAt: Math.max(Date.now(), num(st.changedAt) + 1), // so other tabs take this one
   }),
   group: (key) => (key.startsWith('e/') ? key.slice(2) : ''),
   parts: (key) => (key.startsWith('e/') ? [[0], [1], [2, 3, 4, 5, 6, 7, 8], [9], [10]] : null),
-  covers: (st) => (key) => (key.startsWith('h/') ? wasThinned(st.days, key.slice(2)) : /^([ea]\/|s\/backupAt$)/.test(key)),
+  covers: (st) => (key) => (key.startsWith('h/') ? wasThinned(st.days, key.slice(2)) : key.startsWith('a/') ? !!st.apart : /^(e\/|s\/backupAt$)/.test(key)),
+  lacks: (st) => !st.apart,
   count: (st) => st.entries.length,
   blank: worth.blank,
   load: worth.loadState,

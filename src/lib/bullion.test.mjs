@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { dueRate, fromDaily, fromLive, isLate, priceOf, readIbja, readRates, renewRates } from './bullion.mjs'
+import { dueRate, fromDaily, fromLive, inShops, isLate, mayBeNewer, priceOf, readCopy, readIbja, readRates, renewRates } from './bullion.mjs'
 
 // IBJA's page, as it's laid out, with made-up numbers.
 const row = (part, day, gold, silver) => `<tr><td class="x" data-label="${part}"><strong>${day}</strong></td><td class="x" data-label="Gold 999">${gold}</td><td data-label="Gold 916">1</td><td data-label="Silver 999">${silver} </td></tr>`
@@ -13,6 +13,13 @@ test("the newest opening or closing rate is taken from IBJA's page, for each met
   // Silver isn't out yet, so it stays at the closing rate of the day before.
   assert.deepEqual(readIbja(html.replace('102000', '')).silver, { day: '2027-01-05', part: 'pm', gram: 100.5 })
   for (const not of ['', '<html>Just a moment...</html>', page(row('AM', '06/01/2027', 'NA', 'NA')), page(row('AM', '31/02/2027', 101000, 102000))]) assert.throws(() => readIbja(not))
+})
+
+test('the open copy of those rates is read by its own units, and anything else is left out', () => {
+  const answer = (date, ...rates) => ({ data: { date, rates: rates.map(([metal, rupees, unit, session = 'PM', purity = '999']) => ({ metal, purity, session, rupees, unit, perGram: 1 })) } })
+  assert.deepEqual(readCopy(answer('2027-01-06', ['gold', 1, '10 grams', 'PM', '995'], ['gold', 101005, '10 grams'], ['silver', 102462, '1 kg', 'AM'])), { gold: { day: '2027-01-06', part: 'pm', gram: 10100.5 }, silver: { day: '2027-01-06', part: 'am', gram: 102.462 } })
+  assert.deepEqual(Object.keys(readCopy(answer('2027-01-06', ['gold', 101005, '8 grams'], ['silver', 102462, '1 kg']))), ['silver'])
+  for (const not of [null, {}, { error: { code: 'not_found' } }, answer('soon', ['gold', 101005, '10 grams']), answer('2027-01-06', ['gold', 101005, '1 kg'])]) assert.throws(() => readCopy(not))
 })
 
 test('a file that is damaged is no rates at all, and a build never goes back or believes a slip', () => {
@@ -38,9 +45,18 @@ test("a weekend or a holiday doesn't make a rate old, and a missing one does", (
   assert.deepEqual(dueRate(india('2027-04-15T22:00')), { day: '2027-04-13', part: 'pm' })
   // The clock is India's wherever the page is open.
   assert.deepEqual(dueRate(Date.parse('2027-01-12T20:30:00-05:00')), { day: '2027-01-12', part: 'pm' })
+  // A newer one is only looked for once it can be out.
+  for (const [time, yes] of [['2027-01-11T11:59', false], ['2027-01-11T12:01', true], ['2027-01-10T18:00', false]]) assert.equal(mayBeNewer(friday, india(time)), yes, time)
+  assert.deepEqual([mayBeNewer({ day: '2027-01-11', part: 'am' }, india('2027-01-11T16:59')), mayBeNewer({ day: '2027-01-11', part: 'am' }, india('2027-01-11T17:01')), mayBeNewer(null)], [false, true, true])
   // A year whose holidays aren't known gets the benefit of the doubt.
   assert.equal(isLate({ day: '2030-03-07', part: 'pm' }, india('2030-03-11T21:00')), false)
   assert.equal(isLate({ day: '2030-03-07', part: 'pm' }, india('2030-03-13T21:00')), true)
+})
+
+test('shops sell for more than the trade does, silver in steps of five rupees', () => {
+  assert.equal(inShops('gold', 10000), 10200)
+  // What IBJA closed at, and what Goodreturns had for shops that day.
+  for (const [trade, board] of [[143.68, 160], [144.9, 160], [146.86, 160], [148.03, 165], [144.23, 160], [146.46, 160], [153.35, 170], [159.51, 175]]) assert.equal(inShops('silver', trade), board, trade)
 })
 
 test("India's rate comes first, and without it there's the world price plus duty", () => {
@@ -48,9 +64,10 @@ test("India's rate comes first, and without it there's the world price plus duty
   const today = '2027-01-10'
   const rate = { day: '2027-01-08', part: 'pm', gram: 11000 }
   const world = { world: 10000, day: today, at: 5, exact: true }
-  assert.deepEqual(priceOf({ india: rate, world }, { today, time }), { pure: 11000, day: '2027-01-08', at: 0, from: 'india', part: 'pm', late: false })
-  assert.deepEqual(priceOf({ india: null, world }, { today, time }), { pure: 11500, day: today, at: 5, from: 'world', late: false })
-  assert.equal(priceOf({ world }, { duty: 20, today, time }).pure, 12000)
+  assert.deepEqual(priceOf({ metal: 'gold', india: rate, world }, { today, time }), { pure: inShops('gold', 11000), trade: 11000, day: '2027-01-08', at: 0, from: 'india', part: 'pm', late: false })
+  assert.deepEqual(priceOf({ metal: 'gold', india: null, world }, { today, time }), { pure: inShops('gold', 11500), trade: 11500, day: today, at: 5, from: 'world', late: false })
+  assert.equal(priceOf({ world }, { duty: 20, today, time }).trade, 12000)
+  assert.deepEqual([priceOf({ metal: 'silver', india: { ...rate, gram: 146 } }, { today, time })].map((p) => [p.trade, p.pure]), [[146, 160]])
   // One that's over a week old gives way to the estimate, and still beats an older one.
   const old = { ...rate, day: '2026-12-31' }
   assert.equal(priceOf({ india: old, world }, { today, time }).from, 'world')

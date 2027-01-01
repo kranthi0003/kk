@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { backupText, readBackup } from './goldStore.mjs'
 import { cleanAlbum } from './goldCoins.mjs'
-import { blank, cleanSilver, gramOf, rateFor, readFine, readWeight, totals, worthOf } from './silver.mjs'
+import { STRAND, blank, cleanSilver, gramOf, rateFor, readFine, readWeight, totals, unitFor, worthOf } from './silver.mjs'
 import { loadState, newest, saveState } from './silverStore.mjs'
 
 const TODAY = '2026-06-30'
@@ -11,9 +11,15 @@ const storage = () => { const kept = new Map(); return { kept, getItem: (k) => k
 
 test('weights and purities are read the way people type them', () => {
   for (const [typed, g] of [['250', 250], ['250gm', 250], ['1,250 g', 1250], ['1.2 kg', 1200], ['.5kg', 500], ['12.345', 12.35], ['2 tola', 23.33], ['60 gms.', 60]]) assert.equal(readWeight(typed), g, typed)
-  for (const typed of ['', ' ', '0', '-5', 'abc', '5 lb', '1.2.3', '5 5 g x']) assert.equal(readWeight(typed), null, typed)
+  assert.equal(readWeight('1000 kg'), 1e6)
+  for (const typed of ['', ' ', '0', '-5', 'abc', '5 lb', '1.2.3', '5 5 g x', '1001 kg', '999999999999']) assert.equal(readWeight(typed), null, typed)
   for (const [typed, fine] of [['92.5', 92.5], ['925', 92.5], ['999', 99.9], ['80%', 80], ['100', 100], ['835', 83.5]]) assert.equal(readFine(typed), fine, typed)
   for (const typed of ['', '0', '1000', '-80', 'pure']) assert.equal(readFine(typed), null, typed)
+})
+
+test('there is always a picture that can be drawn: never more than 120 strands, and a few grams still show', () => {
+  for (const g of [5, 100, 12000, 12000.01, 45678, 1e6, 3e7]) assert.ok(g / unitFor(g) / STRAND <= 120, g)
+  for (const g of [0, 5, 312.3, 5000, 12000]) assert.equal(unitFor(g), 1, g)
 })
 
 test('it is worth its silver, and a total is exactly the sum of what each is worth', () => {

@@ -3,7 +3,7 @@
  * open. Strands hang from its band, a hundred grams each: ten beads on a chain,
  * and a bell at the end. So the weight can be counted off it, from a few grams
  * to many kilos. Past a kilo the strands move closer together, and then go on
- * in another row.
+ * in another row. Past twelve kilos, a bead stands for ten times as much.
  *
  * New beads slide down their chain and land on the ones below. The strands are
  * pendulums with a slack end: a bead that lands nudges its own, and a pointer
@@ -11,7 +11,7 @@
  * tab is hidden, or while the picture is off screen. With reduced motion they
  * never move.
  * ------------------------------------------------------------------ */
-import { BEAD, STRAND } from './silver.mjs'
+import { BEAD, STRAND, unitFor } from './silver.mjs'
 
 const TAU = Math.PI * 2
 const PER = STRAND / BEAD // beads on a strand
@@ -48,7 +48,8 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
   let shape = null // the plan things are moving towards
   let now = null // where they are on the way: { r, pitch, slack, long }
   let strands = [] // { x, y, a, v, b, w }: its hook, the angle it hangs at, and that of its end
-  let grams = 0 // what hangs there, without what's still on its way
+  let by = 1 // how many times as much a bead stands for (unitFor)
+  let grams = 0 // what hangs there, divided by that, without what's still on its way
   let wish = 0 // what's being typed, as outlines
   let falls = [] // beads on their way down: { i, size, at, ms }
   let lit = null // [from, to] in grams
@@ -213,6 +214,8 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
   }
 
   function paint() {
+    if (!now) return // it has had no size yet: reading mode hides it
+    const shade = lit && [lit[0] / by, lit[1] / by]
     ctx.setTransform(scale, 0, 0, scale, SIDE * scale, 0)
     ctx.clearRect(-SIDE, 0, W + 2 * SIDE, H)
     ctx.lineCap = 'round'
@@ -230,7 +233,7 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
       const long = now.long * (s.grown < 1 ? 1 - (1 - s.grown) ** 3 : 1)
       const end = at(s, long)
       const mid = at(s, long / 2)
-      const dim = lit && !(lit[0] < from + STRAND && lit[1] > from)
+      const dim = shade && !(shade[0] < from + STRAND && shade[1] > from)
       ctx.globalAlpha = dim ? 0.3 : 1
       ctx.strokeStyle = wanted ? tone.faint : tone.ink
       ctx.lineWidth = clamp(r * 0.24, 1.3, 2.8)
@@ -249,7 +252,7 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
         if (!p) continue
         if (share > 0) {
           const size = sizeOf(share)
-          if (lit && !(lit[0] < low + BEAD * share && lit[1] > low)) { hole(p.x, p.y + (now.r - size), size); ctx.globalAlpha = 0.28 } else ctx.globalAlpha = 1
+          if (shade && !(shade[0] < low + BEAD * share && shade[1] > low)) { hole(p.x, p.y + (now.r - size), size); ctx.globalAlpha = 0.28 } else ctx.globalAlpha = 1
           stamp('bead', size, p.x, p.y + (now.r - size), p.angle)
         } else if (wish > low) {
           const size = sizeOf(clamp((wish - low) / BEAD, 0, 1))
@@ -259,16 +262,16 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
           ctx.lineWidth = 1.7
           ctx.setLineDash([0, (TAU * size) / Math.max(8, Math.round(size * 1.3))])
           ctx.beginPath()
-          ctx.arc(p.x, p.y + (now.r - size), size - 1, 0, TAU)
+          ctx.arc(p.x, p.y + (now.r - size), Math.max(0.5, size - 1), 0, TAU)
           ctx.stroke()
           ctx.setLineDash([])
         }
       }
 
       // The weight so far under full strands: each of a few, and then every fifth or tenth.
-      const step = [1, 5, 10, 20, 50].find((n) => shape.gap * n >= (whole >= 1000 ? 44 : 27)) || 50
+      const step = [1, 5, 10, 20, 50].find((n) => shape.gap * n >= (whole * by >= 1000 ? 44 : 27)) || 50
       if ((i + 1) % step === 0 && whole >= from + STRAND && now.r > 3) {
-        const n = (i + 1) * STRAND
+        const n = (i + 1) * STRAND * by
         ctx.globalAlpha = lit ? 0.45 : 1
         ctx.fillStyle = tone.text
         ctx.font = `400 10.5px ${tone.font}`
@@ -344,7 +347,7 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
 
   function fit() {
     const box = canvas.getBoundingClientRect()
-    if (!box.width) return
+    if (box.width <= 2 * SIDE) return
     scale = Math.min(window.devicePixelRatio || 1, 3)
     W = box.width - 2 * SIDE
     H = box.height
@@ -395,17 +398,37 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
     run()
   }
 
+  function measure(total) {
+    const next = unitFor(total)
+    if (next === by) return
+    grams *= by / next
+    by = next
+    strands = []
+  }
+
   return {
     // What hangs there from now on, with no ceremony, and what's being typed.
     show(total, typed = 0) {
       if (falls.length) return
-      grams = total
-      wish = typed
+      measure(Math.max(total, typed))
+      grams = total / by
+      wish = typed / by
       arrange()
     },
     // Lets beads down until `total` hangs there. Resolves when the last one lands.
-    add(total) {
+    // Any that are still on their way from before are there at once.
+    add(all) {
       wish = 0
+      if (falls.length) {
+        const f = falls.at(-1)
+        grams = Math.max(grams, (f.i + f.size) * BEAD)
+        falls = []
+        rate = 1
+        done?.()
+        done = null
+      }
+      measure(all)
+      const total = all / by
       const first = Math.floor(grams / BEAD + 1e-9)
       if (grams % BEAD > 1e-6) grams = Math.min(total, (first + 1) * BEAD) // the small one grows first
       const from = Math.ceil(grams / BEAD - 1e-9)
@@ -431,7 +454,7 @@ export function startStage({ canvas, onBead = () => {}, onRub = () => {} }) {
       if (!s) return null
       const k = clamp(Math.floor(PER - (y - s.y - now.slack) / now.pitch), 0, PER - 1)
       const g = i * STRAND + k * BEAD
-      return y > s.y && g < grams ? Math.min(g + BEAD / 2, (g + grams) / 2) : null
+      return y > s.y && g < grams ? Math.min(g + BEAD / 2, (g + grams) / 2) * by : null
     },
     rub,
     stop() {

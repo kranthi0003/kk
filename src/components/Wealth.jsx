@@ -164,13 +164,16 @@ export default function Wealth({ content: plan }) {
   // A rate that's missing already says why US stocks have no value.
   const wrong = off.filter((o) => !(o.id === 'us' && o.why === 'blank' && o.v === null && off.some((x) => x.id === 'rate')))
   const blind = waiting && parts.some((p) => p.v === null && p.off.includes('wait')) // there's no number to show yet
-  const whole = !waiting && !wrong.length && !devices.ask
+  // What could be the silver from the Gold page typed in here as well, and so counted
+  // twice. Only they know, so it stays as it is until they say or change something.
+  const twice = silver ? state.entries.filter((e) => maybeSilver(e) && !state.apart?.includes(e.id)) : []
+  const whole = !waiting && !wrong.length && !devices.ask && !twice.length
   const partial = wrong.length > 0 || !!devices.ask
   const fresh = !state.entries.length && parts.every((p) => p.off.includes('none') || p.v === 0)
 
   // Once a day, and when something is added or changed on any of the pages, today's
   // total is kept for the chart. Only a whole one: a price that's missing, or a page
-  // that hasn't synced yet, isn't a loss.
+  // that hasn't synced yet, isn't a loss, and silver that may be in it twice isn't a gain.
   const opened = useRef(Date.now())
   const inStep = !devices.on || [devices, ...Object.values(links)].every((l) => l.joined && !l.trouble && l.at >= opened.current)
   const held = useMemo(() => heldMark(parts, state.entries), [parts, state.entries])
@@ -244,8 +247,8 @@ export default function Wealth({ content: plan }) {
   // silver as on the Gold page, they know.
   const save = (entries, text, seen) => {
     const before = latest.current
-    const marks = silver && seen ? [...before.apart, seen] : before.apart
-    const after = { ...before, entries, apart: entries.map((e) => e.id).filter((id) => marks.includes(id)) }
+    const marks = [...(before.apart || []), ...(silver && seen ? [seen] : [])]
+    const after = { ...before, entries, apart: before.apart || marks.length ? entries.map((e) => e.id).filter((id) => marks.includes(id)) : undefined }
     setSheet(null)
     update((s) => carry(wealth, before, after, s))
     setToast({ text, undo: () => goBack(after, before) })
@@ -258,12 +261,9 @@ export default function Wealth({ content: plan }) {
   const saveEdit = (entry) => save(latest.current.entries.map((e) => (e.id === entry.id ? entry : e)), `Saved: ${nameOf(entry)}.`, entry.id)
   const remove = (entry) => save(latest.current.entries.filter((e) => e.id !== entry.id), `Removed: ${nameOf(entry)}.`)
 
-  // What could be the silver from the Gold page typed in here as well, and so counted
-  // twice. Only they know, so it stays as it is until they say or change something.
-  const twice = silver ? state.entries.filter((e) => maybeSilver(e) && !state.apart.includes(e.id)) : []
   const keepBoth = (id) => {
     const before = latest.current
-    const after = { ...before, apart: [...before.apart, id] }
+    const after = { ...before, apart: [...(before.apart || []), id] }
     update((s) => carry(wealth, before, after, s))
     setToast({ text: 'Then both count.', undo: () => goBack(after, before) })
   }
@@ -416,7 +416,7 @@ export default function Wealth({ content: plan }) {
         </main>
         <footer className="kk-foot">
           <div className="kk-wrap kk-credit gc-credit">
-            <p>{silver ? 'Gold and silver' : 'Gold'} from {parts.some((p) => p.from === 'world') ? 'gold-api.com' : 'IBJA'}, Bitcoin from CoinGecko, US stocks and the dollar from CNBC, mutual funds from AMFI.</p>
+            <p>{silver ? 'Gold and silver' : 'Gold'} worked out from the rates of {parts.some((p) => p.from === 'world') ? 'gold-api.com' : 'IBJA'}, Bitcoin from CoinGecko, US stocks and the dollar from CNBC, mutual funds from AMFI.</p>
             <p>© {new Date().getFullYear()} <a className="kk-fill" href="#home">Kranthi Kiran</a></p>
           </div>
         </footer>

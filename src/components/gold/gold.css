@@ -36,6 +36,7 @@
 /* whose price it is, in a sentence */
 .gc-src { color: var(--color-foreground); text-decoration: underline 1px var(--k-ink-3); text-underline-offset: 3px; }
 .gc-src:hover { text-decoration-color: currentColor; }
+.gc-rate .gc-quiet > span { text-wrap: pretty; }
 .gc-rate .kk-link, .gc-hint .kk-link { padding: 3px 1px 4px; font-size: 0.875rem; background-size: 100% 1.5px; }
 .gc-hint .kk-link { font-size: 0.8125rem; }
 /* the thinner line on small links still fills in behind the words */

@@ -119,7 +119,7 @@ export default function GoldCoins({ part }) {
   const [trouble, setTrouble] = useState(start.trouble)
   const [flying, setFlying] = useState(0) // coins bought but still in the air
   const [busy, setBusy] = useState(false) // from the first of them to the end of the finale
-  const [hanging, setHanging] = useState(false) // silver on its way down
+  const [hanging, setHanging] = useState(0) // how many lots of silver are on their way down
   const [page, setPage] = useState(() => albumOf(countCoins(album.entries))) // which hundred is open
   const [sheet, setSheet] = useState(null)
   const [cap, setCap] = useState(null)
@@ -161,7 +161,7 @@ export default function GoldCoins({ part }) {
     setAlbum(next)
     setPage(albumOf(countCoins(next.entries)))
   }, [])
-  const still = busy || hanging || (!!sheet && sheet.kind !== 'sync') // nothing comes in meanwhile
+  const still = busy || hanging > 0 || (!!sheet && sheet.kind !== 'sync') // nothing comes in meanwhile
   const devices = useSync('gold', {
     busy: still,
     onTake: (next) => {
@@ -417,11 +417,13 @@ export default function GoldCoins({ part }) {
     ornaments.current.focus({ preventScroll: true })
     ornaments.current.scrollIntoView({ behavior: prefersStill() ? 'instant' : 'smooth' })
   }, [])
-  // Under the gold: what the silver weighs and is worth, leading down to it.
+  // Under the gold: what the silver weighs and is worth, leading down to it. An old
+  // price says its day here too, because the gold's can be newer.
+  const silverFresh = isNewest(silver.price, silver.rate?.own, today)
   const also = silver.link.ask ? <button type="button" className="kk-link" onClick={() => setSheet({ kind: 'sync', book: 'silver' })}>Which silver is right?</button>
     : (held.silver || !asking) && (
       <button type="button" className="kk-link" onClick={toSilver}>
-        <i aria-hidden="true" />{held.silver ? `${asking ? '' : 'And '}${grams(silver.sums.g)} of silver${silver.rate ? `, ${rupees(silver.sums.value)}` : ''}` : 'Add your silver'}<DownIcon />
+        <i aria-hidden="true" />{held.silver ? `${asking ? '' : 'And '}${grams(silver.sums.g)} of silver${silver.rate ? `, ${rupees(silver.sums.value)}${silverFresh ? '' : ` on ${fmtDay(silver.price.day, { year: undefined })}`}` : ''}` : 'Add your silver'}<DownIcon />
       </button>
     )
   const editing = sheet?.kind === 'edit' ? album.entries.find((e) => e.id === sheet.id) : null
@@ -521,8 +523,8 @@ export default function GoldCoins({ part }) {
             </div>
           </section>
 
-          <Silver silver={silver} today={today} worthWord={wordFor(silver.price, silver.rate?.own)} sound={album.sound} onSound={() => keep({ sound: !album.sound })} place={ornaments}
-            sheet={sheet} onSheet={setSheet} onToast={setToast} onBusy={setHanging} onRetry={bullion.reload} />
+          <Silver silver={silver} today={today} worthWord={wordFor(silver.price, silver.rate?.own)} fresh={silverFresh} sound={album.sound} onSound={() => keep({ sound: !album.sound })} place={ornaments}
+            sheet={sheet} onSheet={setSheet} onToast={setToast} onBusy={(n) => setHanging((h) => h + n)} onRetry={bullion.reload} />
           <Sets entries={album.entries} album={page} coins={landed} onReplay={replay} />
           {!asking && (
             <Purchases entries={album.entries} rates={rates} rateWord={rateWord} today={today}
@@ -532,7 +534,7 @@ export default function GoldCoins({ part }) {
         </main>
         <footer className="kk-foot">
           <div className="kk-wrap kk-credit gc-credit">
-            {from.length > 0 && <p>Prices from {from.map((f, i) => <React.Fragment key={f}>{i > 0 && ' and '}{f === 'india' ? <Ibja /> : <a className="kk-fill" href="https://gold-api.com" target="_blank" rel="noopener noreferrer">gold-api.com</a>}</React.Fragment>)}</p>}
+            {from.length > 0 && <p>Worked out from the rates of {from.map((f, i) => <React.Fragment key={f}>{i > 0 && ' and '}{f === 'india' ? <Ibja /> : <a className="kk-fill" href="https://gold-api.com" target="_blank" rel="noopener noreferrer">gold-api.com</a>}</React.Fragment>)}</p>}
             <p>© {new Date().getFullYear()} <a className="kk-fill" href="#home">Kranthi Kiran</a></p>
           </div>
         </footer>

@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { METALS, fetchWorld, getJson, isUsable, readRates } from '../../lib/bullion.mjs'
+import { COPY, METALS, fetchWorld, getJson, isUsable, mayBeNewer, readCopy, readRates, renewRates } from '../../lib/bullion.mjs'
 import { loadPrice, loadRates, savePrice, saveRates } from '../../lib/goldStore.mjs'
 
 const FILE = `${import.meta.env.BASE_URL}bullion.json` // India's rates, made when the site is built
 const REFRESH = 5 * 60000
 
 // The newest prices there are, for the Gold page and Wealth: { gold, silver, reload },
-// each metal { india, world, status } for priceOf (bullion.mjs). They're the last ones
-// that loaded until newer ones do. The world price is only asked for when there's no
-// rate from India to go by, and silver's only when somebody needs it (`silver`).
+// each metal { metal, india, world, status } for priceOf (bullion.mjs). They're the
+// last ones that loaded until newer ones do. The copy of India's rates is only asked
+// when there could be newer ones than the site was built with, and the world price
+// when there's none from India to go by. Silver's is only asked for when somebody
+// needs it (`silver`).
 export function useBullion(silver = true) {
   const [got, setGot] = useState(() => ({ india: loadRates(), gold: loadPrice('gold'), silver: loadPrice('silver') }))
   const [status, setStatus] = useState({ gold: 'loading', silver: 'loading' })
@@ -17,15 +19,16 @@ export function useBullion(silver = true) {
     tried.current = Date.now()
     setStatus({ gold: 'loading', silver: 'loading' })
     let here = false
-    try {
-      const india = readRates(await getJson(FILE, signal))
-      here = !!india
-      saveRates(india)
-      setGot((s) => ({ ...s, india }))
-    } catch (err) {
+    let out = false
+    const take = (rates) => { here = true; const india = renewRates(loadRates(), rates); saveRates(india); setGot((s) => ({ ...s, india })) }
+    try { const rates = readRates(await getJson(FILE, signal)); if (rates) take(rates) } catch (err) {
       if (signal?.aborted) return
       // No file is an answer too: the site has stopped using these rates.
-      if (err.status === 404) { saveRates(null); setGot((s) => ({ ...s, india: null })) }
+      out = err.status === 404
+      if (out) { saveRates(null); setGot((s) => ({ ...s, india: null })) }
+    }
+    if (!out && METALS.some((m) => mayBeNewer(loadRates()?.[m]))) {
+      try { take(readCopy(await getJson(COPY, signal))) } catch { if (signal?.aborted) return }
     }
     const india = loadRates()
     await Promise.all(METALS.filter((m) => m === 'gold' || silver).map(async (m) => {
@@ -53,7 +56,7 @@ export function useBullion(silver = true) {
     return () => { stop.abort(); clearInterval(timer); document.removeEventListener('visibilitychange', again) }
   }, [load])
   return useMemo(() => {
-    const of = (m) => ({ india: got.india?.[m] || null, world: got[m], status: status[m] })
+    const of = (m) => ({ metal: m, india: got.india?.[m] || null, world: got[m], status: status[m] })
     return { gold: of('gold'), silver: of('silver'), reload: () => load() }
   }, [got, status, load])
 }

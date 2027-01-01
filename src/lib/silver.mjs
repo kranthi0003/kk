@@ -7,6 +7,9 @@ export const FINE = [92.5, 80, 99.9] // the purities a tap away, the usual one f
 export const BEAD = 10 // grams, in the picture
 export const STRAND = 100
 const MOST = 1e6 // grams in one entry
+// With a lot of it, each bead stands for ten or a hundred times as much, so there are
+// never too many to draw.
+export const unitFor = (g) => { let by = 1; while (g / by > 12000) by *= 10; return by }
 const round = (n, to) => Math.round(n * to) / to
 
 // Reads a weight the way people type it: "250", "250gm", "1.2 kg", "5 tola".
@@ -15,7 +18,7 @@ const UNITS = { '': 1, g: 1, gm: 1, gms: 1, gram: 1, grams: 1, kg: 1000, kgs: 10
 export function readWeight(typed) {
   const [, n, unit] = String(typed ?? '').toLowerCase().replace(/[,\s_]/g, '').match(/^(\d+\.?\d*|\.\d+)([a-z]*)\.?$/) || []
   const g = round(Number(n) * (UNITS[unit] ?? NaN), 100)
-  return g > 0 ? g : null
+  return g > 0 && g <= MOST ? g : null
 }
 // A purity as a percentage, or the way it's stamped: "92.5", "80%", "925".
 export function readFine(typed) {

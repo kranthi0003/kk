@@ -6,7 +6,7 @@ const wordsOf = (id) => bookOf(id).words
 export const pageOf = (id) => bookOf(id).page || id // the address its records are at
 export const countOf = (id, n, extra = '') => `${n} ${extra}${wordsOf(id)[n === 1 ? 0 : 1]}`
 export const thingsOf = (id) => wordsOf(id)[1]
-export const pageNames = () => BOOKS.map((b) => b.name).join(', ').replace(/, ([^,]*)$/, ' and $1') // "Gold and Bitcoin"
+export const pageNames = () => BOOKS.filter((b) => !b.page).map((b) => b.name).join(', ').replace(/, ([^,]*)$/, ' and $1') // "Gold and Bitcoin"
 
 const time = (at) => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 const day = (at) => new Date(at).toDateString()

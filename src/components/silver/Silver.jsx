@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { SHOPS } from '../../lib/bullion.mjs'
 import { newId, readNumber } from '../../lib/goldCoins.mjs'
 import { jingle } from '../../lib/goldSound'
 import { FINE, gramOf, rateFor, readWeight, weigh, worthOf } from '../../lib/silver.mjs'
 import { prefersStill } from '../../lib/useOnScreen'
 import Money from '../gold/Money'
 import Rate from '../gold/Rate'
-import RateForm from '../gold/RateForm'
+import RateForm, { tradeName } from '../gold/RateForm'
 import Sheet from '../gold/Sheet'
 import { fmtDay, percent, rupees, signed } from '../gold/kit'
 import SyncLine from '../sync/SyncLine'
 import Anklet from './Anklet'
 import EntryForm from './EntryForm'
-import { Ornament, fineWords, grams, gramsOf, paise } from './kit'
+import { Ornament, fineWords, grams, gramsOf, paise, pointed } from './kit'
 import './silver.css'
 
 // The silver on the Gold page: ornaments by weight, hung up as one long anklet. Its
@@ -57,7 +58,7 @@ function Entries({ entries, rate, lit, onLit, onEdit, onRemove }) {
           const gain = rate && e.paid !== null ? worthOf(e, rate) - e.paid : null
           const which = `${grams(e.g)}${e.what ? ` of ${e.what}` : ''}`
           return (
-            <li key={e.id} className={lit === e.id ? 'is-lit' : ''} onPointerEnter={(ev) => { if (ev.pointerType === 'mouse') onLit(e.id) }} onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') onLit(null) }}>
+            <li key={e.id} className={lit === e.id ? 'is-lit' : ''} onPointerMove={(ev) => { if (pointed(ev)) onLit(e.id) }} onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') onLit(null) }}>
               <span className="sv-what"><Ornament what={e.what} /></span>
               <div className="gc-buy-what">
                 <p><b>{grams(e.g)}</b>{e.fine !== FINE[0] && <span className="kk-chip">{fineWords(e.fine)}</span>}</p>
@@ -80,7 +81,7 @@ function Entries({ entries, rate, lit, onLit, onEdit, onRemove }) {
   )
 }
 
-export default function Silver({ silver, today, worthWord, sound, onSound, sheet, onSheet, onToast, onBusy, onRetry, place }) {
+export default function Silver({ silver, today, worthWord, fresh, sound, onSound, sheet, onSheet, onToast, onBusy, onRetry, place }) {
   const { st, price, rate, sums, link, status, trouble, change } = silver
   const { entries } = st
   const [typed, setTyped] = useState('')
@@ -107,15 +108,18 @@ export default function Silver({ silver, today, worthWord, sound, onSound, sheet
   const hang = async (entry) => {
     const list = silver.latest.current.entries
     close()
+    onToast(null)
     setLit(null)
     setTyped('')
-    onBusy(true)
+    onBusy(1)
     look()
     const landed = anklet.current.stage.add(weigh([...list, entry]))
     const back = change({ entries: [...list, { ...entry, id: newId() }] })
     await landed
-    onBusy(false)
-    toast(`${grams(entry.g)} added.`, back)
+    onBusy(-1)
+    anklet.current?.stage?.show(weigh(silver.latest.current.entries)) // something else may have changed meanwhile
+    // Something removed while the beads were falling has its own Undo up, and that stays.
+    onToast((t) => (t && !t.added ? t : { added: true, text: `${grams(entry.g)} added.`, undo: () => { back(); onToast(null) } }))
   }
   useEffect(() => {
     const hurry = () => anklet.current?.stage?.hurry()
@@ -141,6 +145,7 @@ export default function Silver({ silver, today, worthWord, sound, onSound, sheet
 
   const own = rate?.own ? st.own : null
   const page = rateFor({ pure: price?.pure, today }) // the one the page has, whatever someone typed in
+  const since = !rate || fresh ? '' : ` on ${fmtDay(price.day, { year: undefined })}` // an old price says so wherever it's used
   const kinds = [...new Set(entries.map((e) => e.fine))]
   return (
     <section id="gc-silver" ref={place} className="kk-section sv" aria-labelledby="sv-name sv-title" tabIndex={-1}>
@@ -181,14 +186,14 @@ export default function Silver({ silver, today, worthWord, sound, onSound, sheet
         {!none && <Entries entries={entries} rate={rate} lit={lit} onLit={setLit} onEdit={(id) => onSheet({ kind: 'silver-edit', id })} onRemove={remove} />}
       </div>
 
-      {sheet?.kind === 'silver' && <Sheet label="Add silver" onClose={close}><EntryForm rate={rate} today={today} onSave={hang} onCancel={close} /></Sheet>}
-      {editing && <Sheet label="Edit silver" onClose={close}><EntryForm entry={editing} rate={rate} today={today} onSave={save} onCancel={close} /></Sheet>}
+      {sheet?.kind === 'silver' && <Sheet label="Add silver" onClose={close}><EntryForm rate={rate} since={since} today={today} onSave={hang} onCancel={close} /></Sheet>}
+      {editing && <Sheet label="Edit silver" onClose={close}><EntryForm entry={editing} rate={rate} since={since} today={today} onSave={save} onCancel={close} /></Sheet>}
       {sheet?.kind === 'silver-rate' && (
         <Sheet label="Silver rate" onClose={close}>
           <RateForm name="Silver rate" label={`${fineWords(PURE)} silver, a gram or a kilo`} example="Use the price of a gram, like 150, or of a kilo."
             read={(text) => { const n = readNumber(text); const gram = n >= 20000 ? n / 1000 : n; return gram >= 20 && gram <= 2000 ? gram : null }}
             base={page?.gram} own={own} price={price} today={today}
-            facts={page ? [...FINE].sort((a, b) => b - a).map((f) => [fineWords(f), paise(gramOf(f, page))]).concat([[`A kilo of ${fineWords(PURE)}`, rupees(price.pure * 1000)]]) : []}
+            facts={page ? [[tradeName(price, fineWords(PURE)), paise(price.trade)], [`In shops, about ${SHOPS.silver}% more`, paise(page.gram)], ...FINE.filter((f) => f < PURE).map((f) => [`${fineWords(f)} of that`, paise(gramOf(f, page))])] : []}
             onUse={(gram) => { change({ own: { rate: gram, on: today } }); close(); toast(`Using ${paise(gram)} a gram today.`) }}
             onBack={() => { change({ own: null }); close(); toast("Back to the page's rate.") }} onClose={close} />
         </Sheet>

@@ -1,11 +1,16 @@
-// What a gram of gold or silver costs in India, for #/gold and #/wealth.
+// What a gram of gold or silver costs in a shop in India, for #/gold and #/wealth.
 //
-// The price is IBJA's: the bullion dealers' association publishes the rate that
-// jewellers and the RBI go by, around noon and around five on working days, before
-// GST. Browsers can't ask for it, so scripts/gen-bullion.mjs does whenever the site
-// is built, and writes dist/bullion.json. Without that file, or when it's too old,
-// the international price plus import duty stands in, and the page calls it an
-// estimate. So to stop using IBJA's rates, take that script out of the build.
+// It starts from IBJA's rate: the bullion dealers' association publishes the one that
+// the trade, banks and the RBI go by, around noon and around five on working days,
+// before GST. Shops sell for more than that, and no source of their rates allows
+// using them elsewhere, so what they usually add goes on top (SHOPS).
+//
+// Browsers can't ask IBJA's own site, so scripts/gen-bullion.mjs does whenever the
+// site is built, and writes dist/bullion.json. Once there can be something newer, the
+// page also asks an open copy of the same rates (COPY). Without any that's recent, the
+// international price plus import duty stands in for IBJA's. To stop using IBJA's
+// rates, take that script out of the build: without its file the copy isn't asked
+// either.
 import { DUTY, addDays, dayKey, daysBetween, isDay } from './goldCoins.mjs'
 
 const OUNCE = 31.1034768 // grams in a troy ounce
@@ -17,6 +22,11 @@ const HOLIDAYS = { 2027: ['01-26', '03-10', '03-22', '03-26', '04-14', '04-15', 
 const RANGE = { gold: [1000, 1e6], silver: [20, 2000] }
 const CODE = { gold: 'XAU', silver: 'XAG' }
 export const METALS = Object.keys(RANGE)
+// What shops add to the rate the trade goes by, in percent. On the days from 22 to 31
+// December 2026, the rates on Goodreturns were 8 to 12% above IBJA's for silver and 1
+// to 2.3% for gold. Shops have silver in steps of five rupees a gram.
+export const SHOPS = { gold: 2, silver: 10 }
+export const inShops = (metal, gram) => (metal === 'silver' ? Math.max(5, Math.round((gram * (1 + SHOPS.silver / 100)) / 5) * 5) : gram * (1 + SHOPS.gold / 100))
 
 function perGram(metal, rupees) {
   const [lo, hi] = RANGE[metal]
@@ -48,6 +58,19 @@ export function readIbja(html) {
   return out
 }
 
+// The same rates as JSON, from a free and open API that browsers may ask too.
+export const COPY = 'https://api.dharun.dev/v1/bullion'
+export function readCopy(d) {
+  const out = {}
+  for (const metal of METALS) {
+    const rate = d?.data?.rates?.find((r) => r.metal === metal && r.purity === '999')
+    const by = { '10 grams': 10, '1 kg': 1000 }[rate?.unit]
+    try { if (isDay(d.data.date) && ['AM', 'PM'].includes(rate?.session)) out[metal] = { day: d.data.date, part: rate.session.toLowerCase(), gram: perGram(metal, Math.round((rate.rupees / by) * 1000) / 1000) } } catch { /* leave it out */ }
+  }
+  if (!out.gold && !out.silver) throw new Error('no rates in the answer')
+  return out
+}
+
 // bullion.json, or what this browser kept of it. Null when it's neither.
 export function readRates(raw) {
   const out = {}
@@ -71,17 +94,21 @@ export function renewRates(was, now) {
   return out
 }
 
-// The newest rate that has to be here by now. Each gets a few hours to come out and
-// for the site to be built with it, by the clock in India.
+// The newest rate there is at a time, if they come out at the hours `am` and `pm` by
+// the clock in India.
 const works = (day) => ![0, 6].includes(new Date(`${day}T00:00:00Z`).getUTCDay()) && !HOLIDAYS[day.slice(0, 4)]?.includes(day.slice(5))
-export function dueRate(time = Date.now()) {
+function rateAt(time, am, pm) {
   const there = new Date(time + 5.5 * 3600000).toISOString()
   let day = there.slice(0, 10)
   const hour = Number(there.slice(11, 13))
-  if (works(day) && hour >= 15) return { day, part: hour >= 20 ? 'pm' : 'am' }
+  if (works(day) && hour >= am) return { day, part: hour >= pm ? 'pm' : 'am' }
   do day = addDays(day, -1); while (!works(day))
   return { day, part: 'pm' }
 }
+// The one that has to be here by now: each gets a few hours to come out and arrive.
+export const dueRate = (time = Date.now()) => rateAt(time, 15, 20)
+// Whether there could be a newer one already.
+export const mayBeNewer = (rate, time = Date.now()) => !rate || newer(rateAt(time, 12, 17), rate)
 // Friday's closing rate is still the newest on a Sunday, so a rate is only late when
 // one that should have come out since didn't. In a year whose holidays aren't known,
 // it's late after longer than any run of them.
@@ -136,12 +163,14 @@ export async function fetchWorld(metal, signal) {
 // Whether India's rate is recent enough to use at all.
 export const isUsable = (rate, time = Date.now()) => !!rate && daysBetween(rate.day, dueRate(time).day) <= OLD
 
-// { pure, day, at, from, part, late }: India's rate, or else the world price with
-// `duty` percent added. Null when nothing has loaded. `late` is when there should be
-// a newer one by now.
-export function priceOf({ india, world } = {}, { duty = DUTY, today, time } = {}) {
+// { pure, trade, day, at, from, part, late } for a gram of a `metal`. `trade` is what
+// the trade goes by: India's rate, or else the world price with `duty` percent added.
+// `pure` is what shops make of it. Null when nothing has loaded. `late` is when there
+// should be a newer one by now.
+export function priceOf({ metal, india, world } = {}, { duty = DUTY, today, time } = {}) {
+  const of = (trade, more) => ({ pure: inShops(metal, trade), trade, ...more })
   if (india && (isUsable(india, time) || !world || world.day <= india.day)) {
-    return { pure: india.gram, day: india.day, at: 0, from: 'india', part: india.part, late: isLate(india, time) }
+    return of(india.gram, { day: india.day, at: 0, from: 'india', part: india.part, late: isLate(india, time) })
   }
-  return world ? { pure: world.world * (1 + duty / 100), day: world.day, at: world.exact ? world.at : 0, from: 'world', late: daysBetween(world.day, today) > OLD } : null
+  return world ? of(world.world * (1 + duty / 100), { day: world.day, at: world.exact ? world.at : 0, from: 'world', late: daysBetween(world.day, today) > OLD }) : null
 }

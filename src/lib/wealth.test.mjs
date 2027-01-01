@@ -8,6 +8,7 @@ import { addUp, cleanEntry, figureOf, grownTo, heldMark, isDue, isOld, kindNamed
 import { bitcoinPart, goldPart, ratePart, silverPart, stocksPart } from './wealthParts.mjs'
 import { backupText, blank, loadState, readBackup, saveState } from './wealthStore.mjs'
 import * as btc from './btcStore.mjs'
+import { inShops } from './bullion.mjs'
 import { emptyAlbum } from './goldCoins.mjs'
 import { blank as noSilver, totals as silverTotals } from './silver.mjs'
 
@@ -171,8 +172,8 @@ const coins = { ...emptyAlbum(), started: true, entries: [{ id: 'g', n: 3, paid:
 
 test('gold: its own rate, the last price when a new one fails, and nothing here is not zero', () => {
   const world = { world: 10000, day: today, at: 5, exact: true }
-  const of = (more, price) => goldPart({ album: coins, price: { world, status: 'ok', ...price }, today, link: { on: false }, time: Date.parse('2030-06-15T12:00+05:30'), ...more })
-  assert.deepEqual([of().v, of().off, of().at], [3 * Math.round(11500 * 0.916), [], 5])
+  const of = (more, price) => goldPart({ album: coins, price: { metal: 'gold', world, status: 'ok', ...price }, today, link: { on: false }, time: Date.parse('2030-06-15T12:00+05:30'), ...more })
+  assert.deepEqual([of().v, of().off, of().at], [3 * Math.round(inShops('gold', 11500) * 0.916), [], 5])
   assert.deepEqual(of({}, { world: { ...world, day: day(2) }, status: 'failed' }).off, ['late'])
   assert.deepEqual(of({}, { world: { ...world, day: day(2) } }).off, [])
   assert.deepEqual(of({}, { world: { ...world, day: day(2) }, status: 'loading' }).off, ['wait'])
@@ -181,7 +182,7 @@ test('gold: its own rate, the last price when a new one fails, and nothing here 
   assert.deepEqual([of(own, { world: null, status: 'failed' }).v, of(own, { world: null, status: 'failed' }).off], [36000, []])
   // India's rate is from Friday and today is a Saturday, so nothing's wrong, whatever else didn't load.
   const india = { day: day(1), part: 'pm', gram: 11000 }
-  for (const status of ['ok', 'loading', 'failed']) assert.deepEqual([of({}, { india, status }).v, of({}, { india, status }).off, of({}, { india, status }).day], [3 * Math.round(11000 * 0.916), [], day(1)])
+  for (const status of ['ok', 'loading', 'failed']) assert.deepEqual([of({}, { india, status }).v, of({}, { india, status }).off, of({}, { india, status }).day], [3 * Math.round(inShops('gold', 11000) * 0.916), [], day(1)])
   assert.deepEqual(of({}, { india: { ...india, day: day(6) }, world: null }).off, ['late'])
   assert.deepEqual([of({ album: null }).v, of({ album: null }).off], [null, ['none']])
   assert.deepEqual([of({ album: null, link: linked }).v, of({ album: null, link: linked }).off], [0, []])
@@ -192,8 +193,8 @@ test('gold: its own rate, the last price when a new one fails, and nothing here 
 test("silver: what the Gold page says it's worth, and not a word until there is some", () => {
   const india = { day: day(1), part: 'pm', gram: 140 } // from Friday, and today is a Saturday
   const st = { ...noSilver(), entries: [{ id: 'a', g: 100, what: '', fine: 92.5, paid: null, date: '' }, { id: 'b', g: 20.5, what: 'Chain', fine: 80, paid: 2500, date: '' }] }
-  const of = (more, price) => silverPart({ st, price: { india, world: null, status: 'ok', ...price }, today, link: { on: false }, time: Date.parse('2030-06-15T12:00+05:30'), ...more })
-  assert.deepEqual([of().v, of().n, of().off, of().day], [silverTotals(st.entries, { gram: 140 }).value, 120.5, [], day(1)])
+  const of = (more, price) => silverPart({ st, price: { metal: 'silver', india, world: null, status: 'ok', ...price }, today, link: { on: false }, time: Date.parse('2030-06-15T12:00+05:30'), ...more })
+  assert.deepEqual([of().v, of().n, of().off, of().day], [silverTotals(st.entries, { gram: 155 }).value, 120.5, [], day(1)])
   for (const none of [null, noSilver()]) for (const link of [{ on: false }, linked, { on: true, joined: false }]) assert.equal(of({ st: none, link }), null)
   // A missing price is never nothing, and an old one says so.
   assert.deepEqual([of({}, { india: null, status: 'failed' }).v, of({}, { india: null, status: 'failed' }).off, of({}, { india: null, status: 'loading' }).off], [null, ['blank'], ['wait']])

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
+import { SHOPS } from '../../lib/bullion.mjs'
 import { FINENESS, ratesFor, readNumber } from '../../lib/goldCoins.mjs'
-import RateForm from './RateForm'
+import RateForm, { tradeName } from './RateForm'
 import { Purity, rupees } from './kit'
 
 const read = (typed) => { const n = readNumber(typed); return n >= 1000 && n <= 1e6 ? n : null }
@@ -13,7 +14,7 @@ export default function GoldRate({ album, price, today, onChange, onClose }) {
   return (
     <RateForm name="Gold rate" label={`${karat}K, one gram`} picker={<Purity value={karat} onChange={setKarat} label="Rate for" />}
       read={read} example="Use the price of one gram, like 11500." base={page?.[karat]} own={own} price={price} duty={album.duty} today={today}
-      facts={page ? [['24K', rupees(page[24])], [`22K, ${(FINENESS[22] * 100).toFixed(1)}% of that`, rupees(page[22])]] : []}
+      facts={page ? [[tradeName(price, '24K'), rupees(price.trade)], [`In shops, about ${SHOPS.gold}% more`, rupees(page[24])], [`22K, ${(FINENESS[22] * 100).toFixed(1)}% of that`, rupees(page[22])]] : []}
       onUse={(rate) => onChange({ own: { rate, karat, on: today } }, `Using ${rupees(rate)} for ${karat}K today.`)}
       onBack={() => onChange({ own: null }, "Back to the page's rate.")} onClose={onClose} />
   )
