@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T12:21:50.028Z",
+  "generated": "2027-01-02T04:20:44.984Z",
   "reddit": [
     {
       "title": "Would you interview me for a DevOps/Cloud Engineer role based on this resume?",
@@ -74,113 +74,113 @@
   ],
   "medium": [
     {
-      "title": "Wait, Mutex and Semaphore Aren’t That Weird — I Just Needed a Broken Balance to See Why",
-      "url": "https://medium.com/@makarandjagadale916/wait-mutex-and-semaphore-arent-that-weird-i-just-needed-a-broken-balance-to-see-why-647f5d382d58",
-      "by": "Makarand Jagadale",
-      "time": 1798805818000,
+      "title": "Agent Memory in AI: How It Makes AI Agents Smarter, More Personal, and More Powerful",
+      "url": "https://medium.com/@maiksasabh/agent-memory-in-ai-how-it-makes-ai-agents-smarter-more-personal-and-more-powerful-952a8a0ec4e6",
+      "by": "Amir",
+      "time": 1798862965000,
       "tags": [
-        "software-engineering",
-        "mutex",
-        "semaphore"
+        "programming",
+        "ai",
+        "artificial-intelligence"
       ]
     },
     {
-      "title": "Android Is Compose First: What Every Android Developer Should Know in 2027",
-      "url": "https://medium.com/@jecky999/android-is-compose-first-what-every-android-developer-should-know-in-2027-cb833c8f67c2",
-      "by": "Jaykishan Sewak",
-      "time": 1798805423000,
+      "title": "7 Claude Code Habits That Will Save You Hours in 2027",
+      "url": "https://suhailroushan.medium.com/7-claude-code-habits-that-will-save-you-hours-in-2027-b5ed1c4298c3",
+      "by": "Suhail Roushan",
+      "time": 1798862692000,
       "tags": [
+        "programming",
         "software-engineering",
-        "jetpack-compose",
-        "android-development"
+        "developer-productivity"
       ]
     },
     {
-      "title": "Argo CD Interview Questions and Answers (121–140)",
-      "url": "https://maliwaddevops.medium.com/argo-cd-interview-questions-and-answers-121-140-c97a454a9b4b",
-      "by": "Jagdish Maliwad",
-      "time": 1798805412000,
+      "title": "Leaving VMware in 2027? Count What Logs In to vCenter Before You Count the Machines",
+      "url": "https://medium.com/@subham11/leaving-vmware-in-2027-count-what-logs-in-to-vcenter-before-you-count-the-machines-0d129b7dc819",
+      "by": "Satyyam Das",
+      "time": 1798862520000,
       "tags": [
-        "argo-workflows",
-        "cloud-computing",
+        "it-infrastructure",
+        "devops",
+        "cloud-computing"
+      ]
+    },
+    {
+      "title": "Your First Autonomous Drive With ROS 2: SLAM, Then Nav2, in That Order",
+      "url": "https://medium.com/@dlwldyd0612/your-first-autonomous-drive-with-ros-2-slam-then-nav2-in-that-order-85e9206f1fef",
+      "by": "용이",
+      "time": 1798862462000,
+      "tags": [
+        "programming",
+        "robotics",
+        "ros2"
+      ]
+    },
+    {
+      "title": "Some Web Game Studios Earn $1 Million a Year From Ads. One Dev Made $239 From 164,599 Plays",
+      "url": "https://medium.com/@jashambaliya1/some-web-game-studios-earn-1-million-a-year-from-ads-one-dev-made-239-from-164-599-plays-c2bdb9022878",
+      "by": "Jash Ambaliya",
+      "time": 1798862462000,
+      "tags": [
+        "programming",
+        "side-hustle",
+        "make-money-online"
+      ]
+    },
+    {
+      "title": "Who watches the watchers",
+      "url": "https://agarwalvivek29.medium.com/who-watches-the-watchers-3f996e467189",
+      "by": "Vivek Agarwal",
+      "time": 1798862461000,
+      "tags": [
+        "uptime-monitoring",
+        "meta-monitoring",
         "devops"
       ]
     },
     {
-      "title": "7 Spring Boot Mistakes That Pass Code Review",
-      "url": "https://medium.com/@artemmitchel/7-spring-boot-mistakes-that-pass-code-review-85a426e711db",
-      "by": "Backend Engineer",
-      "time": 1798805161000,
+      "title": "What Makes an API Fast: Caching, Database Design and Rate Limits",
+      "url": "https://medium.com/@chirag.agrawal1910/what-makes-an-api-fast-caching-database-design-and-rate-limits-859c15966caa",
+      "by": "Chirag",
+      "time": 1798862461000,
       "tags": [
-        "backend",
-        "java",
+        "api",
+        "backend-development",
+        "software-engineering"
+      ]
+    },
+    {
+      "title": "CILIUM — TOP 20 MNC INTERVIEW QUESTIONS WITH ANSWERS",
+      "url": "https://maliwaddevops.medium.com/cilium-top-20-mnc-interview-questions-with-answers-5c4ccc296faa",
+      "by": "Jagdish Maliwad",
+      "time": 1798862451000,
+      "tags": [
+        "cloud-computing",
+        "cilium",
+        "interview-questions"
+      ]
+    },
+    {
+      "title": "Your Spring Boot 4 Build Is Green. Now List the Changes Nobody Reports",
+      "url": "https://medium.com/@subham11/your-spring-boot-4-build-is-green-now-list-the-changes-nobody-reports-4dcf70397be9",
+      "by": "Satyyam Das",
+      "time": 1798862418000,
+      "tags": [
+        "api",
+        "software-engineering",
         "spring-boot"
       ]
     },
     {
-      "title": "Beyond Simple LLMs: Building Intelligent Applications With LangChain Tools, Memory and Embeddings",
-      "url": "https://ai.plainenglish.io/beyond-simple-llms-building-intelligent-applications-with-langchain-tools-memory-and-embeddings-76ac8129bf2c",
-      "by": "codingsprints",
-      "time": 1798805065000,
-      "tags": [
-        "python",
-        "langchain",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "10 Rust Projects That Teach You More Than Another Tutorial",
-      "url": "https://rothybuilds.medium.com/10-rust-projects-with-code-dcf066c5d4d0",
-      "by": "Rothy Builds",
-      "time": 1798804863000,
-      "tags": [
-        "software-development",
-        "rust",
-        "programming"
-      ]
-    },
-    {
-      "title": "Argo CD Interview Questions and Answers (101–120)",
-      "url": "https://maliwaddevops.medium.com/argo-cd-interview-questions-and-answers-101-120-d83bcd414167",
-      "by": "Jagdish Maliwad",
-      "time": 1798804863000,
-      "tags": [
-        "cloud-computing",
-        "argo-cd",
-        "gitops-with-argocd"
-      ]
-    },
-    {
-      "title": "Apple Silicon vs NVIDIA: Where Each One Wins for Local AI",
-      "url": "https://medium.com/@rothyyorn999/apple-silicon-vs-nvidia-where-each-one-wins-for-local-ai-b1f2078fda46",
-      "by": "RXTHY",
-      "time": 1798804862000,
+      "title": "False Alarms vs. Missed Detections: Understanding Precision and Recall",
+      "url": "https://medium.com/@its.shoryabisht/false-alarms-vs-missed-detections-understanding-precision-and-recall-f7dd7d81e7bb",
+      "by": "Shorya Bisht",
+      "time": 1798862344000,
       "tags": [
         "artificial-intelligence",
-        "llm",
-        "apple"
-      ]
-    },
-    {
-      "title": "TOTP Without the Jargon: How Time-Based 2FA Actually Works Under the Hood",
-      "url": "https://medium.com/@anamsmit11/totp-without-the-jargon-how-time-based-2fa-actually-works-under-the-hood-72e815927a83",
-      "by": "Anam Smit",
-      "time": 1798804862000,
-      "tags": [
-        "cybersecurity",
-        "security",
-        "software-engineering"
-      ]
-    },
-    {
-      "title": "Seven Days, One Small LLM Tool: What Actually Took the Work",
-      "url": "https://medium.com/@rothyyorn9/what-actually-took-the-work-building-llm-tool-9aaf4dde9de9",
-      "by": "Rothy Yorn",
-      "time": 1798804861000,
-      "tags": [
-        "artificial-intelligence",
-        "programming",
-        "llm"
+        "data-science",
+        "python"
       ]
     }
   ]

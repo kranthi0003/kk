@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T12:21:54.314Z",
+  "generated": "2027-01-02T04:20:49.177Z",
   "season": "2027",
   "sources": [
     {
@@ -754,6 +754,38 @@
     }
   ],
   "recent": [
+    {
+      "date": "2027-01-01",
+      "type": "T20",
+      "gender": "male",
+      "event": "Big Bash League",
+      "teams": [
+        "Sydney Sixers",
+        "Melbourne Renegades"
+      ],
+      "winner": "Sydney Sixers",
+      "margin": "1 run",
+      "method": null,
+      "venue": "Melbourne Cricket Ground",
+      "city": "Melbourne",
+      "international": false
+    },
+    {
+      "date": "2027-01-01",
+      "type": "T20",
+      "gender": "male",
+      "event": "Big Bash League",
+      "teams": [
+        "Hobart Hurricanes",
+        "Brisbane Heat"
+      ],
+      "winner": "Brisbane Heat",
+      "margin": "8 wickets",
+      "method": null,
+      "venue": "Brisbane Cricket Ground",
+      "city": "Brisbane",
+      "international": false
+    },
     {
       "date": "2026-12-31",
       "type": "T20",
@@ -1872,38 +1904,6 @@
       "method": null,
       "venue": "Melbourne Cricket Ground",
       "city": "Melbourne",
-      "international": false
-    },
-    {
-      "date": "2026-12-18",
-      "type": "MDM",
-      "gender": "male",
-      "event": "Plunket Shield",
-      "teams": [
-        "Auckland Aces",
-        "Central Stags"
-      ],
-      "winner": "Central Stags",
-      "margin": "3 wickets",
-      "method": null,
-      "venue": "McLean Park, Napier",
-      "city": "Napier",
-      "international": false
-    },
-    {
-      "date": "2026-12-18",
-      "type": "T20",
-      "gender": "male",
-      "event": "International League T20",
-      "teams": [
-        "Gulf Giants",
-        "Dubai Capitals"
-      ],
-      "winner": "Gulf Giants",
-      "margin": "50 runs",
-      "method": null,
-      "venue": "Sharjah Cricket Stadium",
-      "city": "Sharjah",
       "international": false
     },
     {
